@@ -71,4 +71,14 @@ for cut in study["video_study"]["clips"]:
     video(f, cut["frame_count"], study["video_study"]["frame_size"])
     for side, digest in cut["poster_sha256"].items():
         check(f.with_name(f.stem + "-" + side + ".webp"), digest)
-print("Verified five films, ten-Hz timing, 1,020 camera projections, aligned starts and paired traffic.")
+folder = assets / "frames"
+sums = json.loads((folder / "checksums.json").read_bytes())
+for cut in study["video_study"]["clips"]:
+    first, last = cut["frame_range_inclusive"]
+    pairs = [f"{n:03d}.webp" for n in range(first, last+1)]
+    hashes = sums[cut["id"]]
+    assert set(hashes) == set(pairs + [cut["id"] + ".webp"])
+    assert len(set(hashes.values())) == len(hashes)
+    for name, digest in hashes.items():
+        check(folder / name, digest)
+print("Verified frame pairs, scrub sheets, source clips, ten-Hz timing, 1,020 projections and paired traffic.")

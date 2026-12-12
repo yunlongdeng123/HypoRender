@@ -7,7 +7,7 @@
 - [驶近路口](https://yunlongdeng123.github.io/Motion-Proj/#drive) 显示原轨迹的三目 ReCam。第 70 帧的自车和周围参与者位置与两个闭环回合的首帧对齐。
 - [制动响应峰值](https://yunlongdeng123.github.io/Motion-Proj/?trip=brake&frame=52#drive) 显示第 5.2 秒的三目前视和后车位置差。可在「视觉跟车」和「制动干预」之间切换，保留时间位置。
 - [行人让行](https://yunlongdeng123.github.io/Motion-Proj/#feedback) 保持行人路径和跟车约束相同，只切换行人运动预测。图中选取一对轨迹，汇总包含两个种子各 32 次推演。
-- [场景编辑](https://yunlongdeng123.github.io/Motion-Proj/#editing) 精选第 119–150 帧及第 004–028 帧。保留画面由 ReCamDriving 生成，移除 A9 的画面使用 Qwen 分层合成和时序修复版 ReCamDriving。
+- [路口候行](https://yunlongdeng123.github.io/Motion-Proj/?edit=119#editing) 取第 119–150 帧，[驶近路口](https://yunlongdeng123.github.io/Motion-Proj/?edit=004#editing) 取第 004–028 帧。拖动缩略图或并排画面逐帧比较，选择「滑动」移动分界线。链接中的 edit 指定原始帧号。
 
 ~~~mermaid
 flowchart LR
@@ -31,10 +31,11 @@ python -m http.server 8765 --bind 127.0.0.1
 
 ## 核验与重新生成
 
-使用 Python 和 ffprobe 核验站点中的五段视频、时间戳、帧数据与配对轨迹。重新生成场景编辑片段还需要两路源视频、配套清单、NumPy 和 FFmpeg。
+使用 Python 和 ffprobe 核验站点中的逐帧图片、预览图、视频、时间戳与配对轨迹。编辑区每个时间点使用一张左右拼接的 WebP，拖动时从该片段的预览图取帧，停下后显示当前高清帧。两段历史视频仅供溯源。重新生成需要两路源视频、配套清单、NumPy 和 FFmpeg。
 
 ```powershell
 python tools/check_player.py
+python tools/edit_frames.py --workspace "/path/to/workspace" --output "assets/frames"
 python tools/prepare_assets.py --workspace "/path/to/workspace" --output "preview-gallery"
 ```
 

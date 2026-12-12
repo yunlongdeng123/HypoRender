@@ -12,12 +12,13 @@
   <meta property="og:image" content="https://yunlongdeng123.github.io/Motion-Proj/assets/gallery/junction-keep.webp">
   <link rel="icon" href="assets/icon.svg?v=show1">
   <link rel="preload" as="image" href="assets/drive/approach.webp">
-  <link rel="stylesheet" href="style.css?v=syn13">
+  <link rel="stylesheet" href="style.css?v=frames13">
   <link rel="stylesheet" href="drive.css?v=syn13">
   <script defer src="data.js?v=syn13"></script>
   <script defer src="assets/drive/frames.js?v=syn13"></script>
-  <script defer src="drive.js?v=syn13"></script>
-  <script defer src="app.js?v=syn13"></script>
+  <script defer src="edit.js?v=frames13"></script>
+  <script defer src="drive.js?v=frames13"></script>
+  <script defer src="app.js?v=frames13"></script>
 </head>
 <body>
 <a class="skip" href="#drive">跳至同步回放</a>
@@ -89,12 +90,12 @@
   <section class="wrap block demo" id="editing" aria-label="前车移除与遮挡恢复">
     <p class="kicker">SCENE EDITING</p>
     <h2>移除前车，露出被遮挡的皮卡</h2>
-    <p class="lead">在相同机位移除白色 Mazda，保留前方黑色皮卡。选择「滑动」可拖动分界线，比较同一帧的车尾和路面细节。</p>
+    <p class="lead">拖动缩略图逐帧查看。选择「滑动」对比同一帧的车尾和路面细节。</p>
     <div class="film-head">
       <span class="scene">SCENE 065 <b>/</b> FRONT</span>
       <div class="group clips" role="group" aria-label="选择精选片段">
-        <button data-clip="0" aria-pressed="true">路口候行</button>
-        <button data-clip="1" aria-pressed="false">驶近路口</button>
+        <button data-clip="0" aria-pressed="true">路口候行 <small>119–150</small></button>
+        <button data-clip="1" aria-pressed="false">驶近路口 <small>004–028</small></button>
       </div>
       <div class="group modes" role="group" aria-label="画面对照方式">
         <button data-mode="pair" aria-pressed="true"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 2h6v12H1zM11 2h6v12h-6z"/></svg>并排</button>
@@ -103,24 +104,27 @@
     </div>
     <div id="screen" class="screen" data-view="pair">
       <figure class="shot keep">
-        <img src="assets/gallery/junction-keep.webp?v=syn13" width="832" height="480" alt="保留白色前车的正前视扩散结果" loading="lazy">
-        <canvas width="832" height="480" aria-hidden="true"></canvas>
+        <canvas width="832" height="480" role="img" aria-label="保留白色前车的正前视画面"></canvas>
         <figcaption>保留前车</figcaption>
       </figure>
       <figure class="shot remove">
-        <img src="assets/gallery/junction-remove.webp?v=syn13" width="832" height="480" alt="前车移除后的正前视扩散结果，可见原先被遮挡的道路与皮卡" loading="lazy">
-        <canvas width="832" height="480" aria-hidden="true"></canvas>
+        <canvas width="832" height="480" role="img" aria-label="移除白色前车后同一时刻的正前视画面"></canvas>
         <figcaption>移除前车</figcaption>
       </figure>
       <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
       <input type="range" id="split" aria-label="拖动查看保留前车和移除前车的结果" min="0" max="100" value="50" hidden>
     </div>
-    <video id="film" playsinline muted loop preload="auto" hidden></video>
     <div class="transport">
-      <button id="play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21z"/></svg></button>
-      <input type="range" id="time" min="0" max="31" value="0" aria-label="逐帧查看两路视频">
-      <output for="time" id="frame">第 119 帧</output><span class="rate">10 Hz</span>
+      <button id="backFrame" aria-label="上一帧" title="上一帧" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="filmstrip" id="strip">
+        <canvas id="thumbs" aria-hidden="true"></canvas>
+        <i aria-hidden="true"></i>
+        <input type="range" id="time" min="119" max="150" step="1" value="119" aria-label="逐帧查看保留和移除前车的画面">
+      </div>
+      <button id="forwardFrame" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <output for="time" id="frame">第 119 帧</output>
     </div>
+    <p class="frame-error" id="frameError" hidden><span></span> <button id="retryFrame">重新加载</button></p>
     <p class="caption">两组均使用 ReCamDriving。移除分支采用 Qwen 分层补全和皮卡车尾对齐。在完整的 199 帧中，时序修复使固定车尾区域的相邻帧 RGB 平均绝对差由 3.81 降至 2.08 灰阶。</p>
   </section>
   <section class="wrap block traffic" id="feedback" aria-labelledby="feedback-h">

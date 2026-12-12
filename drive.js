@@ -347,7 +347,22 @@
   const start=Number(query.get('frame'));
   if(query.has('frame')&&Number.isInteger(start))wanted=false;
   if(['3','9','20'].includes(query.get('car')))highlight(query.get('car'),true);
-  load(Object.hasOwn(modes,first)?first:'approach',Number.isInteger(start)?start:0);
+  // Deep links into a later section should not compete with a full driving clip.
+  function startDrive(){
+    if(!stream)load(Object.hasOwn(modes,first)?first:'approach',Number.isInteger(start)?start:0);
+  }
+  if(['#editing','#recam','#comparison','#feedback','#benchmarks','#research'].includes(location.hash)&&window.IntersectionObserver){
+    const rig=document.querySelector('.rig');
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){observer.disconnect();startDrive()}
+    });
+    window.addEventListener('load',()=>{
+      // The browser may still be scrolling to the requested anchor.
+      setTimeout(()=>observer.observe(rig),650);
+    },{once:true});
+    $('drive').addEventListener('pointerdown',startDrive,{once:true});
+    $('drive').addEventListener('focusin',startDrive,{once:true});
+  }else startDrive();
 
   // Paired, already-scored simulations. Both share the very same pedestrian track.
   const pair=$('pairTime');
