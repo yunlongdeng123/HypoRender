@@ -2,8 +2,8 @@
 from pathlib import Path
 import hashlib,json,os,re,subprocess,sys,tempfile,shutil
 HOST='wm-vgpu-1011'
-BASE='/root/autodl-tmp/_wsjob/scene065_edit_20261213/selected'
-D=Path('D:/worldsim_artifacts/scene065_edit_20261213')
+BASE='/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric'
+D=Path('D:/worldsim_artifacts/scene065_edit_20261213/metric')
 ROOT=Path(__file__).resolve().parent
 PAGE=ROOT.parents[1]/'deliverables/research/scene065_edit_20261213'
 
@@ -59,7 +59,7 @@ def pull(kind,version):
     for h,items in checks.items():
         dest=bucket/items[0]
         if dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest()==h:continue
-        prior=D/'chosen'/items[0]
+        prior=D.parent/'selected3'/items[0]
         if not dest.exists() and prior.is_file() and hashlib.sha256(prior.read_bytes()).hexdigest()==h:
             dest.parent.mkdir(parents=True,exist_ok=True)
             os.link(prior,dest)

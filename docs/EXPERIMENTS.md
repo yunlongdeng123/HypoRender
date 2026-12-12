@@ -3,9 +3,11 @@
 <!-- SCENE065_EDIT_BEGIN -->
 ## scene-065 候选车辆的三目动态编辑
 
-- [逐状态和连续回放](../deliverables/research/scene065_edit_20261213/index.html) · [接口、输入、环境和后续 GPU 配置](../deliverables/research/scene065_edit_20261213/README.md) · [文件校验](../deliverables/research/scene065_edit_20261213/checks/release.json)
-- task/run=`scene065_edit_20261213/selected` · S1 35K · raw070 · 既有仿真轨迹 · CPU 确定性渲染 · 新增训练与扩散推理均为零
+- [工程与正式结果](../deliverables/research/scene065_edit_20261213/gpu/index.html) · [CPU 编辑](../deliverables/research/scene065_edit_20261213/index.html) · [接口和运行配置](../deliverables/research/scene065_edit_20261213/README.md) · [文件校验](../deliverables/research/scene065_edit_20261213/checks/release.json)
+- task/run=(scene065_edit_20261213/metric, scene065_02) · S1 35K · raw070 · 既有仿真位姿 · ReCam seed 0 · 50 步 · [工程验证](../deliverables/research/scene065_edit_20261213/gpu/checks/smoke_gate.json)
+- CPU 阶段使用 selected。首次 GPU 对照 scene065_01 发现深度排序错误。修订版 metric 独立构建 CPU 渲染库，保持相同输入与门限。
 - human_verdict=null · failure_ledger_refs=[] · failure_ledger_delta=none
+
 <!-- SCENE065_EDIT_END -->
 
 <!-- S1_TEMPORAL_AUTO_BEGIN -->

@@ -11,7 +11,9 @@ flowchart LR
     F[已有外观与实测路面] --> E
     E --> G[候选 RGB]
     D --> H[深度与实例归属]
-    G -. 开卡后离线运行 .-> I[ReCam 时序处理]
+    G --> I[ReCam 时序处理]
+    D --> J[独立静态和车辆图层]
+    J --> K[固定参考 Qwen 探针]
 ```
 
 ## 车辆与时间
@@ -58,17 +60,21 @@ rgb, depth_m, owner = front["rgb"], front["depth"], front["owner"]
 - 车辆表面按编辑后的深度和归属反投影，迁移已有 ReCam 图的颜色残差。正前视移除 a9 后的参考采用同一 35K 固定参考 Qwen 分层合成图。a3 使用 raw020–069 的实测路面，按时间去重投票、估计地面高度，再从新视角求交。旧阴影过渡区单列统计。93 张视图允许区域外的 RGB 改动均为零。
 - [ReCam 官方预处理](checks/preparation.json) 逐张核对 93 张候选图，张量差为零。[独立解码](checks/preflight.json) 使用已归档三目重建中的正前视 121 帧视频，复验时间戳与画幅。
 
-## 开卡后的运行入口
+## GPU 对照与运行入口
 
-远端目录为 `/root/autodl-tmp/_wsjob/scene065_edit_20261213/selected`。[冻结清单](checks/release.json) 记录 104 项文件摘要，包括原始 35K 权重、三目资产、轨迹、参考、预处理、模型和控制脚本。运行依赖保留在 AutoDL 上的原场景和环境。轻量代码在 `_remote/scene065_edit_20261213/`。本地收图、页面生成和浏览器测试脚本独立于远端清单。
+[查看 GPU 实验](gpu/index.html) · [检查点与依赖](gpu/checks/release.json)
+
+首次 GPU 对照在自车移动 4.2 秒时发现，旧 CPU 排序只读取浮点深度的低 30 位，无法区分跨过 2 米边界的部分近远点。改成三个 11 位排序步骤后，保持同一份 GPU 输出和原阈值，正前视深度差 P99 从 0.112315 米降至约 0.000103 米。三路 CPU 对照均已重渲染。旧结果保留在 selected，修订版采用 metric。新环境使用 `gpu_eval/metric_sort.py` 从已校验的 StreetWorld 原始代码独立构建 CPU 动态库。
+
+远端目录为 `/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric`。[冻结清单](checks/release.json) 记录 107 项文件摘要，包括原始 35K 权重、三目资产、轨迹、参考、预处理、模型和控制脚本。运行依赖保留在 AutoDL 上的原场景和环境。轻量代码在 `_remote/scene065_edit_20261213/`。本地收图、页面生成和浏览器测试脚本独立于远端清单。
 
 ```bash
-cd /root/autodl-tmp/_wsjob/scene065_edit_20261213/selected
+cd /root/autodl-tmp/_wsjob/scene065_edit_20261213/metric
 PY=/root/autodl-tmp/envs/drivingeditor/bin/python
 "$PY" -Bu preflight.py --verify
-"$PY" -Bu gpu_queue.py run scene065_01
-"$PY" -Bu gpu_queue.py status scene065_01
-"$PY" -Bu gpu_queue.py verify scene065_01
+"$PY" -Bu gpu_queue.py run scene065_02
+"$PY" -Bu gpu_queue.py status scene065_02
+"$PY" -Bu gpu_queue.py verify scene065_02
 ```
 
 先核实实例启动身份、显卡、进程和共享锁。同一次启动、同一显卡与输入摘要下可用同一运行名复核并续跑。只复用验收完整的阶段，未完成阶段保留现场并另建目录。队列按以下顺序执行。
@@ -77,4 +83,4 @@ PY=/root/autodl-tmp/envs/drivingeditor/bin/python
 2. 生成工程用双车起停正前视 121 帧，执行 12 步 ReCam 与冷重放。按相同种子和保留的编码输入从头复算，逐帧比较。工程采样累计至少 600 秒，再验证下一次采样入口、评价和独立视频解码。
 3. 通过后执行 256 个非穿透状态 × 3 路，先做 a9 位移及双车起停。双车起停和自车联动两条 121 帧序列各送入三路 ReCam，共六次正式推理、726 张输出。每路 50 步，种子 0。同一时刻的候选图同时作为源和条件，避免将原始未编辑轨迹重新引入画面。工程结果与正式结果分开计数。
 
-**免责声明**　当前结果来自 CPU 重渲染，复用的离线先验可能包含锚点以后的信息，不能视作因果在线观测。路面局部偏平滑，残影和大位移视角仍有问题。双车正前视固定区域相邻帧平均绝对色差由 0.55 升至 0.67，含真实运动，尚无时序改善结论。零相对偏移超出 ReCam 发布模型列出的训练档位。GPU 图层、实际采样和冷重放、跨摄画质及策略收益均待实测。本轮未训练模型，未启动 GPU，也未针对新运动序列重新运行 Qwen 或 ReCam。
+**免责声明**　复用的离线先验可能包含锚点以后的信息，不能视作因果在线观测。路面局部偏平滑，残影和大位移视角仍有问题。双车正前视固定区域相邻帧平均绝对色差由 0.55 升至 0.67，含真实运动，尚无时序改善结论。零相对偏移超出 ReCam 发布模型列出的训练档位。GPU 工程和正式结果按相机分别计数。

@@ -48,6 +48,8 @@ def build():
               'cpuanchor/audit.json','cpuanchor/shadows.py','visual/libsplat.so','visual/splat.py','cpuanchor/receiver.so'):
         pin(A/p)
     for n,h in read(A/'cpuanchor/audit.json')['files'].items(): pin(A/'cpuanchor'/n,h)
+    for name in ('libsplat_metric.so','splat_metric.cpp'):pin(ROOT/name)
+    pin(A/'cpuanchor/env.npy')
     ckpt,config,rows=gb.metadata()
     pin(ckpt,SHA)
     pin(Path(config['front3_views']),config['front3_views_sha256'])

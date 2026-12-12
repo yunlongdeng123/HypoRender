@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Scene-065 · 三目编辑对照</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="overline">
+        <svg width="29" height="20" viewBox="0 0 29 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M1 17 5 4l4-1-3 14zm10 0 1-15h5l1 15zm12 0-3-14 4 1 4 13z"/>
+        </svg>
+        WAYMO　/　SCENE-065　/　S1 35K
+      </div>
+      <h1>三目编辑对照</h1>
+    </div>
+    <div class="stages" id="stages" aria-label="已发布结果"></div>
+  </header>
+  <p class="intro">raw070 场景锚点<span></span>仿真步长 0.1 秒<span></span>原机位与自车新视角</p>
+  <div id="error" role="alert" hidden></div>
+  <noscript>请启用 JavaScript 查看对照。</noscript>
+  <section class="viewer" aria-label="编辑与外观对照">
+    <nav id="groups" class="row" aria-label="场景"></nav>
+    <div class="inside">
+      <div class="line">
+        <div class="heading"><h2 id="title"></h2><span class="tag" id="type"></span></div>
+        <div class="row" id="states" role="group" aria-label="选择编辑"></div>
+      </div>
+      <p class="note" id="description"></p>
+      <div class="line toolbar">
+        <div class="row" id="camera" role="group" aria-label="机位"></div>
+        <div class="row" id="method" role="group" aria-label="显示内容"></div>
+      </div>
+      <div id="transport" hidden>
+        <div class="transport">
+          <button id="play" type="button" aria-pressed="false">播放</button>
+          <button id="back" type="button" aria-label="前一仿真步">←</button>
+          <input id="time" type="range" min="0" max="120" step="1" value="0" aria-label="仿真步">
+          <button id="next" type="button" aria-label="后一仿真步">→</button>
+          <output id="clock" for="time"></output>
+        </div>
+        <div class="line jumps">
+          <div id="jumps" class="row" role="group" aria-label="跳到关键时刻"></div>
+          <span>10 Hz　·　121 帧</span>
+        </div>
+      </div>
+      <div id="screen" aria-busy="true"></div>
+      <div class="line under">
+        <span id="caption"></span>
+        <div class="row">
+          <button type="button" id="png" hidden>查看同帧原图</button>
+          <button type="button" id="zoom" aria-pressed="false" title="在图像上移动可对照同一区域">同步放大</button>
+        </div>
+      </div>
+      <div id="observations" hidden></div>
+    </div>
+  </section>
+
+  <section class="panel" id="windows">
+    <div class="line">
+      <h2>正式序列</h2>
+      <small id="coverage"></small>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>仿真场景</th><th>S1 三目</th><th>ReCam 左前视</th><th>ReCam 正前视</th><th>ReCam 右前视</th></tr></thead>
+        <tbody id="routes"></tbody>
+      </table>
+    </div>
+    <p id="hint" class="note"></p>
+  </section>
+
+  <section class="panel" id="probe">
+    <div class="line"><h2>前车遮挡变化</h2><small>工程探针　·　正前视</small></div>
+    <p class="note" id="finding"></p>
+    <div class="chart" id="chart" aria-label="a20 可见像素与独立渲染像素"></div>
+    <p class="legend"><span>可见像素</span><span>被遮挡部分</span>独立渲染为整条长度，透明度阈值 0.15。</p>
+    <div class="tests" id="tests"></div>
+  </section>
+  <div id="extra"></div>
+
+  <section class="panel">
+    <div class="line"><h2>从世界状态到三目观测</h2><a href="../checks/registry_check.json">车辆身份核对 ↗</a></div>
+    <div class="flow" aria-label="编辑流程">
+      <div>世界状态<small>车辆在场名单、位姿</small></div><b>→</b>
+      <div>S1 35K<small>三目投影、动态阴影</small></div><b>→</b>
+      <div>可见性筛选<small>深度、归属、新显露区</small></div><b>→</b>
+      <div>外观修复<small>已有参考、实测路面</small></div><b>→</b>
+      <div>ReCam<small>按相机处理 121 帧</small></div><b>→</b>
+      <div>三目 RGB<small>同一仿真时刻</small></div>
+    </div>
+    <p class="note">a9 是前方白色 Mazda，a20 是更前方的黑色皮卡，a3 是右侧黑色轿车。三维状态决定占用和碰撞，外观处理只更新 RGB。</p>
+    <nav class="links" aria-label="核验记录">
+      <a href="checks/probe_summary.json">分层核验</a>
+      <a href="checks/summary.json">时序指标</a>
+      <a href="checks/manifest.json">媒体清单</a>
+    </nav>
+  </section>
+  <details>
+    <summary>历史实验</summary>
+    <nav class="links">
+      <a href="../index.html">三目动态编辑 · CPU 预览</a>
+      <a href="../../S1_front3_recam199_20261211/interim_20261212/index.html">原轨迹 199 帧 · 三目重建与前视删车</a>
+    </nav>
+  </details>
+  <footer>免责声明　仿真从 raw070 开始，步号对应仿真时间，不对应后续实拍帧。S1 原生图展示几何编辑，外观修复复用已有的 raw070 ReCam 参考、正前视 a9 删车的固定参考 Qwen 合成图和此前实测路面。只有标为 ReCam 的正式序列经过本轮视频推理。时序峰值用于定位复核画面，工程一致性不代表画质或闭环收益通过验收。</footer>
+</main>
+</body>
+</html>

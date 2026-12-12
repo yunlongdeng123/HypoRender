@@ -1,8 +1,8 @@
 # 当前研究状态
 
-2026-12-13 · [场景 065 三目编辑](../deliverables/research/scene065_edit_20261213/index.html) · [接口与复验](../deliverables/research/scene065_edit_20261213/README.md)
+2026-12-13 · [场景 065 三目编辑](../deliverables/research/scene065_edit_20261213/gpu/index.html) · [接口与复验](../deliverables/research/scene065_edit_20261213/README.md)
 
-当前以 S1 35K 原机位 raw070 为锚点。车辆按候选页名称接入。31 个状态完成三目 CPU 渲染，93 张候选图通过官方预处理。双车起停和自车联动均有连续回放。下一阶段在 GPU 上复验原生图层、冷重放与时序处理，再检查跨摄画质。
+场景以原机位 raw070 为锚点。a9、a20、a3 和自车联合变换已在 GPU 完成 256 个状态 × 3 路。ReCam 工程重放通过，正式结果按相机核验后在页面单列。
 
 ## 已选参考
 

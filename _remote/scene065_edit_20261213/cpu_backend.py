@@ -32,6 +32,9 @@ def _load_frame(k):
         sys.path[:] = paths
     if Path(splat.__file__).resolve() != VIS / "splat.py" or Path(shadows.__file__).resolve() != ANCHOR / "shadows.py":
         raise RuntimeError("unexpected CPU renderer")
+    splat.lib = ctypes.CDLL(str(Path(__file__).resolve().parent / 'libsplat_metric.so'))
+    splat.lib.render.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_float]+[ctypes.c_void_p]*11
+    splat.lib.render.restype = None
     splat.lib.sky_image.argtypes = [ctypes.c_int] + [ctypes.c_void_p] * 3
     splat.lib.sky_image.restype = None
     f = splat.Frame.__new__(splat.Frame)

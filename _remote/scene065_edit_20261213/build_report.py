@@ -20,7 +20,7 @@ def check():
     release=read(checks/'release.json')
     evidence={}
     for key,h in release['files'].items():
-        start='scene065_edit_20261213/selected/'
+        start='scene065_edit_20261213/metric/'
         if not key.startswith(start):
             continue
         short=key[len(start):]
