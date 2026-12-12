@@ -117,7 +117,7 @@
     <div>
       <p class="scope mono">WAYMO SCENE-065</p>
       <h1>35K 三目与前视删车</h1>
-      <p class="subhead">原机位 · raw000–198 · 10 Hz<a href="?mode=edit&amp;raw=103" id="current-edit">前视删车已采用时序修复版 ↗</a></p>
+      <p class="subhead">原机位 · raw000–198 · 10 Hz<a href="?mode=edit&amp;raw=103" id="current-edit">前视移除 a9 · 时序修复版 ↗</a><a href="../../scene065_edit_20261213/index.html">三目动态编辑 ↗</a></p>
     </div>
     <div class="snapshot">结果更新　<time id="snapshot-time"></time></div>
   </header>
@@ -158,7 +158,7 @@
         <div class="formal-movies" id="formal-movies" aria-label="正式回放" hidden></div>
       </div>
       <details id="layers" hidden>
-        <summary>固定外观参考与分层结果 · 15 个关键帧</summary>
+        <summary>固定外观参考与 a20 分层结果 · 15 个关键帧</summary>
         <div class="jumps" id="layer-keys" aria-label="有分层图的帧"></div>
         <p class="detail-description" id="layer-description"></p>
         <div class="layer-grid" id="layer-pictures"></div>
@@ -170,7 +170,7 @@
     <summary>历史实验<small>新旧对照、试跑与核验记录</small></summary>
     <div id="archive-view">
       <div class="view-head">
-        <h2>正前视删车 · 新旧对照</h2>
+        <h2>正前视移除 a9 · 新旧对照</h2>
         <a id="study-link">查看同帧时序曲线 ↗</a>
       </div>
       <div class="transport">
@@ -194,7 +194,7 @@
       <p class="view-note" id="archive-note"></p>
     </div>
     <div class="metrics" id="metrics"></div>
-    <p class="muted" style="font-size:13px">旧版 → 时序修复版 · ReCam 无损输出中固定车尾区域的相邻帧 RGB 平均绝对差（0–255）。点击数值查看后一帧的新旧对照。</p>
+    <p class="muted" style="font-size:13px">旧版 → 时序修复版 · ReCam 无损输出中a20 车尾固定区域的相邻帧 RGB 平均绝对差（0–255）。点击数值查看后一帧的新旧对照。</p>
     <div class="evidence">
       <a href="../media/delete_a9_qwen/CAM_FRONT/result_199_10hz.mp4">旧版删车视频 · 199 帧</a>
       <a href="../temporal_pilot_20261212/index.html">时序约束探针</a>
@@ -214,9 +214,9 @@
       <div class="flow-item">ReCamDriving<small>raw000–120 / 078–198</small></div><span class="arrow" aria-hidden="true">→</span>
       <div class="flow-item output-link">三目同步<small>每摄 199 帧，共 597 帧</small></div>
     </div>
-    <div class="flow-label">正前视 · 移除白色车辆 A9，保留后方黑色皮卡 A20</div>
+    <div class="flow-label">正前视 · 移除白色 Mazda a9，保留前方黑色皮卡 a20</div>
     <div class="flow" role="group" aria-label="正前视删车的数据流">
-      <div class="flow-item">35K 独立分层<small>当帧静态场景和皮卡</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="flow-item">35K 独立分层<small>当帧静态场景和 a20</small></div><span class="arrow" aria-hidden="true">→</span>
       <div class="flow-item">固定参考 Qwen<small>静态层单独扩散，车辆层按尾灯对齐放大</small></div><span class="arrow" aria-hidden="true">→</span>
       <div class="flow-item">分层合成<small>车辆投回原位，按可见贡献合成</small></div><span class="arrow" aria-hidden="true">→</span>
       <div class="flow-item output-link">ReCamDriving<small>时序修复版 · 199 帧</small></div>

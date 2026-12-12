@@ -45,7 +45,7 @@
   const titles = {
     formal: '三目 ReCam · 保留车辆',
     native: '三目原生 · 保留车辆',
-    edit: '正前视删车 · 时序修复版'
+    edit: '正前视移除 a9 · 保留 a20 · 时序修复版'
   };
 
   function pictures(frame) {
@@ -55,8 +55,8 @@
         file(formal ? 'recam' : 'native', frame, cam)));
     }
     return [
-      picture('保留 A9', '35K 原生', file('native', frame)),
-      picture('移除 A9', '35K 原生', file('delete_native', frame)),
+      picture('保留 a9', '35K 原生', file('native', frame)),
+      picture('移除 a9', '35K 原生', file('delete_native', frame)),
       picture('分层合成', '固定参考 Qwen', selected('qwen', frame)),
       picture('最终输出', '时序修复版 ReCam', selected('recam', frame), {primary:true})
     ];
@@ -84,9 +84,9 @@
     }
     if (mode === 'formal') return '三路相机同步播放。raw000–098 取第一窗，raw099–198 取第二窗。';
     if (mode === 'native') return '三路相机均使用原始曝光机位。';
-    if (row.kind === 'fallback') return '黑色皮卡 A20 的尾灯配准未通过，合成保留该帧的 35K 原生车辆层。';
+    if (row.kind === 'fallback') return '黑色皮卡 a20 的尾灯配准未通过，合成保留该帧的 35K 原生车辆层。';
     return frame < 57 ? '保留同一 35K 帧的局部放大扩散结果。' :
-      '黑色皮卡 A20 按当帧尾灯位置对齐，生成后投回原位。ReCam 采用居中裁切视场。';
+      '黑色皮卡 a20 按当帧尾灯位置对齐，生成后投回原位。ReCam 采用居中裁切视场。';
   }
 
   function layerPictures(frame) {
@@ -97,9 +97,9 @@
       picture('35K 静态层', '原生分层', input.staticInput),
       picture('道路外观', '固定参考', layers.references.static),
       picture('静态层结果', '合成用', input.static),
-      picture('皮卡输入', frame < 57 ? '局部放大' : '当帧尾灯对齐', input.actorInput, {checker:true}),
-      picture('皮卡外观', '固定参考', layers.references.a20),
-      picture('皮卡车辆层', fallback ? '配准回退 · 原生' : '合成用', input.actor, {checker:true})
+      picture('a20 输入', frame < 57 ? '局部放大' : '当帧尾灯对齐', input.actorInput, {checker:true}),
+      picture('a20 外观', '固定参考', layers.references.a20),
+      picture('a20 车辆层', fallback ? '配准回退 · 原生' : '合成用', input.actor, {checker:true})
     ];
   }
 
@@ -160,7 +160,7 @@
       area.replaceChildren(...items.map(item => {
         const a = document.createElement('a');
         a.href = url(item.file);
-        a.textContent = (mode === 'formal' ? cameraLabels[item.camera] : '删车时序修复版') + ' · 199 帧视频';
+        a.textContent = (mode === 'formal' ? cameraLabels[item.camera] : '移除 a9 时序修复版') + ' · 199 帧视频';
         a.target = '_blank';
         a.rel = 'noopener';
         return a;
@@ -225,7 +225,7 @@
     details.hidden = !editing;
     if (includeLayers) {
       get('layer-description').textContent = panels.length ?
-        formatRaw(frame) + ' · 静态场景与车辆分别使用固定外观参考。' :
+        formatRaw(frame) + ' · 静态场景与 a20 分别使用固定外观参考。' :
         formatRaw(frame) + ' 未收录独立分层图，点击上方帧号查看。';
       get('layer-pictures').replaceChildren(...panels);
     }

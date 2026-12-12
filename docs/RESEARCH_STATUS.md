@@ -1,5 +1,9 @@
 # 当前研究状态
 
+2026-12-13 · [场景 065 三目编辑](../deliverables/research/scene065_edit_20261213/index.html) · [接口与复验](../deliverables/research/scene065_edit_20261213/README.md)
+
+车辆命名统一采用场景候选页。35K 的 raw070 锚点已完成 31 个状态的三目 CPU 对照、双车起停和自车联动回放。93 张输入通过官方预处理，编辑轨迹的 GPU 推理待启动。
+
 2026-12-12 18:59 UTC+8 · [正前视时序对照](../deliverables/research/S1_front3_recam199_20261211/temporal_auto_20261212/index.html) · [原三摄工作台](../deliverables/research/S1_front3_recam199_20261211/index.html)
 
 [三目与前视删车工作台](../deliverables/research/S1_front3_recam199_20261211/interim_20261212/index.html) 已采用时序修复版正前视删车 199 帧，ReCam raw103→104 车尾 MAE 41.64 → 1.07。

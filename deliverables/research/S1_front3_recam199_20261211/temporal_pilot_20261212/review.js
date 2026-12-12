@@ -118,7 +118,7 @@ const canvasSeconds = canvasTest.outputs.reduce((s,r) => s+r.seconds,0);
 const matchedSeconds = scaleControl.outputs.reduce((s,r)=>s+r.seconds,0);
 byId('receipt').textContent='固定参考身份图 SHA-256 前缀 '+pilot.sampling.fixed_appearance_sha256.slice(0,12)+
   '。35K 权重前缀 '+pilot.checkpoint.slice(0,12)+'。低频提示 '+pilot.soft.gpu.calls.length+' 次，共 '+num(seconds)+
-  ' 秒，画布对齐 '+canvasTest.outputs.length+' 次，共 '+num(canvasSeconds)+' 秒，等倍率居中 '+scaleControl.outputs.length+' 次，共 '+num(matchedSeconds)+' 秒。所有重新合成的帧先复算基线，逐像素一致。两版车辆与原生 A20 的覆盖并集外变化像素数均为 0。';
+  ' 秒，画布对齐 '+canvasTest.outputs.length+' 次，共 '+num(canvasSeconds)+' 秒，等倍率居中 '+scaleControl.outputs.length+' 次，共 '+num(matchedSeconds)+' 秒。所有重新合成的帧先复算基线，逐像素一致。两版车辆与原生 a20 的覆盖并集外变化像素数均为 0。';
 
 const timeline = byId('timeline');
 for (let i=57; i<=198; i++) {
@@ -226,7 +226,7 @@ async function show(raw) {
     const detail=soft.get(raw);
     images.push(figure(media+'soft_evaluation_'+pad(raw)+'.png','低频软提示',detail.residual_risk?'触发风险':'通过筛选','warn'));
   } else {
-    images.push(figure('../media/qwen/delete_native/raw'+pad(raw)+'.png','35K 原生删车','raw'+pad(raw),'',true));
+    images.push(figure('../media/qwen/delete_native/raw'+pad(raw)+'.png','35K 原生移除 a9','raw'+pad(raw),'',true));
   }
   let figures;
   try {

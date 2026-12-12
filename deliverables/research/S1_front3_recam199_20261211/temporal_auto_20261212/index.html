@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>正前视删车 · 时序约束实验</title>
+  <title>正前视移除 a9 · a20 车尾时序约束</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="review.js"></script>
 </head>
@@ -11,7 +11,7 @@
   <header>
     <div>
       <nav><a href="../index.html">三目工作台</a> / <a href="../temporal_pilot_20261212/index.html">初步探针</a></nav>
-      <h1>正前视删车 · 时序约束实验</h1>
+      <h1>正前视移除 a9 · a20 车尾时序约束</h1>
     </div>
     <div class="stamp">
       <span id="status">读取进度中</span>
@@ -92,15 +92,15 @@
       </div>
     </section>
     <section id="reel" hidden>
-      <h2>ReCam 车尾连续帧</h2>
+      <h2>ReCam · a20 车尾连续帧</h2>
       <div id="sequence"></div>
     </section>
     <section>
       <h2>处理流程</h2>
       <ol class="flow" aria-label="从正前视图层到输出的处理流程">
         <li>35K 分层渲染<small>正前视 · 199 帧</small></li>
-        <li>车尾对齐放大<small>当帧尾灯 · 057–198</small></li>
-        <li>Qwen 固定参考<small>静态层与车辆层</small></li>
+        <li>a20 车尾对齐放大<small>当帧尾灯 · 057–198</small></li>
+        <li>Qwen 固定参考<small>静态层与 a20 车辆层</small></li>
         <li>时序检查与合成<small>保留当帧车顶和尾灯</small></li>
         <li>ReCam 输出<small>双窗 · 10 Hz</small></li>
       </ol>

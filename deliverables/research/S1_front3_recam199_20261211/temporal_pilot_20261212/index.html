@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>正前视删车 · 固定参考与车尾时序约束</title>
+<title>正前视移除 a9 · 固定参考与 a20 车尾时序约束</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
 <script defer src="canonical.js"></script>
@@ -14,8 +14,8 @@
 <body>
 <main>
 <header>
-  <div class="top"><p>SCENE-065　/　S1 35K　/　前视删车</p><a href="../index.html">三摄工作台 ↗</a></div>
-  <h1>皮卡车尾的时序约束</h1>
+  <div class="top"><p>SCENE-065　/　S1 35K　/　前视移除 a9</p><a href="../index.html">上次 ReCam 定位实验 ↗</a></div>
+  <h1>黑色皮卡 a20 的车尾时序约束</h1>
   <p class="lead">先放大独立车辆层，按统一车体尺度生成。对残留的亮带和轮间遮挡，再从可靠邻帧中选一张代表车尾。<a href="#canvas-review">查看输入对齐实验 ↓</a></p>
 </header>
 <section class="panel" aria-labelledby="sample-title">
@@ -35,7 +35,7 @@
     <button id="forward" aria-label="后一帧">→</button><output id="frame">raw101</output>
   </div>
   <div class="info"><span id="selection"></span><span id="appearance"></span></div>
-  <p class="note">滑块覆盖整幅 A20 输入的 142 帧。按 4 帧/秒慢放当前选段，空格暂停。软提示仅在 raw096–103、111–113 生成。</p>
+  <p class="note">滑块覆盖整幅 a20 输入的 142 帧。按 4 帧/秒慢放当前选段，空格暂停。软提示仅在 raw096–103、111–113 生成。</p>
 </section>
 <section class="panel">
   <div class="head"><h2>哪些帧适合自动修复</h2><span class="note">按帧点击查看 · 10 Hz</span></div>
@@ -45,7 +45,7 @@
   </div>
   <div id="timeline" aria-label="车尾候选处理时间线"></div>
   <div class="axis"><span>057</span><span>092</span><span>127</span><span>163</span><span>198</span></div>
-  <p>逐帧核查 199 份 35K 车辆层记录。<b>raw000–056</b> 采用局部裁剪，其中 7 帧配准回退。<b>raw057–198</b> 采用整幅车辆层，亮带或轮间不透明度规则标出 82 帧，合计 20 段。</p>
+  <p>逐帧核查 199 份 35K 的 a20 车辆层记录。<b>raw000–056</b> 采用局部裁剪，其中 7 帧配准回退。<b>raw057–198</b> 采用整幅车辆层，亮带或轮间不透明度规则标出 82 帧，合计 20 段。</p>
   <div class="scroll">
     <table>
       <thead><tr><th>ReCam 前的重合成方案</th><th>改动帧</th><th>对齐后均值 ↓</th><th>P95 ↓</th><th>峰值 ↓</th><th>峰值转场</th></tr></thead>

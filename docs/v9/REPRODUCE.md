@@ -23,7 +23,7 @@ python -m motion_proj.worldsim_v9 \
 
 PowerShell 可将上述命令写为单行。`--evaluate` 额外读实拍 RGB 和清晰可见掩码进行评价；省略它可单独运行方法。`--link-inputs` 可减少同盘复制量，须保持冻结输入只读。
 
-输出包括 `variants/{local8,local16,temporal,guarded,repair,luma}/帧号/`，每帧有静态图、保留 A9 联合图、移除 A9 图、A20 RGBA 及掩码。`evidence/frame_audits.json` 给出保护检查；评价输出为 `metrics/per_frame.json`、`adjacent_pairs.json`、`summary.json`。
+输出包括 `variants/{local8,local16,temporal,guarded,repair,luma}/帧号/`，每帧有静态图、保留 a9 联合图、移除 a9 图、a20 RGBA 及掩码。`evidence/frame_audits.json` 给出保护检查；评价输出为 `metrics/per_frame.json`、`adjacent_pairs.json`、`summary.json`。
 
 代码固定原 S1 尺寸、帧号、道路域和已登记阈值，输入定义见 [INPUT_CONTRACT](INPUT_CONTRACT.md)。9 帧等子集可用于接线检查，校准与评价划分只取原协议交集。缺邻帧时减少供体，不跨缺口借帧；缺少有效评价样本时不自动选择候选。
 
@@ -53,7 +53,7 @@ python scripts/worldsim_v9/qwen_a20.py \
   --seed 42 --resident-denoise
 ```
 
-静态输入为同帧独立静态层；A20 输入为同帧原生独立 RGBA。原生全透明 A20（raw000）在上游保持为空，raw119 已认可素材直接沿用。A20 脚本检查实际预处理张量四通道，避免丢失 alpha。调度、透明底整理、注册选中和完整来源仍按已有仓库外现场执行；CPU replay 直接读取其冻结选中结果。
+静态输入为同帧独立静态层；a20 输入为同帧原生独立 RGBA。原生全透明 a20（raw000）在上游保持为空，raw119 已认可素材直接沿用。a20 脚本检查实际预处理张量四通道，避免丢失 alpha。调度、透明底整理、注册选中和完整来源仍按已有仓库外现场执行；CPU replay 直接读取其冻结选中结果。
 
 ## 参考条件：从原始预测到离线回放
 
@@ -83,7 +83,7 @@ python -m motion_proj.worldsim_v9.reference_postprocess_audit \
 
 ## C＋既有来源保护的事后对照
 
-复用[原 57 帧资产](ASSETS.json)中的 `inputs`，只从中取冻结 A9 alpha；本次归档也将这 19 项复制到 `C_source_protection/inputs`，可用它替代下列 `--frozen` 路径。C 的原始预测与四个原生输出不变。该离线处理沿用原 `repair` 参数，支持过去和未来的邻帧，不进行新阈值选择。
+复用[原 57 帧资产](ASSETS.json)中的 `inputs`，只从中取冻结 a9 alpha；本次归档也将这 19 项复制到 `C_source_protection/inputs`，可用它替代下列 `--frozen` 路径。C 的原始预测与四个原生输出不变。该离线处理沿用原 `repair` 参数，支持过去和未来的邻帧，不进行新阈值选择。
 
 ```bash
 python -m motion_proj.worldsim_v9.reference_writeback \
@@ -99,7 +99,7 @@ python -m motion_proj.worldsim_v9.reference_evaluation \
   --output /data/C_source_protection/metrics --groups C
 ```
 
-这项回写基于 PNG 差值与原生 `W/alpha`，在独立目录记录 `native_float_compositor=false`、`baseline_native_float_compositor=true`，不使用正式组的导出接收接口。核心、车辆与原生回接区逐像素检查，A20 文件保留，raw119 整帧旁路。实际结果见[分阶段报告](REFERENCE_RESULTS.md)。
+这项回写基于 PNG 差值与原生 `W/alpha`，在独立目录记录 `native_float_compositor=false`、`baseline_native_float_compositor=true`，不使用正式组的导出接收接口。核心、车辆与原生回接区逐像素检查，a20 文件保留，raw119 整帧旁路。实际结果见[分阶段报告](REFERENCE_RESULTS.md)。
 
 另行计算事后的原始 RGB / 高频诊断，不改主指标或方法参数：
 

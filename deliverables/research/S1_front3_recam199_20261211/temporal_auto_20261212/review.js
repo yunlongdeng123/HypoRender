@@ -34,7 +34,7 @@
     if (!group?.length) return;
     if (chartKey !== mode) {
       chartKey = mode;
-      byId('trendTitle').textContent = mode === 'qwen' ? 'Qwen · 尾灯对齐帧间差' : 'ReCam · 固定车尾区域帧间差';
+      byId('trendTitle').textContent = mode === 'qwen' ? 'Qwen · a20 尾灯对齐帧间差' : 'ReCam · a20 固定车尾区域帧间差';
       const height = Math.max(60, ...group.flatMap(point=>point.slice(1)));
       for (const [name, index] of [['traceOld',1],['traceNew',2]]) {
         const line = group.map((point,k) => (k ? 'L':'M') + (point[0]-58)*8 + ' ' + (106-100*point[index]/height).toFixed(2));
@@ -236,9 +236,18 @@
         canvas.width=217; canvas.height=170;
         canvas.getContext('2d').drawImage(img,303,236,217,170,0,0,217,170);
         const thumb = new Image();
-        thumb.alt=names[key]+' '+rawName(n);
-        thumb.src=canvas.toDataURL();
-        button.append(thumb);
+        thumb.alt=names[key]+' · a20 车尾 '+rawName(n);
+        try {
+          thumb.src=canvas.toDataURL();
+          button.append(thumb);
+        } catch (error) {
+          // Local file previews can draw the crop but Chrome may block canvas readback.
+          if (location.protocol !== 'file:' || error.name !== 'SecurityError') throw error;
+          canvas.setAttribute('role', 'img');
+          canvas.setAttribute('aria-label', thumb.alt);
+          canvas.style.cssText='display:block;width:100%;height:auto;aspect-ratio:217/170';
+          button.append(canvas);
+        }
       }
       return button;
     }));

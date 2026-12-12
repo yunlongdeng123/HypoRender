@@ -4,6 +4,7 @@
 
 | 内容 | 入口 |
 |---|---|
+| 场景 065 三目编辑 · CPU 验证 | [交互对照](../../deliverables/research/scene065_edit_20261213/index.html) · [接口和复验](../../deliverables/research/scene065_edit_20261213/README.md) |
 | 三目与前视删车 · 当前选用 | [199 帧同步回放](../../deliverables/research/S1_front3_recam199_20261211/interim_20261212/index.html) |
 | 正前视时序约束 | [同帧对照](../../deliverables/research/S1_front3_recam199_20261211/temporal_auto_20261212/index.html) |
 | 三摄原机位199时刻与前视分层编辑 | [逐帧工作台](../../deliverables/research/S1_front3_recam199_20261211/index.html) · [A/B/C入口](../../deliverables/editable_abc_20261128/evaluation_ABC/index.html#s1-recam199) |

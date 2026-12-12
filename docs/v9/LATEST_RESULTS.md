@@ -40,9 +40,9 @@ scene-065，480×320，160 帧训练／39 帧验证。D 指实测道路支撑；
 
 原始 10K 权重标识与实验来源见 [结构化结果](LATEST_RESULTS.json)。该版本与后来的 S1 三摄增量 5K、OmniRe 40K 分别记录。
 
-**raw118，删除 A9，原 S1：**
+**raw118，删除 a9，原 S1：**
 
-![S1 10K 原生删除 A9，raw118](latest_assets/s1_10k_raw118_delete_a9.png)
+![S1 10K 原生删除 a9，raw118](latest_assets/s1_10k_raw118_delete_a9.png)
 
 ## S1 固定外观参考扩散 · 当前最佳扩散基线
 
@@ -52,9 +52,9 @@ scene-065，480×320，160 帧训练／39 帧验证。D 指实测道路支撑；
 
 原 19 帧条件对照中，相对旧逐帧扩散，道路低频色度误差中位数下降 **22.9%**，轮廓 IoU **0.883→0.915**；RGB 时序误差增加 **30.5%**，高频时序误差增加 **48.4%**。完整 108 帧结果、输入尺度切换与车底条带变化见 [完成报告](FIXED_REFERENCE_108_COMPLETE.md)，方法见 [参考条件对照](REFERENCE_RESULTS.md) 与 [推理配方](QWEN_RECIPE.json)。
 
-**raw118，删除 A9，固定外观参考扩散：**
+**raw118，删除 a9，固定外观参考扩散：**
 
-![固定外观参考扩散删除 A9，raw118](latest_assets/s1_fixed_reference_raw118_delete_a9.png)
+![固定外观参考扩散删除 a9，raw118](latest_assets/s1_fixed_reference_raw118_delete_a9.png)
 
 ## 最新结果：OmniRe 40K → ReCamDriving
 

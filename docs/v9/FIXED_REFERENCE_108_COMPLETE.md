@@ -8,7 +8,7 @@ flowchart LR
   R[固定道路与车辆身份参考] --> Q
   Q --> P[透明提取与同帧注册]
   P --> C[原生可见贡献合成]
-  C --> O[保留与移除A9的108帧回放]
+  C --> O[保留与移除a9的108帧回放]
   O --> E[同域评价与原生重放]
 ```
 
@@ -36,7 +36,7 @@ raw067／068均使用完整RGBA，前景像素1,726／1,762；其原始预测分
 
 源码位于 `scripts/worldsim_fixed_reference_108_complete/`。远端部署时将`prepare.py`、`controller.py`、`audit_and_pack.py`复制到独立现场根目录，配套冻结`code/motion_proj/worldsim_v9/`和`code/docs/v9/QWEN_RECIPE.json`。`prepare.py`核对并链接旧输入；`controller.py`只执行当前协议；CPU `audit_and_pack.py`等待正式108帧、核对213次记录并重放432张合成。旧原始现场及模型依赖由资产索引定位，不覆盖旧文件。
 
-本地`common.py`支持`WORLDSIM_WORKSPACE_ROOT`指定用户工作区。`observe.py`增量取回、更新原evaluation_ABC；`collect_native.py`取回评价N的432张PNG，车辆使用真实RGBA并从其alpha生成灰度图；本轮对照页与裁切图使用这些实际评分输入。`take_and_validate.py`等待远端证据就绪、逐文件验证原始包、在Windows复算C/N指标，再构建100帧/8帧各保留和移除A9的10Hz视频。`validate_pages.js`验证动态路径与持久化选择。
+本地`common.py`支持`WORLDSIM_WORKSPACE_ROOT`指定用户工作区。`observe.py`增量取回、更新原evaluation_ABC；`collect_native.py`取回评价N的432张PNG，车辆使用真实RGBA并从其alpha生成灰度图；本轮对照页与裁切图使用这些实际评分输入。`take_and_validate.py`等待远端证据就绪、逐文件验证原始包、在Windows复算C/N指标，再构建100帧/8帧各保留和移除a9的10Hz视频。`validate_pages.js`验证动态路径与持久化选择。
 
 原始证据在生成期间由`prefetch.py`提前同步。`content_cache.py`按SHA复用本地既有原始资产，只把缺失文件分块传输，最多4条连接；每块和每个文件分别核验。远端原始包使用固定时间、排序和权限的ZIP_STORED，本地从同一清单独立组装并比较整包SHA；两端两文件46,104字节的真实协议smoke已字节一致。模型、输入和采样不受传输流程影响。
 
@@ -44,7 +44,7 @@ N为用户指定最佳原生S1：D＋影域修正，不是旧逐帧扩散A。固
 
 ## 完整108帧结果
 
-原定范围108/108完成，主evaluation_ABC保留原范围外23帧后累计131帧。100帧开头与8帧删除窗口，各有保留／移除A9两种C/N并排视频，均10Hz，不跨缺帧窗口，也不复制尾帧。新增59帧的两种场景与车辆RGBA裁切均已逐页图审。
+原定范围108/108完成，主evaluation_ABC保留原范围外23帧后累计131帧。100帧开头与8帧删除窗口，各有保留／移除a9两种C/N并排视频，均10Hz，不跨缺帧窗口，也不复制尾帧。新增59帧的两种场景与车辆RGBA裁切均已逐页图审。
 
 固定原生域中，道路105个非锚相邻对、车辆104对；可见单帧107个，raw119认可锚点边界单列。
 
