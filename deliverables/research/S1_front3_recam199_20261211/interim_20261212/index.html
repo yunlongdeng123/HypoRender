@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scene-065 · 35K 三目与前视删车</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1118;--panel:#141d28;--surface:#101821;--line:#2b3a4a;--text:#e6eef5;--muted:#a9b8c7;--accent:#90e1d1;--warn:#ffd093;--mono:ui-monospace,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+    [hidden]{display:none!important}
+    main{max-width:1520px;margin:auto;padding:clamp(14px,3.2vw,48px)}
+    h1,h2,h3,p,figure{margin:0}
+    h1{font-size:clamp(27px,3.15vw,46px);font-weight:720;line-height:1.22;letter-spacing:-.025em}
+    h2{font-size:clamp(19px,2.2vw,25px);line-height:1.35}
+    h3{font-size:15px}
+    button,input,a{font:inherit}
+    button{cursor:pointer;color:var(--text)}
+    button:disabled{cursor:default;color:#72879b}
+    a{color:var(--accent);text-underline-offset:3px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .muted{color:var(--muted)}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 30px;flex-wrap:wrap}
+    .scope{color:var(--accent);font-size:13px;margin-bottom:10px}
+    .subhead{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:10px;color:var(--muted)}
+    .snapshot{font-size:13px;color:var(--muted);padding-bottom:2px}
+    .snapshot time{display:block;color:var(--text);font:15px/1.6 var(--mono)}
+    .review,.section{border:1px solid var(--line);background:var(--surface);border-radius:13px;margin-top:26px}
+    .routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+    .routes button{min-width:0;text-align:left;border:0;background:var(--panel);padding:14px clamp(9px,1.5vw,22px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;border-bottom:3px solid transparent}
+    .routes button[aria-pressed="true"]{background:#1b2b33;border-bottom-color:var(--accent)}
+    .routes button:not([aria-pressed="true"]):hover{background:#192532}
+    .routes button:focus-visible{outline-offset:-4px}
+    .routes strong{font-weight:650}
+    .routes .count{font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+    .routes button[aria-pressed="true"] .count{color:var(--accent)}
+    .body{padding:clamp(11px,1.7vw,24px)}
+    .transport{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:8px}
+    .transport button,.jumps button,.switches button,.metrics button{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:6px 11px;min-height:38px}
+    .transport button:hover:enabled,.jumps button:hover,.switches button:hover,.metrics button:hover{border-color:#699a9b;background:#1b2b33}
+    #play{min-width:70px;color:var(--accent)}
+    input[type="range"]{width:100%;margin:0;min-width:0;height:32px;accent-color:var(--accent);cursor:pointer}
+    output{display:inline-flex;min-width:68px;justify-content:flex-end;white-space:nowrap;color:var(--accent);font:14px/1.6 var(--mono)}
+    .jumps{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;font-size:13px}
+    .jumps button{min-height:31px;padding:3px 8px;color:var(--muted)}
+    .jumps button[aria-current="true"],.jumps button[aria-pressed="true"],.switches button[aria-pressed="true"]{border-color:#589f97;color:var(--accent);background:#1b2b33}
+    .switches,.switches>div{display:flex;flex-wrap:wrap;gap:6px}
+    .switches{justify-content:space-between;margin-bottom:10px}
+    .switches button{padding:4px 11px;min-height:32px;font-size:13px}
+    .jumps .time{margin-left:auto;color:var(--muted)}
+    .view-head{margin:18px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:5px 16px;flex-wrap:wrap}
+    .view-head p{color:var(--muted);font-size:13px}
+    .pictures,.layer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .pictures[data-mode="edit"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .pictures[data-mode="compare"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+    figure{min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+    figure.primary{border-color:#4e8980}
+    figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap;padding:8px 11px}
+    figcaption strong{font-size:14px;font-weight:650}
+    figcaption small{font-size:12px;color:var(--muted)}
+    .picture{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:3/2;background:#090e14;border-top:1px solid var(--line);text-decoration:none;overflow:hidden}
+    .pictures[data-stage="recam"] .picture,.pictures[data-mode="formal"] .picture{aspect-ratio:104/60}
+    .pictures[data-zoom="true"]{max-width:970px;margin-inline:auto}
+    .pictures[data-zoom="true"] .picture{aspect-ratio:125/98}
+    .pictures[data-zoom="true"] img{position:absolute;max-width:none;object-fit:fill;width:384%;left:-140%;height:326.5306%;top:-161.2245%}
+    .pictures[data-zoom="true"][data-stage="recam"] img{height:282.5746%;top:-139.2465%}
+    .picture img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain}
+    .picture .pending{padding:12px;color:var(--muted);text-align:center;font-size:13px}
+    .picture[href]:hover img{filter:brightness(1.045)}
+    .view-note{min-height:26px;margin-top:10px;color:var(--muted);font-size:13px}
+    .view-note[data-fallback="true"]{color:var(--warn)}
+    .formal-movies{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;margin-top:9px}
+    .related{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+    .metrics button{text-align:left;font-size:13px;color:var(--muted);padding:12px 16px}
+    .metrics b{display:block;color:var(--accent);font:19px/1.6 var(--mono);margin-top:3px}
+    .metrics i{font-style:normal;color:var(--text)}
+    .primary strong{color:var(--accent)}
+    details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+    summary{cursor:pointer;width:fit-content;font-weight:650}
+    .detail-description{color:var(--muted);font-size:13px;margin:8px 0 10px}
+    .layer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .layer-grid .picture{aspect-ratio:3/2;background:#101a23}
+    .layer-grid .checker{background-color:#253341;background-image:conic-gradient(#344453 25%,#253341 0 50%,#344453 0 75%,#253341 0);background-size:18px 18px}
+    #history>summary{width:100%;font-size:17px}
+    #history>summary small{margin-left:10px;color:var(--muted);font-size:13px;font-weight:400}
+    #history[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:12px}
+    #history .switches{margin:10px 0}
+    #archive-play{color:var(--accent)}
+    .section{padding:clamp(13px,2vw,24px)}
+    .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1.1fr) auto minmax(0,1fr);align-items:stretch;gap:8px;margin-top:10px}
+    .flow-label{margin-top:16px;color:var(--accent);font-size:13px}
+    .flow-item{padding:10px;border:1px solid var(--line);background:var(--panel);border-radius:7px;line-height:1.4}
+    .flow-item small{display:block;color:var(--muted);margin-top:3px}
+    .output-link{border-color:#4e8980}
+    .arrow{align-self:center;color:#91aabd}
+    .evidence{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;font-size:13px;margin:14px 0 0;color:var(--muted)}
+    .evidence .sha{word-break:break-all}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:14px}
+    .checks div{border-left:2px solid var(--line);padding-left:10px}
+    .checks p{color:var(--muted);font-size:13px;margin-top:3px}
+    @media(min-width:561px) and (max-width:1070px){.routes button{flex-direction:column;align-items:flex-start;justify-content:center}.routes button .count{font-size:12px}}
+    @media(max-width:680px){.pictures[data-zoom="true"] figcaption{flex-direction:column}.pictures[data-zoom="true"] figcaption small{font-size:11px}}
+    @media(max-width:980px){.routes button{align-content:center}.pictures{gap:6px}figcaption{padding:6px 8px}.flow{gap:5px}.flow-item{padding:8px}.layer-grid,.pictures[data-mode="edit"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.metrics{grid-template-columns:1fr;gap:6px}.metrics button{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:7px 9px}.metrics b{font-size:16px;margin:0}.snapshot time{display:inline}.snapshot{padding:0}.hero{gap:6px}.layer-grid{grid-template-columns:1fr}.pictures[data-mode="compare"]:not([data-zoom="true"]){grid-template-columns:1fr}}
+    @media(max-width:560px){.pictures,.pictures[data-mode="edit"],.checks{grid-template-columns:1fr}.routes{grid-template-columns:repeat(3,minmax(0,1fr))}.routes button{flex-direction:column;align-items:flex-start}.routes button .count{font-size:10px}.routes button{padding:10px 7px;font-size:13px}.routes .count{font-size:11px}.flow{grid-template-columns:minmax(0,1fr);gap:4px}.arrow{justify-self:center;transform:rotate(90deg)}.transport{gap:5px}.transport button{padding-inline:8px}#play{min-width:48px}.jumps .time{margin-left:0}.review,.section{margin-top:17px}}
+  </style>
+  <script defer src="../data.js"></script>
+  <script defer src="../temporal_auto_20261212/data.js"></script>
+  <script defer src="selected_layers.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <p class="scope mono">WAYMO SCENE-065</p>
+      <h1>35K 三目与前视删车</h1>
+      <p class="subhead">原机位 · raw000–198 · 10 Hz<a href="?mode=edit&amp;raw=103" id="current-edit">前视删车已采用时序修复版 ↗</a></p>
+    </div>
+    <div class="snapshot">结果更新　<time id="snapshot-time"></time></div>
+  </header>
+
+  <section class="review" aria-label="同帧对照">
+    <nav class="routes" aria-label="对照内容">
+      <button type="button" data-mode="formal" aria-pressed="true"><strong>三目 ReCam</strong><span class="count" id="formal-count"></span></button>
+      <button type="button" data-mode="native" aria-pressed="false"><strong>三目原生</strong><span class="count">199 × 3 帧</span></button>
+      <button type="button" data-mode="edit" aria-pressed="false"><strong>前视删车</strong><span class="count" id="qwen-count"></span></button>
+    </nav>
+    <div class="body">
+      <div class="transport">
+        <button type="button" id="play" aria-pressed="false">播放</button>
+        <button type="button" id="prev" aria-label="上一帧">←</button>
+        <input id="seek" aria-label="同步帧号" type="range" min="0" max="198" step="1" value="103">
+        <button type="button" id="next" aria-label="下一帧">→</button>
+        <output id="raw-label" for="seek">raw103</output>
+      </div>
+      <nav class="jumps" aria-label="关键帧">
+        <button type="button" data-jump="1" data-edit>001 · 配准回退</button>
+        <button type="button" data-jump="57" data-edit>057 · 车层对齐</button>
+        <button type="button" data-jump="98">098 · 拼接前</button>
+        <button type="button" data-jump="99">099 · 拼接后</button>
+        <button type="button" data-jump="103">103 · 车尾</button>
+        <button type="button" data-jump="104">104</button>
+        <button type="button" data-jump="119">119 · 路面</button>
+        <button type="button" data-jump="173">173 · 车尾</button>
+        <button type="button" data-jump="198">198 · 末帧</button>
+        <button type="button" id="loop" aria-pressed="false">循环 097–112</button>
+        <span id="time-label" class="mono time"></span>
+      </nav>
+      <div class="view-head">
+        <h2 id="view-title"></h2><p id="view-coverage"></p>
+      </div>
+      <div class="pictures" id="pictures" data-mode="formal"></div>
+      <p class="view-note" id="view-note"></p>
+      <div class="related">
+        <div class="formal-movies" id="formal-movies" aria-label="正式回放" hidden></div>
+      </div>
+      <details id="layers" hidden>
+        <summary>固定外观参考与分层结果 · 15 个关键帧</summary>
+        <div class="jumps" id="layer-keys" aria-label="有分层图的帧"></div>
+        <p class="detail-description" id="layer-description"></p>
+        <div class="layer-grid" id="layer-pictures"></div>
+      </details>
+    </div>
+  </section>
+
+  <details class="section" id="history">
+    <summary>历史实验<small>新旧对照、试跑与核验记录</small></summary>
+    <div id="archive-view">
+      <div class="view-head">
+        <h2>正前视删车 · 新旧对照</h2>
+        <a id="study-link">查看同帧时序曲线 ↗</a>
+      </div>
+      <div class="transport">
+        <button type="button" id="archive-play" aria-pressed="false">播放</button>
+        <button type="button" id="archive-prev" aria-label="对照上一帧">←</button>
+        <input id="archive-seek" type="range" aria-label="对照同步帧号" min="0" max="198" step="1" value="103">
+        <button type="button" id="archive-next" aria-label="对照下一帧">→</button>
+        <output id="archive-label" for="archive-seek"></output>
+      </div>
+      <div class="switches" id="switches">
+        <div role="group" aria-label="对比阶段">
+          <button type="button" data-stage="recam">ReCam 最终输出</button>
+          <button type="button" data-stage="qwen">Qwen 分层合成</button>
+        </div>
+        <div role="group" aria-label="画面范围">
+          <button type="button" data-view="full">全图</button>
+          <button type="button" data-view="tail">车尾放大</button>
+        </div>
+      </div>
+      <div class="pictures" id="comparison" data-mode="compare"></div>
+      <p class="view-note" id="archive-note"></p>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <p class="muted" style="font-size:13px">旧版 → 时序修复版 · ReCam 无损输出中固定车尾区域的相邻帧 RGB 平均绝对差（0–255）。点击数值查看后一帧的新旧对照。</p>
+    <div class="evidence">
+      <a href="../media/delete_a9_qwen/CAM_FRONT/result_199_10hz.mp4">旧版删车视频 · 199 帧</a>
+      <a href="../temporal_pilot_20261212/index.html">时序约束探针</a>
+      <a href="../checks/qwen_35k_inputs_final.json">原版 35K 输入核验</a>
+      <a href="../manifest.json">三目与原版删车清单</a>
+      <a href="../../../../docs/v9/FIXED_REFERENCE_108_COMPLETE.md">固定外观参考方案</a>
+      <a href="../media/interim_20261212/recam/front_raw000_120_12step.mp4">历史试跑 · 正前视 121 帧 · 12 步</a>
+    </div>
+  </details>
+
+  <section class="section" aria-labelledby="pipeline-title">
+    <h2 id="pipeline-title">处理路线</h2>
+    <div class="flow-label">无编辑 · 左前 / 正前 / 右前</div>
+    <div class="flow" role="group" aria-label="三目无编辑的数据流">
+      <div class="flow-item">同机位实拍<small>左前、正前、右前参考</small></div><span class="arrow" aria-hidden="true">+</span>
+      <div class="flow-item">35K 原生渲染<small>保留车辆，199 帧每摄</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="flow-item">ReCamDriving<small>raw000–120 / 078–198</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="flow-item output-link">三目同步<small>每摄 199 帧，共 597 帧</small></div>
+    </div>
+    <div class="flow-label">正前视 · 移除白色车辆 A9，保留后方黑色皮卡 A20</div>
+    <div class="flow" role="group" aria-label="正前视删车的数据流">
+      <div class="flow-item">35K 独立分层<small>当帧静态场景和皮卡</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="flow-item">固定参考 Qwen<small>静态层单独扩散，车辆层按尾灯对齐放大</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="flow-item">分层合成<small>车辆投回原位，按可见贡献合成</small></div><span class="arrow" aria-hidden="true">→</span>
+      <div class="flow-item output-link">ReCamDriving<small>时序修复版 · 199 帧</small></div>
+    </div>
+    <div class="checks">
+      <div><h3>固定外观参考 · 40 步 · 种子 42</h3><p>静态层与前 57 帧车辆层沿用同一 35K 结果，其中 7 帧因尾灯配准失败保留原生车辆。raw057–198 共 142 帧重新生成车辆层，保留当帧车顶和尾灯。</p></div>
+      <div><h3>ReCam · 50 步 · 种子 0</h3><p>三目保留车辆与正前视删车各按两个 121 帧窗口处理。重叠 43 帧，raw098 后切到第二窗。此处仍是删车版车尾帧间差最大的位置。</p></div>
+    </div>
+    <div class="evidence">
+      <span class="sha">35K 权重 SHA-256 <span class="mono" id="checkpoint"></span></span>
+      <a href="../temporal_auto_20261212/summary.json">时序修复版核验记录</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -4,6 +4,7 @@
 
 | 内容 | 入口 |
 |---|---|
+| 三目与前视删车 · 当前选用 | [199 帧同步回放](../../deliverables/research/S1_front3_recam199_20261211/interim_20261212/index.html) |
 | 正前视时序约束 | [同帧对照](../../deliverables/research/S1_front3_recam199_20261211/temporal_auto_20261212/index.html) |
 | 三摄原机位199时刻与前视分层编辑 | [逐帧工作台](../../deliverables/research/S1_front3_recam199_20261211/index.html) · [A/B/C入口](../../deliverables/editable_abc_20261128/evaluation_ABC/index.html#s1-recam199) |
 | S1 最佳基线与最新新视角结果 | [LATEST_RESULTS](LATEST_RESULTS.md) · [结构化结果](LATEST_RESULTS.json) |

@@ -120,34 +120,75 @@ def exercise_formal_tab(browser, width, manifest):
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(path.as_uri(), wait_until='load')
     lookup = {(row['stage'], row['camera'], row['raw']):row['file'] for row in manifest['rows']}
-    cases = (0, 78, 98, 99, 119, 120, 198)
+    cases = (0, 1, 56, 57, 78, 98, 99, 103, 104, 119, 120, 198)
+    temporal = 'media/temporal_auto_20261212'
     cameras = ('front_left', 'front', 'front_right')
     assert page.locator('button[data-mode="formal"]').get_attribute('aria-pressed') == 'true'
+    assert page.locator('button[data-mode="compare"]').count() == 0
+    history = page.locator('#history')
+    assert not history.evaluate('el=>el.open')
 
-    def seek(raw, mode):
-        page.locator('#seek').evaluate("(el,raw)=>{el.value=raw;el.dispatchEvent(new Event('input'));}", raw)
-        page.wait_for_function('''([mode,raw])=>{const view=document.querySelector('#pictures');
+    def check_frame(raw, mode, expected, gallery='#pictures'):
+        if gallery == '#pictures':
+            page.locator('#seek').evaluate("(el,raw)=>{el.value=raw;el.dispatchEvent(new Event('input'));}", raw)
+        page.wait_for_function('''([gallery,mode,raw])=>{const view=document.querySelector(gallery);
           return view.dataset.mode===mode && view.dataset.raw===String(raw) && view.getAttribute('aria-busy')==='false';}''',
-          arg=[mode,raw])
-        return page.locator('#pictures figure').evaluate_all('''nodes=>nodes.map(node=>{
-          const img=node.querySelector('img');return [node.dataset.file||null,node.dataset.raw,img?.naturalWidth||0];})''')
+          arg=[gallery,mode,raw])
+        actual = page.locator(gallery+' figure').evaluate_all('''nodes=>Promise.all(nodes.map(async node=>{
+          const img=node.querySelector('img');
+          if (img) await img.decode();
+          const src=img ? new URL(img.currentSrc) : null;
+          if (src) {src.search='';src.hash='';}
+          return [node.dataset.file,node.dataset.raw,img?.naturalWidth||0,src?.href];
+        }))''')
+        wanted = [[file, str(raw), pixels, (REPORT/file).as_uri()] for file, pixels in expected]
+        assert actual == wanted, (width, mode, raw, actual, wanted)
+
+    def check_movies(files):
+        hrefs = page.locator('#formal-movies a').evaluate_all('''links=>links.map(link=>{
+          const src=new URL(link.href);src.search='';src.hash='';return src.href;
+        })''')
+        assert sorted(hrefs) == sorted((REPORT/file).as_uri() for file in files), (width, hrefs)
+        assert all(checked_media_path(file).is_file() for file in files)
+
+    def formal(raw):
+        check_frame(raw, 'formal', [(lookup['recam', camera, raw], 832) for camera in cameras])
+
+    def edit(raw):
+        qwen = lookup['delete_qwen', 'front', raw] if raw < 57 else f'{temporal}/qwen/raw{raw:03}.png'
+        check_frame(raw, 'edit', [(lookup['native', 'front', raw], 480),
+                                  (lookup['delete_native', 'front', raw], 480),
+                                  (qwen, 480), (f'{temporal}/recam/raw{raw:03}.webp', 832)])
 
     for raw in cases:
-        expected = [[lookup['recam', camera, raw], str(raw), 832] for camera in cameras]
-        assert seek(raw, 'formal') == expected, (width, raw)
-    assert page.locator('#formal-movies a').count() == 3
+        formal(raw)
+    keep_movies = [item['file'] for item in manifest['artifacts'] if item['stage'] == 'recam' and item['frames'] == 199]
+    assert len(keep_movies) == 3
+    check_movies(keep_movies)
     page.locator('button[data-mode="edit"]').click()
-    items = seek(119, 'edit')
-    assert items[-2:] == [[lookup['delete_qwen','front',119], '119', 480],
-                          [lookup['delete_recam','front',119], '119', 832]]
-    assert page.locator('#formal-movies a').count() == 1
+    for raw in cases:
+        edit(raw)
+    check_movies([f'{temporal}/result_199_10hz.mp4'])
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
-    assert not errors, errors
+    comparison = page.locator('#comparison')
+    assert not history.evaluate('el=>el.open') and comparison.is_hidden()
+    page.locator('#history > summary').click()
+    assert history.evaluate('el=>el.open')
+    for raw in cases:
+        edit(raw)
+        check_frame(raw, 'compare', [(lookup['delete_recam', 'front', raw], 832),
+                                     (f'{temporal}/recam/raw{raw:03}.webp', 832)], '#comparison')
+        assert comparison.is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+    page.locator('#history > summary').click()
+    assert not history.evaluate('el=>el.open') and comparison.is_hidden()
     page.locator('button[data-mode="formal"]').click()
-    seek(119, 'formal')
+    formal(119)
+    assert not history.evaluate('el=>el.open') and comparison.is_hidden()
+    assert not errors, errors
     page.screenshot(path=D/'checks'/f'browser_formal_recam_{width}.png', animations='disabled')
     page.close()
-    return dict(path=str(path),width=width,verified_seeks=len(cases)+2,verified_panels=3*len(cases)+4,
+    return dict(path=str(path),width=width,verified_seeks=3*len(cases)+1,verified_panels=13*len(cases)+3,
                 formal_video_links=4,formal_50_step_camera_binding=True,errors=[])
 
 
