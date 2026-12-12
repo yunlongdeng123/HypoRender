@@ -4,7 +4,7 @@
 
 | 内容 | 入口 |
 |---|---|
-| 场景 065 三目编辑 · GPU 实验 | [视频和探针](../../deliverables/research/scene065_edit_20261213/gpu/index.html) · [接口复验](../../deliverables/research/scene065_edit_20261213/README.md) |
+| 场景 065 · 原始时间单变量编辑 | [三目对照](../../deliverables/research/scene065_edit_20261213/gpu/index.html) · [单变量接口](../../deliverables/research/scene065_edit_20261213/gpu/single/README.md) · [接口复验](../../deliverables/research/scene065_edit_20261213/README.md) |
 | 场景 065 三目编辑 · CPU 验证 | [交互对照](../../deliverables/research/scene065_edit_20261213/index.html) · [接口和复验](../../deliverables/research/scene065_edit_20261213/README.md) |
 | 三目与前视删车 · 当前选用 | [199 帧同步回放](../../deliverables/research/S1_front3_recam199_20261211/interim_20261212/index.html) |
 | 正前视时序约束 | [同帧对照](../../deliverables/research/S1_front3_recam199_20261211/temporal_auto_20261212/index.html) |

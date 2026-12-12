@@ -179,11 +179,62 @@
      "static_output_mae_p95": null
     }
    }
+  },
+  "E4_front": {
+   "frames": 121,
+   "summary_sha256": "d81caee9f2e93aae4319e00b9b9a5fbe2f9dc9e2bd688f159991ed165ee585e7",
+   "windows": {
+    "E4_front": {
+     "events": 6,
+     "peaks": [
+      {
+       "key": "E4_054",
+       "region": "road",
+       "signal": "peak_excess",
+       "value": 4.23333
+      },
+      {
+       "key": "E4_001",
+       "region": "a20",
+       "signal": "peak_excess",
+       "value": 1.76427
+      },
+      {
+       "key": "E4_001",
+       "region": "a9",
+       "signal": "peak_excess",
+       "value": 1.74166
+      },
+      {
+       "key": "E4_097",
+       "region": "a3",
+       "signal": "peak_excess",
+       "value": 1.32673
+      },
+      {
+       "key": "E4_001",
+       "region": "context",
+       "signal": "peak_excess",
+       "value": 0.67044
+      }
+     ],
+     "picks": [
+      "E4_054",
+      "E4_001",
+      "E4_048"
+     ],
+     "repeat_on_changed_input": 0,
+     "static_input_pairs": 77,
+     "static_output_mae_p95": 0.55363
+    }
+   }
   }
  },
  "picks": [
   "E4_001",
+  "E4_048",
   "E4_050",
+  "E4_054",
   "E4_060",
   "E4_062",
   "E5_001",
@@ -193,7 +244,7 @@
  ],
  "complete": false,
  "quality_verdict": null,
- "recam_frames": 0,
+ "recam_frames": 121,
  "methodology": {
   "coordinates": "480x320 pixel centres. ReCam sampled at ((x+.5)*832/480-.5, (y+.5)*555/320-.5-38).",
   "region": "S1 owner masks. Road is exposed static with fitted height-field depth agreement within .45 m.",

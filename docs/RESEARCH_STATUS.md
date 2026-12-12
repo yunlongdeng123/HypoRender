@@ -1,8 +1,8 @@
 # 当前研究状态
 
-2026-12-13 · [场景 065 三目编辑](../deliverables/research/scene065_edit_20261213/gpu/index.html) · [接口与复验](../deliverables/research/scene065_edit_20261213/README.md)
+2026-12-13 · [场景 065 三目编辑](../deliverables/research/scene065_edit_20261213/gpu/index.html) · [单变量接口与复验](../deliverables/research/scene065_edit_20261213/gpu/single/README.md)
 
-场景以原机位 raw070 为锚点。a9、a20、a3 和自车联合变换已在 GPU 完成 256 个状态 × 3 路。ReCam 工程重放通过，正式结果按相机核验后在页面单列。
+按原始时间逐帧查询 35K 场景。a9 变速、a7 删除、自车右移各 199 × 3 张图，a7 固定参考生成 11 个路面锚点，按实际窗口发布正前视视频。
 
 ## 已选参考
 

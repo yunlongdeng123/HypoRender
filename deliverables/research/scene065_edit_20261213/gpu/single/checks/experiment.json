@@ -1,0 +1,139 @@
+{
+ "task": "scene065_edit_20261213/metric/single",
+ "run": "r2",
+ "reference": "r1",
+ "raw": [
+  0,
+  198
+ ],
+ "hz": 10,
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "training_updates": 0,
+ "human_verdict": null,
+ "motion": {
+  "raw": 199,
+  "cameras": 3,
+  "cases": 3,
+  "receipts": 1791,
+  "owner_png": 3582,
+  "rgb_png": 3582,
+  "original_triplets": 199,
+  "matched_base_views": 597,
+  "crossing_tracks": 3
+ },
+ "motion_checks": {
+  "exact_edits": true,
+  "matched_original_rgb": true,
+  "matched_control_owner": true,
+  "a7_removed": true,
+  "a9_only": true,
+  "ego_right_rigid": true,
+  "max_camera_translation_error_m": 0.0,
+  "max_model_time_error": 0.0,
+  "changed_frames": {
+   "a7_delete": {
+    "front_left": 0,
+    "front": 199,
+    "front_right": 111
+   },
+   "a9_speed": {
+    "front_left": 0,
+    "front": 188,
+    "front_right": 0
+   },
+   "ego_right_1": {
+    "front_left": 199,
+    "front": 199,
+    "front_right": 199
+   }
+  }
+ },
+ "motion_sha256": "c33ecae99d6d1459ff240d9829cc03145c4289bb2d1203dae29745c39c31e91b",
+ "fixed_reference": {
+  "reference": "b9a249f51d285eb418f61879798a5cb40ed7b57ec929ab19ac72e0ba83a51f5e",
+  "seed": 42,
+  "steps": 40,
+  "raw": [
+   0,
+   20,
+   40,
+   50,
+   60,
+   70,
+   80,
+   103,
+   119,
+   150,
+   198
+  ],
+  "calls": 11,
+  "sampling_seconds": 1543.1350333243608,
+  "extra_replay_calls": 1,
+  "replay_seconds": 138.1168907880783,
+  "matched": {
+   "raw000": {
+    "primary": true,
+    "prediction": true,
+    "prediction_rgb": true,
+    "full": true,
+    "local": true
+   }
+  }
+ },
+ "a7_removal": {
+  "candidate": "11dccb483eef44ef9a2a6759be048dd7e36638542dbd531945c1b7375d5cbcc8",
+  "matched_road": {
+   "contour_pairs": 185054,
+   "road_pixels": 1445104,
+   "before": {
+    "contour_mae": 17.303137173891205,
+    "dark_below_40": 17538,
+    "dark_impulses": 16010,
+    "jumps_over_20": 55113,
+    "temporal_overlap": 954781,
+    "temporal_frames": 198,
+    "temporal_mae": 0.7798588248976186
+   },
+   "after": {
+    "contour_mae": 4.565110816265977,
+    "dark_below_40": 3248,
+    "dark_impulses": 663,
+    "jumps_over_20": 8409,
+    "temporal_overlap": 954781,
+    "temporal_frames": 198,
+    "temporal_mae": 0.4716674298436081
+   }
+  },
+  "appearance": "a13 same-vehicle colour symmetry prior in newly exposed region only",
+  "unobserved_geometry_fixed": false,
+  "right_transfer_used": false
+ },
+ "recam": {
+  "fps": 10,
+  "seed": 0,
+  "steps": 50,
+  "starts": [
+   0,
+   78
+  ],
+  "source": {
+   "ego_right_1": "same raw front real image",
+   "a9_speed": "edited native image",
+   "a7_delete": "edited road and vehicle appearance candidate"
+  },
+  "condition": {
+   "ego_right_1": "native, rig translated 1 m right",
+   "a9_speed": "same as source",
+   "a7_delete": "same as source"
+  },
+  "smoke_steps": 25,
+  "smoke_cuda_seconds": 773.20109765625,
+  "cases": {},
+  "frames": 0,
+  "steps_total_formal": 0,
+  "seconds_total_formal": 0
+ },
+ "files": 13,
+ "manifest_sha256": "be86f32a17796ffcc22d44049fd8c1655aa531e571a7aabc87036501360b533b",
+ "illustrations_sha256": "3d78072060e76b261d29f43fb19fe423df59cad72bf5404aacb2577f398b5bf1"
+}
