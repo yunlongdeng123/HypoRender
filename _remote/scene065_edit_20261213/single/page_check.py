@@ -44,7 +44,7 @@ def seek(page,raw,fixture=False,pixels=False):
         step:Math.floor(v.currentTime*10),url:v.getAttribute('src')}))}))""",raw)
     for f in active:
         if fixture:
-            partial=f['clips'][0]['url'].endswith('832_20.mp4')
+            partial=f['clips'][0]['url'].endswith('_20.mp4')
             should_hide=partial and not 20<=raw<=140
             assert f['hidden']==should_hide,f
         if f['hidden']:
@@ -57,7 +57,8 @@ def seek(page,raw,fixture=False,pixels=False):
             shot=page.locator(f'#screen [data-stage="{f["name"]}"] video').first.screenshot()
             pic=Image.open(io.BytesIO(shot)).convert('RGB')
             pixel=pic.getpixel((pic.width//2,pic.height//2))
-            assert max(abs(v-raw-25) for v in pixel)<5,(pixel,raw,f)
+            expected=225-raw if f['name']=='protected' else raw+25
+            assert max(abs(v-expected) for v in pixel)<5,(pixel,raw,f)
     return len(active)
 
 
@@ -108,13 +109,22 @@ def check_proof(page,fixture):
 def check_defaults(page,data,name,cam):
     methods=data['cases'][name]['videos']
     stages=page.locator('#screen figure').evaluate_all('fs=>fs.map(f=>f.dataset.stage)')
+    assert 'protected' not in stages
+    available=(name in ('a9_speed','a7_delete') and cam=='front' and
+               bool(methods.get('protected',{}).get(cam)))
+    assert page.locator('#sources [data-source=protected]').count()==int(available)
+    assert page.locator('#local-info').is_visible()==available
     if not methods.get('qwen',{}).get(cam) and cam!='triple':
         assert not page.locator('#sources [data-source=qwen]').count()
     if name=='a7_delete':
         assert '前右白色皮卡' in page.locator('#description').inner_text()
-    if name!='a7_delete' or cam!='front':
+    if name=='a7_delete' and cam=='front_right' and methods.get('candidate',{}).get(cam):
+        assert 'candidate' in stages and page.locator('#sources [data-source=candidate]').count()==1
+    elif name!='a7_delete' or cam!='front':
         assert 'candidate' not in stages
         assert not page.locator('#sources [data-source=candidate]').count()
+    if cam=='triple' and set(methods.get('recam',{}))=={'front'}:
+        assert '左前视、右前视暂无编辑版 ReCam' in page.locator('#view-note').inner_text()
     if cam!='front':return
     def full(method):
         v=methods.get(method,{}).get(cam)
@@ -127,6 +137,201 @@ def check_defaults(page,data,name,cam):
         assert stages==['base','native','base_recam','recam'],stages
     elif not methods.get('qwen') and not methods.get('recam'):
         assert stages==['base','native'],stages
+
+
+def check_local(page,path,data,fixture):
+    """Verify direct URLs and paired playback against each published composite."""
+    def stages():
+        return page.locator('#screen figure').evaluate_all('fs=>fs.map(f=>f.dataset.stage)')
+
+    page.set_viewport_size({'width':1440,'height':920})
+    count=0
+    whole_pairs=0
+    for case in ('a9_speed','a7_delete','ego_right_1'):
+        table=data['cases'][case]['videos']
+        if table.get('right_local',{}).get('front_right'):
+            page.goto(path.as_uri()+'?case='+case+'&camera=front_right&method=right_local&raw=119')
+            settled(page)
+            assert stages()==['base_recam','right_local']
+            assert seek(page,198)==2
+            assert page.locator('#screen [data-stage=right_local] video').get_attribute('src')=='single/media/'+table['right_local']['front_right']['path']
+        if table.get('aligned',{}).get('front'):
+            page.goto(path.as_uri()+'?case='+case+'&method=aligned&raw=100')
+            settled(page)
+            assert stages()==['recam','aligned']
+            assert seek(page,99)==2
+            assert page.locator('#screen [data-stage=aligned] video').get_attribute('src')=='single/media/'+table['aligned']['front']['path']
+        entry=table.get('protected',{}).get('front')
+        url=path.as_uri()+'?case='+case
+        whole=table.get('recam',{}).get('front')
+        if whole and table.get('base_recam',{}).get('front'):
+            whole_pairs+=1
+            start=whole.get('raw_start',0) if isinstance(whole,dict) else 0
+            end=start+whole.get('frames',199)-1 if isinstance(whole,dict) else 198
+            sample=min(max(start,119),end)
+            page.goto(url+'&layout=pair&method=base_recam,recam&raw='+str(sample))
+            settled(page)
+            assert stages()==['base_recam','recam']
+            assert page.locator('#time').input_value()==str(sample)
+            assert not page.locator('#screen .missing:visible').count()
+            if case=='a9_speed' and sample==119:
+                assert page.locator('#jump [data-raw="119"]').is_visible()
+                assert '-0.00' not in page.locator('#numbers .measures').inner_text()
+        if case=='ego_right_1' or not entry:
+            page.goto(url+'&method=protected&raw=119')
+            settled(page)
+            assert page.locator('#unavailable').is_visible()
+            assert 'protected' not in stages()
+            assert page.locator('#local-info').is_hidden()
+            continue
+        count+=1
+        if isinstance(entry,str):entry=dict(path=entry)
+        low=entry.get('raw_start',0)
+        high=low+entry.get('frames',199)-1
+        raw=min(high,max(low,119))
+        page.goto(url+'&raw='+str(raw))
+        settled(page)
+        check_defaults(page,data,case,'front')
+        block=page.locator('#sources [data-source=protected]')
+        assert '局部合成' in block.inner_text()
+        href=page.locator('#local-link').evaluate('a=>a.href')
+        block.click()
+        settled(page)
+        assert stages()==['base_recam','protected']
+        assert page.locator('#screen [data-stage=protected] select').input_value()=='protected'
+        assert page.locator('#screen [data-stage=protected] video').get_attribute('src')=='single/media/'+entry['path']
+        assert '整图' in page.locator('#view-note').inner_text()
+        for k in sorted({low,raw,high}):
+            assert seek(page,k,fixture,fixture)==2
+        if high<198:
+            seek(page,high+1,fixture)
+            assert page.locator('#screen [data-stage=protected] .missing').is_visible()
+            assert page.locator('#local-link').is_hidden()
+        page.goto(href)
+        settled(page)
+        assert page.locator('#time').input_value()==str(raw)
+        assert stages()==['base_recam','protected']
+        page.locator('#screen select').first.select_option('recam')
+        settled(page)
+        assert stages()==['recam','protected']
+        page.goto(url+'&layout=pair&method=recam,protected&raw=raw'+str(raw).zfill(3))
+        settled(page)
+        assert stages()==['recam','protected']
+        assert page.locator('#time').input_value()==str(raw)
+        if case=='a7_delete' and table.get('a7_edge',{}).get('front'):
+            page.goto(url+'&method=a7_edge&raw=119')
+            settled(page)
+            assert stages()==['base_recam','a7_edge']
+            assert seek(page,103)==2
+            page.locator('#sources [data-source=a7_edge]').click()
+            settled(page)
+            assert stages()==['protected','a7_edge']
+            page.locator('#repaired').click()
+            settled(page)
+            assert stages()==['base_recam','a7_edge']
+        if case=='a9_speed' and table.get('pickup_soft',{}).get('front'):
+            page.goto(url+'&method=pickup_soft&raw=119')
+            settled(page)
+            assert stages()==['base_recam','pickup_soft']
+            assert seek(page,103,False,False)==2
+            assert page.locator('#screen [data-stage=pickup_soft] video').get_attribute('src')=='single/media/'+table['pickup_soft']['front']['path']
+            page.locator('#sources [data-source=pickup_soft]').click()
+            settled(page)
+            assert stages()==['protected','pickup_soft']
+        select(page,'camera','triple')
+        check_defaults(page,data,case,'triple')
+    page.goto(path.as_uri())
+    settled(page)
+    return dict(protected_pairs=count,whole_pairs=whole_pairs)
+
+
+def check_profiles(page,fixture):
+    """Confirm three native streams share one independent, mutually exclusive transport."""
+    doc=page.evaluate('window.sceneProfiles')
+    panel=page.locator('#profiles')
+    if not doc or not doc.get('variants'):
+        assert panel.is_hidden() and not fixture
+        return 0
+    assert doc['frames']==199 and doc['fps']==10
+    cases={v['id']:v for v in doc['variants']}
+    order=['minus','base','plus']
+    assert set(cases)==set(order)
+    assert panel.is_visible() and not panel.get_attribute('open')
+    assert not panel.locator('video').count()
+    old=page.locator('#time').input_value()
+    panel.locator('summary').click()
+
+    def idle(raw):
+        page.wait_for_function("""n=>{
+            const grid=document.querySelector('#profile-grid')
+            return !document.querySelector('#profile-error').hidden ||
+                (grid.getAttribute('aria-busy')==='false' && grid.dataset.raw===String(n))
+        }""",arg=raw,timeout=20000)
+        assert page.locator('#profile-error').is_hidden()
+        assert page.locator('#profile-time').input_value()==str(raw)
+        assert f'raw{raw:03d}' in page.locator('#profile-clock').inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        states=page.locator('#profile-grid figure').evaluate_all("""nodes=>nodes.map(n=>{
+            const v=n.querySelector('video')
+            return {id:n.dataset.variant,url:v.getAttribute('src'),raw:Math.floor(v.currentTime*10),
+                ok:v.readyState>=2&&!v.seeking&&v.videoWidth===832&&v.videoHeight===480,
+                stats:[...n.querySelectorAll('.profile-stats strong')].map(s=>parseFloat(s.textContent))}
+        })""")
+        assert [s['id'] for s in states]==order
+        for s in states:
+            case=cases[s['id']]
+            row=case['rows'][raw]
+            assert s['ok'] and s['raw']==raw and row['raw']==raw,s
+            assert s['url']=='single/media/'+case['path']
+            for value,field in zip(s['stats'],('speed_mps','delta_m'),strict=True):
+                assert abs(value-row[field])<=.00501,(s,row)
+
+    idle(28)
+    if fixture:
+        for id_,expected in [('minus',197),('base',53),('plus',68)]:
+            pic=Image.open(io.BytesIO(panel.locator(f'[data-variant={id_}] video').screenshot())).convert('RGB')
+            assert max(abs(v-expected) for v in pic.getpixel((pic.width//2,pic.height//2)))<5
+    panel.locator('#profile-prev').click()
+    idle(27)
+    panel.locator('#profile-next').click()
+    idle(28)
+    panel.locator('#profile-next').press('ArrowRight')
+    idle(29)
+    page.locator('#profile-time').evaluate("""s=>{for(const k of [100,140,78]){
+        s.value=k;s.dispatchEvent(new Event('input'))
+    }}""")
+    idle(78)
+    for n in (0,10,46,198,28):
+        panel.locator(f'#profile-jump [data-raw="{n}"]').click()
+        idle(n)
+    assert page.locator('#time').input_value()==old
+    for w in WIDTHS:
+        page.set_viewport_size({'width':w,'height':920})
+        idle(28)
+    page.set_viewport_size({'width':1440,'height':920})
+    play=page.locator('#play')
+    local=panel.locator('#profile-play')
+    play.click()
+    assert play.get_attribute('aria-pressed')=='true'
+    local.click()
+    assert play.get_attribute('aria-pressed')=='false'
+    page.wait_for_function("Number(document.querySelector('#profile-grid').dataset.raw)>=31",timeout=6000)
+    assert local.get_attribute('aria-pressed')=='true'
+    play.click()
+    assert play.get_attribute('aria-pressed')=='true'
+    assert local.get_attribute('aria-pressed')=='false'
+    local.click()
+    panel.locator('summary').click()
+    page.wait_for_function("!document.querySelector('#profile-grid video')")
+    assert local.get_attribute('aria-pressed')=='false'
+    panel.locator('summary').click()
+    select(page,'cases','a7_delete')
+    assert panel.is_hidden() and not panel.locator('video').count()
+    select(page,'cases','ego_right_1')
+    assert panel.is_hidden()
+    select(page,'cases','a9_speed')
+    assert panel.is_visible() and panel.get_attribute('open') is None
+    return len(cases)
 
 
 def test(browser,path,fixture=False):
@@ -185,6 +390,10 @@ def test(browser,path,fixture=False):
                 for raw in [low,(low+high)//2,high]:
                     seek(page,raw,fixture)
                 results.append([w,name,cam])
+    if current:
+        evidence.update(check_local(page,path,data,fixture))
+        evidence['profiles']=check_profiles(page,fixture)
+        if fixture:assert evidence['protected_pairs']==2
     if current and fixture:
         page.set_viewport_size({'width':1440,'height':920})
         page.evaluate("""()=>{
@@ -199,10 +408,13 @@ def test(browser,path,fixture=False):
             assert seek(page,raw,True,True)==4
         page.add_init_script("""Object.defineProperty(window, 'sceneProof', {
             get:()=>null, set:()=>{},
+        });Object.defineProperty(window,'sceneProfiles',{
+            get:()=>({fps:10,frames:199,variants:[{id:'plus'}]}),set:()=>{},
         })""")
         page.reload()
         settled(page)
         assert check_proof(page,True)==dict(anchors=0,image_decodes=0,tracks=0)
+        assert page.locator('#profiles').is_hidden()
     if not fixture:
         assert 'layers.html' not in (ROOT/'history.html').read_text(encoding='utf8')
         for href in page.locator('#archive a').evaluate_all('links=>links.map(a=>a.getAttribute("href"))'):
@@ -225,13 +437,17 @@ def fixture(folder,entry):
         shutil.copyfile(src,folder/src.name)
     media=folder/'single/media'
     media.mkdir(parents=True)
-    for width,lo,n in [(832,0,199),(2496,0,199),(832,20,121)]:
+    for width,lo,n,variant in [(832,0,199,''),(2496,0,199,''),(832,20,121,''),
+                               (832,0,199,'local'),(832,20,121,'local'),(832,0,199,'plus')]:
+        file=f'{variant or width}_{lo}.mp4'
         proc=subprocess.Popen(['ffmpeg','-v','error','-nostdin','-f','rawvideo','-pix_fmt','gray',
             '-s','832x480','-framerate','10','-i','-','-vf',f'scale={width}:480',
             '-pix_fmt','yuv420p','-c:v','libx264','-preset','ultrafast','-threads','2',
-            '-g','10','-bf','0','-crf','10',str(media/f'{width}_{lo}.mp4')],stdin=subprocess.PIPE)
+            '-g','10','-bf','0','-crf','10',str(media/file)],stdin=subprocess.PIPE)
         with proc.stdin as writer:
-            for i in range(lo,lo+n):writer.write(bytes([i+25])*(832*480))
+            for i in range(lo,lo+n):
+                shade=225-i if variant=='local' else i+40 if variant=='plus' else i+25
+                writer.write(bytes([shade])*(832*480))
         assert proc.wait(timeout=45)==0
     angles=('front_left','front','front_right')
     full={c:'832_0.mp4' for c in angles}
@@ -242,12 +458,24 @@ def fixture(folder,entry):
                 t=r['time_s'],delta_m=r['a9_longitudinal_delta_m']) for r in source]
     base=dict(base=full,native=full,base_recam=full)
     front=dict(front=dict(path='832_0.mp4',frames=199,raw_start=0,fps=10))
+    # Extra synthetic slots exercise the UI's case and camera restrictions.
+    local={cam:dict(path='local_0.mp4',frames=199,raw_start=0,fps=10) for cam in full}
+    part=dict(front=dict(path='local_20.mp4',frames=121,raw_start=20,fps=10))
     data=dict(fps=10,raw_start=0,frames=199,cases=dict(
-        a9_speed=dict(rows=speed,videos=dict(base,qwen=full,recam=recam)),
+        a9_speed=dict(rows=speed,videos=dict(base,qwen=full,recam=recam,protected=part)),
         a7_delete=dict(rows=[dict(raw=i,a7_pixels=450,a7_after=0) for i in range(199)],
-                       videos=dict(base,candidate=front,recam=front)),
-        ego_right_1=dict(rows=[dict(raw=i,offset_right_m=1) for i in range(199)],videos=dict(base,recam=front))))
+                       videos=dict(base,candidate=front,recam=front,protected=local)),
+        ego_right_1=dict(rows=[dict(raw=i,offset_right_m=1) for i in range(199)],
+                         videos=dict(base,recam=front,protected=local))))
     (media.parent/'data.js').write_text('window.sceneSingle='+json.dumps(data)+';',encoding='utf8')
+    variants=[]
+    for id_,label,peak,file in [('plus','加速',.5,'plus_0.mp4'),('base','原始',0,'832_0.mp4'),
+                                ('minus','减速',-.5,'local_0.mp4')]:
+        rows=[dict(raw=i,speed_mps=3+peak*max(0,1-abs(i-28)/18),
+                   delta_m=1.92*peak*min(1,max(0,(i-10)/36))) for i in range(199)]
+        variants.append(dict(id=id_,label=label,peak_mps=peak,path=file,rows=rows))
+    (media.parent/'profiles.js').write_text('window.sceneProfiles='+json.dumps(
+        dict(fps=10,frames=199,variants=variants))+';',encoding='utf8')
     evidence=media.parent/'evidence'
     evidence.mkdir()
     anchors=[]

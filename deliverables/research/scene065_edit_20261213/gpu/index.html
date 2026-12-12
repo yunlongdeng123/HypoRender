@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="single.css">
   <script defer src="single/data.js"></script>
   <script defer src="single/evidence.js"></script>
+  <script defer src="single/profiles.js"></script>
   <script defer src="single.js"></script>
 </head>
 <body>
@@ -26,6 +27,7 @@
   <nav id="cases" aria-label="选择单变量实验"></nav>
   <div class="line lead"><p id="description"></p><span id="range"></span></div>
   <p id="error" role="alert" hidden></p>
+  <p id="unavailable" role="status" hidden>此实验或视角尚未发布局部合成，当前显示默认对照。</p>
   <noscript>请启用 JavaScript 查看同步视频。</noscript>
   <section id="work" aria-label="按原始时间对照">
     <div class="player">
@@ -56,11 +58,35 @@
       </section>
       <section class="box" id="coverage">
         <div class="line"><h2>视频覆盖</h2><small id="angle"></small></div>
+        <button id="repaired" type="button" hidden>对照修复效果</button>
         <div id="sources"></div>
         <p id="coverage-note"></p>
+        <div id="local-info" hidden>
+          <div class="line"><strong>局部合成</strong><a id="local-link">同帧对照 ↗</a></div>
+          <p>编辑区内取整图编辑后的 ReCam，区外保留未编辑的 ReCam 原像素。</p>
+        </div>
       </section>
     </aside>
   </section>
+  <details id="profiles" hidden>
+    <summary><strong>a9 速度控制对照</strong>　减速 / 原始 / 加速　<small>正前视 · S1 35K 原生 · 199 帧</small></summary>
+    <div class="line profile-intro">
+      <p id="profile-description"></p>
+      <div id="profile-jump" role="group" aria-label="速度控制关键帧"></div>
+    </div>
+    <div class="transport">
+      <button type="button" id="profile-play" aria-pressed="false">播放</button>
+      <button type="button" id="profile-prev" aria-label="速度对照上一帧">←</button>
+      <input type="range" id="profile-time" aria-label="速度对照 raw 帧号" min="0" max="198" step="1" value="28">
+      <button type="button" id="profile-next" aria-label="速度对照下一帧">→</button>
+      <output id="profile-clock" for="profile-time"></output>
+      <select id="profile-rate" aria-label="速度对照播放倍率">
+        <option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option>
+      </select>
+    </div>
+    <div id="profile-grid" aria-busy="false"></div>
+    <p id="profile-error" role="alert" hidden></p>
+  </details>
   <section class="box proof" id="anchors" hidden>
     <div class="line">
       <h2>删除 a7 · 正前视锚点</h2>

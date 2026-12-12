@@ -40,11 +40,11 @@ aside{display:grid;gap:14px;min-width:0}
 .choices button[aria-pressed=true]{background:#244145;color:#a2efdc;border-color:#32655e}
 .choices button:hover{background:#253849}
 .transport{display:grid;align-items:center;grid-template-columns:auto auto 1fr auto auto auto;gap:9px;margin:11px 0 12px}
-#play{color:var(--mint);border-color:#3e695f}
-#time{min-width:0;box-sizing:border-box;width:100%;height:29px;accent-color:var(--mint);margin:0}
-#clock,.raw{font:14px/1.5 var(--mono);color:var(--mint);white-space:nowrap}
-#clock{min-width:137px;text-align:center}
-#rate{font:14px var(--mono);padding:6px}
+#play,#profile-play{color:var(--mint);border-color:#3e695f}
+.transport input[type=range]{min-width:0;box-sizing:border-box;width:100%;height:29px;accent-color:var(--mint);margin:0}
+.transport output,.raw{font:14px/1.5 var(--mono);color:var(--mint);white-space:nowrap}
+.transport output{min-width:137px;text-align:center}
+.transport select{font:14px var(--mono);padding:6px}
 #screen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #screen.one,#screen.triple{grid-template-columns:minmax(0,1fr)}
 figure{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#111b26;min-width:0;margin:0}
@@ -89,8 +89,25 @@ figure[data-stage=base_recam] strong{color:var(--blue)}
 #sources button.shown span:first-child{color:var(--mint)}
 #sources button span+span{font:12px var(--mono);color:var(--muted)}
 #sources button.outside span+span{color:var(--yellow)}
+#sources button[data-source=protected] span:first-child,#local-info strong{color:#dfc1ff}
+#sources button[data-source=protected].shown span:first-child{color:var(--mint)}
+#local-info{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:13px}
+#local-info p{margin-top:4px}
+#unavailable{color:var(--yellow);font-size:13px;margin:0 0 12px}
 #empty{text-align:center;padding:72px 14px;background:var(--panel);border-radius:9px;color:var(--muted)}
 .process,.proof,details,footer{margin-top:17px}
+#profiles summary{color:var(--mint);line-height:1.8}
+#profiles summary strong{font-size:16px;color:var(--fg)}
+.profile-intro{margin-top:12px;font-size:13px;color:var(--muted)}
+#profile-jump{display:flex;flex-wrap:wrap;gap:5px}
+#profile-jump button{font-size:12px;padding:4px 8px}
+#profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:4px}
+#profile-grid video{display:block;width:100%;aspect-ratio:832/480;background:#09121c}
+#profile-grid [data-variant=minus] figcaption strong{color:var(--yellow)}
+#profile-grid [data-variant=plus] figcaption strong{color:var(--mint)}
+.profile-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 11px;gap:6px;color:var(--muted);font-size:13px}
+.profile-stats strong{font:600 14px var(--mono);margin-left:7px;color:var(--fg)}
+#profile-error{color:var(--yellow);padding-block:8px}
 .proof .line>a,.process .line>a{font-size:13px}
 .proof .choices{background:#0e1721}
 .evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,23%);gap:18px;align-items:start;margin-top:12px}
@@ -122,6 +139,12 @@ details{padding-block:11px}
 summary{color:var(--muted)}
 footer{line-height:1.75}
 #error{background:#4d2617;color:#ffc7ac;padding:10px 14px;border-radius:7px;margin-bottom:12px}
+@media(min-width:1081px){
+  aside:has(#local-info:not([hidden])) .secondary{margin-top:6px}
+  aside:has(#local-info:not([hidden])) #jump button{padding-inline:5px}
+  #coverage:has(#local-info:not([hidden])) #sources{margin:6px 0}
+  #coverage:has(#local-info:not([hidden])) #sources button{padding-block:5px}
+}
 @media(min-width:1081px) and (max-height:810px){
   main{padding-top:12px}
   #cases{margin-top:9px}
@@ -159,13 +182,16 @@ footer{line-height:1.75}
   .choices button{flex:1;padding:5px}
   .transport{grid-template-columns:auto auto auto 1fr auto;gap:5px;margin-block:8px}
   .transport button{padding:5px 8px}
-  #time{grid-row:2;grid-column:1/-1}
-  #clock{font-size:13px;min-width:auto}
-  #rate{padding-inline:3px}
-  #screen,aside,#proof-images{grid-template-columns:1fr}
+  .transport input[type=range]{grid-row:2;grid-column:1/-1}
+  .transport output{font-size:13px;min-width:auto}
+  .transport select{padding-inline:3px}
+  #screen,aside,#proof-images,#profile-grid{grid-template-columns:1fr}
+  #profiles summary small{display:block}
   #pairs button{font-size:12px;padding-inline:3px}
   #screen.triple{overflow-x:auto}
   .triple figure{min-width:710px}
   #screen figure:first-child{margin-top:0}
   .box{padding:13px}
 }
+
+#repaired { width:100%; margin-top:10px; color: #93e3d0; border-color: #386256; background:#132b2b; }

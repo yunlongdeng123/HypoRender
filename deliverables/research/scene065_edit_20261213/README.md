@@ -16,13 +16,18 @@ flowchart LR
     J --> K[固定参考 Qwen 探针]
 ```
 
+## 从原始时刻开始
+
+[单变量接口](../../../_remote/scene065_edit_20261213/single/editor.py)按 raw000–198 重新查询原始三目相机和交通轨迹。每次只调整 a9 速度、删除 a7，或让自车三目机位向右平移。查看 [a9 变速](gpu/index.html?case=a9_speed&raw=030)、[删除 a7](gpu/index.html?case=a7_delete&raw=119) 和 [右移 1 米](gpu/index.html?case=ego_right_1&raw=119)。旧版固定时刻多车实验收在历史工作台。
+
 ## 车辆与时间
 
 车名依据 `context/reference_actor_candidates/actor_aliases.csv` 的 `waymo-val-065` 行。用原始轨迹 ID 关联物理盒和三维资产，复核 raw070 车身中心及朝向。29 个别名中有 13 个在此时刻具备独立渲染资产。[核对清单](checks/registry_check.json) 包含对应名称。[历史页面修订记录](checks/local_aliases.json) 保存本机核对结果。v9 缺少部分本地页面或使用不同版面，相应的[展示文件](../../../_remote/scene065_edit_20261213/legacy_views.json) 按路径和修改前后摘要单独归档，避免覆盖不同版本的页面。
 
 | 候选页车名 | 对象 | 本轮覆盖 |
 |---|---|---|
-| a9 | 白色 Mazda | 三目删除、前移、起步与停车 |
+| a9 | 白色 Mazda | 逐帧变速、删除、前移、起步与停车 |
+| a7 | 右前白色皮卡 | 删除与显露区域修复 |
 | a20 | 前方黑色皮卡 | 独立前移、先起步、停车和遮挡变化 |
 | a3 | 右侧黑色轿车 | 三目删除、纵向、横向、偏航与联合运动 |
 | a0 | 后车 | 物理轨迹。调用独立渲染会明确报错 |
