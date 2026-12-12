@@ -9,7 +9,7 @@
   const streams = new Map();
   async function loadClip(selected) {
     // A fully buffered clip can seek by frame even on hosts without byte-range requests.
-    const path = 'assets/gallery/'+selected.id+'.mp4';
+    const path = 'assets/gallery/'+selected.id+'.mp4?v=syn13';
     loading = true;
     time.disabled = true;
     film.pause();
@@ -94,8 +94,16 @@
       clip = next;
       time.max = clip.frame_count-1;
       showIndex(0);
-      ['keep','remove'].forEach(k=>screen.querySelector('.'+k+' img').src='assets/gallery/'+clip.id+'-'+k+'.webp');
-      loadClip(clip);
+      ['keep','remove'].forEach(k=>screen.querySelector('.'+k+' img').src='assets/gallery/'+clip.id+'-'+k+'.webp?v=syn13');
+      function startGallery(){
+    if ('IntersectionObserver' in window) {
+      const load = new IntersectionObserver(([entry])=>{
+        if(entry.isIntersecting){load.disconnect();if(!film.getAttribute('src')&&!streams.size)loadClip(clip);}
+      },{rootMargin:'350px'});
+      load.observe(screen);
+    } else loadClip(clip);
+  }
+  startGallery();
     };
   }
   for (const button of document.querySelectorAll('[data-mode]')) {
@@ -113,7 +121,15 @@
       syncPlayback();
     }).observe(screen);
   }
-  loadClip(clip);
+  function startGallery(){
+    if ('IntersectionObserver' in window) {
+      const load = new IntersectionObserver(([entry])=>{
+        if(entry.isIntersecting){load.disconnect();if(!film.getAttribute('src')&&!streams.size)loadClip(clip);}
+      },{rootMargin:'350px'});
+      load.observe(screen);
+    } else loadClip(clip);
+  }
+  startGallery();
 
   // The chart uses measured distances from an independent paired driving experiment.
   const feedback=study.feedback_study, brake=feedback.brake_test;
@@ -153,6 +169,7 @@
       if(next===values.length-1) stop();
     },dt*1000);
   };
+  document.querySelector('.extra').addEventListener('toggle',e=>{if(!e.target.open)stop()});
   const nav=[...document.querySelectorAll('nav a')];
   const allSections=nav.map(link=>document.querySelector(link.hash));
   function active(){
@@ -163,6 +180,6 @@
   active();
   addEventListener('scroll',active,{passive:true});
   addEventListener('resize',active);
-  const redirects={'#comparison':'editing','#closed-loop':'feedback','#recam':'editing','#main':'project'};
+  const redirects={'#comparison':'editing','#closed-loop':'drive','#recam':'editing','#main':'project'};
   if (redirects[location.hash]) $(redirects[location.hash]).scrollIntoView();
 })();
