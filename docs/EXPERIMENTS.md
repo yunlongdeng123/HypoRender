@@ -1,5 +1,13 @@
 # 实验索引
 
+<!-- SCENE065_EDIT_BEGIN -->
+## scene-065 候选车辆的三目动态编辑
+
+- [逐状态和连续回放](../deliverables/research/scene065_edit_20261213/index.html) · [接口、输入、环境和后续 GPU 配置](../deliverables/research/scene065_edit_20261213/README.md) · [文件校验](../deliverables/research/scene065_edit_20261213/checks/release.json)
+- task/run=`scene065_edit_20261213/selected` · S1 35K · raw070 · 既有仿真轨迹 · CPU 确定性渲染 · 新增训练与扩散推理均为零
+- human_verdict=null · failure_ledger_refs=[] · failure_ledger_delta=none
+<!-- SCENE065_EDIT_END -->
+
 <!-- S1_TEMPORAL_AUTO_BEGIN -->
 ## scene-065 正前视分层删车与时序约束
 
@@ -10,7 +18,7 @@
 <!-- S1_RECAM199_INDEX_BEGIN -->
 ## scene-065 三摄原机位199时刻（2026-12-11）
 
-- `S1_front3_recam199_20261211`：[逐帧工作台、组件与媒体来源](../deliverables/research/S1_front3_recam199_20261211/index.html)，[同raw的A/B/C入口](../deliverables/editable_abc_20261128/evaluation_ABC/index.html#s1-recam199)。输入为车辆框版S1 35K、三摄原机位与同摄实拍参考；前视删A9沿用原C固定参考双层Qwen后接ReCam。当前阶段与执行范围见[RESEARCH_STATUS](RESEARCH_STATUS.md)。human_verdict=null；failure_ledger_delta=none。
+- `S1_front3_recam199_20261211`：[逐帧工作台、组件与媒体来源](../deliverables/research/S1_front3_recam199_20261211/index.html)，[同raw的A/B/C入口](../deliverables/editable_abc_20261128/evaluation_ABC/index.html#s1-recam199)。输入为车辆框版S1 35K、三摄原机位与同摄实拍参考；前视删 a9 沿用原C固定参考双层Qwen后接ReCam。当前阶段与执行范围见[RESEARCH_STATUS](RESEARCH_STATUS.md)。human_verdict=null；failure_ledger_delta=none。
 <!-- S1_RECAM199_INDEX_END -->
 
 ## scene-065 新视角重建与视频修复（2026-12-09）
