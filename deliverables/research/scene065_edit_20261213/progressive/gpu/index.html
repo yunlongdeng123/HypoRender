@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>单变量编辑 · GPU 回放 · Scene 065</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="mast">
+      <div>
+        <div class="eyebrow"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 8 2m14 14L16 2M12 2v3m0 4v6"/></svg>SCENE 065 <span>/</span> S1 35K <span>/</span> GPU</div>
+        <h1>单变量编辑回放</h1>
+      </div>
+      <div class="meta"><strong id="total"></strong><a href="../index.html">CPU 关键帧 ↗</a></div>
+    </header>
+    <noscript>请启用 JavaScript 查看实验回放。</noscript>
+    <section id="offline" role="status" hidden>
+      <h2>实验记录可用</h2>
+      <p id="offline-note">未读取到本地媒体。代码仓库仅包含程序、报告和核验清单，回放图片与视频单独保存在本地。</p>
+      <div class="links"><a href="README.md">查看 GPU 实验记录 ↗</a><a href="#records">查看核验清单 ↓</a></div>
+    </section>
+    <nav class="groups" aria-label="编辑实验" id="groups"></nav>
+    <section id="viewer" aria-label="同帧比较">
+      <div class="tools">
+        <div id="views" class="switch" role="group" aria-label="处理阶段"></div>
+        <div id="cameras" class="switch" role="group" aria-label="相机"></div>
+        <div id="sizes" class="switch" role="group" aria-label="目标距离"></div>
+        <div id="variants" class="switch" role="group" aria-label="编辑幅度"></div>
+        <div id="framing" class="switch" role="group" aria-label="原生画面范围" hidden></div>
+        <span id="stamp" aria-live="off"></span>
+      </div>
+      <div id="timeline">
+        <button class="arrow" id="play">播放</button>
+        <button class="arrow" id="prev" aria-label="上一帧">←</button>
+        <input type="range" id="scrub" aria-label="选择帧" min="0" max="198" step="1" value="0">
+        <button class="arrow" id="next" aria-label="下一帧">→</button>
+      </div>
+      <div id="frames" role="group" aria-label="关键帧"></div>
+      <p id="error" role="alert" hidden></p>
+      <div id="gallery"></div>
+      <div class="guidance"><span id="note"></span><span>点击放大 · ← → 逐帧切换</span></div>
+    </section>
+    <details id="records">
+      <summary>处理流程与核验记录</summary>
+      <div class="flow">
+        <span>原始时钟与交通轨迹</span><b>→</b><span>单项位姿或在场编辑</span><b>→</b>
+        <span>车框与帧间净空核验</span><b>→</b><span>S1 35K 三目渲染</span><b>→</b><span id="output">同帧对照</span>
+      </div>
+      <div id="pipeline"></div>
+      <div class="links"><a href="README.md">GPU 实验记录</a><a href="../README.md">实验设计</a><a href="../checks/longitudinal.json">纵向轨迹</a><a href="../checks/lateral.json">横移与删除</a></div>
+      <div class="links" id="proofs"></div>
+    </details>
+    <footer><strong>免责声明</strong>　车距按自车与 a9 的三维车框计算，实例像素按原生渲染归属统计。画面核验覆盖文件完整性和时序索引，编辑画质与闭环驾驶效果需另行评估。<span id="limits"></span></footer>
+  </main>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="bar"><strong id="zoom-title"></strong><button id="close" aria-label="关闭放大画面">✕</button></div>
+    <canvas id="zoom-image"></canvas>
+    <div class="bar"><button id="before" aria-label="上一画面">←</button><span id="zoom-caption"></span><button id="after" aria-label="下一画面">→</button></div>
+    <div class="bar" id="zoom-tools">
+      <button id="zoom-play">播放</button>
+      <input type="range" id="zoom-scrub" aria-label="选择放大帧" min="0" max="198" step="1" value="0">
+      <span id="zoom-stamp"></span>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Singapore",
+  "scene": "scene-065",
+  "target_branch": "research/worldsim-v9-layered-diffusion-editing",
+  "s1_reconstruction": {
+    "label": "S1：D＋影域修正 · 当前最佳重建基线 · 10K",
+    "selection": "user_selected",
+    "steps": 10000,
+    "training_frames": 160,
+    "validation_frames": 39,
+    "interface_frames": 199,
+    "image_wh": [
+      480,
+      320
+    ],
+    "checkpoint_sha256": "f2473563ab4110b77e722c85d05610e768b5b76a604d54f6aa6b74851f82c428",
+    "metrics_scope": "39 original-camera validation frames",
+    "metrics": {
+      "psnr_db": 28.48187,
+      "ssim": 0.889705,
+      "lpips": 0.108798,
+      "road_depth_mae_m": 0.637394
+    },
+    "local_evidence": "deliverables/shadow_takeover_20261201/nodes/S1_010000/{node,effective_protocol,protocol,fixed_analysis}.json"
+  },
+  "fixed_appearance_diffusion": {
+    "label": "S1 固定外观参考扩散 · 当前最佳扩散基线",
+    "selection": "user_selected",
+    "historical_user_label_frames": 118,
+    "current_display_frames": 131,
+    "completed_contract_frames": 108,
+    "contract_raw_ranges_inclusive": [
+      [
+        0,
+        99
+      ],
+      [
+        112,
+        119
+      ]
+    ],
+    "preserved_outside_contract_frames": 23,
+    "approved_full_frame_anchor_raw": 119,
+    "model": "Qwen/Qwen-Image-2.1",
+    "model_revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+    "sampling_steps": 40,
+    "seed": 42,
+    "model_training_updates": 0,
+    "scene_training_updates": 0,
+    "development_comparison": {
+      "frames": 19,
+      "comparison": "previous per-frame diffusion",
+      "road_low_frequency_chroma_error_median_relative_change": -0.229,
+      "contour_iou_before_after": [
+        0.883,
+        0.915
+      ],
+      "rgb_temporal_error_relative_change": 0.305,
+      "high_frequency_temporal_error_relative_change": 0.484
+    },
+    "existing_repository_report": "FIXED_REFERENCE_108_COMPLETE.md",
+    "local_current_display_source": "deliverables/editable_abc_20261128/evaluation_ABC/s1_fixed_appearance_reference_19.js",
+    "local_method_contract": "deliverables/research/S1_reference_conditions_20261204/execution_contract.json"
+  },
+  "omnire_control": {
+    "label": "OmniRe-noSMPL / official extended training configuration / 40K",
+    "role": "multicamera novel-view control; user S1 baseline selection unchanged",
+    "checkpoint_sha256": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+    "training_times": 199,
+    "training_images": 597,
+    "native_front_fit_psnr_25k_40k_db": [
+      30.3505,
+      31.8382
+    ],
+    "published_commit": "78627c4df7cbe3b766c771dc00a19668ff64acce",
+    "final_iteration_index": 40000,
+    "effective_update_calendar_size": 40001,
+    "local_downloaded_weights_deleted": true
+  },
+  "recam_key40": {
+    "status": "AGENT_VISUAL_REVIEW_COMPLETED_GEOMETRY_VALIDATION_PENDING",
+    "human_verdict": null,
+    "edited": false,
+    "baseline": "OmniRe-noSMPL 40K",
+    "source_context_raw_inclusive": [
+      64,
+      184
+    ],
+    "source_context_frames": 121,
+    "evaluation_raw_inclusive": [
+      104,
+      143
+    ],
+    "evaluation_frames_per_offset": 40,
+    "offsets_right_m": [
+      -1,
+      1,
+      -2,
+      2
+    ],
+    "total_evaluation_frames": 160,
+    "camera_pose_contract": "actual exposure poses",
+    "dynamic_time_contract": "native raw/198; exposure time metadata not interpolated into dynamic object states",
+    "native_canvas_wh": [
+      832,
+      480
+    ],
+    "shared_display_crop_xywh": [
+      0,
+      6,
+      832,
+      468
+    ],
+    "sampling_steps": 50,
+    "seed": 0,
+    "training_updates": 0,
+    "complete121_cold_replay_exact": true,
+    "peak_reserved_bytes": 14835253248,
+    "mean_native_clip_seconds": 1592.3695,
+    "native_generated_fps": 0.07598738860547127,
+    "causal_online_closed_loop_validated": false,
+    "geometry_validated": false,
+    "published_branch": "research/recam-key40-gpu-20261209",
+    "published_commit": "fab2c999d55c3aa3d0b25f742dd2ab3a8623ad20",
+    "report_path_at_commit": "deliverables/research/ReCamDriving_scene065_key40_20261209",
+    "scientific_review_at_commit": "deliverables/research/ReCamDriving_scene065_key40_20261209/assets/scientific_review.json"
+  },
+  "next_route": [
+    "offline video-prior repair",
+    "multiview and measured-depth consistency filtering",
+    "3D scene binding"
+  ],
+  "streetcrafter_neural_inference_completed": false,
+  "prg_fusion_neural_inference_completed": false,
+  "publication_policy": {
+    "representative_images": 4,
+    "weights_checkpoints_runs_datasets_archives_added": false,
+    "full_videos_copied_to_target_branch": false,
+    "remote_power": "KEEP_ON"
+  }
+}

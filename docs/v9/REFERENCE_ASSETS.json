@@ -1,0 +1,85 @@
+{
+  "task_id": "WS-V9-S1-REFERENCE-CONDITIONS-20261203",
+  "run_id": "S1_reference_conditions_20261204",
+  "date": "2026-12-04",
+  "power_policy_after_delivery": "SHUTDOWN_AT_USER_REQUEST_20261204",
+  "power_receipt_relative_path": "shutdown_20261204/shutdown_receipt.json",
+  "repository_branch": "research/worldsim-v9-layered-diffusion-editing",
+  "local_root": "C:/Users/dengyunlong/Desktop/worldsim_cursor/deliverables/research/S1_reference_conditions_20261204",
+  "remote_host_alias": "wm-vgpu-1011",
+  "remote_run": "/root/autodl-tmp/_wsjob/S1_reference_conditions_20261204",
+  "completed_delivery": {
+    "archive": "reference_delivery_20261204.zip",
+    "local_relative_path": "deliverables/research/S1_reference_conditions_20261204/reference_delivery_20261204.zip",
+    "remote_path": "/root/autodl-tmp/_wsjob/S1_reference_conditions_20261204/publication_completed_20261204/reference_delivery_20261204.zip",
+    "bytes": 1200175652,
+    "files": 4755,
+    "sha256": "7940a3122451360cc27f85483cd56723efd995cc63f443707e68f7845cda8de8",
+    "extract_into": "a new directory outside the Git checkout",
+    "entry": "index.html",
+    "contains_diffusion_or_full_scene_weights": false
+  },
+  "roles": {
+    "BUILD": ["run/assets/*/static_model.png", "run/assets/*/a20_model.png", "run/assets/*/geometry.npz", "run/assets/references/", "run/groups/D/02_background/", "run/groups/D/03_object/"],
+    "QUERY_only": ["run/assets/observation_masks.npz", "native_assets/source_jobs/shadow_takeover_20261201/cache/camera_*.npz:gt", "observed/"],
+    "QUERY_note": "Ground-truth RGB is read by evaluation/reporting, never by generation, source protection or native composition.",
+    "anchor": "Approved raw119 full frame bypasses every group. Fixed raw119 appearance patches are preknown references, not causal history."
+  },
+  "restore": {
+    "run": "run/",
+    "CPU_assets": "native_assets/source_jobs/",
+    "native_exports": "native_exports/{A,B,C,D}/",
+    "raw_predictions": "run/groups/{A,B,C,D}/{02_background,03_object}/",
+    "historical_selected_A": "run/groups/A/04_composite/",
+    "original_actor_stages": "postprocess/",
+    "optional_CPU_matte_control": ["matte_components/", "matte_postprocess/", "matte_metrics_ABCD/"],
+    "primary_metrics": "metrics_ABCD/",
+    "posthoc_texture": "texture_ABCD/",
+    "posthoc_source_protection": "C_source_protection/",
+    "source_protection_A9_alpha": "C_source_protection/inputs/",
+    "controls": ["single_image_control/", "three_image_control/"],
+    "execution_ledger": "execution_ledger.json",
+    "frozen_GPU_source": "formal_source_snapshot.zip",
+    "current_CPU_source": "analysis/code/",
+    "publication_analysis_scripts": "analysis/",
+    "reproduction_guide": "REPRODUCE.md"
+  },
+  "original_component_archives": [
+    {"remote_relative_path": "A_replay_bundle.zip", "bytes": 19057196, "sha256": "4be202c74351bac9b6e9060423b97eba8802cf9d5a73b391b318125916972850"},
+    {"remote_relative_path": "native_cpu_replay_assets.zip", "bytes": 346928626, "sha256": "e85f23a89e68af42f13e450136a3265f125f13b5f1352d2da17ee6287e2a94b9"},
+    {"remote_relative_path": "delivery/B.zip", "bytes": 75106350, "sha256": "eb33cd16becaae11759c0c25948a7cf9fdbd0e35dfff2556c40f8a1dcafef2e4"},
+    {"remote_relative_path": "delivery/C.zip", "bytes": 77864410, "sha256": "b848b3796f3b84a42ac3039667ac74dc818e41796f707fff4207eb987a86c331"},
+    {"remote_relative_path": "delivery/D.zip", "bytes": 102177988, "sha256": "df85aac8bc260f775216b153b1df814c85d277302e62bfe7d662312a63f71852"},
+    {"remote_relative_path": "delivery/execution_completed.zip", "bytes": 65735842, "sha256": "fcc5fce2ca6263a0160f686e6124831ffb1a5fcb69162709ae231a3b4364d5f7"}
+  ],
+  "resources": {
+    "formal_completed_calls": 105,
+    "formal_completed_steps": 4200,
+    "smoke_completed_calls": 8,
+    "single_image_replay_calls": 1,
+    "three_image_control_calls": 1,
+    "all_completed_calls": 115,
+    "all_completed_steps": 4600,
+    "failed_partial_attempts": "execution_ledger.json:failed_attempts; excluded from completed-call counts",
+    "new_PE_calls": 0,
+    "new_training_updates": 0
+  },
+  "external_weights": {
+    "Qwen": "QWEN_RECIPE.json",
+    "native_S1_checkpoint_sha256": "f2473563ab4110b77e722c85d05610e768b5b76a604d54f6aa6b74851f82c428",
+    "full_weights_restore_locations": "ASSETS.json"
+  },
+  "scope": {
+    "frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 112, 113, 114, 115, 116, 117, 118, 119],
+    "nonanchor_frames": 18,
+    "primary_road_pairs": 16,
+    "primary_actor_pairs": 15,
+    "original_199_rollout": "USER_CLOSED_89_OF_199",
+    "power_policy": "KEEP_ON",
+    "production_default_changed": false,
+    "human_verdict": null,
+    "problem_solved": false,
+    "failure_ledger_refs": ["V82-F01", "V82-F06"],
+    "failure_ledger_delta": "updated:V82-F06"
+  }
+}

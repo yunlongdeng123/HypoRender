@@ -1,0 +1,107 @@
+{
+  "status": "PASSED",
+  "observed_at_sgt": "2026-12-12T04:29:27+08:00",
+  "output_frames": 597,
+  "steps_per_window": 50,
+  "windows": 6,
+  "checks": [
+    {
+      "camera": "front_left",
+      "frames": 199,
+      "fps": 10,
+      "video": {
+        "file": "media/keep/CAM_FRONT_LEFT/result_199_10hz.mp4",
+        "sha256": "01bb2a25417a68012e477eff6ce9449b30157d815bb8cc3c2decd22688fdf637",
+        "bytes": 3774608,
+        "kind": "video",
+        "frames": 199,
+        "fps": 10,
+        "camera": "front_left",
+        "stage": "recam",
+        "merge": "hard cut raw98/99"
+      },
+      "seam": {
+        "cut_between_raw": [
+          98,
+          99
+        ],
+        "merged_rgb_mae": 4.525965711805555,
+        "first_window_same_transition_mae": 3.025676081730769,
+        "second_window_same_transition_mae": 2.999776308760684
+      },
+      "overlap_frames": 43,
+      "overlap_mae": 3.7685155939425563
+    },
+    {
+      "camera": "front",
+      "frames": 199,
+      "fps": 10,
+      "video": {
+        "file": "media/keep/CAM_FRONT/result_199_10hz.mp4",
+        "sha256": "55c23b38c56200c9f2be055a3a82ae39c392055430f670200eea921cc937d762",
+        "bytes": 3133277,
+        "kind": "video",
+        "frames": 199,
+        "fps": 10,
+        "camera": "front",
+        "stage": "recam",
+        "merge": "hard cut raw98/99"
+      },
+      "seam": {
+        "cut_between_raw": [
+          98,
+          99
+        ],
+        "merged_rgb_mae": 6.612613514957265,
+        "first_window_same_transition_mae": 4.1720861712072645,
+        "second_window_same_transition_mae": 4.3841404580662395
+      },
+      "overlap_frames": 43,
+      "overlap_mae": 5.946468516292736
+    },
+    {
+      "camera": "front_right",
+      "frames": 199,
+      "fps": 10,
+      "video": {
+        "file": "media/keep/CAM_FRONT_RIGHT/result_199_10hz.mp4",
+        "sha256": "efe0a2bac98470e7a02579b02b625816d9b741997fcabfb475745987ba812fe2",
+        "bytes": 5169536,
+        "kind": "video",
+        "frames": 199,
+        "fps": 10,
+        "camera": "front_right",
+        "stage": "recam",
+        "merge": "hard cut raw98/99"
+      },
+      "seam": {
+        "cut_between_raw": [
+          98,
+          99
+        ],
+        "merged_rgb_mae": 8.863440671741452,
+        "first_window_same_transition_mae": 6.331835102831197,
+        "second_window_same_transition_mae": 6.140698450854701
+      },
+      "overlap_frames": 43,
+      "overlap_mae": 6.806772425027331
+    }
+  ],
+  "browser": [
+    {
+      "viewport_width": 1440,
+      "synchronized_frames": 199,
+      "image_panels": 597
+    },
+    {
+      "viewport_width": 780,
+      "synchronized_frames": 7,
+      "image_panels": 21
+    },
+    {
+      "viewport_width": 375,
+      "synchronized_frames": 7,
+      "image_panels": 21
+    }
+  ]
+}

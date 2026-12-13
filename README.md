@@ -1,0 +1,33 @@
+# WorldSim v9.1 · 可控驾驶场景编辑
+
+在 Waymo scene-065 上用 S1 35K 重建场景。通过三维世界状态控制车辆是否在场、车辆运动和自车相机位姿。交通参与者沿原始时钟运动。三目渲染负责几何与遮挡，扩散模型负责外观。
+
+[本轮实验报告](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md) · [控制量与间距](deliverables/research/scene065_edit_20261213/progressive/README.md) · [相机和车辆接口](deliverables/research/scene065_edit_20261213/README.md) · [固定参考方法](docs/v9/METHOD.md)
+
+```mermaid
+flowchart LR
+    A[轨迹与标定] --> B[同帧世界状态]
+    B --> C[占用与净距]
+    B --> D[S1 35K 三目渲染]
+    D --> E[运动编辑原生图]
+    D --> F[a3 双路独立静态层]
+    F --> G[固定参考 Qwen]
+    E --> H[正前 ReCam]
+    C --> I[同帧核验]
+    D --> I
+    G --> I
+    H --> I
+```
+
+## 代码和记录
+
+- [编辑与复验脚本](_remote/scene065_edit_20261213/progressive/) 使用 [候选车辆映射](_remote/scene065_edit_20261213/candidates.json)。a9 为白色 Mazda，a20 为前方黑色皮卡，a3 为右侧黑色轿车。
+- [9 组 199 帧三目运动核验](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/motion.json) 和 [a3 同帧双路删除](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/a3_pair_native.json) 分开计量。实际调用和恢复记录见 [核验目录](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/)。
+- [固定参考实现](motion_proj/worldsim_v9/) 与 [三目原始重建流程](_remote/S1_front3_recam199_20261211/) 保留既有模块名和输入约定。代码基准为旧分支的 `13b2cf71a7dd94dcc6496307354ff92ada19707d`，新分支采用独立历史。
+- AutoDL 现场位于 `/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive`。按方案查看 `gpu_runs/<方案>_full01/review/review.json`。a3 观察记录在 `gpu_runs/delete_a3_probe01`。仓库内的 HTML 可在本机挂载对应精选媒体后回放，在线审阅请使用上面的 Markdown 和 JSON。
+
+## 发布检查
+
+在仓库根目录运行 `python _remote/scene065_edit_20261213/progressive/check_v9_publish.py HEAD`。发布上限按 300,000,000 字节计算，检查每个版本的文件树和全部可达 Git 对象。只向 `research/worldsim-v91-controllable-scene-editing` 发布。
+
+**免责声明**　独立仓库包含编辑项目的核心代码与轻量实验记录。权重、数据集、视频、完整帧序列、CUDA 环境和第三方运行时均保留在实验环境。单帧视觉检查不能代替完整时序与驾驶策略验收。

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>正前视移除 a9 · a20 车尾时序约束</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <nav><a href="../index.html">三目工作台</a> / <a href="../temporal_pilot_20261212/index.html">初步探针</a></nav>
+      <h1>正前视移除 a9 · a20 车尾时序约束</h1>
+    </div>
+    <div class="stamp">
+      <span id="status">读取进度中</span>
+      <span id="updated"></span>
+      <button id="refresh" type="button" title="重新读取本地数据">刷新</button>
+    </div>
+  </header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <section aria-label="同帧对照" class="viewer">
+      <div class="strip">
+        <p id="stage" role="status"></p>
+        <div class="counts">
+          <span>本轮 Qwen <strong id="qCount">—</strong></span>
+          <span>本轮 ReCam <strong id="rCount">—</strong></span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div role="group" aria-label="对比阶段" id="mode">
+          <button data-mode="qwen">Qwen 对照</button>
+          <button data-mode="recam">ReCam 对照</button>
+          <button data-mode="chain">本轮处理前后</button>
+        </div>
+        <div role="group" aria-label="查看范围" id="view">
+          <button data-view="full">全图</button>
+          <button data-view="tail">车尾放大</button>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play">播放</button>
+        <select aria-label="播放速度" id="speed">
+          <option value="2">0.2×</option>
+          <option value="5" selected>0.5×</option>
+          <option value="10">1×</option>
+        </select>
+        <button id="prev" title="上一帧（左方向键）" aria-label="上一帧">←</button>
+        <div class="clock">
+          <input id="seek" type="range" min="0" max="198" value="103" aria-label="时间轴">
+          <div id="risk" aria-hidden="true"></div>
+        </div>
+        <button id="next" title="下一帧（右方向键）" aria-label="下一帧">→</button>
+        <output id="raw" for="seek">raw103</output>
+      </div>
+      <div class="jumps">
+        <div id="keyframes" role="group" aria-label="重点帧"></div>
+        <div role="group" aria-label="重点片段">
+          <button id="loop" aria-pressed="false">循环 097–112</button>
+          <button id="riskNext" disabled>下一处风险</button>
+        </div>
+      </div>
+      <div id="pair">
+        <figure>
+          <figcaption><b id="leftTitle"></b><span id="leftMeta"></span></figcaption>
+          <div class="frame" id="left"></div>
+        </figure>
+        <figure>
+          <figcaption><b id="rightTitle"></b><span id="rightMeta"></span></figcaption>
+          <div class="frame" id="right"></div>
+        </figure>
+      </div>
+      <div class="annotation">
+        <strong id="kind"></strong>
+        <span id="note"></span>
+        <span id="flag" hidden></span>
+      </div>
+      <div id="trend" hidden>
+        <div class="toolbar">
+          <b id="trendTitle"></b>
+          <div class="readout"><span id="edge"></span>　<span class="old">原版 <b id="prior"></b></span>　<span class="new">本轮 <b id="current"></b></span></div>
+        </div>
+        <svg id="chart" viewBox="0 0 1120 112" preserveAspectRatio="none" role="img" aria-label="逐帧车尾相邻帧平均绝对差，点击曲线切换画面">
+          <path class="guide" d="M0 6H1120M0 56H1120M0 106H1120"/>
+          <path id="traceOld" class="old"></path>
+          <path id="traceNew" class="new"></path>
+          <path id="marker"></path>
+        </svg>
+        <div class="toolbar bounds"><span>057→058</span><span>点击曲线定位跳变</span><span>197→198</span></div>
+      </div>
+    </section>
+    <section id="reel" hidden>
+      <h2>ReCam · a20 车尾连续帧</h2>
+      <div id="sequence"></div>
+    </section>
+    <section>
+      <h2>处理流程</h2>
+      <ol class="flow" aria-label="从正前视图层到输出的处理流程">
+        <li>35K 分层渲染<small>正前视 · 199 帧</small></li>
+        <li>a20 车尾对齐放大<small>当帧尾灯 · 057–198</small></li>
+        <li>Qwen 固定参考<small>静态层与 a20 车辆层</small></li>
+        <li>时序检查与合成<small>保留当帧车顶和尾灯</small></li>
+        <li>ReCam 输出<small>双窗 · 10 Hz</small></li>
+      </ol>
+      <dl>
+        <dt>探针验证</dt><dd id="probe"></dd>
+        <dt>方法与全量</dt><dd id="method"></dd>
+      </dl>
+    </section>
+    <div class="results">
+      <section id="metricSection">
+        <h2>指标对照</h2>
+        <table>
+          <thead><tr><th>指标</th><th>原版</th><th>本轮</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p class="definition">除交并比（IoU）外，数值为连续两帧的 RGB 平均绝对差，范围 0–255。车尾对齐指标按尾灯位置采样，统计 057–198 的 141 对相邻帧。P95 表示第 95 百分位数。图表使用无损输出，ReCam 回放使用 WebP 预览。</p>
+      </section>
+      <section id="roundSection">
+        <h2>实验记录</h2>
+        <ol id="rounds"></ol>
+      </section>
+    </div>
+    <footer>raw000–198 · 10 Hz · 橙色刻度标记原版 Qwen 的亮带或轮间遮挡风险。<span id="outputs" hidden>　<a href="../media/temporal_auto_20261212/result_199_10hz.mp4">完整视频</a>　<a href="summary.json">数值回执</a></span></footer>
+    <footer>免责声明　局部像素差反映时序变化，车辆轮廓和真实运动仍需结合画面判断。左右前视删车未纳入本轮。</footer>
+  </main>
+</body>
+</html>

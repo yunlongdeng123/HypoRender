@@ -1,0 +1,74 @@
+{
+ "verified": true,
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "code": {
+  "parent": {
+   "helpers": {
+    "common.py": "321c165a9956caf257a714fd565c6529e251358f3cd5429b748d57a003386662",
+    "run_window.py": "7981e3ecddb34fdb622a1e05025b0bcb9ab92b440965a09f62f7ae62f208b027",
+    "prepare_inputs.py": "9b688d37350e4cdb634e029f09a49010ecf4055ca3740d45f7239bd01ce74f65"
+   },
+   "vendor": {
+    "video.py": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a",
+    "camera.py": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+    "pipeline.py": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f"
+   },
+   "bridge": "6c8d0c34c0af5ec7a08adcdb7b77d1517ea2b4585307da0cfb850a8616c7724b"
+  },
+  "single": "672e29bac4cc234af40d7adbc1fe2563d178e196d02f82d98925f2f2d12561d5",
+  "controller": "98a673a0c2b8c75f4964b6ae462847bacee446d95d1bcb8d29666b260d8675fa",
+  "driver": "a27483ac7065cfce585c7835d2474c108892c695fbe0e7026e778909b0fd5bd9",
+  "progressive": "b3d8b6ffdb4482ac2c75276dff7859eb0e1eeac0f3f70cf5dbc0c388ecc58fe3",
+  "schedule": "4006da76a41808697beb2fccf67c4035a06646822d0a80642f4f43137b0de53c",
+  "native": "125315de61431cb1107088e05cd870440f29b54ef3db80a64ab4a7d04e06bb6d"
+ },
+ "dependencies": {
+  "vendor_commit": "f4ef01edd1acef7437809c1dd975bb882976017b",
+  "model": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/ReCamDriving.ckpt",
+  "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+  "vae": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/Wan2.1_VAE.pth",
+  "vae_sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+  "ffmpeg": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/env/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+  "ffmpeg_sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+  "pipeline_sha256": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f",
+  "camera_sha256": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+  "video_preprocessing_sha256": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a"
+ },
+ "evidence": {
+  "longitudinal": "8a1e3d87b8d0700f6c70ed32e346b614dfc7242deccbced6ebadf6adf38c5e06",
+  "lateral": "b43712a7213fadf0541a8b40d048ff90c3e81e7731de3c3b3393fb090c50933d",
+  "preview": "ad13115ac93165441d2afc4050e242ea96b8dc98d136dade4247fc0a3050aaea"
+ },
+ "cases": [
+  "creep05",
+  "creep10",
+  "stop_back05",
+  "stop_back10",
+  "stop_forward05",
+  "stop_forward10",
+  "right025",
+  "right05",
+  "left05"
+ ],
+ "inputs": 207,
+ "input_sha256": "615d5b07142597d42d4eced5b34386bd8fa79cf3a81a3b385f0f9a37140f6f8f",
+ "windows": [
+  [
+   0,
+   120
+  ],
+  [
+   78,
+   198
+  ]
+ ],
+ "max_tensor_error": 0.0,
+ "vendor_lateral_offset_m": 0.0,
+ "source_is_condition": true,
+ "output": [
+  832,
+  480
+ ],
+ "weights_loaded": false,
+ "diffusion_calls": 0
+}

@@ -1,0 +1,45 @@
+{
+  "scene": "Waymo scene-065",
+  "weight": "S1 三摄车辆框版 35K",
+  "checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "physical_camera": "各自真实原机位",
+  "lateral_offset_m": 0.0,
+  "raw_range_inclusive": [0, 198],
+  "fps": 10,
+  "training_updates": 0,
+  "complete_scene": {
+    "cameras": ["CAM_FRONT_LEFT", "CAM_FRONT", "CAM_FRONT_RIGHT"],
+    "source": "该机位、该时刻的实拍 RGB",
+    "condition": "同机位 35K 原生渲染",
+    "generator": "ReCamDriving",
+    "formal_sampling_steps": 50,
+    "frames_per_camera": 199,
+    "output_frames": 597
+  },
+  "delete_a9": {
+    "camera": "CAM_FRONT",
+    "pending_cameras": ["CAM_FRONT_LEFT", "CAM_FRONT_RIGHT"],
+    "fixed_reference": "evaluation_ABC 的固定外观参考扩散 C",
+    "primary_layers": ["35K 当前帧独立静态 RGB", "35K 当前帧独立 A20 RGBA"],
+    "reference_layers": ["已冻结道路外观参考", "已冻结 A20 身份参考"],
+    "composition": "按原 C 方案用当前帧原生分层可见贡献、删车所露出的层和其他车辆保护重建删 A9 整帧",
+    "raw119": "对 35K 新帧执行分层流程，保留原方案的固定参考图",
+    "recam_source_and_condition": "同一原机位的完整删 A9 固定参考分层合成图像",
+    "qwen_steps": 40,
+    "qwen_seed": 42,
+    "recam_sampling_steps": 50,
+    "output_frames": 199
+  },
+  "recam": {
+    "window_raw_inclusive": [[0, 120], [78, 198]],
+    "overlap": 43,
+    "output_donor_raw_inclusive": [[0, 98], [99, 198]],
+    "acceptance": "检查 43 个同一时刻的双窗输出和 raw098 到 raw099 的相邻帧跳变，记录每个输出帧的窗口来源",
+    "input_display_wh": [480, 320],
+    "model_wh": [832, 480],
+    "crop": "同路源图与条件采用相同的官方等比缩放和居中裁切",
+    "scientific_scope": "零平移使用原机位实拍作为无编辑视频的参考。同机位指标评价参考引导下的输出。"
+  },
+  "branch": "research/worldsim-v9-layered-diffusion-editing",
+  "power_policy": "KEEP_ON"
+}

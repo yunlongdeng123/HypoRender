@@ -1,0 +1,179 @@
+{
+  "task_id": "WS-V9-HISTORY-DUAL57-20261205",
+  "local_root": "C:/Users/dengyunlong/Desktop/worldsim_cursor/deliverables/research/S1_history_dual57_20261205",
+  "remote_root": "/root/autodl-tmp/_wsjob/S1_history_dual57_20261205",
+  "diagnostic_roots": [
+    "S1_history_local57_20261205",
+    "S1_history_fixed57_20261205"
+  ],
+  "state": "COMPLETE_C57_HISTORY_PILOTS_REJECTED",
+  "baseline_target_frames": 57,
+  "history_pilot_frames": 5,
+  "formal_history_frames": 0,
+  "formal_memory_generation_started": false,
+  "baseline_new_calls": 46,
+  "baseline_reused_calls": 65,
+  "power_policy": "KEEP_ON",
+  "receipt_files": [
+    "status.json",
+    "protocol_addendum.json",
+    "smoke_acceptance.json",
+    "smoke_exact_history_replay.json",
+    "baseline_exact_replay.json",
+    "baseline_source_validation.json",
+    "texture_protocol_acceptance.json",
+    "analysis/all_runs_ledger.json",
+    "analysis/integrity.json",
+    "delivery_complete.json"
+  ],
+  "human_verdict": null,
+  "problem_solved": false,
+  "posthoc_visual_road_texture": {
+    "raw": 113,
+    "C42_HF_RMS": 6.917,
+    "same42_local_history_HF_RMS": 24.768,
+    "dual43_memory_HF_RMS": 6.97,
+    "source_folder_per_case": "pilot_road_texture_diagnostic",
+    "used_for_generation_selection": false
+  },
+  "baseline_frames": 57,
+  "available_fixed_C_pool_frames": 72,
+  "new_model_calls": 103,
+  "new_denoising_steps": 4120,
+  "training_updates": 0,
+  "scene_updates": 0,
+  "PE_calls": 0,
+  "engineering": {
+    "pilot_and_history_replay_calls": 31,
+    "interrupted_unique_seed_control_calls": 25,
+    "baseline_fresh_process_replay_calls": 1
+  },
+  "source_commit": "88e6d6c870104a4f4bc9b5bfea27355ad2c709aa",
+  "baseline_summary": {
+    "subsets": {
+      "all57": {
+        "A": {
+          "road_pairs": 45,
+          "actor_pairs": 44,
+          "scored_single_frames": 56,
+          "chroma_temporal_median": 0.26973456144332886,
+          "luma_temporal_median": 1.656182885169983,
+          "raw_RGB_temporal_median": 2.708911895751953,
+          "HF_RGB_temporal_median": 1.8338319063186646,
+          "lower_contour_IoU_mean": 0.8525282313094731,
+          "visible_road_RGB_MAE_mean": 5.896840167897088,
+          "road_HF_RMS_mean": 7.228277776922498,
+          "observed_road_HF_RMS_mean": 7.215156785079411
+        },
+        "C": {
+          "road_pairs": 45,
+          "actor_pairs": 44,
+          "scored_single_frames": 56,
+          "chroma_temporal_median": 0.19134972989559174,
+          "luma_temporal_median": 1.148445725440979,
+          "raw_RGB_temporal_median": 4.152070045471191,
+          "HF_RGB_temporal_median": 3.5596961975097656,
+          "lower_contour_IoU_mean": 0.9133081658151525,
+          "visible_road_RGB_MAE_mean": 8.87241804599762,
+          "road_HF_RMS_mean": 8.64859231880733,
+          "observed_road_HF_RMS_mean": 7.215156785079411
+        }
+      },
+      "exclude_observation_backed_5": {
+        "A": {
+          "road_pairs": 39,
+          "actor_pairs": 38,
+          "scored_single_frames": 51,
+          "chroma_temporal_median": 0.24192143976688385,
+          "luma_temporal_median": 1.5845305919647217,
+          "raw_RGB_temporal_median": 2.5271804332733154,
+          "HF_RGB_temporal_median": 1.37572181224823,
+          "lower_contour_IoU_mean": 0.8620414006719155,
+          "visible_road_RGB_MAE_mean": 6.066408260195863,
+          "road_HF_RMS_mean": 6.946989255792954,
+          "observed_road_HF_RMS_mean": 7.029661992016961
+        },
+        "C": {
+          "road_pairs": 39,
+          "actor_pairs": 38,
+          "scored_single_frames": 51,
+          "chroma_temporal_median": 0.1819949448108673,
+          "luma_temporal_median": 1.0036803483963013,
+          "raw_RGB_temporal_median": 2.7481882572174072,
+          "HF_RGB_temporal_median": 2.538114070892334,
+          "lower_contour_IoU_mean": 0.9197299684541745,
+          "visible_road_RGB_MAE_mean": 8.889630962820615,
+          "road_HF_RMS_mean": 8.276031381943646,
+          "observed_road_HF_RMS_mean": 7.029661992016961
+        }
+      }
+    },
+    "selection": "fixed source-based exclusion, not chosen from scores",
+    "human_verdict": null
+  },
+  "raw_baseline_archive": {
+    "path": "/root/autodl-tmp/_wsjob/S1_history_dual57_20261205/evidence/baseline57_evidence.zip",
+    "bytes": 665092459,
+    "sha256": "d42a44df1d88f32785cd60908bef0bd11dca602c7a134418dc20c5187c166d4d",
+    "files": 2063,
+    "frames": 57,
+    "formal_history_frames": 0,
+    "pilot_frames_per_case": 5,
+    "power_policy": "KEEP_ON",
+    "local_archive": "C:\\Users\\dengyunlong\\Desktop\\worldsim_cursor\\_remote\\S1_history_dual57_20261205\\raw\\baseline57_evidence.zip",
+    "verified_files": 2063,
+    "archive_and_file_SHA_passed": true
+  },
+  "raw_auxiliary_archive": {
+    "path": "/root/autodl-tmp/_wsjob/S1_history_dual57_20261205/evidence/auxiliary_probe_evidence.zip",
+    "bytes": 207548934,
+    "sha256": "ac2cbe8bc10c66578b23af49cf858d5bff8f6f09f8b6f4798d64e5549511a364",
+    "files": 500,
+    "auxiliary_new_calls": {
+      "unique": 40,
+      "fixed": 6,
+      "dual": 11
+    },
+    "auxiliary_new_steps": 2280,
+    "formal_C_new_calls_in_baseline_archive": 46,
+    "total_new_calls_across_two_archives": 103,
+    "power_policy": "KEEP_ON",
+    "local_archive": "C:\\Users\\dengyunlong\\Desktop\\worldsim_cursor\\_remote\\S1_history_dual57_20261205\\raw\\auxiliary_probe_evidence.zip",
+    "local_verified_files": 500,
+    "archive_and_files_verified": true
+  },
+  "review_publication": {
+    "verified_files": 2092,
+    "remote_root": "/root/autodl-tmp/_wsjob/S1_history_dual57_20261205/publication_verified_783071d5b980",
+    "archive": "/root/autodl-tmp/_wsjob/S1_history_dual57_20261205/publication_verified_783071d5b980/publication_payload.zip",
+    "archive_bytes": 557995163,
+    "archive_sha256": "826d1d1211097ef7571c7efdcd3c38b22287a73b9fc9f9ed74a329a9386d1a79",
+    "manifest_id": "783071d5b980fccb2b3cf51b6156f516e021d0cfe4a48b3cb621adc8a786054d",
+    "uploaded_delta_bytes": 2325708,
+    "local_archive": "C:\\Users\\dengyunlong\\Desktop\\worldsim_cursor\\_remote\\S1_history_dual57_20261205\\publication\\publication_payload.zip",
+    "local_verified_files": 2092,
+    "both_archives_identical": true
+  },
+  "validation": {
+    "unit_tests_passed": 15,
+    "history_input_reconstruction_calls": 15,
+    "history_input_max_RGBA_error": 0,
+    "fresh_C_replay_max_RGBA_error": 0,
+    "native_composition_replay_frames": 57,
+    "native_composition_replay_images": 228,
+    "native_composition_max_RGBA_error": 0,
+    "Linux_Windows_metric_files": 19,
+    "Linux_Windows_numeric_values": 12987,
+    "Linux_Windows_max_numeric_difference": 0,
+    "AST_equal_modules": 20,
+    "offline_DOM_views": 1313,
+    "image_paths_verified": 1715,
+    "actual_Chrome_layout_verified": false
+  },
+  "new_C_shape_negative_cases": [
+    134,
+    170
+  ],
+  "original_108_queue": "paused49;raw041 static only;not resumed",
+  "full_H57_not_run": true
+}
