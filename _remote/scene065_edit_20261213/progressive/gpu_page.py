@@ -191,7 +191,7 @@ def browser_check(folder):
               const gallery=one('#gallery');
               const data=window.GPU;
               let shots=0, draws=0, movie=false;
-              const links=new Set();
+              const links=new Set(), pairVideo=new Set();
               function test(ok,label){ if(!ok) throw Error(label+" "+JSON.stringify(gallery.dataset)); }
               async function ready(){
                 const t=performance.now();
@@ -218,10 +218,19 @@ def browser_check(folder):
                   test(gallery.dataset.group==='delete' && expected.join()===actual.join(),'pair layout');
                   test(gallery.firstChild.offsetTop===gallery.children[columns.length-1].offsetTop
                     && gallery.firstChild.offsetTop<gallery.lastChild.offsetTop,'camera rows');
-                  if(!full){
+                  if(v==='video'){
+                    // The six probe buttons are shortcuts, not the video timeline.
+                    test(i>=0 && i<=198 && !one('#play').hidden,'paired video raw');
+                    for(const id of ['#scrub','#zoom-scrub']){
+                      const s=one(id);
+                      test(+s.min===0 && +s.max===198 && +s.step===1 && +s.value===i,'paired video slider');
+                    }
+                    pairVideo.add(i);
+                  }else{
                     const ids=data.keys.delete_a3.filter(t=>v!=='qwen'||
                       ['front','front_right'].every(c=>data.cases.delete_a3.qwen[c]?.[t]));
-                    test(ids.includes(i) && ids.join()===keys('frames','raw').join(),'pair times');
+                    test(ids.includes(i) && ids.join()===keys('frames','raw').join()
+                      && +one('#scrub').max===ids.length-1 && +one('#scrub').value===ids.indexOf(i),'pair times');
                   }
                 }
                 if(v==='qwen'){
@@ -261,6 +270,16 @@ def browser_check(folder):
                   await hit('#views [data-view="'+view+'"]');
                   for(const cam of keys('cameras','camera')){
                     await hit('#cameras [data-camera="'+cam+'"]');
+                    if(cam==='pair' && view==='video'){
+                      for(let raw=0;raw<199;raw++){
+                        await scrub('scrub',raw);
+                        test(+gallery.dataset.raw===raw,'paired video frame');
+                      }
+                      one('#gallery .shot:last-child').click();
+                      await scrub('zoom-scrub',123);
+                      test(one('#zoom-stamp').textContent==='raw123','paired video zoom');
+                      one('#close').click();
+                    }
                     if((cam==='pair' && view==='probe') || view==='qwen'){
                       for(const t of keys('frames','raw')) await hit('#frames [data-raw="'+t+'"]');
                       if(cam==='pair'){
@@ -309,7 +328,8 @@ def browser_check(folder):
               }
               one('summary').click();
               test(document.body.scrollWidth<=innerWidth,'links');
-              return {width:innerWidth,draws,shots,movie,links:Array.from(links)};
+              test(pairVideo.size===(data.cases.delete_a3?.video?199:0),'paired video coverage');
+              return {width:innerWidth,draws,shots,movie,pairVideoFrames:pairVideo.size,links:Array.from(links)};
             }""")
             links=stats.pop("links")
             require(all((folder/link).is_file() for link in links),"Unresolved link "+str(links))

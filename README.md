@@ -19,6 +19,16 @@ flowchart LR
     H --> I
 ```
 
+## a3 同帧删除
+
+下图使用同一世界状态和两路独立静态层。raw080 原始画面中 a3 在正前、右前分别占 6,600 和 10,354 个归属像素，删除后两路均为零。正前皮卡车底阴影偏弱。三组成对结果中，raw090 右前另有新增斜白线。
+
+| 正前 · raw080 | 右前 · raw080 |
+|---|---|
+| ![正前删除结果](docs/v9/review_samples/a3_front_080.png) | ![右前删除结果](docs/v9/review_samples/a3_front_right_080.png) |
+
+[双路生成与重放记录](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/a3_pair.json) · [白线成因](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/bands.json)
+
 ## 代码和记录
 
 - [编辑与复验脚本](_remote/scene065_edit_20261213/progressive/) 使用 [候选车辆映射](_remote/scene065_edit_20261213/candidates.json)。a9 为白色 Mazda，a20 为前方黑色皮卡，a3 为右侧黑色轿车。

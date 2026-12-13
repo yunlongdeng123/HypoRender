@@ -13,6 +13,8 @@ def streams():
     for path in sorted(directory.glob("*_full*.json")):
         run=json.loads(path.read_bytes())
         c=run["case"]
+        if c=="delete_a3":
+            continue  # Separate same-time, two-camera presence audit in a3_sequence.py.
         require(run["verified"] and not run["probe"] and run["training"]==0
                 and c in plans and c!="delete_a3" and c not in cases
                 and run["checkpoint"]==MODEL and len(run["rows"])==3*199
