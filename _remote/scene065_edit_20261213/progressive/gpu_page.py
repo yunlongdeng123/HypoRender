@@ -171,7 +171,7 @@ def browser_check(folder):
               const orig=CanvasRenderingContext2D.prototype.drawImage;
               CanvasRenderingContext2D.prototype.drawImage=function(src,...args){
                 orig.call(this,src,...args);
-                this.canvas.drawn={src:src.currentSrc,time:src.currentTime};
+                this.canvas.drawn={src:src.currentSrc,time:src.currentTime,args};
               };
             }""")
             page.goto((folder/"index.html").resolve().as_uri())
@@ -195,13 +195,18 @@ def browser_check(folder):
                 for(const a of document.links) links.add(a.getAttribute('href'));
                 const i=+gallery.dataset.raw;
                 const v=gallery.dataset.view, full=['video','recam'].includes(v);
+                test(one('#framing').hidden===(v!=='recam'),'framing controls');
+                const match=one('#framing [aria-pressed=true]')?.dataset.framing==='match';
                 const camera=one('#cameras [aria-pressed=true]').dataset.camera;
                 const chosen=one('#gallery .shot:nth-child(2)').dataset.case;
                 for(const card of gallery.children){
                   const {camera:c,case:k,raw}=card.dataset;
                   const canvas=card.querySelector('canvas'), drawn=canvas.drawn;
                   test(+raw===i && drawn && (camera==='triple'||camera===c),'sync');
-                  test(canvas.width===(k==='recam'?832:480) && canvas.height===(k==='recam'?480:320),'size');
+                  const crop=v==='recam' && k!=='recam' && match;
+                  const wide=k==='recam'||crop;
+                  test(canvas.width===(wide?832:480) && canvas.height===(wide?480:320),'size');
+                  test(drawn.args.join(',')===(crop?'0,-38,832,555':'0,0'),'crop extent');
                   if(full){
                     const src=k==='log'?data.log_video[c]:k==='recam'?data.cases[chosen].recam:data.cases[k].files[c];
                     test(drawn.src.endsWith(src) && Math.floor(drawn.time*10)===i,'video index');
@@ -235,7 +240,22 @@ def browser_check(folder):
                     }
                     one('#play').click(); await ready(); movie=true;
                   }
-                  if(view==='recam'){await scrub('scrub',98); await hit('#next');}
+                  if(view==='recam'){
+                    await scrub('scrub',98); await hit('#next');
+                    await scrub('scrub',160);
+                    test(one('#framing [data-framing=match]').getAttribute('aria-pressed')==='true','default crop');
+                    const geometry=()=>Array.from(gallery.children,n=>n.querySelector('canvas').clientWidth).join(',');
+                    const widths=geometry();
+                    for(const framing of ['full','match']){
+                      await hit('#framing [data-framing='+framing+']');
+                      test(geometry()===widths && +gallery.dataset.raw===160,'stable toggle');
+                      one('.shot').click();
+                      test(one('#zoom-image').width===(framing==='full'?480:832),'zoom crop');
+                      one('#after').click(); one('#after').click();
+                      test(one('#zoom-image').width===832 && one('#zoom-image').height===480,'zoom ReCam');
+                      one('#close').click();
+                    }
+                  }
                   await scrub('scrub',one('#scrub').max);
                   one('.shot').click(); one('#after').click();
                   test(one('#zoom').open && one('#zoom-image').drawn,'zoom');

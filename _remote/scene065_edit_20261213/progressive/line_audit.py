@@ -95,7 +95,7 @@ def fit(points, mask, vertical_scan):
                 bbox_xyxy=[int(x.min()), int(y.min()), int(x.max()), int(y.max())])
 
 
-def measure(logged, native, result):
+def measure(logged, native, result, *, return_mask=False):
     y, x = np.indices(native.shape[:2])
     roi = (x >= 240) & (y >= 240)
     same = np.all(logged == native, axis=2)
@@ -117,6 +117,8 @@ def measure(logged, native, result):
         tracks, support = paired_runs(candidates, gap=2, width=5)
         both = support.any(axis=0)
         require(not np.any(both & (old | ~same)), "Overlap with old markings or native edit")
+        if return_mask:
+            return both
         bands = [fit(pts, mask, False) for pts, mask in zip(tracks, support)]
         return dict(min_gain=threshold, paired_scanlines=len(tracks[0]), candidate_pixels=int(candidates.sum()),
                     support_pixels=int(both.sum()), bands=bands,
@@ -127,6 +129,8 @@ def measure(logged, native, result):
                     other_eligible_mean_gain=round(float(gain[eligible & ~candidates].mean()), 3))
 
     primary = detect(30)
+    if return_mask:
+        return primary
     sweep = []
     for t in (25, 35, 40):
         alt = detect(t)

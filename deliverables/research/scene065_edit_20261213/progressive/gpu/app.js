@@ -43,6 +43,7 @@
   const inferred = present.find(g=>groups[g]?.includes(variant));
   let group = choose(present,params.get("group") || inferred);
   let view = params.get("view");
+  let framing = params.get("framing")==="full" ? "full" : "match";
   if (inferred === group && !available(group,view).includes(variant))
     view=views(group).find(v=>cases[variant][v]);
   let size = variant.endsWith("05") || ["0.5","05"].includes(params.get("size")) ? "05" : "10";
@@ -68,7 +69,7 @@
   }
   if (restored) {
     flow(["正前视编辑序列","raw000–120 与 raw078–198","ReCam 分窗推理","raw099 切至第二窗","199 帧正前视视频"]);
-    $("limits").textContent+=" ReCam 仅处理所列方案的正前视，两种画幅按原比例展示。";
+    $("limits").textContent+=" ReCam 仅处理所列方案的正前视。同视场只对齐原生画面的裁剪范围，归属像素仍按完整原图统计。";
   }
   if (qcount) {
     flow(["a3 删除关键帧","静态层与固定外观参考","Qwen 生成","按可见贡献合成","同帧对照"]);
@@ -125,6 +126,8 @@
     buttons("cameras","camera",choices,cam,c=>cameras[c],c=>{cam=c;configure();});
     buttons("sizes","size",sizes,size,s=>s==="05"?"0.5 米":"1 米",s=>{size=s;configure();});
     buttons("variants","case",selectOne ? list : [],variant,k=>labels[k],k=>{variant=k;configure();});
+    buttons("framing","framing",selectOne ? ["match","full"] : [],framing,
+      f=>f==="match"?"同视场":"完整原图",setFraming);
     buttons("frames","raw",jumps,raw,i=>"<span>raw</span>"+pad(i),i=>{pause();draw(i);});
     for (const id of ["scrub","zoom-scrub"]) {
       $(id).max=ticks.length-1;
@@ -134,7 +137,7 @@
     $("note").textContent=view==="qwen" ? (cam==="front_right"
       ? "右前 raw090 · 车影减轻，右下方新增两条斜白线。该帧未通过道路标线检查。"
       : "正前 raw070 · 车影减轻。请对照白车和皮卡的车底阴影、路面纹理。")
-      : notes[group]+(selectOne?" raw099 切至第二窗。":"");
+      : notes[group]+(selectOne?" ReCam 上下裁剪，raw099 切至第二窗。":"");
     $("proofs").replaceChildren();
     for (const name of items.flatMap(k=>cases[k].proofs)) {
       const a=document.createElement("a");
@@ -232,15 +235,38 @@
     }
     return ["车距 "+(log?data.log_gaps:cases[k].gaps)[i].toFixed(2)+" m","a9 归属 "+pixels("a9")];
   }
-  function paint(canvas,source) {
+  function paint(canvas,source,crop=false) {
+    if (crop) {
+      // Match the extent of the official resize and crop. The canvas clips
+      // rows outside [38, 518), with no changes to the encoded media.
+      canvas.width=832;
+      canvas.height=480;
+      canvas.getContext("2d").drawImage(source,0,-38,832,555);
+      return;
+    }
     canvas.width=source.videoWidth || source.naturalWidth || source.width;
     canvas.height=source.videoHeight || source.naturalHeight || source.height;
     canvas.getContext("2d").drawImage(source,0,0);
   }
+  function paintPanel(p,source) {
+    const native=view==="recam" && p.k!=="recam";
+    const crop=native && framing==="match";
+    if (native) p.el.querySelector(".imageTitle span").textContent=crop?"同视场裁剪":"完整原图";
+    paint(p.canvas,source,crop);
+  }
+  function setFraming(next) {
+    framing=next;
+    for (const b of $("framing").children)
+      b.setAttribute("aria-pressed",String(b.dataset.framing===next));
+    // An outstanding seek will paint all panels together with the new choice.
+    if ($("gallery").getAttribute("aria-busy")==="true" || !$("error").hidden) return;
+    for (const p of panels) if (p.k!=="recam") paintPanel(p,p.video);
+  }
   function zoom() {
     const p=panels[zoomIndex];
     paint($("zoom-image"),p.canvas);
-    $("zoom-title").textContent=p.title+" · "+cameras[p.c];
+    const framingLabel=view==="recam" && p.k!=="recam" ? " · "+p.el.querySelector(".imageTitle span").textContent : "";
+    $("zoom-title").textContent=p.title+" · "+cameras[p.c]+framingLabel;
     $("zoom-caption").textContent=Array.from(p.caption.children,n=>n.textContent).join(" · ");
     $("zoom-stamp").textContent="raw"+pad(Number($("gallery").dataset.raw));
   }
@@ -256,7 +282,7 @@
       if (seq!==epoch) return;
       const stats=panels.map(p=>metrics(p,i));
       for (const [idx,p] of panels.entries()) {
-        paint(p.canvas,sources[idx]);
+        paintPanel(p,sources[idx]);
         p.caption.firstChild.textContent=stats[idx][0];
         p.caption.lastChild.textContent=stats[idx][1];
         p.el.dataset.raw=i;

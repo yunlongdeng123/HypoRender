@@ -3,6 +3,7 @@
 .meta strong { font-size:15px }
 .switch { flex-wrap:wrap }
 #views button[aria-pressed=true] { color:var(--accent); background:#173735 }
+#framing button { padding-inline:10px }
 #timeline { margin-bottom:10px }
 input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:pointer; margin:0 7px }
 #play { color:var(--accent); font-size:15px; min-width:70px }
@@ -19,6 +20,7 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
 @keyframes show-wait { to {opacity:1} }
 #gallery[aria-busy=true] .shot { cursor:progress }
 #gallery[data-view=recam] canvas { aspect-ratio:3/2 }
+#gallery[data-view=recam] .imageTitle span { white-space:nowrap }
 .imageTitle span { font-size:12px }
 #stamp { white-space:nowrap }
 #zoom-image { max-height:calc(96dvh - 200px); height:auto; background:#060b11 }
@@ -43,6 +45,7 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
   #groups button { font-size:13px }
   #frames button { padding:8px 0 }
   #variants button { font-size:13px; padding:8px 6px }
+  #framing button { font-size:13px; padding:8px 9px }
   #stamp { margin-left:0 }
   .meta { align-items:center }
   .bar { gap:5px }
