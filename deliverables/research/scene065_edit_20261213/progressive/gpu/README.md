@@ -56,6 +56,10 @@ flowchart LR
 
 四组自车停车在 raw011–198 的三路画面均有变化。对照 [0.5 米](index.html?group=matched&view=video&size=05&camera=triple&raw=160) 和 [1 米](index.html?group=matched&view=video&size=10&camera=triple&raw=160)，raw160–198 两种控制来源的同档前车净距差均低于 0.01 毫米。每路共 153,600 个像素，变化按同帧原生 RGB 任一通道有差异计数。[全序列核对](checks/motion.json)
 
+### 自车控制开始前的画面
+
+[少走 0.5 米](index.html?case=stop_back05&view=recam&raw=10) 和 [多走 0.5 米](index.html?case=stop_forward05&view=recam&raw=10) 从 raw011 开始改变位置。raw000–010 的 11 对原生图和送入模型的 832 × 480 RGB 全部相同，但 11 对离线输出均有差异，平均通道绝对差为 0.619 灰阶。差异出现在第一次窗口切换之前。[同帧输入与输出](checks/temporal_controls.json)
+
 ## a3 删除与固定参考
 
 [199 帧双路同步](index.html?group=delete&view=video&camera=pair&raw=80) · [进入双路视野](index.html?group=delete&view=video&camera=pair&raw=66) · [离开正前视野](index.html?group=delete&view=video&camera=pair&raw=102) · [逐帧状态](checks/a3_sequence.json)
@@ -88,14 +92,16 @@ flowchart LR
 <!-- recam-start -->
 ## 正前视 ReCam 时序检查
 
-已独立解码 2 组正式结果，共 398 帧。片段按原生 RGB 比较。各行给出 raw098 到 raw099 的帧间平均通道绝对差，两列单窗结果分别只用同一个窗口的连续两帧。跨窗列对应实际回放。raw103 列比较 raw102 和 raw103。单位为 8 位灰阶。
+已独立解码 4 组正式结果，共 796 帧。片段按原生 RGB 比较。各行给出 raw098 到 raw099 的帧间平均通道绝对差，两列单窗结果分别只用同一个窗口的连续两帧。跨窗列对应实际回放。raw103 列比较 raw102 和 raw103。单位为 8 位灰阶。
 
 | 方案 | 前窗内部 | 后窗内部 | 跨窗 | 跨窗减两窗均值 | raw103 | 复验 |
 |---|---:|---:|---:|---:|---:|---|
 | [a9 前进 0.5 米](index.html?case=creep05&view=recam&raw=99) | 4.00 | 3.94 | 6.62 | +2.65 | 3.91 | [明细](checks/diag_creep05_finish_01.json) |
 | [a9 前进 1 米](index.html?case=creep10&view=recam&raw=99) | 4.00 | 3.93 | 6.51 | +2.55 | 3.86 | [明细](checks/diag_creep10_finish_01.json) |
+| [自车少走 0.5 米](index.html?case=stop_back05&view=recam&raw=99) | 3.84 | 4.01 | 5.73 | +1.81 | 3.90 | [明细](checks/diag_stop_back05_finish_01.json) |
+| [自车多走 0.5 米](index.html?case=stop_forward05&view=recam&raw=99) | 3.80 | 4.06 | 6.23 | +2.30 | 3.88 | [明细](checks/diag_stop_forward05_finish_01.json) |
 
-正式采样共 200 步，CUDA 采样用时 6,189.3 秒。工程短跑、重载重放及另一窗入口另计 1,547.3 秒。每组检查全部 43 个重叠时刻。切换至完整原图可查看中心裁剪以外的车底。跨窗帧差同时包含物体运动和窗口切换带来的变化，数值只用于定位复查。[统计记录](checks/recam_summary.json)
+正式采样共 400 步，CUDA 采样用时 12,381.0 秒。工程短跑、重载重放及另一窗入口另计 3,095.1 秒。每组检查全部 43 个重叠时刻。切换至完整原图可查看中心裁剪以外的车底。跨窗帧差同时包含物体运动和窗口切换带来的变化，数值只用于定位复查。[统计记录](checks/recam_summary.json)
 <!-- recam-end -->
 
 ## 复核方法
