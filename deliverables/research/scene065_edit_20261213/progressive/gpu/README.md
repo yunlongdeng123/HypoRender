@@ -1,6 +1,6 @@
 # Scene-065 单变量编辑 · GPU 回放
 
-[三目回放](index.html) · [同车距对照](index.html?group=matched&size=10&raw=160) · [a3 双路删除](index.html?group=delete&view=qwen&camera=pair&raw=80) · [轨迹与间距](../README.md)
+[三目回放](index.html) · [同车距对照](index.html?group=matched&size=10&raw=160) · [a3 原生双路删除 · 199 帧](index.html?group=delete&view=video&camera=pair&raw=80) · [a3 固定参考 Qwen · 3 对关键帧](index.html?group=delete&view=qwen&camera=pair&raw=80) · [轨迹与间距](../README.md)
 
 ```mermaid
 flowchart LR
@@ -81,7 +81,7 @@ flowchart LR
 
 上表对应最先采样的两个机位，计入上述六张图。两张图及其重放累计 544.37 秒，峰值显存预留 19.74 GiB。[正前记录](checks/qwen_front.json) · [右前记录](checks/qwen_front_right.json)
 
-正前的大片暗斑消退，同时可见路面颗粒增强和白车车底阴影减弱。右前新增两条斜向白带。取右下角 240 × 80 区域，要求原始和原生删车图在 5 × 5 邻域逐像素相同，并避开已有亮线。52 个扫描行共检出 1,569 个双带像素，平均亮度上升 51.18 灰阶。两条新带方向约为 −39° 和 −41°，原两条车道线约为 +9° 和 +10°。该画面未通过标线检查，a3 保留为单帧诊断。[白线核对](checks/line_audit.json)
+正前的大片暗斑消退，同时可见路面颗粒增强和白车车底阴影减弱。右前新增两条斜向白带。取右下角 240 × 80 区域，要求原始和原生删车图在 5 × 5 邻域逐像素相同，并避开已有亮线。52 个扫描行共检出 1,569 个双带像素，平均亮度上升 51.18 灰阶。两条新带方向约为 −39° 和 −41°，原两条车道线约为 +9° 和 +10°。该画面未通过标线检查，a3 的 Qwen 修复停在三对关键帧，未扩展至全段或送入 ReCam。[白线核对](checks/line_audit.json)
 
 沿这 1,569 个像素回查独立静态层，模型输入的平均亮度为 96.51，Qwen 预测已升至 147.67。合成时每个像素的静态可见贡献与独立透明度之比均为 1。异常来自本次静态层生成，合成保留了这一变化。[逐阶段核对](checks/bands.json)
 

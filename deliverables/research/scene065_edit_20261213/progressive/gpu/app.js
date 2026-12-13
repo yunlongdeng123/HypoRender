@@ -39,14 +39,14 @@
     side:"raw020–096 · 三目机位同步横移，raw058 达到最大偏移。观察车道线和近处车身。",
     delete:"移除右侧黑色轿车 a3 及其投影阴影。观察正前视和右前视的路面与车道线。"
   };
-  const defaults = {creep:160,park:160,matched:160,side:58,delete:90};
+  const defaults = {creep:160,park:160,matched:160,side:58,delete:80};
   const colors = ["#a7bbd2","#7be6cb","#f7c389","#a4b4ff"];
   const pad = n => String(n).padStart(3,"0");
   const count = n => n.toLocaleString("zh-CN");
   const cams = Object.keys(cameras).slice(0,3);
   const pair = ["front","front_right"];
   const shared = (data.keys.delete_a3 || []).filter(i=>pair.every(c=>cases.delete_a3?.qwen?.[c]?.[i]));
-  const deleteView = shared.length ? "qwen" : "probe";
+  const deleteView = cases.delete_a3?.video ? "video" : shared.length ? "qwen" : "probe";
   const params = new URLSearchParams(location.search);
   const amplitudes = ["05","10"];
   const matched = s => ["creep"+s,"stop_back"+s];
@@ -110,6 +110,18 @@
       node.append(b);
     }
   }
+  function stageLabel(v) {
+    if (group!=="delete") return stages[v];
+    const item=cases.delete_a3;
+    if (v==="video") return "原生视频 · "+Object.keys(item.video.front).length+" 帧";
+    if (v==="probe") return "原生关键帧 · "+data.keys.delete_a3.length;
+    if (v==="qwen") {
+      if (shared.length && !item.qwen[cam]) return "Qwen · "+shared.length+" 对关键帧";
+      const frames=item.qwen[cam] || Object.values(item.qwen)[0];
+      return "Qwen · "+Object.keys(frames).length+" 张关键帧";
+    }
+    return stages[v];
+  }
   function configure() {
     pause();
     const oldView=view;
@@ -146,7 +158,7 @@
       if (!available(g,view).length) view=null;
       configure();
     });
-    buttons("views","view",views(group),view,v=>stages[v],v=>{view=v; configure();});
+    buttons("views","view",views(group),view,stageLabel,v=>{view=v; configure();});
     buttons("cameras","camera",choices,cam,c=>cameras[c],c=>{cam=c;configure();});
     buttons("sizes","size",sizes,size,s=>s==="05"?"0.5 米":"1 米",s=>{size=s;configure();});
     buttons("variants","case",selectOne ? list : [],variant,k=>labels[k],k=>{variant=k;configure();});

@@ -38,6 +38,8 @@ flowchart LR
 
 ## 发布检查
 
-在仓库根目录运行 `python _remote/scene065_edit_20261213/progressive/check_v9_publish.py HEAD`。发布上限按 300,000,000 字节计算，检查每个版本的文件树和全部可达 Git 对象。只向 `research/worldsim-v91-controllable-scene-editing` 发布。
+在仓库根目录运行 `python _remote/scene065_edit_20261213/progressive/check_v9_publish.py HEAD`。检查使用 Git、Python 和 Pillow，按 300,000,000 字节上限核算每个版本的文件树和全部可达 Git 对象。图片限少量单帧插图，逐个核对格式和帧数。
+
+只向 `research/worldsim-v91-controllable-scene-editing` 发布。本机专用发布仓库的 pre-push 钩子以 `--pre-push --dedicated` 读取推送清单，拒绝其他分支、删除及非快进更新。新克隆需自行安装钩子，或在发布前针对实际候选提交运行上述检查。
 
 **免责声明**　独立仓库包含编辑项目的核心代码与轻量实验记录。权重、数据集、视频、完整帧序列、CUDA 环境和第三方运行时均保留在实验环境。单帧视觉检查不能代替完整时序与驾驶策略验收。

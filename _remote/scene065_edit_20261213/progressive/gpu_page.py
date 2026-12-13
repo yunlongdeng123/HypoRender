@@ -183,13 +183,17 @@ def browser_check(folder):
                 this.canvas.drawn={src:src.currentSrc,time:src.currentTime,args};
               };
             }""")
-            page.goto((folder/"index.html").resolve().as_uri())
+            url=(folder/"index.html").resolve().as_uri()
+            page.goto(url)
             page.wait_for_selector("#gallery[aria-busy=false]",timeout=15000)
             stats=page.evaluate("""async ()=>{
               const one=s=>document.querySelector(s);
               const keys=(id,field)=>Array.from(one('#'+id).children,b=>b.dataset[field]);
               const gallery=one('#gallery');
               const data=window.GPU;
+              const deletion=data.cases.delete_a3;
+              const paired=(data.keys.delete_a3 || []).filter(i=>
+                ['front','front_right'].every(c=>deletion?.qwen?.[c]?.[i]));
               let shots=0, draws=0, movie=false;
               const links=new Set(), pairVideo=new Set();
               function test(ok,label){ if(!ok) throw Error(label+" "+JSON.stringify(gallery.dataset)); }
@@ -211,6 +215,15 @@ def browser_check(folder):
                 const match=one('#framing [aria-pressed=true]')?.dataset.framing==='match';
                 const camera=one('#cameras [aria-pressed=true]').dataset.camera;
                 const chosen=one('#gallery .shot:nth-child(2)').dataset.case;
+                if(gallery.dataset.group==='delete'){
+                  const label=key=>one('#views [data-view="'+key+'"]').textContent;
+                  if(deletion.video) test(label('video').includes('199 帧'),'native duration');
+                  if(deletion.probe) test(label('probe').includes(String(data.keys.delete_a3.length)),'probe count');
+                  if(paired.length && camera==='pair')
+                    test(label('qwen').includes(paired.length+' 对关键帧'),'paired Qwen count');
+                  if(v==='qwen' && camera!=='pair')
+                    test(label('qwen').includes(Object.keys(deletion.qwen[camera]).length+' 张关键帧'),'Qwen count');
+                }
                 if(camera==='pair'){
                   const columns=v==='qwen'?['log','delete_a3','qwen']:['log','delete_a3'];
                   const expected=['front','front_right'].flatMap(c=>columns.map(k=>c+'/'+k));
@@ -266,6 +279,18 @@ def browser_check(folder):
               }
               for(const group of keys('groups','group')){
                 await hit('#groups [data-group="'+group+'"]');
+                if(group==='delete' && deletion.video){
+                  test(gallery.dataset.view==='video' && gallery.dataset.pair==='true','default delete video');
+                  if(paired.length){
+                    const raw=paired[Math.floor(paired.length/2)];
+                    await scrub('scrub',raw);
+                    for(const next of ['qwen','video']){
+                      await hit('#views [data-view="'+next+'"]');
+                      test(gallery.dataset.pair==='true' && gallery.dataset.view===next
+                        && +gallery.dataset.raw===raw,'paired video/Qwen switch');
+                    }
+                  }
+                }
                 for(const view of keys('views','view')){
                   await hit('#views [data-view="'+view+'"]');
                   for(const cam of keys('cameras','camera')){
@@ -329,11 +354,31 @@ def browser_check(folder):
               one('summary').click();
               test(document.body.scrollWidth<=innerWidth,'links');
               test(pairVideo.size===(data.cases.delete_a3?.video?199:0),'paired video coverage');
-              return {width:innerWidth,draws,shots,movie,pairVideoFrames:pairVideo.size,links:Array.from(links)};
+              return {width:innerWidth,draws,shots,movie,pairVideoFrames:pairVideo.size,paired,
+                links:Array.from(links)};
             }""")
             links=stats.pop("links")
             require(all((folder/link).is_file() for link in links),"Unresolved link "+str(links))
             stats["links"]=len(links)
+            routes=[]
+            if stats["pairVideoFrames"]:
+                routes.extend([("?group=delete","video",80,199),
+                               ("?group=delete&view=video&camera=pair&raw=66","video",66,199)])
+            if stats["paired"]:
+                raw=stats["paired"][-1]
+                routes.append((f"?group=delete&view=qwen&camera=pair&raw={raw}","qwen",raw,len(stats["paired"])))
+            for query,stage,raw,count in routes:
+                page.goto(url+query)
+                page.wait_for_selector("#gallery[aria-busy=false]",timeout=15000)
+                require(page.evaluate("""([stage,raw,count])=>{
+                  const one=s=>document.querySelector(s), gallery=one('#gallery');
+                  return one('#error').hidden && gallery.dataset.group==='delete' &&
+                    gallery.dataset.view===stage && gallery.dataset.pair==='true' && +gallery.dataset.raw===raw &&
+                    +one('#scrub').max===count-1 && gallery.children.length===(stage==='video'?4:6) &&
+                    [...gallery.children].every(card=>+card.dataset.raw===raw && card.querySelector('canvas').drawn) &&
+                    document.body.scrollWidth<=innerWidth;
+                }""",[stage,raw,count]),"Direct route failed "+query)
+            stats["deleteRoutes"]=len(routes)
             require(not errors,errors)
             page.close()
             print("Chrome",json.dumps(stats),flush=True)
