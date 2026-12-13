@@ -1,5 +1,9 @@
 # 当前研究状态
 
+2026-12-13 · [自车变速与跟车响应](../deliverables/research/scene065_edit_20261213/ego/index.html) · [接口与核验](../deliverables/research/scene065_edit_20261213/ego/README.md)
+
+同一 S1 35K 与原始曝光时钟。新增 17 组轨迹、51 张三目关键帧以及正前视变速与跟车对照，每组 199 帧。跟车控制使用物理状态。新一轮 GPU 采样待启动。
+
 2026-12-13 · [场景 065 三目编辑](../deliverables/research/scene065_edit_20261213/gpu/index.html) · [单变量接口与复验](../deliverables/research/scene065_edit_20261213/gpu/single/README.md)
 
 场景 065 按原始时间逐帧查询同一 S1 35K。a9 变速、a7 删除和自车右移均有 199 × 3 帧原生画面及 199 帧正前视 ReCam。另有 a9 正负速度对照、a7 固定参考补全和两组前景局部合成。

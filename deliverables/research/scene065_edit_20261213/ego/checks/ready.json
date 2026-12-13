@@ -1,0 +1,72 @@
+{
+ "verified": true,
+ "binding": {
+  "route": "scene065_ego_longitudinal_v1",
+  "native": {
+   "gpu_inputs.py": "fd98370a736c6a885b56f9056ba1a872e08d88e7f66903a2fb1c107dd2577134",
+   "rig.py": "b21a3cb758384cbdb989779ddc4afcb854bcec4ef78d692017bb81d6614d2aab",
+   "geometry.py": "04b0790f5f1db869ccd7a7a6ef7a065fa52d6da1307ea14e8b1b99cfac9ee9a9",
+   "../gpu_backend.py": "faab5ca10ce4fa19a68bbcfeccfe8abf13d447045a3e59caf2d2840cc58de7f4",
+   "../scene.py": "5a8f22bdd372bed6d04f06ead9049b0215e88cba145ecb5d2712dea1774c32ec",
+   "../single/native.py": "19b4faf866d757d08ee2fed7badcb7f663b1f68808821af3f6c7d73bdb737af4",
+   "../registry.json": "62c7b81823d65a8d85e6507fc5674c8af07661f44024eebcaa7906ee569b8ee2",
+   "../candidates.json": "e6f26d43c74b1c50fa0b94be21f2fe8b97d015d942547ccd6d994002ce836e80",
+   "checks/rig.json": "274c89d8bbbc71d7bcdd1f6793d682e94f7153a5c929ffc5a31068b66e4ab643",
+   "checks/geometry.json": "a688b175f8c9be760202ec1d34b8ef4828f8555d992a2a0a02592f9e0ade9cf6",
+   "checks/causal.json": "a96039c051b5d9bd9e31442bfd4aa16a5f5dc258bd738836ecfccbbd3dad695c",
+   "checks/profiles.json": "2b2568b1d53dd12080ccfc1ed52ab3a75526b43ebda7b81cb890e1832abc1935"
+  },
+  "fingerprint": "7502af292c6afae4709e8f4e8f7784a83970d795eb7301611c7e1aeea81f48b3",
+  "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "worker": "7cfd8cc52364e7df5fca89300cbf05da96cefe4aed1b53f2ce9d63059f31eec9",
+  "sampler": "672e29bac4cc234af40d7adbc1fe2563d178e196d02f82d98925f2f2d12561d5",
+  "controller": "98a673a0c2b8c75f4964b6ae462847bacee446d95d1bcb8d29666b260d8675fa",
+  "driver": "a27483ac7065cfce585c7835d2474c108892c695fbe0e7026e778909b0fd5bd9",
+  "bridge": "6c8d0c34c0af5ec7a08adcdb7b77d1517ea2b4585307da0cfb850a8616c7724b"
+ },
+ "minimum_free_bytes": 10737418240,
+ "queued": false,
+ "preprocessing": "edb7e15b19910a69bb248d34217389e3c5388f42d657bee67b96101ab4d66ba9",
+ "groups": {
+  "speed": [
+   "slow4",
+   "fast4"
+  ],
+  "following": [
+   "idm_base",
+   "idm_brake"
+  ]
+ },
+ "windows": [
+  [
+   0,
+   120
+  ],
+  [
+   78,
+   198
+  ]
+ ],
+ "minimum_smoke_cuda_s": 600,
+ "smoke_pair_steps": [
+  12,
+  12
+ ],
+ "max_pairs": 4,
+ "entry_steps": 1,
+ "steps": 50,
+ "seed": 0,
+ "motion": "native pose, edited source = condition, zero lateral parameter",
+ "first_stage": "smoke",
+ "cameras": [
+  "front_left",
+  "front",
+  "front_right"
+ ],
+ "recam_cameras": [
+  "front"
+ ],
+ "exposure_count": 597,
+ "training": false,
+ "gpu_started": false
+}

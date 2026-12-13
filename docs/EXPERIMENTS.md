@@ -3,6 +3,8 @@
 <!-- SCENE065_EDIT_BEGIN -->
 ## scene-065 候选车辆的三目动态编辑
 
+- [自车变速与跟车响应](../deliverables/research/scene065_edit_20261213/ego/index.html) · [原生视频、接口与启动前复验](../deliverables/research/scene065_edit_20261213/ego/README.md) · [时序核验](../deliverables/research/scene065_edit_20261213/ego/checks/replay.json)
+
 - [原始时间与单变量对照](../deliverables/research/scene065_edit_20261213/gpu/index.html) · [CPU 编辑](../deliverables/research/scene065_edit_20261213/index.html) · [接口和运行配置](../deliverables/research/scene065_edit_20261213/README.md) · [文件校验](../deliverables/research/scene065_edit_20261213/checks/release.json)
 - 历史 task/run=(scene065_edit_20261213/metric, scene065_02) · S1 35K · raw070 · 既有仿真位姿 · E4 仅正前视已完成 · 其他窗口停止 · [工程验证](../deliverables/research/scene065_edit_20261213/gpu/checks/smoke_gate.json)
 - task/run=scene065_edit_20261213/metric/single/r1 与 r2 · [单变量实验与参数](../deliverables/research/scene065_edit_20261213/gpu/single/README.md) · [完整运行记录](../deliverables/research/scene065_edit_20261213/gpu/single/checks/experiment.json)
