@@ -1,0 +1,197 @@
+{
+ "verified": true,
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "cases": {
+  "creep05": 68,
+  "creep10": 68,
+  "stop_back05": 188,
+  "stop_back10": 188,
+  "stop_forward05": 188,
+  "stop_forward10": 188,
+  "delete_a3": 199,
+  "left05": 75,
+  "right025": 75,
+  "right05": 75
+ },
+ "groups": {
+  "creep": {
+   "cases": [
+    "creep05",
+    "creep10"
+   ],
+   "raw": [
+    130,
+    138,
+    145,
+    152,
+    160,
+    198
+   ]
+  },
+  "park": {
+   "cases": [
+    "stop_back05",
+    "stop_back10",
+    "stop_forward05",
+    "stop_forward10"
+   ],
+   "raw": [
+    10,
+    45,
+    80,
+    119,
+    160,
+    198
+   ]
+  },
+  "side": {
+   "cases": [
+    "right025",
+    "right05",
+    "left05"
+   ],
+   "raw": [
+    20,
+    39,
+    58,
+    77,
+    96
+   ]
+  },
+  "delete": {
+   "cases": [
+    "delete_a3"
+   ],
+   "raw": [
+    60,
+    70,
+    80,
+    90,
+    119,
+    160
+   ]
+  }
+ },
+ "binding": {
+  "scene": "waymo-val-065",
+  "actors": [
+   "a3",
+   "a9"
+  ],
+  "catalog_sha256": "664f964fa36d5b8b2f97cf8c53d3da4244297551efaaeb8761b271095e896f6d",
+  "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "tracks_sha256": "e211065e3cadec9fe153558391f30ac2641a534ad7fb8a9d255c8f57f0e8a04a",
+  "exposures": 597,
+  "camera_fingerprint": "7502af292c6afae4709e8f4e8f7784a83970d795eb7301611c7e1aeea81f48b3",
+  "gpu_queries": 0,
+  "binding_verified": true
+ },
+ "preprocessing": "23e577b2670b08d5da52af86f1aa797fe937e9b7222e0703c70cc37df79e7433",
+ "files": {
+  "ready.py": "56b5c4e71d6d31638b013cbe2f925c6b04c3d50ead05297313ed33bf6f9b3661",
+  "capture.py": "c7ea784d62a8d7fd0c8bda0b83384cc8615e0985246c315bb2e98c18ef29b35a",
+  "native_adapter.py": "125315de61431cb1107088e05cd870440f29b54ef3db80a64ab4a7d04e06bb6d",
+  "schedule.py": "4006da76a41808697beb2fccf67c4035a06646822d0a80642f4f43137b0de53c",
+  "cpu_preview.py": "776251cc348d435b2c4a85bc131417154fc929709c62608f08a90d24cf8c09bd",
+  "anchor_check.py": "2d3ad13c0c3d29b90d5042d71939b4fddb98029b5f177191b0f4ce44c358fe6c",
+  "longitudinal_cases.py": "3e7c202e9aab601762b2a03044c49c7cf4350f7fb2e50309193553706d2312de",
+  "lateral_cases.py": "51c2491f5e425d4a8a27e1daf4c50447848380aa0b4beff33145df7594719b54",
+  "a3_reference.py": "076153c87415f333aebd23b45cad53afcf7610ef5cf6cdaa5d6434b4385a2e87",
+  "recam_stage.py": "b3d8b6ffdb4482ac2c75276dff7859eb0e1eeac0f3f70cf5dbc0c388ecc58fe3",
+  "../gpu_queue.py": "a27483ac7065cfce585c7835d2474c108892c695fbe0e7026e778909b0fd5bd9",
+  "../scene.py": "5a8f22bdd372bed6d04f06ead9049b0215e88cba145ecb5d2712dea1774c32ec",
+  "../gpu_backend.py": "faab5ca10ce4fa19a68bbcfeccfe8abf13d447045a3e59caf2d2840cc58de7f4",
+  "../cpu_backend.py": "dc3aab92e663a72a4e99e3f9977f37f7155e4de907b905d9354680963321969b",
+  "../registry.json": "62c7b81823d65a8d85e6507fc5674c8af07661f44024eebcaa7906ee569b8ee2",
+  "../candidates.json": "e6f26d43c74b1c50fa0b94be21f2fe8b97d015d942547ccd6d994002ce836e80",
+  "../single/native.py": "19b4faf866d757d08ee2fed7badcb7f663b1f68808821af3f6c7d73bdb737af4",
+  "../single/road_c.py": "e426793c971a2fcdfbf42be81c033daf8967efdc9638e3b8dc423b430f95aa7c",
+  "../single/speed.py": "e213f71bcc359c2ddf1d635ad4f56bd459a383bdb0986a04681dbb56b91e908f",
+  "../single/window.py": "672e29bac4cc234af40d7adbc1fe2563d178e196d02f82d98925f2f2d12561d5",
+  "../recam_bridge.py": "6c8d0c34c0af5ec7a08adcdb7b77d1517ea2b4585307da0cfb850a8616c7724b",
+  "../gpu_eval/qwen_probe.py": "5585b540575fb909392c4316b78d2c8a26f8bf43d446d2a4f76f4dfe0be6b792",
+  "../gpu_eval/qwen_surface.py": "e83cc571287101785b84f1cdb1d63632db3e3fe70345e874249ab43c3751c069",
+  "../ego/geometry.py": "04b0790f5f1db869ccd7a7a6ef7a065fa52d6da1307ea14e8b1b99cfac9ee9a9",
+  "../ego/longitudinal.py": "465b25fbeef6729624c71b7fd442bb8bdef1a5845f5248e26aac981225092af3",
+  "../ego/rig.py": "b21a3cb758384cbdb989779ddc4afcb854bcec4ef78d692017bb81d6614d2aab",
+  "../ego/cpu_replay.py": "76f5e166b8a8373bf0ee8eb2c62727728783436a4bf6329f9eb388449745a3a8",
+  "../ego/gpu_experiment.py": "98a673a0c2b8c75f4964b6ae462847bacee446d95d1bcb8d29666b260d8675fa",
+  "../ego/gpu_inputs.py": "fd98370a736c6a885b56f9056ba1a872e08d88e7f66903a2fb1c107dd2577134",
+  "../ego/checks/poses.json": "f51d865b1630b18b513a011b50b2ced097873780783f48bea503eb93d4792ed7",
+  "../ego/checks/rig.json": "274c89d8bbbc71d7bcdd1f6793d682e94f7153a5c929ffc5a31068b66e4ab643",
+  "../ego/checks/geometry.json": "a688b175f8c9be760202ec1d34b8ef4828f8555d992a2a0a02592f9e0ade9cf6",
+  "../ego/checks/profiles.json": "2b2568b1d53dd12080ccfc1ed52ab3a75526b43ebda7b81cb890e1832abc1935",
+  "../ego/checks/causal.json": "a96039c051b5d9bd9e31442bfd4aa16a5f5dc258bd738836ecfccbbd3dad695c"
+ },
+ "checks": {
+  "longitudinal": "8a1e3d87b8d0700f6c70ed32e346b614dfc7242deccbced6ebadf6adf38c5e06",
+  "lateral": "b43712a7213fadf0541a8b40d048ff90c3e81e7731de3c3b3393fb090c50933d",
+  "anchor": "cf8efca2a27fbcba0a254bfdaaa0bd4b3ce696b7fa84bdc4ed587a46281efbbb",
+  "preview": "ad13115ac93165441d2afc4050e242ea96b8dc98d136dade4247fc0a3050aaea",
+  "qwen": "15fc8929309fe72bbc1ac8b117f305f2664a993503429b92d2d143d73f77e4d8",
+  "preprocessing": "23e577b2670b08d5da52af86f1aa797fe937e9b7222e0703c70cc37df79e7433"
+ },
+ "preview_images": 225,
+ "native_queries_planned": 5970,
+ "minimum_free_bytes": 10737418240,
+ "physical_raws": 199,
+ "requires_manual_probe": true,
+ "default_case": "creep05",
+ "recam": {
+  "eligible": [
+   "creep05",
+   "creep10",
+   "stop_back05",
+   "stop_back10",
+   "stop_forward05",
+   "stop_forward10",
+   "right025",
+   "right05",
+   "left05"
+  ],
+  "cameras": [
+   "front"
+  ],
+  "source_equals_condition": true,
+  "offset_m": 0,
+  "windows": [
+   [
+    0,
+    120
+   ],
+   [
+    78,
+    198
+   ]
+  ],
+  "first_of_second": 99,
+  "minimum_cuda_smoke_seconds": 600,
+  "smoke_steps": 12,
+  "reload_replay_steps": 12,
+  "second_window_entry_steps": 1,
+  "formal_steps_per_window": 50,
+  "seed": 0
+ },
+ "a3": {
+  "route": "separate fixed road reference probes",
+  "cameras": [
+   "front",
+   "front_right"
+  ],
+  "anchors": [
+   60,
+   70,
+   80,
+   90,
+   119,
+   160
+  ],
+  "steps": 40,
+  "seed": 42,
+  "recam_enabled": false
+ },
+ "queued": false,
+ "training": false,
+ "gpu_started": false,
+ "visual_verdict": null
+}
