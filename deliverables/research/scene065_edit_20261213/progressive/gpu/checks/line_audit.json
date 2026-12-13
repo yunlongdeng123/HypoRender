@@ -1,0 +1,172 @@
+{
+ "case": "delete_a3",
+ "camera": "front_right",
+ "raw": 90,
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "preview": false,
+ "sha256": {
+  "delete_a3_probe01.json": "141404cfc5fab419d070b5b445c44413040e6865bed771ea73d39b25182c8869",
+  "log_front_right_090.png": "1ccfcbea1fc6c5bde5e8f97235dc23bafc03c612026662deffa02145d79fea7e",
+  "delete_a3_front_right_090.png": "d588b0143937bf94e329b234a583df9633fe5d938b2af7401292041de7a37b1b",
+  "qwen_front_right.json": "b679254085ddc381c19361e6a149fcad900a78415175d888e91442c456e7c5af",
+  "delete_a3_front_right_090_qwen.png": "0af1691094f3b249a0eec49583d8d94c31070de5460c1a62e48435c4702dfc78"
+ },
+ "pipeline": "原位图与原生删车图 → 相同邻域 → 排除原有亮线 → 比较 Qwen 亮度 → 拟合两条亮带",
+ "coordinates": "480×320，左上角原点，x 向右，y 向下，角度以 +x 为基准，边框含端点",
+ "method": {
+  "luma_rgb_weights": [
+   0.2126,
+   0.7152,
+   0.0722
+  ],
+  "scale": 255,
+  "patch": 5,
+  "patch_native_luma_lt": 115,
+  "reference_luma_min": 135,
+  "qwen_luma_min": 125,
+  "qwen_rgb_range_max": 45,
+  "max_horizontal_gap": 2,
+  "min_run_width": 5,
+  "count_filled_gaps": false
+ },
+ "roi_xyxy": [
+  240,
+  240,
+  479,
+  319
+ ],
+ "roi_pixels": 19200,
+ "same_rgb_pixels": 128252,
+ "roi_same_rgb_pixels": 17628,
+ "roi_same_5x5_pixels": 17332,
+ "eligible_pixels": 12632,
+ "old_line_columns": 219,
+ "old_lines": [
+  {
+   "angle_deg": 8.931,
+   "center_rmse_px": 0.364,
+   "observed_center_ends_xy": [
+    [
+     257,
+     248.5
+    ],
+    [
+     479,
+     284.0
+    ]
+   ],
+   "support_pixels": 441,
+   "bbox_xyxy": [
+    257,
+    248,
+    479,
+    284
+   ]
+  },
+  {
+   "angle_deg": 10.404,
+   "center_rmse_px": 0.37,
+   "observed_center_ends_xy": [
+    [
+     257,
+     263.0
+    ],
+    [
+     479,
+     304.5
+    ]
+   ],
+   "support_pixels": 572,
+   "bbox_xyxy": [
+    257,
+    263,
+    479,
+    305
+   ]
+  }
+ ],
+ "added": {
+  "min_gain": 30,
+  "paired_scanlines": 52,
+  "candidate_pixels": 1814,
+  "support_pixels": 1569,
+  "bands": [
+   {
+    "angle_deg": -38.962,
+    "center_rmse_px": 1.185,
+    "observed_center_ends_xy": [
+     [
+      372.5,
+      249
+     ],
+     [
+      289.0,
+      319
+     ]
+    ],
+    "support_pixels": 984,
+    "bbox_xyxy": [
+     280,
+     249,
+     380,
+     319
+    ]
+   },
+   {
+    "angle_deg": -41.203,
+    "center_rmse_px": 0.648,
+    "observed_center_ends_xy": [
+     [
+      389.0,
+      249
+     ],
+     [
+      309.5,
+      319
+     ]
+    ],
+    "support_pixels": 585,
+    "bbox_xyxy": [
+     304,
+     249,
+     394,
+     319
+    ]
+   }
+  ],
+  "native_luma_mean": 96.512,
+  "qwen_luma_mean": 147.688,
+  "mean_gain": 51.177,
+  "median_gain": 51.163,
+  "other_eligible_mean_gain": -7.183
+ },
+ "sensitivity": [
+  {
+   "min_gain": 25,
+   "support_pixels": 1574,
+   "paired_scanlines": 51,
+   "angles": [
+    -38.999,
+    -41.171
+   ]
+  },
+  {
+   "min_gain": 35,
+   "support_pixels": 1483,
+   "paired_scanlines": 52,
+   "angles": [
+    -38.96,
+    -41.161
+   ]
+  },
+  {
+   "min_gain": 40,
+   "support_pixels": 1258,
+   "paired_scanlines": 48,
+   "angles": [
+    -38.913,
+    -41.342
+   ]
+  }
+ ]
+}

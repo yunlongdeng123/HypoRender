@@ -1,5 +1,7 @@
 # Scene-065 近距起停与邻车编辑
 
+[GPU 三目回放](gpu/index.html) · [GPU 实验记录](gpu/README.md)
+
 [三目关键帧工作台](index.html) · [同车距对照](index.html?group=matched&raw=160&size=10&camera=triple) · [删车交接](index.html?group=delete&camera=triple&raw=090) · [实验入口](../../../../_remote/scene065_edit_20261213/progressive/)
 
 2026-12-14。首两批共 10 个单变量方案。每条计划对应原始 raw000–198，10 Hz。工作台展示 18 个时刻的 225 张三目 CPU 原生关键帧，包含 54 张同机位对照。权重为 S1 35K，SHA-256 为 `1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33`。

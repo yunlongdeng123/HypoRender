@@ -1,0 +1,50 @@
+@import url("../style.css");
+.groups { grid-template-columns: repeat(var(--groups),1fr) }
+.meta strong { font-size:15px }
+.switch { flex-wrap:wrap }
+#views button[aria-pressed=true] { color:var(--accent); background:#173735 }
+#timeline { margin-bottom:10px }
+input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:pointer; margin:0 7px }
+#play { color:var(--accent); font-size:15px; min-width:70px }
+#frames { margin:0 0 15px }
+#frames button { padding:7px 0 }
+.shot canvas { display:block; width:100%; height:auto; object-fit:contain; background:#070c10; margin-block:auto }
+#gallery { position:relative }
+#gallery[aria-busy=true] { cursor:progress }
+#gallery[aria-busy=true]::before {
+  content:"正在同步画面…"; position:absolute; z-index:1; top:48px; left:50%; transform:translateX(-50%);
+  background:#07131eee; color:var(--accent); font-size:13px; border:1px solid var(--line); padding:5px 12px;
+  border-radius:9px; opacity:0; animation:show-wait .1s ease .3s forwards; pointer-events:none
+}
+@keyframes show-wait { to {opacity:1} }
+#gallery[aria-busy=true] .shot { cursor:progress }
+#gallery[data-view=recam] canvas { aspect-ratio:3/2 }
+.imageTitle span { font-size:12px }
+#stamp { white-space:nowrap }
+#zoom-image { max-height:calc(96dvh - 200px); height:auto; background:#060b11 }
+#zoom-tools { padding-top:0 }
+#zoom-stamp { color:var(--accent); font:14px var(--mono) }
+#error { color:#ffbfb0 }
+.links { overflow-wrap:anywhere }
+#pipeline .flow { margin-top:10px }
+@media(max-width:1080px) {
+  #gallery[data-count="4"][data-triple=true] { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:850px) {
+  #groups button { font-size:14px }
+  .meta strong { font-size:13px }
+}
+@media(max-width:680px) {
+  #views { width:100% }
+  #views button { padding:8px 5px; flex:1 }
+  #gallery[data-count="4"][data-triple=true] { grid-template-columns:1fr }
+  input[type=range] { margin:0 2px }
+  #play { min-width:52px }
+  #groups button { font-size:13px }
+  #frames button { padding:8px 0 }
+  #variants button { font-size:13px; padding:8px 6px }
+  #stamp { margin-left:0 }
+  .meta { align-items:center }
+  .bar { gap:5px }
+  #zoom-caption { font-size:12px }
+}
