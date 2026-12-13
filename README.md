@@ -27,7 +27,7 @@ flowchart LR
 |---|---|
 | ![正前删除结果](docs/v9/review_samples/a3_front_080.png) | ![右前删除结果](docs/v9/review_samples/a3_front_right_080.png) |
 
-[双路生成与重放记录](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/a3_pair.json) · [白线成因](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/bands.json)
+[199 帧同步删除与曝光核验](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/a3_sequence.json) · [双路生成与重放记录](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/a3_pair.json) · [白线成因](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/bands.json)
 
 ## 代码和记录
 
