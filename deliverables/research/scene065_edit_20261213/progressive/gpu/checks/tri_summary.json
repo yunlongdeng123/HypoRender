@@ -6,17 +6,21 @@
   "creep05",
   "creep10",
   "stop_back05",
-  "stop_forward05"
+  "stop_back10",
+  "stop_forward05",
+  "stop_forward10"
  ],
  "downstream_checked": [
   "creep05",
   "creep10",
   "stop_back05",
-  "stop_forward05"
+  "stop_back10",
+  "stop_forward05",
+  "stop_forward10"
  ],
  "issues": [],
- "camera_sequences": 14,
- "images": 2786,
+ "camera_sequences": 19,
+ "images": 3781,
  "exact_reuse": [
   [
    "creep10",
@@ -41,23 +45,71 @@
    "front_right"
   ],
   [
+   "stop_back10",
+   "front_left"
+  ],
+  [
+   "stop_back10",
+   "front_right"
+  ],
+  [
    "stop_forward05",
    "front_left"
   ],
   [
    "stop_forward05",
    "front_right"
+  ],
+  [
+   "stop_forward10",
+   "front_left"
+  ],
+  [
+   "stop_forward10",
+   "front"
+  ],
+  [
+   "stop_forward10",
+   "front_right"
   ]
  ],
- "unique_windows": 22,
+ "unique_windows": 32,
  "corrected": [
   "creep05",
   "creep10",
   "stop_back05",
-  "stop_forward05"
+  "stop_back10",
+  "stop_forward05",
+  "stop_forward10"
  ],
  "corrected_cuts": {
   "stop_forward05": 111
+ },
+ "registered": {
+  "stop_back10": {
+   "front_left": [
+    100,
+    104
+   ],
+   "front": [],
+   "front_right": [
+    124,
+    125,
+    126
+   ]
+  },
+  "stop_forward10": {
+   "front_left": [
+    99,
+    100,
+    104,
+    119,
+    120,
+    123
+   ],
+   "front": [],
+   "front_right": []
+  }
  },
  "raw_alerts": [
   {
@@ -76,12 +128,22 @@
    "cross_view": 8
   },
   {
+   "case": "stop_back10",
+   "sync": 5,
+   "cross_view": 8
+  },
+  {
    "case": "stop_forward05",
    "sync": 3,
    "cross_view": 215
+  },
+  {
+   "case": "stop_forward10",
+   "sync": 6,
+   "cross_view": 214
   }
  ],
- "formal_cuda_seconds": 33614.3219,
+ "formal_cuda_seconds": 48765.7235,
  "smoke_and_cold_replay_seconds": 5154.9978,
- "delivery_sha256": "497b1a40579d096449614831bfe4411bd39942934a273eb92e1220a0cce133df"
+ "delivery_sha256": "7978658907b45908ccc2c5a9765aa9175a2577103fdee2dd2260544aafbf3a7e"
 }

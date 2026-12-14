@@ -26,16 +26,16 @@ flowchart LR
 <!-- tri-start -->
 ## 三目 ReCam 验收
 
-**4 / 10 组通过同步与跨视角检查**，4 组完成下游接口全段读回。已核验 14 / 30 路，合计 2,786 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
+**6 / 10 组通过同步与跨视角检查**，6 组完成下游接口全段读回。已核验 19 / 30 路，合计 3,781 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
 
 | 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 |
 |---|---:|---:|---:|---|---|
 | [a9 前进 0.5 米](index.html?case=creep05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_creep05_front_left.json) | [199](checks/tri_stream_creep05_front.json) | [199](checks/tri_stream_creep05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep05.json) · [原始未过](checks/tri_audit_creep05.json) |
 | [a9 前进 1 米](index.html?case=creep10&view=recam&camera=triple&raw=160) | [199 复用](checks/tri_stream_creep10_front_left.json) | [199](checks/tri_stream_creep10_front.json) | [199 复用](checks/tri_stream_creep10_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep10.json) · [原始未过](checks/tri_audit_creep10.json) |
 | [自车少走 0.5 米](index.html?case=stop_back05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back05_front_left.json) | [199](checks/tri_stream_stop_back05_front.json) | [199](checks/tri_stream_stop_back05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_stop_back05.json) · [原始未过](checks/tri_audit_stop_back05.json) |
-| [自车少走 1 米](index.html?case=stop_back10&view=recam&camera=front&raw=160) | — | [199](checks/tri_stream_stop_back10_front.json) | — | 待验 | 待验 |
+| [自车少走 1 米](index.html?case=stop_back10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back10_front_left.json) | [199](checks/tri_stream_stop_back10_front.json) | [199](checks/tri_stream_stop_back10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_back10.json) · [原始未过](checks/tri_audit_stop_back10.json) |
 | [自车多走 0.5 米](index.html?case=stop_forward05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward05_front_left.json) | [199](checks/tri_stream_stop_forward05_front.json) | [199](checks/tri_stream_stop_forward05_front_right.json) | 校正通过 · raw111 切窗 | [校正通过](checks/tri_aligned_stop_forward05.json) · [原始未过](checks/tri_audit_stop_forward05.json) |
-| [自车多走 1 米](index.html?case=stop_forward10&view=video&camera=triple&raw=160) | — | — | — | 待验 | 待验 |
+| [自车多走 1 米](index.html?case=stop_forward10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward10_front_left.json) | [199](checks/tri_stream_stop_forward10_front.json) | [199](checks/tri_stream_stop_forward10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_forward10.json) · [原始未过](checks/tri_audit_stop_forward10.json) |
 | [右移 0.25 米](index.html?case=right025&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
 | [右移 0.5 米](index.html?case=right05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
 | [左移 0.5 米](index.html?case=left05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
@@ -43,9 +43,9 @@ flowchart LR
 
 各摄像头分别推理，使用两个 121 帧窗口，正式采样每窗 50 步、种子 0。原始版在 raw099 切换。对重叠区有时序告警的组，校正版在同帧双窗中选取三路共同的切换点，表中标注变更的位置。使用当帧已编辑图作为源图和条件图，额外横移为零。三路共享世界时刻与编辑状态，保留各自曝光时刻与标定。
 
-已复用 3 路同摄完整双窗，另有 4 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
+已复用 3 路同摄完整双窗，另有 9 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
 
-扣除重复项后，正式 CUDA 采样合计 9.34 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–9.88 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
+扣除重复项后，正式 CUDA 采样合计 13.55 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–10.34 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
 
 ### 重叠视野
 
@@ -59,8 +59,35 @@ flowchart LR
 | a9 前进 1 米 · 正前与右前 | 199 | 12.60 | 12.60 | 24.41 | 16.37 | 6.09 |
 | 自车少走 0.5 米 · 正前与左前 | 199 | 8.21 | 8.21 | 10.77 | 9.94 | 4.49 |
 | 自车少走 0.5 米 · 正前与右前 | 199 | 12.63 | 12.63 | 20.31 | 16.31 | 6.42 |
+| 自车少走 1 米 · 正前与左前 | 199 | 7.67 | 7.67 | 10.54 | 9.61 | 4.18 |
+| 自车少走 1 米 · 正前与右前 | 199 | 11.84 | 11.84 | 17.61 | 15.13 | 6.48 |
 | 自车多走 0.5 米 · 正前与左前 | 199 | 8.13 | 8.13 | 12.29 | 11.07 | 5.51 |
 | 自车多走 0.5 米 · 正前与右前 | 199 | 12.88 | 12.88 | 27.03 | 16.44 | 6.42 |
+| 自车多走 1 米 · 正前与左前 | 199 | 7.94 | 7.94 | 12.61 | 11.05 | 5.69 |
+| 自车多走 1 米 · 正前与右前 | 199 | 12.79 | 12.79 | 26.57 | 17.98 | 6.61 |
+
+### 显存与推理耗时
+
+实测时间 2026-12-15 01:32:44 +0800。[执行记录](checks/tri_speed_receipt.json) · [逐窗对照](checks/tri_batch_bench01.json) · [时序上下文检查](checks/tri_tail_test.json)
+
+横移三档独立生成两窗。每次去噪仅在当前摄像头、当前窗口内缓存渲染条件自注意力。每层逐位比对输入和旋转位置编码，时间门控、交叉注意力、噪声更新逐步计算。源图和条件图都解码，张量完全相同时可省去第二次 VAE 编码。
+
+| 两个窗口各执行第 1 步 | 合计 CUDA 用时 | 峰值预留显存 |
+|---|---:|---:|
+| 依次执行 | 60.62 秒 | 13.13 GiB |
+| 双批次 | 60.54 秒 | 22.23 GiB |
+
+双批次只用于测量，正式生成保留逐窗采样。
+
+| 缓存重放 | 原始去噪 | 缓存去噪 | 预留显存峰值 | RGB 一致 |
+|---|---:|---:|---:|---:|
+| 首窗 12 步 | 363.93 秒 | 309.20 秒 | 21.89 GiB | 121/121 |
+| 冷重放 12 步 | 364.11 秒 | 309.28 秒 | 21.20 GiB | 121/121 |
+| 第二窗 1 步 | 30.26 秒 | 30.19 秒 | 21.89 GiB | 121/121 |
+
+两次 12 步去噪合计用时减少 15.0%。首窗冷重放使用已保存的两路编码。第二窗重新读取并独立编码。正式 50 步结果按窗口单独计时。
+
+本轮独立测速与重放墙钟合计 16.8 分钟，单列于正式采样以外。Qwen 短跑与冷重放另计。
 
 <!-- tri-end -->
 
@@ -70,7 +97,9 @@ flowchart LR
 
 两档 a9 的原始 ReCam 都通过时间核对。右前视在白色皮卡旁生成一块明显偏亮的路面，左前视在 raw041–043 附近出现细杆位置差异。每档记录到 186 项跨视角告警，同一帧可触发多项。两个方向的原始回执均保留。
 
-校正只处理相机共同视野与邻接过渡区域。根据标定旋转投影计算权重，用同摄像头、同一时刻的模型输入限制边缘位移和低频颜色漂移，保留 ReCam 纹理。三路中央各 424 列逐像素不变。按原阈值再次检查重叠、时间与拼接来源，并从下游接口读回 199 个时刻。a9 组右前与正前的重叠区平均差由约 24.4 降至 16.4 灰阶，右前整图平均改动约 0.64 灰阶。路面残影和灯杆边缘仍可见。
+重叠区校正根据标定旋转投影计算权重，用同摄像头、同一时刻的模型输入限制边缘位移和低频颜色漂移，保留 ReCam 纹理。两档 a9 的三路中央各 424 列逐像素不变。按原阈值再次检查重叠、时间与拼接来源，并从下游接口读回 199 个时刻。a9 组右前与正前的重叠区平均差由约 24.4 降至 16.4 灰阶，右前整图平均改动约 0.64 灰阶。路面残影和灯杆边缘仍可见。
+
+当运动告警超出双窗重叠区时，对受影响的摄像头进行同帧光流配准。只在当前 ReCam 输出中取样，局部位移上限为 15 像素，按当前机位的输入图误差改善程度确定校正权重，在告警前后各 10 帧内渐入渐出。该步骤可以改动视野中央，时标、物理位姿和车辆在场名单保持不变。
 
 原始结果位于各组的 `tri/`，校正结果位于 `tri/align04/`。校正版独立使用 [AlignedObservations](../../../../../_remote/scene065_edit_20261213/progressive/tri_aligned_observation.py)，调用 `AlignedObservations(root, root / "tri/align04/audit.json")[raw]`。原图、两版审计和世界状态摘要相互绑定，保留原始在场名单及实例归属。
 

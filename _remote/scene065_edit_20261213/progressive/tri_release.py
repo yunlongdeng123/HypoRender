@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 from tri_series import LOG, folder, ORDER, existing, sha, read, require, save, MODEL, CAM
 from tri_follow import post
-from tri_cut import eligible, valid
+from tri_cut import valid
+from tri_register import profile
 
 
 def check(case):
@@ -63,7 +64,7 @@ def run(name,watch=None):
                 continue
             try:
                 raw=read(tri/"audit.json")
-                if (not (tri/"align04/readout.json").is_file() and eligible(raw)
+                if (not (tri/"align04/readout.json").is_file() and profile(raw)
                     and controller.get("issues",{}).get(case)=="Invalid timestamps"):
                     post(case,logs)
                 if not ((tri/"align04/readout.json").exists() or (LOG/("tri_observation_"+case+".json")).exists()):

@@ -22,7 +22,15 @@ def allowed(audit):
 def valid(raw,aligned):
     if raw["sync_pass"] is True:
         return aligned.get("first_of_second",99)==99
-    if not eligible(raw) or not aligned["sync_pass"] or aligned["sync_failures"]:
+    if aligned.get("sync_pass") is not True or aligned.get("sync_failures") != []:
+        return False
+    if aligned.get("registration"):
+        from tri_register import profile
+        return (aligned["registration"]==profile(raw) and aligned["first_of_second"]==99
+                and raw["limits"]==aligned["limits"] and raw["timestamp_us"]==aligned["timestamp_us"]
+                and all(aligned["stream_stats"][k]["pts_checked"]==199 and
+                        aligned["stream_stats"][k]["timing"]["suspects"]==0 for k in raw["cameras"]))
+    if not eligible(raw):
         return False
     note=aligned.get("handover",{})
     costs=note.get("joint_mae",{})
@@ -41,7 +49,10 @@ def choose(root,raw):
     if raw["sync_pass"]:
         return 99,{}
     if not eligible(raw) or not allowed(raw):
-        raise ValueError("Only isolated motion alerts on one side of the overlap are repairable")
+        from tri_register import profile
+        if profile(raw):
+            return 99,{}
+        raise ValueError("Cannot change frame identity or timing")
     import tri_audit as a
     import numpy as np
     done,s=a.checks(root)

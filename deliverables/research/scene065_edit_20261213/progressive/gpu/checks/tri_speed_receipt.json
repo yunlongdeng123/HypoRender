@@ -1,0 +1,126 @@
+{
+ "plan": "8063b1ba76784c9a9a414ac4cdf2475eb7871ca060f56931774dc2e2da4119ce",
+ "created": "2026-12-15 01:32:44 +0800",
+ "hardware": {
+  "hardware": {
+   "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+   "hostname": "autodl-container-396445a2a1-1984c713",
+   "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+  },
+  "container": "1321318585"
+ },
+ "native_checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "independent_windows": [
+  [
+   0,
+   120
+  ],
+  [
+   78,
+   198
+  ]
+ ],
+ "training_updates": 0,
+ "shared_partial_windows": 0,
+ "stages": {
+  "batch": {
+   "sha256": "2abae4843ccb63e87fc97d8fde10f25012e9a3a88e66b0cfd1641b19910f5ed4",
+   "status": "ok",
+   "bit_equal": true,
+   "speedup": 1.0013403889834964,
+   "seconds": {
+    "b1": 60.617732421875004,
+    "b2": 60.53658984375
+   }
+  },
+  "cache": {
+   "sha256": "d1af2432aab2436d6bf538bb6e1ad10d75547624326fdce13d69c424a54abf1b",
+   "steps": 25,
+   "verified": true,
+   "cuda_s": 648.66955078125,
+   "relative_time": 0.849510473640903,
+   "checks": [
+    {
+     "stage": "smoke",
+     "reference_sha256": "3f6f566039037ec143524368482b357dea00781bd6f1619fc72919227a3fd6c3",
+     "receipt_sha256": "9db76ed1a7076eaafa911db0af8d1cc13242f119e94a54e97b7425d300a2717c",
+     "stats_sha256": "82e6498590f432c385bdabea9e1ce849994aafb5838cd4a0aff0062527d2bff9",
+     "reference_cuda_s": 363.93490039062505,
+     "cuda_s": 309.1961953125,
+     "peak_bytes": 23506976768,
+     "reference_peak_bytes": 14835253248,
+     "cache_bytes": 10399334400,
+     "hits": 330,
+     "misses": 30,
+     "vae_hits": 1,
+     "reference_wall_s": 432.5904011465609,
+     "wall_s": 363.52307354286313,
+     "rgb_equal": 121,
+     "latent_bit_equal": true,
+     "steps": 12
+    },
+    {
+     "stage": "restore",
+     "reference_sha256": "52b0fcb9ad76a560b3abb11bcc0902d7c9f2cb4f6745d3fc1e5ee6a63f963676",
+     "receipt_sha256": "e95f5618000ca0c778a7b6aef8a13310aabb2df50e459afb11107ddaeed098c2",
+     "stats_sha256": "f5d678e1098537a0773a9d6eec8a7f3306b18b3a1d1097a8f8b2be4b3e663aa4",
+     "reference_cuda_s": 364.10919921875,
+     "cuda_s": 309.284892578125,
+     "peak_bytes": 22766682112,
+     "reference_peak_bytes": 14094958592,
+     "cache_bytes": 10399334400,
+     "hits": 330,
+     "misses": 30,
+     "vae_hits": 0,
+     "reference_wall_s": 401.4514970369637,
+     "wall_s": 346.1458789538592,
+     "rgb_equal": 121,
+     "latent_bit_equal": true,
+     "steps": 12
+    },
+    {
+     "stage": "entry",
+     "reference_sha256": "2f8e838ecee87f5dced5b9f32024a520d4d4c8212ec18313acf87d898072b5f5",
+     "receipt_sha256": "76ee35adf47de07bfdab4238dfa5db129e42c2bb2dfe9957452ac1505cf039ad",
+     "stats_sha256": "1d681efa32ce048e8771b586e48d6d12423129deca7f985650dd21631cb60643",
+     "reference_cuda_s": 30.26133984375,
+     "cuda_s": 30.188462890625,
+     "peak_bytes": 23506976768,
+     "reference_peak_bytes": 14835253248,
+     "cache_bytes": 10399334400,
+     "hits": 0,
+     "misses": 30,
+     "vae_hits": 1,
+     "reference_wall_s": 97.92703830078244,
+     "wall_s": 84.37401101738214,
+     "rgb_equal": 121,
+     "latent_bit_equal": true,
+     "steps": 1
+    }
+   ]
+  }
+ },
+ "qwen": {
+  "front": {
+   "smoke": null,
+   "formal": null
+  },
+  "front_right": {
+   "smoke": null,
+   "formal": null
+  }
+ },
+ "recam_windows": [],
+ "probes": {
+  "cache": {
+   "seconds": 869.4569818973541,
+   "returncode": 0,
+   "log_sha256": "045f356e52dc13b33aa97f0fe01881d0fa139f569a4b0b40682dea0c8f4e57d8"
+  },
+  "batch": {
+   "seconds": 141.53926634788513,
+   "returncode": 0,
+   "log_sha256": "944422d943a73fc9a1d2b5ab499301b7aaabde92e0ab37b001a58cc9c37786bc"
+  }
+ }
+}

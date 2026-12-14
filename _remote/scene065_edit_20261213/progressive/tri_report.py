@@ -14,6 +14,59 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
+def timing():
+    path=META/"tri_speed_receipt.json"
+    if not path.exists():
+        return []
+    speed=read(path)
+    require(speed["native_checkpoint"]==MODEL and speed["shared_partial_windows"]==0 and
+            speed["independent_windows"]==[[0,120],[78,198]],"Unexpected timing protocol")
+    text=["### 显存与推理耗时","",
+          f'实测时间 {speed["created"]}。[执行记录](checks/tri_speed_receipt.json) · '
+          '[逐窗对照](checks/tri_batch_bench01.json) · [时序上下文检查](checks/tri_tail_test.json)',"",
+          "横移三档独立生成两窗。每次去噪仅在当前摄像头、当前窗口内缓存渲染条件自注意力。"
+          "每层逐位比对输入和旋转位置编码，时间门控、交叉注意力、噪声更新逐步计算。"
+          "源图和条件图都解码，张量完全相同时可省去第二次 VAE 编码。",""]
+    b=speed["stages"].get("batch",{})
+    if b.get("status")=="ok":
+        old=read(META/"tri_batch_bench01.json")
+        require(sha(META/"tri_batch_bench01.json")==b["sha256"],"Stale batch probe")
+        text += ["| 两个窗口各执行第 1 步 | 合计 CUDA 用时 | 峰值预留显存 |",
+                 "|---|---:|---:|"]
+        for key,label in [("b1","依次执行"),("b2","双批次")]:
+            trial=old["variants"][key]
+            text.append(f'| {label} | {trial["cuda_s"]:.2f} 秒 | {trial["peak_reserved"]/2**30:.2f} GiB |')
+        text += ["","双批次只用于测量，正式生成保留逐窗采样。",""]
+    if "cache" in speed["stages"]:
+        a=speed["stages"]["cache"]
+        require(a["verified"] and a["cuda_s"]>=600,"Unverified cache release")
+        text += ["| 缓存重放 | 原始去噪 | 缓存去噪 | 预留显存峰值 | RGB 一致 |",
+                 "|---|---:|---:|---:|---:|"]
+        for r in a["checks"]:
+            label={"smoke":"首窗 12 步","restore":"冷重放 12 步","entry":"第二窗 1 步"}[r["stage"]]
+            text.append(f'| {label} | {r["reference_cuda_s"]:.2f} 秒 | {r["cuda_s"]:.2f} 秒 | '
+                        f'{r["peak_bytes"]/2**30:.2f} GiB | {r["rgb_equal"]}/121 |')
+        text += ["",f'两次 12 步去噪合计用时减少 {(1-a["relative_time"])*100:.1f}%。'
+                 '首窗冷重放使用已保存的两路编码。第二窗重新读取并独立编码。'
+                 '正式 50 步结果按窗口单独计时。',""]
+    active=[w for w in speed["recam_windows"] if w["execution"]["mode"]=="window_local_attention"]
+    if active:
+        text += [f'正式缓存窗口已核验 {len(active)} 个，50 步去噪平均用时 '
+                 f'{sum(w["cuda_s"] for w in active)/len(active):.1f} 秒。',""]
+    for cam,label in (("front","正前"),("front_right","右前")):
+        d=speed["qwen"][cam]
+        if d.get("cold_matches")==2 and d["smoke"]:
+            mode="启用" if d["resident_approved"] else "停用"
+            stats=d["formal"] or d["smoke"]
+            group="正式" if d["formal"] else "短跑"
+            text += [f'a3 {label}视{mode} Qwen 去噪模型与 VAE 同时常驻。'
+                     f'{group}常驻样本 {stats["count"]} 张，每张平均 {stats["mean_s"]:.2f} 秒，'
+                     f'预留显存峰值 {stats["peak_gib"]:.2f} GiB。仅复用相同的固定参考 VAE 编码。',""]
+    text += [f'本轮独立测速与重放墙钟合计 {sum(i["seconds"] for i in speed["probes"].values())/60:.1f} 分钟，'
+             '单列于正式采样以外。Qwen 短跑与冷重放另计。',""]
+    return text
+
+
 def make():
     release=read(META/"tri_delivery.json")
     require(release["checkpoint"]==MODEL and set(release["cases"])<=set(CASES),"Candidate version")
@@ -30,6 +83,7 @@ def make():
     shared=[]
     corrected=[]
     corrected_cuts={}
+    registered={}
     original_errors=[]
     for case,title in CASES.items():
         doc=release["cases"].get(case,dict(streams={},audit=None))
@@ -86,6 +140,9 @@ def make():
                 if a["first_of_second"]!=99:
                     corrected_cuts[case]=a["first_of_second"]
                     sync=f"校正通过 · raw{a['first_of_second']:03d} 切窗"
+                if a.get("registration"):
+                    registered[case]=a["registration"]["centers"]
+                    sync="同帧配准通过"
                 vision=f"[校正通过](checks/{alt.name}) · [原始{('通过' if orig['cross_view_pass'] else '未过')}](checks/{path.name})"
                 path=alt
             for other,label in [("front_left","左"),("front_right","右")]:
@@ -113,7 +170,7 @@ def make():
     summary=dict(verified_review_files=True,checkpoint=MODEL,scenarios=len(CASES),accepted=accepted,
                  downstream_checked=inspected,issues=issues,camera_sequences=total,images=199*total,
                  exact_reuse=reused,matrix_gate=shared,unique_windows=2*(total-len(reused)),
-                 corrected=corrected,corrected_cuts=corrected_cuts,raw_alerts=original_errors,
+                 corrected=corrected,corrected_cuts=corrected_cuts,registered=registered,raw_alerts=original_errors,
                  formal_cuda_seconds=round(formal,4),smoke_and_cold_replay_seconds=round(smoke,4),
                  delivery_sha256=sha(META/"tri_delivery.json"))
     (META/"tri_summary.json").write_bytes((json.dumps(summary,indent=1)+"\n").encode())
@@ -127,6 +184,7 @@ def make():
         content+=["### 重叠视野","",
            "先在原生相机的重叠区域寻找投影和实例归属一致的局部匹配，再固定对应点计算输入及输出 RGB 平均通道绝对差。表中各项按时刻汇总，单位为 8 位灰阶。详细记录保留逐帧检查、报警位置、相机互换和时间错位对照。","",
            "| 相机对 | 有匹配时刻 | 35K | ReCam 输入 | ReCam 原始 | 交付版 | 交付版额外差异 P95 |","|---|---:|---:|---:|---:|---:|---:|",*pairs,""]
+    content+=timing()
     content.append("<!-- tri-end -->")
     path=BASE/"README.md"
     md=path.read_text(encoding="utf8")

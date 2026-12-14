@@ -10,6 +10,7 @@ from PIL import Image
 import tri_audit as a
 import tri_align as alg
 import tri_cut
+import tri_register
 from tri_audit import read, require, sha, png, visual, COUNT, CAM
 from tri_run import immutable, save
 
@@ -17,7 +18,7 @@ from tri_run import immutable, save
 def aligned(root,name):
     raw_file=root/"tri/audit.json"
     raw=read(raw_file)
-    require(raw["verified"] and (raw["sync_pass"] or tri_cut.eligible(raw)) and raw["frames"]==COUNT and raw["limits"]==visual.LIMITS
+    require(raw["verified"] and (raw["sync_pass"] or tri_register.profile(raw)) and raw["frames"]==COUNT and raw["limits"]==visual.LIMITS
             and raw["code"]["tri_audit_vision.py"]==sha(visual.__file__),"Raw timestamps or thresholds")
     base=root/"tri"/name
     case=raw["case"]
@@ -25,9 +26,11 @@ def aligned(root,name):
     require(not base.is_symlink() and shutil.disk_usage(root).free>5<<30,"Unsafe destination")
     raw_hash=sha(raw_file)
     cut,handover=tri_cut.choose(root,raw)
+    plan=tri_register.profile(raw) if not handover else {}
     pin=dict(raw_audit_sha256=raw_hash,alignment=sha(alg.__file__),driver=sha(__file__),
              case=case,checkpoint=raw["checkpoint"],limits=visual.LIMITS,
-             first_of_second=cut,handover=handover,selector=sha(tri_cut.__file__))
+             first_of_second=cut,handover=handover,selector=sha(tri_cut.__file__),
+             registration=plan,registration_sha256=sha(tri_register.__file__))
     immutable(base/"binding.json",pin)
     media=base/"media"
     media.mkdir(exist_ok=True)
@@ -65,13 +68,16 @@ def aligned(root,name):
             mask=np.maximum.reduce([alg.taper(info,self.scene.calibration(i,k,cameras[k].native[i])) for k in peers])
             x=y.astype('f')
             ref=info["original"].astype('f')
+            origin=x
+            if plan:
+                x=tri_register.apply(plan,self.cam,i,x,ref)
             img=x.copy()
             for strip in [slice(0,204),slice(-204,None)]:
                 if mask[:,strip].max()>.001:
                     img[:,strip]=alg.stabilize(x[:,strip],ref[:,strip],mask[:,strip])
             z=np.rint(img).clip(0,255).astype(np.uint8)
-            require(np.isfinite(img).all() and np.array_equal(z[mask==0],y[mask==0])
-                and np.array_equal(z[:,204:-204],y[:,204:-204]),"Changed pixels outside overlap")
+            require(np.isfinite(img).all() and np.array_equal(img[mask==0],x[mask==0])
+                and np.array_equal(img[:,204:-204],x[:,204:-204]),"Changed pixels outside overlap")
             path=self.dest/f"raw{i:03d}.png"
             if not path.exists():
                 part=path.with_suffix(".part")
@@ -83,10 +89,10 @@ def aligned(root,name):
             self.outputs[-1]=a.digest(z.tobytes())
             self.hash.update(z.tobytes())
             self.preview.append(z[::4,::4].copy())
-            self.diff.append(float(np.abs(x-z).mean()))
+            self.diff.append(float(np.abs(origin-z).mean()))
             if self.last is not None:
                 self.temporal.append(float(np.abs(z.astype("i2")-self.last[1]).mean()))
-                self.raw_delta.append(float(np.abs(x-self.last[0]).mean()))
+                self.raw_delta.append(float(np.abs(origin-self.last[0]).mean()))
             self.last=y,z
             info["output"]=visual.half(z)
             if i%25==0 and self.cam=="front":
@@ -116,7 +122,7 @@ def aligned(root,name):
     require(result["streams"]==raw["streams"] and result["states_sha256"]==raw["states_sha256"]
             and result["timestamp_us"]==raw["timestamp_us"] and sha(raw_file)==raw_hash,"State drift")
     result.update(aligned=aligned,raw_audit_sha256=raw_hash,binding_sha256=sha(base/"binding.json"),
-        first_of_second=cut,handover=handover,
+        first_of_second=cut,handover=handover,registration=plan,
         videos=videos,version=name,correction="ReCam, per-camera overlap flow and exposure correction",
         alignment_code_sha256=pin["alignment"],alignment_driver_sha256=pin["driver"],training_updates=0)
     require(not result["accepted"] or tri_cut.valid(raw,result),"Unverified switch")

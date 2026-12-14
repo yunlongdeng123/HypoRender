@@ -1,0 +1,148 @@
+{
+  "benchmark": "ReCam first DiT step only",
+  "seed": 0,
+  "schedule_steps": 50,
+  "measured_steps": 1,
+  "stream_sha256": "18151247126574d0769d8544d9e603d4bb1e424750de08e155af571cb7866399",
+  "script_sha256": "eca5a1f8f76b3bd50d0c8b537aaa182553721542f46dd60e735c522e522ee676",
+  "inputs": [
+    {
+      "start": 0,
+      "encoded_sha256": "991d33897bc42fd3eac4973b8cb7f710ecdfff75179583012d4e7b2cafca0586",
+      "pair_sha256": "73d11ae0a1260a649d33b19a9a885f408a5d89024afb0f8bf1e35ad7f7e8fd35",
+      "source_condition_bit_equal": true,
+      "historical_s_per_step": 30.3497766796875
+    },
+    {
+      "start": 78,
+      "encoded_sha256": "80b3c4df6491aeb8824eae8d15c66d13056be65faf01a3aaf0ad677e65ed9dde",
+      "pair_sha256": "75796fb3942fd93957717754a379c59fb63d7026fcf37911faf078f789c8db43",
+      "source_condition_bit_equal": true,
+      "historical_s_per_step": 30.353772421875007
+    }
+  ],
+  "official": {
+    "pipeline.py": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f",
+    "scheduler.py": "3f750cad91a736b9170179fbb7ac63fa024e51d2603ebbe7eb8392f7a0f0fc5c",
+    "camera.py": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+    "loading.py": "3830d17b43d32cb73d25df78732b5a0ba2d39a8b5e3986aac0f9e846c69eaed0",
+    "models/recamdriving_dit.py": "0032feadc908066a7e5b8ac28edda0bb42053e6bb19d3bb1959c841ba8c89992",
+    "models/attention.py": "ad3c6ab7c9279137fe61e9a748bcdf4fc1449bb09e5917711314f00269e6233b"
+  },
+  "dependencies": {
+    "vendor_commit": "f4ef01edd1acef7437809c1dd975bb882976017b",
+    "model": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/ReCamDriving.ckpt",
+    "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+    "vae": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/Wan2.1_VAE.pth",
+    "vae_sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+    "ffmpeg": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/env/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+    "ffmpeg_sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+    "pipeline_sha256": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f",
+    "camera_sha256": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+    "video_preprocessing_sha256": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a"
+  },
+  "warmup_steps": 0,
+  "training_updates": 0,
+  "full_replay_verified": false,
+  "variants": {
+    "b1": {
+      "batch": 1,
+      "calls": [
+        {
+          "batch": 1,
+          "cuda_s": 30.443931640625,
+          "wall_s": 30.68662497960031,
+          "peak_allocated": 10084614656,
+          "peak_reserved": 14094958592
+        },
+        {
+          "batch": 1,
+          "cuda_s": 30.17380078125,
+          "wall_s": 29.93291094712913,
+          "peak_allocated": 10084614656,
+          "peak_reserved": 14094958592
+        }
+      ],
+      "torch_version": "2.7.1+cu126",
+      "cuda_version": "12.6",
+      "total_bytes": 33796456448,
+      "load_s": 2.818551892414689,
+      "timestep": 1000.0,
+      "status": "ok",
+      "cuda_s": 60.617732421875004,
+      "peak_allocated": 10084614656,
+      "peak_reserved": 14094958592,
+      "worker_s": 63.56322057172656
+    },
+    "b2": {
+      "batch": 2,
+      "calls": [
+        {
+          "batch": 2,
+          "cuda_s": 60.53658984375,
+          "wall_s": 60.62036798149347,
+          "peak_allocated": 16106419200,
+          "peak_reserved": 23871881216
+        }
+      ],
+      "torch_version": "2.7.1+cu126",
+      "cuda_version": "12.6",
+      "total_bytes": 33796456448,
+      "load_s": 1.9593472257256508,
+      "timestep": 1000.0,
+      "windows": [
+        {
+          "velocity": {
+            "bit_equal": true,
+            "unequal_elements": 0,
+            "elements": 3095040,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "b1_sha256": "f533b976f62c6888d83fd77f9346cf987b2f584bf00acbab04b04caef4dd39cf",
+            "b2_sha256": "f533b976f62c6888d83fd77f9346cf987b2f584bf00acbab04b04caef4dd39cf"
+          },
+          "updated": {
+            "bit_equal": true,
+            "unequal_elements": 0,
+            "elements": 3095040,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "b1_sha256": "6324bb920b8b707019f9a825a24224858b8bc4861d4235ab3bebe8fec5872379",
+            "b2_sha256": "6324bb920b8b707019f9a825a24224858b8bc4861d4235ab3bebe8fec5872379"
+          }
+        },
+        {
+          "velocity": {
+            "bit_equal": true,
+            "unequal_elements": 0,
+            "elements": 3095040,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "b1_sha256": "2f7e64ca6fa02b75799fa92dd8049172572e94db1a1c777994a7aa85014d771b",
+            "b2_sha256": "2f7e64ca6fa02b75799fa92dd8049172572e94db1a1c777994a7aa85014d771b"
+          },
+          "updated": {
+            "bit_equal": true,
+            "unequal_elements": 0,
+            "elements": 3095040,
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "b1_sha256": "f4903de9b2f35aa48101ef67c6a501b1717031ecf2f7c458862d4a0faa78621a",
+            "b2_sha256": "f4903de9b2f35aa48101ef67c6a501b1717031ecf2f7c458862d4a0faa78621a"
+          }
+        }
+      ],
+      "status": "ok",
+      "cuda_s": 60.53658984375,
+      "peak_allocated": 16106419200,
+      "peak_reserved": 23871881216,
+      "worker_s": 62.796798849478364
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB",
+  "status": "ok",
+  "speedup": 1.0013403889834964,
+  "b2_seconds_per_window": 30.268294921875,
+  "bit_equal": true,
+  "extra_reserved_bytes": 9776922624
+}

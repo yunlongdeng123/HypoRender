@@ -10,7 +10,7 @@ import time
 
 from tri_series import LOG, folder, ORDER, command, require, read, save, sha, q
 from tri_run import HERE
-from tri_cut import eligible
+from tri_register import profile
 
 
 def post(case,logs):
@@ -18,7 +18,7 @@ def post(case,logs):
     tri=root/"tri"
     first=tri/"audit.json"
     raw=read(first)
-    require(raw["case"]==case and (raw["sync_pass"] or eligible(raw)) and raw["verified"],"Invalid timestamps")
+    require(raw["case"]==case and (raw["sync_pass"] or profile(raw)) and raw["verified"],"Invalid timestamps")
     if raw["accepted"]:
         # Raw readout is owned by the original controller.
         return dict(version="raw",audit_sha256=sha(first))

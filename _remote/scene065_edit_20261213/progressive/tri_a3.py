@@ -27,6 +27,7 @@ from PIL import Image
 import tri_a3_audit as check
 import tri_a3_edge as edge
 import tri_a3_handoff as handoff
+import tri_speed_plan as speed
 from tri_a3_audit import (ref, CASE, CAMERAS, adapter, c, q, read, require, sha, pixels, rgb8,
                           s, capture, surface)
 from a3_reference import gpu_queue, save
@@ -168,6 +169,9 @@ def prepare(work, table, audit, write):
     metadata = dict(method="qwen",case=CASE,checkpoint=s.MODEL,fixed_reference=q.FIXED,
                     native_sha256=audit["native_sha256"],model=q.verify_model(False),
                     original_manifest=q.FROZEN,code=code(),counts=counts)
+    plan=speed.selection(work)
+    if plan:
+        metadata["engineering"]=plan
     require(audit["verified"],"Historical visible C replay or surface check failed")
     immutable(work/"audit.json", audit, write)
     immutable(work/"binding.json", metadata, write)
@@ -230,7 +234,11 @@ def sample(out, limit=None, write=False):
     todo = len(manifest["jobs"])-len(before)
     count = min(limit,todo) if limit is not None else todo
     if write and count:
-        ref._launch(out,count,False)
+        if speed.selection(out.parent.parent):
+            from tri_qwen_speed import launch
+            launch(out,count,before,manifest,proof)
+        else:
+            ref._launch(out,count,False)
         done = c.inventory(out,manifest,proof)
         require(len(done)==len(before)+count and all(done.get(k)==v for k,v in before.items()),
                 "Unexpected inference count")
@@ -433,6 +441,8 @@ def main():
         work.mkdir(exist_ok=True)
         with (work/"batch.lock").open("a") as file:
             gpu_queue.lock(file)
+            if args.stage=="prepare":
+                speed.preflight(work)
             doc = execute(args.stage,root,work,args.limit)
     print(json.dumps(doc,allow_nan=False),flush=True)
     require(doc.get("verified",True),"Diagnostic check failed")
