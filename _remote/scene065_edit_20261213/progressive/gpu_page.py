@@ -54,7 +54,7 @@ def add_tricam(checks, cases, evidence, file):
         streams = doc["streams"]
         require(isinstance(streams, dict) and set(streams) <= set(CAM), "Unknown ReCam camera")
         entry["proofs"].append(manifest.name)
-        outputs, methods = {}, {}
+        outputs, methods, reused = {}, {}, {}
         if entry.get("recam"):
             # Keep earlier verified front-only reviews during incremental publication.
             outputs["front"] = entry["recam"]
@@ -83,10 +83,18 @@ def add_tricam(checks, cases, evidence, file):
             src = file(v["file"],v["sha256"],dict(v,method="recam"))
             outputs[cam] = src
             methods[cam] = v["method"]
+            if "reuse" in pin:
+                donor=pin["reuse"]
+                require(v.get("reuse")==donor and donor["case"]=="creep05"
+                        and donor["camera"]==cam and donor["frames"]==199
+                        and donor["window_frames"]==242 and donor["new_formal_steps"]==0
+                        and donor["stream_sha256"]==digest(checks/("tri_stream_creep05_"+cam+".json")),
+                        "Wrong equivalent ReCam stream")
+                reused[cam]=donor["case"]
         require(len(set(outputs.values())) == len(outputs)
                 and len({v["sha256"] for v in streams.values()}) == len(streams),
                 "Duplicated camera stream "+case)
-        entry.update(outputs=outputs,inputMethods=methods)
+        entry.update(outputs=outputs,inputMethods=methods,reused=reused)
         summary = doc.get("audit")
         if summary is None:
             continue

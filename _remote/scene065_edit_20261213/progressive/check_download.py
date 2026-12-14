@@ -92,7 +92,7 @@ def verify(page=PAGE, ffmpeg=None):
     results, digests, manifests = {}, {}, {}
     with cached_decoders(cache, digests):
         for path in sorted(checks.glob("*.json")):
-            if path == target:
+            if path == target or path.name.startswith("tri_"):
                 continue
             raw = path.read_bytes()
             doc = json.loads(raw)
@@ -128,6 +128,27 @@ def verify(page=PAGE, ffmpeg=None):
                         os.link(media/name, folder/name)
                     result = review.check(folder, exe)
             results[path.name] = result
+        path=checks/"tri_delivery.json"
+        if path.exists():
+            raw=path.read_bytes()
+            tri=json.loads(raw)
+            require(tri["checkpoint"]==MODEL,"Wrong 35K release")
+            manifests[path.name]=review.native.sha(raw)
+            streams={}
+            for case,scenario in tri["cases"].items():
+                require(case in review.KEYS,"Unexpected scene")
+                for cam,v in scenario["streams"].items():
+                    name=v["file"]
+                    require(cam in CAM and name==f"{case}_{cam}_recam.mp4" and v["source"]=="ReCam"
+                            and v["frames"]==199 and v["fps"]==10 and v["camera"]==cam and v["case"]==case
+                            and v["receipt"]==f"tri_stream_{case}_{cam}.json"
+                            and sha(checks/v["receipt"])==v["stream_sha256"],"Unknown ReCam stream")
+                    require(not (media/name).is_symlink() and sha(media/name)==v["sha256"]
+                            and digests.setdefault(name,v["sha256"])==v["sha256"],"ReCam SHA")
+                    stats=review.CLIPS["recam"].decode(exe,media/name,832)
+                    require(all(v[k]==v["local_decoded"][k]==x for k,x in stats.items()),"ReCam decode drift")
+                    streams[name]=dict(rgb_exact=True,**stats)
+            results[path.name]=dict(verified=True,review_sha256=manifests[path.name],decoded=streams)
     require(results and all(sha(checks/name) == digest for name, digest in manifests.items()),
             "Missing or changed review. Retry after download")
     videos = {name: digest for name, digest in digests.items() if name.endswith(".mp4")}

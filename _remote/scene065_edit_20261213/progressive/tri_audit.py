@@ -40,6 +40,10 @@ def verify_clock(record, start, j, cam, source):
 
 
 def check_gate(root, base, stream):
+    if "matrix_gate" in stream:
+        from tri_fast import audit_gate
+        audit_gate(root,base,stream)
+        return
     legacy=stream["legacy"]
     gate_path=local(stream["gate"], (root if legacy else base)/"gate.json")
     gate=read(gate_path,stream["gate_sha256"])
@@ -78,6 +82,69 @@ def check_gate(root, base, stream):
             [r["rgb_sha256"] for r in a["frames"]]==[r["rgb_sha256"] for r in b["frames"]]
             and a["real_cuda_sampling_seconds"]+b["real_cuda_sampling_seconds"]==gate["cuda_seconds"],
             "Invalid cold replay")
+
+
+REUSABLE = {"creep10": ("front_left","front_right"), "delete_a3": ("front_left",)}
+ORIGIN_KEYS = ("windows","gate","gate_sha256","hardware","container","code","dependencies",
+               "smoke_seconds","formal_steps","legacy")
+
+
+def donor_camera(root, case, cam):
+    """Only one-hop native side cameras. Never the old actual + native keep route."""
+    require(cam in REUSABLE.get(case,()) and root.name==case+"_full01", "Unsupported reuse target")
+    origin=root.parent/"creep05_full01"
+    local(origin,origin)
+    done,scene=checks(origin)
+    require(scene.case=="creep05","Wrong donor")
+    path=origin/"tri"/cam/"stream.json"
+    source=read(local(path,path))
+    require("reuse" not in source and "matrix_gate" not in source and source["legacy"] is False
+            and source["method"]=="native" and source["camera"]==cam, "Need an original donor")
+    donor=Camera(origin,scene,cam,done)
+    require(donor.stream==source,"Donor changed")
+    return donor
+
+
+def equivalent_row(scene, donor_scene, cam, i, target, origin):
+    # Verify each intervention against its own world. Only the camera, visible
+    # ownership and the actual network inputs must be identical.
+    a,b=scene.calibration(i,cam,target),donor_scene.calibration(i,cam,origin)
+    require(scene.timestamps[i]==donor_scene.timestamps[i]
+            and all(np.array_equal(a[k],b[k]) for k in a)
+            and all(target[k]==origin[k] for k in ("K","camera","exposure","target","source"))
+            and target["changed"]==origin["changed"]==0
+            and target["rgb"]==target["base"]==origin["rgb"]==origin["base"]
+            and all(target["files"][k]==origin["files"][k] for k in ("native.png","owner.png")),
+            f"Nonidentical side camera {cam}/raw{i:03d}")
+
+
+def reuse_record(root, scene, cam, native, donor):
+    require(cam in REUSABLE.get(scene.case,()) and cam==donor.cam and donor.scene.case=="creep05"
+            and scene.scene==donor.scene.scene and len(native)==len(donor.native)==COUNT,
+            "Reuse identity")
+    folder=root/"native"/scene.case/cam
+    for i,(row,ref) in enumerate(zip(native,donor.native)):
+        equivalent_row(scene,donor.scene,cam,i,row,ref)
+        for base,item in ((folder,row),(donor.folder,ref)):
+            d=base/f"raw{i:03d}"
+            require(read(d/"receipt.json")==item and all(sha(d/k)==item["files"][k]
+                    for k in ("native.png","owner.png")), f"Reuse native file changed {d}")
+        if scene.case=="delete_a3":
+            owner=png(folder/f"raw{i:03d}"/"owner.png",row["files"]["owner.png"],True,NATIVE)
+            require(not np.any(owner==scene.owner_ids["a3"]), "Residual a3 in reused view")
+    pixels=[]
+    for start in (0,78):
+        inputs,_=donor.windows[start]
+        require(len(inputs)==121,"Incomplete donor")
+        for j,row in enumerate(inputs):
+            verify_clock(row,start,j,cam,native[start+j]["files"]["native.png"])
+            pixels.append([start,j,row["raw"],row["source"]["rgb_sha256"],row["condition"]["rgb_sha256"]])
+    require(sha(donor.root/"tri"/cam/"stream.json")==donor.digest,"Donor stream changed")
+    return dict(case=donor.scene.case,camera=cam,root=str(donor.root),stream_sha256=donor.digest,
+                native_sha256=donor.stream["native_sha256"],gate_sha256=donor.stream["gate_sha256"],
+                states_sha256=proof(donor.scene.state_sha),target_states_sha256=proof(scene.state_sha),
+                frames=COUNT,window_frames=len(pixels),paired_rgb_sha256=proof(pixels),
+                new_formal_steps=0,new_smoke_seconds=0,training=0)
 
 
 class Camera:
@@ -119,9 +186,17 @@ class Camera:
                 and self.join["gate"]==stream["gate_sha256"] and self.join["first_of_second"]==99
                 and self.join["fps"]==10 and [r["raw"] for r in self.join["rows"]]==list(range(COUNT)),
                 "Joined stream "+cam)
-        self.base=root/"recam"/case/cam/"native" if stream["legacy"] else dest/("boot_"+stream["container"])
-        check_gate(root,self.base,stream)
-        self.windows={w["start"]:self.window(w) for w in stream["windows"]}
+        if "reuse" in stream:
+            donor=donor_camera(root,case,cam)
+            require(kind=="native" and "matrix_gate" not in stream
+                    and all(stream[k]==donor.stream[k] for k in ORIGIN_KEYS)
+                    and stream["reuse"]==reuse_record(root,scene,cam,self.native,donor)
+                    and self.join==dict(donor.join,case=case), "Reused evidence changed")
+            self.base,self.windows=donor.base,donor.windows
+        else:
+            self.base=root/"recam"/case/cam/"native" if stream["legacy"] else dest/("boot_"+stream["container"])
+            check_gate(root,self.base,stream)
+            self.windows={w["start"]:self.window(w) for w in stream["windows"]}
         self.samples=[]
         self.seam=[]
         self.overlap=[]
@@ -225,11 +300,13 @@ class Camera:
         require(video["file"]==name and video["case"]==self.scene.case and video["camera"]==self.cam
                 and video["source"]=="ReCam" and video["frames"]==COUNT and video["fps"]==10
                 and video["stream_sha256"]==self.digest and video["input_rgb_sha256"]==[self.rgb.hexdigest()]
+                and video.get("reuse")==self.stream.get("reuse")
                 and sha(path)==video["sha256"] and (video["width"],video["height"])==CANVAS, "Video release")
         codec=gpu.CLIPS["recam"]
         decoded=codec.decode(codec.ffmpeg_path(),path,832,self.samples)
         require(all(decoded[k]==video[k] for k in decoded), "MP4 timestamp or content mismatch")
         return dict(method=self.stream["method"], video_sha256=video["sha256"],input_rgb_sha256=self.rgb.hexdigest(),
+                    **({"reuse":self.stream["reuse"]} if "reuse" in self.stream else {}),
                     formal_windows=[w["receipt_sha256"] for w in self.stream["windows"]],
                     overlap=visual.summary(self.overlap),cut_mae=visual.rounded(t[1]),pts_checked=COUNT)
 

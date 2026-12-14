@@ -119,6 +119,7 @@
       const b=document.createElement("button");
       b.textContent=label;
       b.setAttribute("aria-label",labels[k]+" · ReCam "+cameras[target]);
+      if (cases[k].reused?.[target]) b.title="双窗输入逐帧相同，复用"+labels[cases[k].reused[target]]+"的同摄 ReCam";
       b.onclick=()=>openStream(k,target);
       row.insertCell().append(b);
     }
@@ -343,7 +344,7 @@
   }
   function metrics(p,i) {
     const {k,c}=p;
-    if (k==="recam") return [cases[items[0]].inputMethods?.[c]==="qwen" ? "含 Qwen 修复" : "35K 原生输入",
+    if (k==="recam") return [cases[items[0]].reused?.[c] ? "同摄双窗复用" : cases[items[0]].inputMethods?.[c]==="qwen" ? "含 Qwen 修复" : "35K 原生输入",
       "832 × 480 · "+(i<99?"第一窗":"第二窗")];
     if (k==="qwen") return ["固定外观参考",c==="front_right" && i===90 ? "新增斜白线" : "静态层修复"];
     const log=k==="log";

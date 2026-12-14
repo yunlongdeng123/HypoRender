@@ -108,7 +108,8 @@ def lane_paint(level, changed, blocked):
     return line.astype(np.float32)
 
 
-def refine(base, native, proposal, blocked, radius, *, was=None, dynamic=None):
+def refine(base, native, proposal, blocked, radius, *, was=None, dynamic=None,
+           edge=False, confidence=1.):
     """Retain the visible static correction only on plausible newly exposed road.
 
     proposal is the original W/alpha composite on the same raster. The same
@@ -116,11 +117,13 @@ def refine(base, native, proposal, blocked, radius, *, was=None, dynamic=None):
     is ever sampled as a donor. Only the difference support is used.
     """
     require(base.shape==native.shape==proposal.shape==(320,480,3) and
-            blocked.shape==(320,480) and 0 < radius <= 48, 'Invalid raster')
+            blocked.shape==(320,480) and 0 < radius <= 48 and 0.<=confidence<=1., 'Invalid raster')
     changed = np.max(abs(base.astype(np.int16)-native), axis=-1)
     core = changed>=3
     if was is not None:
         core |= was
+    if edge:
+        core |= (changed>0) & (gray(native)<65.)
     reject = blocked.copy()
     if dynamic is not None:
         reject |= cv2.dilate(dynamic.astype(np.uint8), np.ones((3,3), np.uint8)).astype(bool)
@@ -176,12 +179,12 @@ def refine(base, native, proposal, blocked, radius, *, was=None, dynamic=None):
     weight *= np.maximum(smooth(interior/18.),np.maximum(feather,anomaly))
     weight *= smooth((205.-level)/10.)
     weight *= smooth(cv2.distanceTransform((~reject).astype(np.uint8),cv2.DIST_L2,5)/3.)
-    weight = np.minimum(1., weight)
+    weight = np.minimum(1., weight)*confidence
     result = np.rint(np.clip(x+weight[...,None]*delta,0.,255.)).astype(np.uint8)
     actual = (result!=native).any(axis=-1)
     require(np.isfinite(weight).all() and not np.any(actual & (~envelope | reject | paint)),
             'Correction outside admissible surface')
-    check = (changed>0) if was is None else was
+    check = (changed>0) if was is None or edge else was
     def summary(plane):
         return int(((plane.mean(axis=-1)<50)&check).sum())
     stats = dict(mask_pixels=int(check.sum()), changed=int(actual.sum()), protected=int(reject.sum()),
@@ -190,6 +193,9 @@ def refine(base, native, proposal, blocked, radius, *, was=None, dynamic=None):
                  dark_refined=summary(result), outside_native_delta=int((actual & (changed==0)).sum()),
                  offset=[round(float(v),3) for v in offset],
                  added_bright_pixels=int((actual & (gray(result)>=135.) & (level<115.)).sum()))
+    if edge or confidence!=1.:
+        stats.update(edge=bool(edge),confidence=round(float(confidence),5),
+                     mask="native_rgb_change" if edge else "source_a3_owner")
     return result,stats
 
 

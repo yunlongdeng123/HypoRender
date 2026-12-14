@@ -26,6 +26,8 @@ def make():
     formal=0
     smoke=0
     total=0
+    reused=[]
+    shared=[]
     for case,title in CASES.items():
         doc=release["cases"].get(case,dict(streams={},audit=None))
         streams=doc["streams"]
@@ -42,9 +44,17 @@ def make():
                     s["method"]==v["method"] and s["camera"]==cam and s["case"]==case and
                     v["local_decoded"]["decoded_rgb_sha256"]==v["decoded_rgb_sha256"] and
                     sha(BASE/"media"/v["file"])==v["sha256"],"Unverified review")
-            cols.append(f"[199](checks/{proof.name})")
-            formal+=sum(w["cuda_s"] for w in s["windows"])
-            smoke+=s["smoke_seconds"]
+            note="199"
+            if s.get("reuse"):
+                reused.append([case,cam])
+                note+=" 复用"
+            else:
+                formal+=sum(w["cuda_s"] for w in s["windows"])
+                if s.get("matrix_gate"):
+                    shared.append([case,cam])
+                else:
+                    smoke+=s["smoke_seconds"]
+            cols.append(f"[{note}](checks/{proof.name})")
             seams.append(s["cut_mae"])
         audit=doc.get("audit")
         sync=vision="待验"
@@ -80,6 +90,7 @@ def make():
         lines.append("| "+" | ".join([label,*cols,sync,vision])+" |")
     summary=dict(verified_review_files=True,checkpoint=MODEL,scenarios=len(CASES),accepted=accepted,
                  downstream_checked=inspected,issues=issues,camera_sequences=total,images=199*total,
+                 exact_reuse=reused,matrix_gate=shared,unique_windows=2*(total-len(reused)),
                  formal_cuda_seconds=round(formal,4),smoke_and_cold_replay_seconds=round(smoke,4),
                  delivery_sha256=sha(META/"tri_delivery.json"))
     (META/"tri_summary.json").write_bytes((json.dumps(summary,indent=1)+"\n").encode())
@@ -87,7 +98,8 @@ def make():
        f"**{len(accepted)} / 10 组通过同步与跨视角检查**，{len(inspected)} 组完成下游接口全段读回。已核验 {total} / 30 路，合计 {total*199:,} / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。","",
        "| 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 |","|---|---:|---:|---:|---|---|",*lines,"",
        "各摄像头分别推理，使用两个 121 帧窗口，正式采样每窗 50 步、种子 0，统一在 raw099 切换。使用当帧已编辑图作为源图和条件图，额外横移为零。三路共享世界时刻与编辑状态，保留各自曝光时刻与标定。","",
-       f"上表已核验路的正式 CUDA 采样合计 {formal/3600:.2f} 小时，短跑及冷重放合计 {smoke/3600:.2f} 小时。另有各路第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 {min(seams):.2f}–{max(seams):.2f} 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)",""]
+       f"已复用 {len(reused)} 路同摄完整双窗，另有 {len(shared)} 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。","",
+       f"扣除重复项后，正式 CUDA 采样合计 {formal/3600:.2f} 小时，短跑及冷重放合计 {smoke/3600:.2f} 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 {min(seams):.2f}–{max(seams):.2f} 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)",""]
     if pairs:
         content+=["### 重叠视野","",
            "先在原生相机的重叠区域寻找投影和实例归属一致的局部匹配，再固定对应点计算输入及输出 RGB 平均通道绝对差。表中各项按时刻汇总，单位为 8 位灰阶。详细记录保留逐帧检查、报警位置、相机互换和时间错位对照。","",
