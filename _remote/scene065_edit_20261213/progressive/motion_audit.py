@@ -3,6 +3,7 @@ from schedule import CHECKS, CAM, MODEL, GROUPS, sha, load, require
 import json
 import math
 import numpy as np
+from replay_check import current
 
 def streams():
     directory=CHECKS.parent/"gpu"/"checks"
@@ -15,6 +16,8 @@ def streams():
         c=run["case"]
         if c=="delete_a3":
             continue  # Separate same-time, two-camera presence audit in a3_sequence.py.
+        if path!=current(directory,c):
+            continue  # The new review has identical native frames and adds ReCam.
         require(run["verified"] and not run["probe"] and run["training"]==0
                 and c in plans and c!="delete_a3" and c not in cases
                 and run["checkpoint"]==MODEL and len(run["rows"])==3*199

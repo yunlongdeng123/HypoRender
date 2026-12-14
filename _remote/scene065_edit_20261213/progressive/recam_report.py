@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from schedule import CHECKS, GROUPS, MODEL, require, sha
+from replay_check import current
 
 BASE=CHECKS.parent/"gpu"
 NAMES={"creep05":"a9 前进 0.5 米","creep10":"a9 前进 1 米","stop_back05":"自车少走 0.5 米",
@@ -15,8 +16,8 @@ def make():
     require(decoder["verified"] and decoder["checkpoint"]==MODEL,"Decode first")
     clips=[]
     for name,label in NAMES.items():
-        capture=folder/(name+"_full01.json")
-        if not capture.is_file() or not read(capture)["recam"]:
+        capture=current(folder,name)
+        if capture is None or not read(capture)["recam"]:
             continue
         doc=read(capture)
         require(doc["case"]==name and doc["verified"] and doc["frames"]==199 and doc["training"]==0
@@ -24,7 +25,7 @@ def make():
         video,=[v for v in doc["videos"] if v["method"]=="recam"]
         require(video["camera"]=="front" and video["frames"]==199 and video["fps"]==10
                 and sha(BASE/"media"/video["file"])==video["sha256"],"Modified clip")
-        diag,=folder.glob("diag_"+name+"_finish_*.json")
+        diag,=[p for p in folder.glob("diag_"+name+"_finish_*.json") if Path(read(p)["root"]).name==capture.stem]
         d=read(diag)
         stream=d["streams"]["joined_50"]
         w=doc["windows"]

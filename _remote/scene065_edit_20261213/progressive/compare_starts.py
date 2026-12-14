@@ -8,8 +8,9 @@ from pathlib import Path
 def read(f):
     return json.loads(f.read_bytes())
 
-def case_data(c):
-    root=HERE/"gpu_runs"/(c+"_full01")
+def case_data(c,root=None):
+    if root is None:
+        root=HERE/"gpu_runs"/(c+"_full01")
     done=read(root/"recam_complete.json")
     target=root/"outputs"/c/"front.json"
     require(done["joined"]==sha(target) and done["verified"] and done["case"]==c,"Missing formal join")

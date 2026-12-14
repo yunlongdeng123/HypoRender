@@ -19,8 +19,11 @@ PAIRS = [
 
 
 def load_case(name):
-    native, windows = case_data(name)
-    root = HERE/"gpu_runs"/(name+"_full01")
+    runs = HERE/"gpu_runs"
+    finished = [p for p in runs.glob(name+"_full[0-9][0-9]") if (p/"recam_complete.json").is_file()]
+    require(len(finished)==1 and finished[0].resolve()==finished[0],"Expected one complete ReCam run")
+    root = finished[0]
+    native, windows = case_data(name,root)
     joined = root/"outputs"/name/"front.json"
     frames = {}
     for start in (0,78):

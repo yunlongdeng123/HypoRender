@@ -1,0 +1,129 @@
+{
+ "as_of": "2026-12-14T08:09:00+08:00",
+ "scene": "waymo-val-065",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "power": {
+  "observed": "stopped",
+  "source": "AutoDL console instance list",
+  "ssh": "connection dropped around 08:00 UTC+8; refused during key exchange on retry",
+  "cause": null,
+  "agent_power_actions": 0
+ },
+ "delivery": {
+  "frames": 7363,
+  "manifests": 24,
+  "pngs": 231,
+  "rgb_exact": 37,
+  "videos": 37,
+  "yuv_exact": 37
+ },
+ "edited_native_frames": 5970,
+ "unaltered_native_frames": 597,
+ "formal_recam": {
+  "camera": "front",
+  "accepted": [
+   "creep05",
+   "creep10",
+   "stop_back05",
+   "stop_forward05"
+  ],
+  "accepted_frames": 796,
+  "incomplete": [
+   "stop_back10",
+   "stop_forward10",
+   "right025",
+   "right05",
+   "left05"
+  ]
+ },
+ "interrupted": {
+  "case": "stop_back10",
+  "verified": [
+   {
+    "mode": "smoke",
+    "start": 0,
+    "steps": 12,
+    "cuda_s": 371.3885,
+    "receipt_sha256": "fb756166eace67906b66ae54c98904fb3d7d5e539831ed0290d1338074a9d576"
+   },
+   {
+    "mode": "restore",
+    "start": 0,
+    "steps": 12,
+    "cuda_s": 371.7982,
+    "receipt_sha256": "c5733f8f677c36ca724c373561389bc877c77ddf53b87bfd65846bb050ddaa3c"
+   },
+   {
+    "mode": "entry",
+    "start": 78,
+    "steps": 1,
+    "cuda_s": 30.9223,
+    "receipt_sha256": "a2d696a19cb596e7f483902d6ed329b33b4f6056ae2ac444ee1b6bc85571d6f7"
+   },
+   {
+    "mode": "formal",
+    "start": 0,
+    "steps": 50,
+    "cuda_s": 1547.5722,
+    "receipt_sha256": "03246980579306906a2a92cdde031df5af5c340f1e232554fcb5c6b3dcffc2ef"
+   }
+  ],
+  "unverified_start": 78,
+  "incomplete_log": "logs/rc_stop_back10_finish01.log",
+  "first_diagnostic": "diag_stop_back10_first_01.json"
+ },
+ "a3": {
+  "physical_pair_frames": 199,
+  "shared_visible_raw": [
+   [
+    66,
+    101
+   ]
+  ],
+  "remaining_owner_pixels": 0,
+  "generated_pairs": [
+   70,
+   80,
+   90
+  ],
+  "cold_replays": 6,
+  "full_qwen": false,
+  "full_recam": false,
+  "blocked_by": "new markings at right-front raw090"
+ },
+ "checks": {
+  "diag_stop_back10_first_01.json": "2b2dcff071e6dd704558a24852a155a6ecf523b6ce827b66de64ed51ab18de6b",
+  "recam_summary.json": "be726d4408aa6cdb14370ddb24a0d92ee22860e8e3066d80ff0b567c356416d4",
+  "decoded.json": "00c45803f89e58677a7623f6313705384eda5328463040f8c982d856528b9616",
+  "a3_sequence.json": "8c0fced561b0e19ac6bddfb6a1458d87716f0d1a211e06a266c5e3667edb72fd",
+  "a3_pair.json": "329b29cf7605cd7e3bad5f72d236353169c2beec5dc2b41aeeea85b7218fd488",
+  "temporal_controls.json": "0064e26317c73c788443827c17acd38fdc405be16fc60c37408ff29545e49c53",
+  "motion.json": "d0f47e07d2b6aad2432e752a7e7c68f036df29892b0d7280f6f45f701e2a29d7"
+ },
+ "browser": {
+  "widths": [
+   1440,
+   780,
+   375
+  ],
+  "per_width": {
+   "a3_paired_video_raws": 199,
+   "paired_stills": [
+    70,
+    80,
+    90
+   ],
+   "routes": 3,
+   "draws": 347,
+   "shots": 1617
+  },
+  "page_data": "0e34555ebdcc22f025515fd427239eb0dc73432d9874ca89d3198e0a0eabf31d"
+ },
+ "comparison_scripts_commit": "da2c96e090197ab902d2c66d9ae61a3e7840e7f9",
+ "recovery": {
+  "keep_original": true,
+  "preflight": "verify host, GPU, boot, processes and completion receipts before launch",
+  "new_boot": "Use a fresh native capture and replay_check.py before a new per-case smoke and two formal windows. Never reuse gates across hardware changes.",
+  "started": false
+ }
+}
