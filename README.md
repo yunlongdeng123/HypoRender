@@ -1,13 +1,52 @@
-# WorldSim v9.1 · 可控驾驶场景编辑
+# HypoRender
 
-在 Waymo scene-065 上用 S1 35K 重建场景。通过三维世界状态控制车辆是否在场、车辆运动和自车相机位姿。交通参与者沿原始时钟运动。三目渲染负责几何与遮挡，扩散模型负责外观。
+**Compositional Counterfactual Rendering for Closed-Loop Driving Simulation**
 
-[本轮实验报告](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md) · [控制量与间距](deliverables/research/scene065_edit_20261213/progressive/README.md) · [相机和车辆接口](deliverables/research/scene065_edit_20261213/README.md) · [固定参考方法](docs/v9/METHOD.md)
+**面向自动驾驶闭环仿真的高保真反事实编辑与传感器渲染引擎**
+
+[v9.1 系统协议](docs/v91/PROTOCOL.md) · [三目实验报告](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md) · [控制量与间距](deliverables/research/scene065_edit_20261213/progressive/README.md) · [相机和车辆接口](deliverables/research/scene065_edit_20261213/README.md) · [固定参考方法](docs/v9/METHOD.md)
+
+当前车起步、侧方车辆并线、自车制动时，三台相机各自应该看到什么？HypoRender 从同一份世界状态生成各路观测，研究如何在大规模、多实例干预后保持高画质，让车辆身份、遮挡关系、路面和阴影在不同视角和连续时刻相互吻合。
+
+## 闭环中的职责
+
+```mermaid
+flowchart TB
+    Sim("外部交通仿真引擎<br/>行为 · 动力学 · 碰撞 · 时钟")
+    subgraph HR["HypoRender"]
+        direction TB
+        Recon("三维场景重建与资产表示<br/>S1 · 静态环境与独立实例")
+        Edit("反事实世界编辑<br/>多实例增删 · 绝对位姿")
+        Render("高保真传感器渲染<br/>生成式补全 · 多目一致性")
+        Recon --> Edit --> Render
+    end
+    Policy("外部驾驶策略与评估<br/>感知 · 预测 · 规划 · 控制")
+    Sim ~~~ Recon
+    Sim -->|完整世界状态| Edit
+    Render -->|多目传感器观测| Policy
+    Policy -.->|驾驶动作| Sim
+    classDef ext fill:#161b22,stroke:#64748b,color:#f8fafc,stroke-width:1.5px
+    classDef core fill:#0a2520,stroke:#10b981,color:#ecfdf5,stroke-width:1.5px
+    class Sim,Policy ext
+    class Recon,Edit,Render core
+    style HR fill:#051412,stroke:#10b981,stroke-width:2px,stroke-dasharray:6 4,color:#10b981,rx:12,ry:12
+    linkStyle 0,1 stroke:#10b981,stroke-width:2px
+    linkStyle 3,4,5 stroke:#8193a8,stroke-width:1.5px
+```
+
+外部仿真器维护唯一的物理世界状态并推进时间。HypoRender 把同一份状态映射到三维资产，联合求解各视角的可见性并生成观测。驾驶策略将动作交回仿真器。即使策略漏检，仍在场的车辆也继续参与碰撞检测。
+
+## v9.1 实验基线
+
+Waymo scene-065 使用 S1 35K。固定 raw070 的接口可同时设置多辆车的位姿，原始时钟接口可回放预设编辑。协议将任意时刻的多实例联合查询、新资产插入与实时因果渲染列为后续验收目标。
+
+<details>
+<summary>scene-065 离线三目实验流程</summary>
 
 ```mermaid
 flowchart LR
     A[轨迹与标定] --> B[同帧世界状态]
-    B --> C[占用与净距]
+    B --> C[占用与净距核验]
     B --> D[S1 35K 三目渲染]
     D --> E[运动编辑原生图]
     D --> F[a3 双路独立静态层]
@@ -21,11 +60,15 @@ flowchart LR
     J --> K[离线观测接口]
 ```
 
-## 三目验收
+</details>
+
+### 离线三目验收
 
 按场景统计 [三路覆盖和验收结果](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md)。每个场景需要三路各 199 帧真实 ReCam 输出，包括原生画面与原轨迹相同的机位。对齐世界状态、相机、曝光和视频时刻，再比较相邻机位重叠区域。通过后开放 [离线观测接口](_remote/scene065_edit_20261213/progressive/tri_observation.py)。[逐路记录](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/tri_delivery.json) 与 [按场景汇总](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/tri_summary.json) 分开保存。
 
-## a3 同帧删除
+在线闭环另验时间因果性。[a9 两档起步对照](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/compared.json)中，正前原生图在 raw131 首次分叉，双窗 ReCam 却在 raw099 就出现差异。该版本生成的图像仅用于离线分析。
+
+### a3 同帧删除
 
 下图使用同一世界状态和两路独立静态层。raw080 原始画面中 a3 在正前、右前分别占 6,600 和 10,354 个归属像素，删除后两路均为零。正前皮卡车底阴影偏弱。三组成对结果中，raw090 右前另有新增斜白线。
 
