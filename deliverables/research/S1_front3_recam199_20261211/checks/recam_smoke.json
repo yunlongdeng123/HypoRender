@@ -1,0 +1,54 @@
+{
+  "status": "PASSED",
+  "identity": {
+    "code": {
+      "common.py": "321c165a9956caf257a714fd565c6529e251358f3cd5429b748d57a003386662",
+      "run_window.py": "7981e3ecddb34fdb622a1e05025b0bcb9ab92b440965a09f62f7ae62f208b027",
+      "run_route.py": "d1a353ecb4507b2221c1746b9e56075eb721788a0d0d10e8a0be9156a9a18d91"
+    },
+    "prepared_identity": "98be5cf54791eb6251a584a46261d516d2a729228d2bec3c210be2ccee3d8d6e",
+    "dependencies": {
+      "vendor_commit": "f4ef01edd1acef7437809c1dd975bb882976017b",
+      "model": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/ReCamDriving.ckpt",
+      "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+      "vae": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/Wan2.1_VAE.pth",
+      "vae_sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+      "ffmpeg": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/env/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+      "ffmpeg_sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+      "pipeline_sha256": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f",
+      "camera_sha256": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+      "video_preprocessing_sha256": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a"
+    },
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB",
+    "checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+    "physical_offset_m": 0
+  },
+  "real_cuda_sampling_seconds": 760.743927734375,
+  "window_receipts": [
+    {
+      "path": "/root/autodl-tmp/_wsjob/S1_front3_recam199_20261211/recam/engineering/front_w000_120_12/complete.json",
+      "sha256": "8d0bd98aed647b6cdf4bffeafcfe75098f68c0ed62e41b0e194477eb28978732"
+    },
+    {
+      "path": "/root/autodl-tmp/_wsjob/S1_front3_recam199_20261211/recam/engineering/front_w000_120_12_cold_restore/complete.json",
+      "sha256": "72fadcba1ee508765d4f757eb06353c1f76384cc8fb1e5e773bf90221b159549"
+    },
+    {
+      "path": "/root/autodl-tmp/_wsjob/S1_front3_recam199_20261211/recam/engineering/front_w078_198_next_entry_1/complete.json",
+      "sha256": "7f34354206aeeede3bce98813dfce2cf404c19d5c2e6c950ebcdd629a51c106d"
+    }
+  ],
+  "cold_restore": "cold reload of released model/VAE plus saved encoded inputs; fixed-seed full 12-step replay",
+  "sampler_midstep_resume": false,
+  "all_121_restored_rgb_hashes_equal": true,
+  "finite_loss": "inference only: finite native model outputs and decoded RGB",
+  "saved_state": true,
+  "actual_scores_saved": true,
+  "independent_media_decode": true,
+  "next_window_entry_passed": true,
+  "formal_steps_unchanged": 50,
+  "engineering_steps_separate": true,
+  "keep_contract_sha256": "1bfa8dcb2613ab896ec90ddfd5dad2adee4fd0c685532d0007a9baeba699794b",
+  "optimizer_updates": 0,
+  "created": "2026-12-11T17:43:48Z"
+}

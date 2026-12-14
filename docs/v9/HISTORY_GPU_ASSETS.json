@@ -1,0 +1,58 @@
+{
+  "task_id": "WS-V9-HISTORY-FAILURE-DIAGNOSIS-20261204",
+  "local_root": "C:/Users/dengyunlong/Desktop/worldsim_cursor/deliverables/research/S1_history_condition_diagnosis_20261204",
+  "remote_root": "/root/autodl-tmp/_wsjob/S1_history_condition_diagnosis_20261204",
+  "GPU_data_archive": {
+    "archive": "GPU_completed_data.zip",
+    "bytes": 87238339,
+    "sha256": "5f6b7b98784d2f7276147aca35b7ec3c222e7952e0ba06cca717e3388ec83a3a",
+    "files": 157,
+    "formal_calls": 8,
+    "engineering_replay_calls": 2,
+    "completed_steps": 400,
+    "new_training_updates": 0,
+    "power_policy": "KEEP_ON"
+  },
+  "CPU_preparation_archive": {
+    "file": "CPU_diagnosis_and_main_page_patch.zip",
+    "bytes": 53617173,
+    "sha256": "83b3320f79e7c60b5ea7f1744262faa8514690e0c06abe4241ecbd31253ae2c7"
+  },
+  "original_reference_assets": "REFERENCE_ASSETS.json",
+  "restore": {
+    "new_seed_runs": "gpu_controls/seed_43 and gpu_controls/seed_12345",
+    "fresh_same_seed_replay": "gpu_replay_seed42",
+    "inference_entry": "run_gpu_validation.sh",
+    "CPU_evaluation": "evaluate_gpu_controls.py",
+    "Linux_metric_results": "gpu_control_results.json",
+    "local_verified_results": "gpu_results/",
+    "mode": "model weights and full scene remain outside Git"
+  },
+  "source_roles": {
+    "BUILD": "current native static RGB, fixed reference, frozen generated history; no observed RGB",
+    "QUERY": "frozen visible masks and actual camera GT used for evaluation only"
+  },
+  "scope": {
+    "target_frames": [
+      1,
+      113
+    ],
+    "frozen_donors": [
+      0,
+      112
+    ],
+    "formal_new_seeds": [
+      43,
+      12345
+    ],
+    "formal_calls": 8,
+    "engineering_replay_seed": 42,
+    "engineering_calls": 2,
+    "new_completed_steps": 400,
+    "reused_historical_controls": 4,
+    "new_training_updates": 0,
+    "power_policy": "KEEP_ON",
+    "human_verdict": null,
+    "problem_solved": false
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正前视移除 a9 · 固定参考与 a20 车尾时序约束</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="canonical.js"></script>
+<script defer src="matched.js"></script>
+<script defer src="tire_iou.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="top"><p>SCENE-065　/　S1 35K　/　前视移除 a9</p><a href="../index.html">上次 ReCam 定位实验 ↗</a></div>
+  <h1>黑色皮卡 a20 的车尾时序约束</h1>
+  <p class="lead">先放大独立车辆层，按统一车体尺度生成。对残留的亮带和轮间遮挡，再从可靠邻帧中选一张代表车尾。<a href="#canvas-review">查看输入对齐实验 ↓</a></p>
+</header>
+<section class="panel" aria-labelledby="sample-title">
+  <div class="head"><h2 id="sample-title">同帧对照</h2><span class="note">原生可见贡献合成 · ReCam 输入前</span></div>
+  <div class="toolbar" id="presets">
+    <button data-frame="101">101 · 连续亮带</button>
+    <button data-frame="102">102 · 轮间遮挡</button>
+    <button data-frame="112">112 · 单帧闪烁</button>
+    <button data-frame="64">064 · 车辆变大</button>
+    <button data-frame="160">160 · 第二处连续异常</button>
+    <button data-frame="190">190 · 远距离检索</button>
+  </div>
+  <div id="comparison" class="images" aria-live="polite"></div>
+  <div class="transport">
+    <button id="play">播放</button><button id="back" aria-label="前一帧">←</button>
+    <input type="range" min="57" max="198" value="101" id="raw" aria-label="选择帧号">
+    <button id="forward" aria-label="后一帧">→</button><output id="frame">raw101</output>
+  </div>
+  <div class="info"><span id="selection"></span><span id="appearance"></span></div>
+  <p class="note">滑块覆盖整幅 a20 输入的 142 帧。按 4 帧/秒慢放当前选段，空格暂停。软提示仅在 raw096–103、111–113 生成。</p>
+</section>
+<section class="panel">
+  <div class="head"><h2>哪些帧适合自动修复</h2><span class="note">按帧点击查看 · 10 Hz</span></div>
+  <div class="legend">
+    <span><i class="plain"></i>沿用原图</span><span><i class="local"></i>双侧参考 33 帧</span>
+    <span><i class="extra"></i>近静止长程参考 34 帧</span><span><i class="skip"></i>缺少匹配 15 帧</span>
+  </div>
+  <div id="timeline" aria-label="车尾候选处理时间线"></div>
+  <div class="axis"><span>057</span><span>092</span><span>127</span><span>163</span><span>198</span></div>
+  <p>逐帧核查 199 份 35K 的 a20 车辆层记录。<b>raw000–056</b> 采用局部裁剪，其中 7 帧配准回退。<b>raw057–198</b> 采用整幅车辆层，亮带或轮间不透明度规则标出 82 帧，合计 20 段。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ReCam 前的重合成方案</th><th>改动帧</th><th>对齐后均值 ↓</th><th>P95 ↓</th><th>峰值 ↓</th><th>峰值转场</th></tr></thead>
+      <tbody id="broad"></tbody>
+    </table>
+  </div>
+  <p class="note">全段 141 个相邻帧对。按每帧尾灯位置与间距采样同一车体区域，测量 8 位 RGB 平均绝对差。统计包含所有放弃修复的帧。</p>
+  <p id="exception"></p>
+  <p>同一张车尾用得太久，细节也可能被固定下来。<b>raw182–198</b> 的 16 个段内转场平均差只有 1.12，整段中相邻两帧都通过参考筛选的 26 对平均为 3.95。两组运动条件有差异，长程替换需要另看反光、接地和轮胎变化。</p>
+</section>
+<section class="panel">
+  <div class="head"><h2>两种约束怎样接入</h2><span class="note">冻结 Qwen-Image-2.1 · 固定身份参考 · 40 步 · seed 42</span></div>
+  <div class="flow" role="group" aria-label="输入和三种候选路径">
+    <div class="node"><strong>35K 正前视</strong><small>当帧静态层、车辆 RGBA</small></div><span>→</span>
+    <div class="node"><strong>固定参考逐帧 Qwen</strong><small>冻结原始预测，按尾灯对齐</small></div><span>→</span>
+    <div class="branches"><div class="node hard"><strong>硬约束</strong><small>分段筛选 → 选代表车尾</small></div>
+    <div class="node soft"><strong>软约束</strong><small>邻帧低频提示 → 重新生成</small></div></div><span>→</span>
+    <div class="node"><strong>当帧分层合成</strong><small>原静态层、遮挡与可见贡献</small></div>
+  </div>
+  <div class="cols">
+    <article><h3>硬约束 · 投票选一张完整车尾</h3>
+      <p>在 raw099 居中的 5 帧里，5 帧都有风险。即使扩到 11 帧也有 6 帧。先排除整段，只从前后可靠帧中选出与其他候选平均差最小的一张。每帧独立对齐，保留当帧上半部和尾灯。</p>
+      <p>raw097–102 的候选为 094、095、096、103、104、106，自动选中 <b>raw094</b>。raw112 单帧异常选中 <b>raw110</b>。所有选取都使用冻结的初次预测。</p>
+    </article>
+    <article><h3>软约束 · 给第一张输入加弱提示</h3>
+      <p>取前后经过配准的车尾，在预乘 RGBA 空间取中值、做低通滤波，以最高 25% 权重混入当帧第一张输入的下部。第二张固定身份图、提示词和采样参数沿用基线。</p>
+      <p id="soft-finding"></p>
+    </article>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>转场</th><th>固定参考</th><th>硬约束</th><th>25% 低频提示</th><th>等倍率居中</th><th>统一车体画布</th></tr></thead>
+      <tbody id="paired"></tbody>
+    </table>
+  </div>
+  <p class="note">与上次 GPU 诊断沿用同一固定车尾区域，在 832 × 480 输入的 [348, 471) × [312, 368) 上测量。横线表示没有成对的实际输出。</p>
+  <h3 id="canvas-review">车辆放大与尾灯对齐的独立对照</h3>
+  <p id="canvas-finding"></p>
+  <div class="toolbar" id="canvas-presets" aria-label="统一画布实验帧"><button id="replay-canvas">循环 100–103</button></div>
+  <div class="strip" id="canvas-examples"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>raw100–103</th><th>相邻车尾 RGB 差 ↓</th><th>下部轮廓 IoU ↑</th><th>触发风险的帧数 ↓</th></tr></thead>
+    <tbody id="shape"></tbody>
+  </table></div>
+  <p class="note" id="canvas-pairs"></p>
+  <p>两个放大方案都消除了这 7 帧的亮带和轮间风险。额外固定尾灯位置带来的帧间差改善为 0.06。现有结果优先支持放大车辆、统一尺度，尾灯定位可继续用于回到原图时的配准。</p>
+</section>
+<section class="panel">
+  <div class="head"><h2>遮住稳定帧，检查外观能否恢复</h2><span class="note">同序列伪缺失测试</span></div>
+  <p>暂时从候选池移除稳定原图，比较最近帧和多帧代表样本恢复出来的车尾。两组采用相同的配准与上半车身保护。轮廓 IoU 越接近 1，透明边界越接近留出的预测。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>留出方式</th><th>最近帧 RGBA 差 ↓</th><th>代表帧 RGBA 差 ↓</th><th>最近帧 IoU ↑</th><th>代表帧 IoU ↑</th></tr></thead>
+      <tbody id="holdout"></tbody>
+    </table>
+  </div>
+  <p class="note">两段连续留出为 raw089–094、106–111。预乘 RGBA 差以 8 位量程表示。轮廓取 alpha &gt; 0.5。</p>
+  <details><summary>筛选规则与复现记录</summary>
+    <p>用原生尾灯间距为单位。自灯线向下 0.04–0.34、横向距中心小于 0.44 的区域内，亮且不透明的像素占比超过 18%，或轮间区域平均 alpha 超过 0.78，就记录风险。亮像素指 RGB 三通道均值大于 80 且 alpha 大于 0.75。轮间区域为灯线下 0.33–0.46、横向距中心小于 0.24。</p>
+    <p>将亮带阈值扫过 13%、18%、23%，轮间阈值扫过 0.70、0.78、0.86，9 组共标出 81–87 帧。raw097–101 在 9 组里均触发，raw102 在轮间阈值为 0.86 时漏检。车体坐标的 RGB 评价区域为中心左右各 0.59、灯线下 0.02–0.52，双线性采样为 96 × 40。</p>
+    <p>可靠候选要求亮带占比低于 3%、轮间 alpha 低于 0.55、两侧轮胎区域平均 alpha 高于 0.65、尾灯拟合误差小于 1 像素。局部窗口前后各 15 帧，两侧各最多 3 张，灯距比例在 1.1 倍以内。整段至少 3 个共同可用候选，且两侧都有支持。跨帧注册复查尾灯和车顶。</p>
+    <p>长程试验在前后 50 帧内要求原生灯位各坐标偏差小于 2 像素、灯距比例在 1.03 倍内、上半部对齐 RGBA 差小于 8。至少 3 张参考，最早、最晚相距至少 10 帧。允许单侧检索。raw173–180 和 raw182–198 只获得过去帧支持，两段都选择了 raw151。</p>
+    <p id="receipt"></p>
+    <p><a href="evidence.json">逐帧筛选、配准及输出摘要</a>　<a href="canonical.json">统一画布记录</a>　<a href="matched.json">等倍率对照记录</a>　<a href="tire_iou.json">轮廓测量</a>　<a href="../checks/qwen_35k_inputs_final.json">35K 输入来源</a></p>
+  </details>
+</section>
+<section class="panel">
+  <div class="head"><h2>研究依据与后续方向</h2></div>
+  <p>建议让每帧的 Qwen 先在统一尺度的车体画布上生成。对少数可疑片段，用当帧重采样候选与可靠参考计算匹配代价，兼顾当前外观和相邻帧变化。只在候选都带有明确异常、参考配准可靠时替换车尾。道路区域需要独立的静态几何对应与显露检查。</p>
+  <div class="papers">
+    <article><h3>把相邻错误视为同一个片段</h3><p>点异常与片段异常需要同时考虑。对齐后再做多帧共识可以减少位置变化的干扰。当前原型沿用场景可解释规则，按连续标记分段。<a href="https://arxiv.org/abs/1806.01947">CAPA</a> · <a href="https://www.ijcai.org/proceedings/2025/1119">FastBlend</a></p></article>
+    <article><h3>把软约束放入去噪过程</h3><p>在共同可见的区域约束中段去噪的低频车体结构，候选相互冲突时降低权重，末段释放纹理。需要接入当前 Flow Matching 采样器。<a href="https://3d-consistent-editing.github.io/">Correspondence Guidance</a> · <a href="https://www.mmlab-ntu.com/project/rerender/index.html">Rerender A Video</a></p></article>
+    <article><h3>跨帧共享特征或运动噪声</h3><p>可按车体坐标传递局部特征，或对同一轨迹使用相关且保持分布的噪声。前者要适配模型注意力，后者要验证缩放后的噪声方差。<a href="https://arxiv.org/abs/2512.00677">Dynamic-eDiTor</a> · <a href="https://warpyournoise.github.io/">How I Warped Your Noise</a></p></article>
+    <article><h3>历史图回灌的已知风险</h3><p>旧 S1 上，同噪声历史图曾在背景引入颗粒，50% 局部历史混合也在两个车辆相邻对上降低轮廓 IoU。本轮单独测车辆层。<a href="../../../../docs/v9/HISTORY_CONDITION_DIAGNOSIS.md">历史图实验</a> · <a href="../../../../docs/v9/HISTORY_LOCAL57.md">局部混合</a> · <a href="https://github.com/QwenLM/Qwen-Image-2.1/issues/9">上游问题记录</a></p></article>
+  </div>
+</section>
+<footer><b>免责声明</b>　这是单场景、单车辆的离线探索，使用了未来帧。风险规则用于定位候选，留出参照来自已有 Qwen 结果。帧间差也可能因纹理冻结而降低。新增实验评价到 ReCam 输入端，正式影片使用原方案。</footer>
+</main>
+</body>
+</html>

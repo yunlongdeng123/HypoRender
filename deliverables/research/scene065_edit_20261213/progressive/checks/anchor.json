@@ -1,0 +1,53 @@
+{
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "raw": 70,
+ "prior_receipt": "44ab566406e38630f7833ba61dcabc6752f2876977f53b297a55d0d18d996c82",
+ "code": "2d3ad13c0c3d29b90d5042d71939b4fddb98029b5f177191b0f4ce44c358fe6c",
+ "mask": "old GPU owner a3 before deletion",
+ "dark": "mean RGB < 50/255 after deletion",
+ "static_fraction": "sum of visible static alpha / sum of all alpha in masked pixels after deletion",
+ "cameras": {
+  "front_left": {
+   "log_mae": 0.00020399305555555557,
+   "delete_a3_mae": 0.00020399305555555557,
+   "former_a3": {
+    "pixels": 0,
+    "dominant_static": 0,
+    "static_fraction": null
+   },
+   "dark_subset": {
+    "pixels": 0,
+    "dominant_static": 0,
+    "static_fraction": null
+   }
+  },
+  "front": {
+   "log_mae": 0.000234375,
+   "delete_a3_mae": 0.000234375,
+   "former_a3": {
+    "pixels": 5847,
+    "dominant_static": 5593,
+    "static_fraction": 0.9708221554756165
+   },
+   "dark_subset": {
+    "pixels": 1627,
+    "dominant_static": 1507,
+    "static_fraction": 0.9310259819030762
+   }
+  },
+  "front_right": {
+   "log_mae": 0.0003559027777777778,
+   "delete_a3_mae": 0.0003515625,
+   "former_a3": {
+    "pixels": 1485,
+    "dominant_static": 1485,
+    "static_fraction": 1.0
+   },
+   "dark_subset": {
+    "pixels": 7,
+    "dominant_static": 7,
+    "static_fraction": 1.0
+   }
+  }
+ }
+}

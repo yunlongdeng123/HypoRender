@@ -1,0 +1,33 @@
+{
+  "model": "Qwen/Qwen-Image-2.1",
+  "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+  "runtime": {
+    "torch": "2.9.1+cu128",
+    "diffusers": "0.43.0",
+    "transformers": "5.17.0",
+    "accelerate": "1.13.0"
+  },
+  "num_steps": 40,
+  "seed": 42,
+  "defaults": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 1.0,
+    "negative_prompt": null,
+    "output_resolution": 1024,
+    "use_kv_cache": true,
+    "sigmas": null
+  },
+  "scheduler_class": "FlowMatchEulerDiscreteScheduler",
+  "static_input_wh": [
+    1536,
+    1024
+  ],
+  "a20_input_wh": [
+    480,
+    320
+  ],
+  "a20_mode": "RGBA",
+  "prompt_enhancer_model": "Qwen/Qwen-Image-2.1-PE-I2I",
+  "prompt_enhancer_revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+  "input_source": "Native independent layer of the same frame"
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scene-065 · 三目动态编辑</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="report.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">WAYMO　/　SCENE-065　/　S1 35K</div>
+      <h1>三目动态编辑</h1>
+      <p class="subtitle">raw070 锚点　·　a9 白色 Mazda　·　a20 黑色皮卡　·　a3 右侧黑色轿车</p>
+    </div>
+    <div class="phase">
+      <a style="color:#93f6de;font-size:16px;font-weight:600" href="gpu/index.html">查看 GPU 三目编辑结果 →</a>
+      <strong id="count">CPU 抽帧</strong>
+      <span>已复核近距深度排序</span>
+    </div>
+  </header>
+  <p id="error" role="alert" hidden></p>
+  <section class="viewer" aria-label="编辑结果">
+    <nav id="groups" aria-label="编辑场景"></nav>
+    <div class="panel">
+      <div class="states">
+        <div class="options" id="states" role="group" aria-label="世界状态"></div>
+        <div class="options" id="transport" hidden>
+          <button id="prev" type="button" aria-label="上一状态">←</button>
+          <button id="play" type="button" aria-pressed="false">播放抽帧</button>
+          <button id="next" type="button" aria-label="下一状态">→</button>
+        </div>
+      </div>
+      <div class="status">
+        <div>
+          <h2 id="state-title"></h2>
+          <p id="note"></p>
+        </div>
+        <div class="spacing">
+          <div>a9 与 a20 包围盒净距 <strong id="gap"></strong></div>
+          <div id="contacts" hidden></div>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="options" id="cameras" role="group" aria-label="相机">
+          <button type="button" data-camera="front_left">左前视</button>
+          <button type="button" data-camera="front">正前视</button>
+          <button type="button" data-camera="front_right">右前视</button>
+          <button type="button" data-camera="all">三目并排</button>
+        </div>
+        <button type="button" id="mask" aria-pressed="false">区域标记</button>
+      </div>
+      <div class="legend" id="legend" hidden>
+        <span class="cyan">ReCam 可见表面</span>
+        <span class="orange">Qwen 显露补全</span>
+        <span class="purple">实测路面</span>
+        <span class="red">未补全</span>
+      </div>
+      <div id="gallery" aria-live="polite" aria-busy="true"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="numbers">
+    <div class="heading"><h2 id="numbers">三目可见性与补全</h2><span>单位　像素 / 480 × 320</span></div>
+    <table>
+      <thead><tr>
+        <th>相机</th><th>a9 可见</th><th>a20 可见</th><th>a3 可见</th>
+        <th>可见表面迁移</th><th>新显露</th><th>显露区补全</th><th>未补全</th><th>周边修复</th><th>支持区外改动</th>
+      </tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+    <p class="caption">可见像素按最大渲染贡献归属统计。新显露区域分为已补全和未补全。周边修复单列旧车影与边缘过渡区。支持区外改动统计车体、新显露区和允许修复的周边区域以外的 RGB 变化。</p>
+  </section>
+
+  <section class="section" id="motion">
+    <div class="heading"><h2>连续运动对照</h2><span>10 Hz　·　仿真时间</span></div>
+    <div id="clips" class="options">
+      <button type="button" data-clip="queue" aria-pressed="true">双车起停 · 正前视</button>
+      <button type="button" data-clip="queue_rig" aria-pressed="false">双车起步 · 三目</button>
+      <button type="button" data-clip="ego_rig" aria-pressed="false">自车联动 · 三目</button>
+    </div>
+    <p class="caption" id="clip-note"></p>
+    <video id="movie" controls playsinline loop muted preload="auto"></video>
+    <p class="caption" id="diff"></p>
+  </section>
+
+  <section class="section" aria-labelledby="findings">
+    <h2 id="findings">重点观察</h2>
+    <div class="findings">
+      <div><a href="?key=a9_3&amp;mask=1">a9 前移 3 米</a><p>正前视新显露 905 像素，固定参考图覆盖 791 像素。观察左侧车道线与轮胎下缘。</p></div>
+      <div><a href="?key=E4_080">双车起停</a><p>8 秒时 a20 前移 4.57 米，a9 前移 4.91 米。单独将 a9 前移 5 米会重叠 1.35 米，另设双车各前移 5 米作对照。</p></div>
+      <div><a href="?key=delete_a3&amp;camera=all">a3 删除</a><p>正前视原车位新显露静态区内，灰度低于 40 的像素从 1,289 降到 12。关注补丁纹理和路面边缘。</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pipeline">
+    <h2 id="pipeline">世界状态驱动的渲染接口</h2>
+    <div class="flow" role="group" aria-label="世界状态、三维渲染、可见性筛选与三目输出">
+      <div>世界状态<small>自车位姿、车辆位姿与在场名单</small></div><b aria-hidden="true">→</b>
+      <div>S1 35K 渲染<small>三目相机、刚体变换与显式阴影</small></div><b aria-hidden="true">→</b>
+      <div>可见性筛选<small>深度、实例归属与新显露区域</small></div><b aria-hidden="true">→</b>
+      <div>外观处理<small>已有 ReCam、固定参考 Qwen 与实测路面</small></div><b aria-hidden="true">→</b>
+      <div class="last">三目观测<small>RGB、深度、实例归属与可见性</small></div>
+    </div>
+    <p class="caption">在场名单和车辆位姿决定几何、占用与碰撞。外观处理只修改 RGB。CPU 复用原始机位的 ReCam 外观和正前视 a9 删车的 Qwen 合成图，a3 显露路面使用 raw020–069 的激光雷达与实拍图，按时刻投票后沿目标相机光线取色。</p>
+    <p class="caption">动态车辆独立建模参见 <a href="https://arxiv.org/abs/2401.01339">Street Gaussians</a>，道路补全参考 <a href="https://arxiv.org/abs/2509.19937">GS-RoadPatching</a> 的道路结构匹配思路。本轮在图像域修复，不改三维资产。</p>
+    <p class="caption">车辆名称沿用 scene-065 候选页，29 辆车按原始轨迹 ID 核对。raw070 有 13 辆可独立渲染。后车 a0 仅接入物理层。</p>
+    <p class="caption"><a href="README.md">接口与实验说明</a>　<a href="checks/registry_check.json">车辆命名核对</a>　<a href="checks/live_check.json">渲染复测</a>　<a href="checks/preparation.json">ReCam 预处理</a></p>
+  </section>
+
+  <details class="section" id="history">
+    <summary>历史实验</summary>
+    <nav>
+      <a href="../S1_front3_recam199_20261211/interim_20261212/index.html">35K 原机位三目与前视删车</a>
+      <a href="../S1_front3_recam199_20261211/temporal_auto_20261212/index.html?raw=103&amp;mode=recam&amp;view=tail">前视删车时序修复</a>
+      <a href="../S1_front3_recam199_20261211/temporal_pilot_20261212/index.html">时序约束探针</a>
+    </nav>
+  </details>
+  <footer>免责声明　本页为固定 raw070 场景的 CPU 重渲染和已有轨迹回放。外观复用离线参考，未对新轨迹运行 Qwen 或 ReCam。a3 路面局部偏平滑，车影和大位移新视角仍有残留。GPU 图层已通过工程复核，跨摄画质与策略收益仍需验证。</footer>
+</main>
+</body>
+</html>

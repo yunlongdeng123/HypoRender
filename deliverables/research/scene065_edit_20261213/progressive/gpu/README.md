@@ -1,0 +1,225 @@
+# Scene-065 单变量编辑 · GPU 回放
+
+[三目回放](index.html) · [同车距对照](index.html?group=matched&size=10&raw=160) · [a3 原生双路删除 · 199 帧](index.html?group=delete&view=video&camera=pair&raw=80) · [a3 固定参考 Qwen · 3 对关键帧](index.html?group=delete&view=qwen&camera=pair&raw=80) · [轨迹与间距](../README.md)
+
+```mermaid
+flowchart LR
+    A[世界状态与三目标定] --> B[S1 35K 三目重渲染]
+    B --> C[逐路原生图]
+    B --> D[需要修复的独立静态层]
+    D --> E[固定参考 Qwen 与可见贡献合成]
+    E --> F[三路分别运行 ReCam]
+    C --> F
+    F --> I[保留三路原始结果]
+    I --> G[同帧同步与跨视角验收]
+    G -->|重叠异常| J[各机位局部配准和亮度校正]
+    J --> K[按原阈值独立复验]
+    K -->|通过| H
+    A --> G
+    G -->|通过| H[离线观测接口]
+```
+
+2026-12-14，S1 35K 模型 SHA-256 为 `1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33`。车辆名称按候选页映射。每个方案仅改变一个对象，其余车辆沿原始时间运动。原生视频每路 199 帧，480 × 320，10 Hz。三路共享 raw000–198 索引。
+
+9 组运动编辑完成 5,373 张原生图，a3 删除另有三路 597 张。工作台包含 30 路编辑原生视频与 3 路原轨迹视频。本机解码后的 6,567 帧原生 RGB 与 YUV 摘要均和远端一致。
+
+<!-- tri-start -->
+## 三目 ReCam 验收
+
+**4 / 10 组通过同步与跨视角检查**，4 组完成下游接口全段读回。已核验 14 / 30 路，合计 2,786 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
+
+| 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 |
+|---|---:|---:|---:|---|---|
+| [a9 前进 0.5 米](index.html?case=creep05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_creep05_front_left.json) | [199](checks/tri_stream_creep05_front.json) | [199](checks/tri_stream_creep05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep05.json) · [原始未过](checks/tri_audit_creep05.json) |
+| [a9 前进 1 米](index.html?case=creep10&view=recam&camera=triple&raw=160) | [199 复用](checks/tri_stream_creep10_front_left.json) | [199](checks/tri_stream_creep10_front.json) | [199 复用](checks/tri_stream_creep10_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep10.json) · [原始未过](checks/tri_audit_creep10.json) |
+| [自车少走 0.5 米](index.html?case=stop_back05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back05_front_left.json) | [199](checks/tri_stream_stop_back05_front.json) | [199](checks/tri_stream_stop_back05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_stop_back05.json) · [原始未过](checks/tri_audit_stop_back05.json) |
+| [自车少走 1 米](index.html?case=stop_back10&view=recam&camera=front&raw=160) | — | [199](checks/tri_stream_stop_back10_front.json) | — | 待验 | 待验 |
+| [自车多走 0.5 米](index.html?case=stop_forward05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward05_front_left.json) | [199](checks/tri_stream_stop_forward05_front.json) | [199](checks/tri_stream_stop_forward05_front_right.json) | 校正通过 · raw111 切窗 | [校正通过](checks/tri_aligned_stop_forward05.json) · [原始未过](checks/tri_audit_stop_forward05.json) |
+| [自车多走 1 米](index.html?case=stop_forward10&view=video&camera=triple&raw=160) | — | — | — | 待验 | 待验 |
+| [右移 0.25 米](index.html?case=right025&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
+| [右移 0.5 米](index.html?case=right05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
+| [左移 0.5 米](index.html?case=left05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
+| [a3 删除](index.html?case=delete_a3&view=recam&camera=front_left&raw=80) | [199 复用](checks/tri_stream_delete_a3_front_left.json) | — | — | 待验 | 待验 |
+
+各摄像头分别推理，使用两个 121 帧窗口，正式采样每窗 50 步、种子 0。原始版在 raw099 切换。对重叠区有时序告警的组，校正版在同帧双窗中选取三路共同的切换点，表中标注变更的位置。使用当帧已编辑图作为源图和条件图，额外横移为零。三路共享世界时刻与编辑状态，保留各自曝光时刻与标定。
+
+已复用 3 路同摄完整双窗，另有 4 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
+
+扣除重复项后，正式 CUDA 采样合计 9.34 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–9.88 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
+
+### 重叠视野
+
+先在原生相机的重叠区域寻找投影和实例归属一致的局部匹配，再固定对应点计算输入及输出 RGB 平均通道绝对差。表中各项按时刻汇总，单位为 8 位灰阶。详细记录保留逐帧检查、报警位置、相机互换和时间错位对照。
+
+| 相机对 | 有匹配时刻 | 35K | ReCam 输入 | ReCam 原始 | 交付版 | 交付版额外差异 P95 |
+|---|---:|---:|---:|---:|---:|---:|
+| a9 前进 0.5 米 · 正前与左前 | 199 | 8.60 | 8.60 | 11.53 | 10.58 | 4.51 |
+| a9 前进 0.5 米 · 正前与右前 | 199 | 12.60 | 12.60 | 24.43 | 16.38 | 6.09 |
+| a9 前进 1 米 · 正前与左前 | 199 | 8.60 | 8.60 | 11.53 | 10.58 | 4.51 |
+| a9 前进 1 米 · 正前与右前 | 199 | 12.60 | 12.60 | 24.41 | 16.37 | 6.09 |
+| 自车少走 0.5 米 · 正前与左前 | 199 | 8.21 | 8.21 | 10.77 | 9.94 | 4.49 |
+| 自车少走 0.5 米 · 正前与右前 | 199 | 12.63 | 12.63 | 20.31 | 16.31 | 6.42 |
+| 自车多走 0.5 米 · 正前与左前 | 199 | 8.13 | 8.13 | 12.29 | 11.07 | 5.51 |
+| 自车多走 0.5 米 · 正前与右前 | 199 | 12.88 | 12.88 | 27.03 | 16.44 | 6.42 |
+
+<!-- tri-end -->
+
+### 原始输出与重叠区校正
+
+[a9 前移 0.5 米原始版](index.html?case=creep05&view=recam&camera=triple&raw=160&version=raw) · [同帧校正版](index.html?case=creep05&view=recam&camera=triple&raw=160&version=aligned) · [raw042 路灯杆](index.html?case=creep10&view=recam&camera=triple&raw=42&version=aligned)
+
+两档 a9 的原始 ReCam 都通过时间核对。右前视在白色皮卡旁生成一块明显偏亮的路面，左前视在 raw041–043 附近出现细杆位置差异。每档记录到 186 项跨视角告警，同一帧可触发多项。两个方向的原始回执均保留。
+
+校正只处理相机共同视野与邻接过渡区域。根据标定旋转投影计算权重，用同摄像头、同一时刻的模型输入限制边缘位移和低频颜色漂移，保留 ReCam 纹理。三路中央各 424 列逐像素不变。按原阈值再次检查重叠、时间与拼接来源，并从下游接口读回 199 个时刻。a9 组右前与正前的重叠区平均差由约 24.4 降至 16.4 灰阶，右前整图平均改动约 0.64 灰阶。路面残影和灯杆边缘仍可见。
+
+原始结果位于各组的 `tri/`，校正结果位于 `tri/align04/`。校正版独立使用 [AlignedObservations](../../../../../_remote/scene065_edit_20261213/progressive/tri_aligned_observation.py)，调用 `AlignedObservations(root, root / "tri/align04/audit.json")[raw]`。原图、两版审计和世界状态摘要相互绑定，保留原始在场名单及实例归属。
+
+[自车多走 0.5 米](index.html?case=stop_forward05&view=recam&camera=triple&raw=103&version=aligned) 的原始右前视在 raw099、102、103 更像后一时刻的输入。对照同一时刻的另一窗，运动提前的告警仅出现在原始切换后的第二窗。三路共同改在 raw111 切换，在 raw104–115 的候选位置中，此处三路跨窗平均帧差最小。校正后逐帧复验，三项时间告警均已消除。原始时标、曝光位姿、帧数和两个窗口的 50 步结果保持不变。[原始检查](checks/tri_audit_stop_forward05.json) · [切换位置与复核](checks/tri_aligned_stop_forward05.json)
+
+### 哪些结果可以复用
+
+对照 [六个未编辑窗口与十组原生输入](checks/tri_cost01.json)，12 月 11 日未编辑版本的 726 份条件图都与本轮未编辑 35K 一致，726 份实拍源图均与本轮 35K 源图不同。这里的计数包含双窗重叠。当前版本在同一机位分别以 35K 或固定参考修复图同时作为源图和条件图。
+
+| 编辑 | 可复用的完整视角 | 编辑对双窗的影响 |
+|---|---|---|
+| a9 前移 1 米 | a9 前移 0.5 米的左前、右前 | 两个侧视完全相同，正前从 raw131 起产生变化 |
+| a3 删除 | a9 前移 0.5 米的左前 | 正前和右前各有独立的修复输入 |
+| 自车停车四档 | 无 | 三路在 raw011–198 都有变化 |
+| 自车横移三档 | 无 | raw021–095 有变化，后窗的 raw078–095 仍受影响 |
+
+在 [raw000–120 的正式输出对照](checks/tri_protocol_compare01.json) 中，固定 35K 条件图、模型、种子、机位和采样步数，旧实拍源与当前 35K 源的结果没有一帧逐像素相同。正前、左前的 RGB 平均绝对差分别为 5.97 和 5.13 灰阶，两路均约有 9.5% 的像素至少一个通道相差超过 15 灰阶。
+
+两档 a9 的正前视也显示了时序上下文的影响。原生图到 raw130 仍相同，ReCam 在切到后窗的 raw099 已产生差异。因此，只复用输入完全相同的整路双窗。每个目标场景单独核对世界状态、时间、标定、图像与可见实例，保留来源和目标的两份回执。
+
+Qwen 的 6 次静态层探针与 ReCam 正式窗实测峰值预留显存分别为 20,214 MiB 和 14,148 MiB，合计比单卡 32,760 MiB 多 1,602 MiB。GPU 串行采样，同时由 CPU 预处理输入、验证同摄复用、检查重叠视野并读回离线观测。
+
+<details>
+<summary>12 月 14 日 08:00 中断记录与恢复方法</summary>
+
+控制台显示 AutoDL 实例已关机。正前 ReCam 已完成 a9 缓起两档和自车少走、多走 0.5 米，共 4 组 796 帧。自车少走 1 米的 [首窗](checks/diag_stop_back10_first_01.json) 已完成 50 步，后窗采样期间断线。该组、自车多走 1 米和 3 组横移仍待完成正前 ReCam。a3 原生删除的 199 帧正前、右前同步回放已全部可用。[中断记录](checks/pause_20261214_0800.json)
+
+<details>
+<summary>恢复顺序和复核方法</summary>
+
+1. 先检查 SSH、实例、启动时间、GPU 标识、剩余磁盘及运行中和待启动的任务。检查原目录的日志和完成回执，保留已有输出。已验收的 4 组不重算。
+2. 启动身份改变后，在新目录按原 35K 和旧探针重放未完成组。以下命令只覆盖一个方案的原生输入核验。在 AutoDL 的 `metric/progressive` 目录，使用与原实验相同的 S1 环境与 CUDA 配置，确认新目录可用后执行。
+
+```bash
+python -B ready.py verify
+python -B capture.py full stop_back10 stop_back10_full02 --reviewed-probe stop_back10_probe01
+python -B replay_check.py stop_back10 stop_back10_full02
+```
+
+3. 新旧 597 张原生图、实例归属、原始相机和轨迹逐项相同后再进入 [ReCam 分阶段入口](../README.md)。重新核验短跑、重放与另一窗口入口。两窗采用同一新运行的身份和回执，旧首窗与中断的后窗单独记账。执行次序为停车少走 1 米、多走 1 米、右移 0.25 米、右移 0.5 米、左移 0.5 米。
+4. 在新回执和解码摘要同步后再汇总结果。已发布的输入一致性分析对应 `da2c96e` 的比较脚本。恢复版支持在新运行目录读取唯一一份完成的双窗结果。
+
+</details>
+
+</details>
+
+## [a9 缓起](index.html?group=creep&view=video&raw=160)
+
+0.5 米和 1 米已分别完成三路采集。两条轨迹在 raw130 及此前保持原位，正前视首个像素变化均在 raw131。左前和右前视频分别与原轨迹相同。白车在 raw160 的可见归属像素数从 12,545 降至 11,219 和 9,877。车尾下方可见原车位留下的深色纹理，1 米时更明显。
+
+### 同一输入在两条序列中的表现
+
+两档 a9 缓起直到 raw130 的原生 RGB 全部相同。原生图首次分叉在 raw131。正式 ReCam 前窗的全部 121 帧也逐像素一致。后窗覆盖了后续动作，拼接后从 raw099 起，两组画面已经出现差异。
+
+| 回放区间 | 两组间正前 ReCam 平均通道绝对差 | 相同帧数 |
+|---|---:|---:|
+| raw000–098 · 动作前，前窗 | 0.000 | 99 / 99 |
+| raw099–130 · 动作前，后窗 | 0.805 | 0 / 32 |
+| raw131–160 · 缓起 | 2.652 | 0 / 30 |
+| raw161–198 · 保持 | 4.166 | 0 / 38 |
+
+两个窗口都使用 50 步、种子 0。输出可能受到同一窗口内未来帧的影响。需要因果隔离的策略实验应使用当步世界状态产生的观测，离线 ReCam 用于单列的画质评估。[逐帧比较](checks/compared.json)
+
+## [自车停车与横移](index.html?group=side&view=video&camera=triple&raw=58)
+
+自车少走或多走 0.5、1 米。车距相近时，对照 a9 缓起与自车少走，比较右侧车辆和两侧车道线的视差。右移 0.25 米、0.5 米与左移 0.5 米在 raw058 达到各自最大偏移，raw096 回到原轨迹。
+
+三组横移的三路画面都只在 raw021–095 发生变化。raw096–198 共 927 个归位后画面与对应原位图逐像素一致。[查看最大偏移](index.html?group=side&view=video&camera=triple&raw=58) · [检查回正时刻](index.html?group=side&view=video&camera=triple&raw=96)
+
+| raw160 控制 | 前车净距 | 正前 a9 归属像素 | 左前变化像素 | 正前变化像素 | 右前变化像素 |
+|---|---:|---:|---:|---:|---:|
+| a9 前进 0.5 米 | 4.193 米 | 11,219 | 0 | 15,216 | 0 |
+| 自车少走 0.5 米 | 4.193 米 | 11,043 | 134,683 | 151,902 | 144,115 |
+| a9 前进 1 米 | 4.693 米 | 9,877 | 0 | 15,392 | 0 |
+| 自车少走 1 米 | 4.693 米 | 9,605 | 143,390 | 152,935 | 148,645 |
+| 自车多走 0.5 米 | 3.193 米 | 13,264 | 138,651 | 151,219 | 145,428 |
+| 自车多走 1 米 | 2.693 米 | 13,702 | 149,675 | 152,781 | 150,590 |
+
+四组自车停车在 raw011–198 的三路画面均有变化。对照 [0.5 米](index.html?group=matched&view=video&size=05&camera=triple&raw=160) 和 [1 米](index.html?group=matched&view=video&size=10&camera=triple&raw=160)，raw160–198 两种控制来源的同档前车净距差均低于 0.01 毫米。每路共 153,600 个像素，变化按同帧原生 RGB 任一通道有差异计数。[全序列核对](checks/motion.json)
+
+### 自车控制开始前的画面
+
+[少走 0.5 米](index.html?case=stop_back05&view=recam&raw=10) 和 [多走 0.5 米](index.html?case=stop_forward05&view=recam&raw=10) 从 raw011 开始改变位置。raw000–010 的 11 对原生图和送入模型的 832 × 480 RGB 全部相同，但 11 对离线输出均有差异，平均通道绝对差为 0.619 灰阶。差异出现在第一次窗口切换之前。[同帧输入与输出](checks/temporal_controls.json)
+
+## a3 删除与固定参考
+
+正前 raw000–115 计划修复 116 帧，右前 raw064–198 计划修复 135 帧。235 帧具有明确的实例归属，另 16 帧处理进出画面时的边界。两路采用同一物理删除名单和各自的独立静态层，保护邻车和原有路面标线。左前沿用删除状态下的 35K 图像。[六次历史采样的分层重放](checks/tri_a3_audit02.json) · [跨视角切换区域](checks/tri_a3_handoff01.json)
+
+同一个世界状态同时移除正前、右前的 a3，左前保留同帧原生输入。新候选在固定外观参考组 C 的可见贡献合成后，用车体投影、可见归属和路面范围约束修复区域。按原始可见归属统计，正前 102 帧、右前 133 帧需要固定参考修复。相机独立处理，所有机位均需完成 ReCam。
+
+[实际图层的六图复核](checks/tri_a3_audit01.json) 中，正前 raw070 暗像素从 1,627 减至 162。右前 raw090 的 1,569 个错误白带像素全部恢复至原生值。六图的已保护邻车和可见动态区域中，发生额外改动的像素均为零。下方三对图记录第一版固定参考结果，供定位问题。
+
+[199 帧双路同步](index.html?group=delete&view=video&camera=pair&raw=80) · [进入双路视野](index.html?group=delete&view=video&camera=pair&raw=66) · [离开正前视野](index.html?group=delete&view=video&camera=pair&raw=102) · [逐帧状态](checks/a3_sequence.json)
+
+按原生可见归属统计，删除前的 a3 出现在正前 raw000–101、右前 raw066–198。两路共同可见 36 帧。同步删除后，每个时刻的两路 a3 归属像素均为零。左前全部 199 帧与原位图逐像素一致。正前 raw102 还有 712 个像素发生变化，右前 raw064 已有 43 个像素发生变化。可见归属和颜色变化的起止帧不同，删车按统一状态执行。
+
+正前和右前共用每个 raw 的世界状态、原始时间和删除名单。两路分别保留传感器的曝光时刻、位姿、内参和新生成的静态层。三个探针的右前曝光比正前晚约 10 毫秒。两路均读取同一份物理状态，按相同 raw 配对。
+
+| 同步对照 | 正前原 a3 归属像素 | 右前原 a3 归属像素 | 删除后两路 | 画面观察 |
+|---|---:|---:|---|---|
+| [raw070](index.html?group=delete&view=qwen&camera=pair&raw=70) | 5,847 | 1,485 | 0 / 0 | 右前边缘的车尾消失，正前车底阴影变淡 |
+| [raw080](index.html?group=delete&view=qwen&camera=pair&raw=80) | 6,600 | 10,354 | 0 / 0 | 两路同时清除车体，正前白色皮卡接地感弱 |
+| [raw090](index.html?group=delete&view=qwen&camera=pair&raw=90) | 3,320 | 20,819 | 0 / 0 | 右前双斜线误生成，标线检查未通过 |
+
+6 次 Qwen 首跑累计 820.664 秒，6 次独立冷重放累计 816.617 秒。每次都核对原始静态层、模型输入、预测和合成 RGB。每一对的正前和右前都使用自己的图层，6 组重放分别与首次预测和合成逐像素一致。[同步记录](checks/a3_pair.json) · [非编辑区域变化](checks/paired_quality.json)
+
+<details>
+<summary>第一版固定参考的暗斑与道路标线诊断</summary>
+
+| 位置 | 原 a3 归属像素 | 删车后暗像素 | Qwen 后暗像素 | 原车体外通道平均绝对差 |
+|---|---:|---:|---:|---:|
+| [正前 raw070](index.html?group=delete&view=qwen&camera=front&raw=70) | 5,847 | 1,627 | 112 | 7.56 |
+| [右前 raw090](index.html?group=delete&view=qwen&camera=front_right&raw=90) | 20,819 | 3,439 | 0 | 7.88 |
+
+上表对应最先采样的两个机位，计入上述六张图。两张图及其重放累计 544.37 秒，峰值显存预留 19.74 GiB。[正前记录](checks/qwen_front.json) · [右前记录](checks/qwen_front_right.json)
+
+正前的大片暗斑消退，同时可见路面颗粒增强和白车车底阴影减弱。右前新增两条斜向白带。取右下角 240 × 80 区域，要求原始和原生删车图在 5 × 5 邻域逐像素相同，并避开已有亮线。52 个扫描行共检出 1,569 个双带像素，平均亮度上升 51.18 灰阶。两条新带方向约为 −39° 和 −41°，原两条车道线约为 +9° 和 +10°。该画面未通过标线检查，a3 的 Qwen 修复停在三对关键帧，未扩展至全段或送入 ReCam。[白线核对](checks/line_audit.json)
+
+沿这 1,569 个像素回查独立静态层，模型输入的平均亮度为 96.51，Qwen 预测已升至 147.67。合成时每个像素的静态可见贡献与独立透明度之比均为 1。异常来自本次静态层生成，合成保留了这一变化。[逐阶段核对](checks/bands.json)
+
+</details>
+
+<details>
+<summary>首批单路 ReCam 接缝诊断</summary>
+
+<!-- recam-start -->
+## 正前视 ReCam 时序检查
+
+已独立解码 4 组正式结果，共 796 帧。片段按原生 RGB 比较。各行给出 raw098 到 raw099 的帧间平均通道绝对差，两列单窗结果分别只用同一个窗口的连续两帧。跨窗列对应实际回放。raw103 列比较 raw102 和 raw103。单位为 8 位灰阶。
+
+| 方案 | 前窗内部 | 后窗内部 | 跨窗 | 跨窗减两窗均值 | raw103 | 复验 |
+|---|---:|---:|---:|---:|---:|---|
+| [a9 前进 0.5 米](index.html?case=creep05&view=recam&raw=99) | 4.00 | 3.94 | 6.62 | +2.65 | 3.91 | [明细](checks/diag_creep05_finish_01.json) |
+| [a9 前进 1 米](index.html?case=creep10&view=recam&raw=99) | 4.00 | 3.93 | 6.51 | +2.55 | 3.86 | [明细](checks/diag_creep10_finish_01.json) |
+| [自车少走 0.5 米](index.html?case=stop_back05&view=recam&raw=99) | 3.84 | 4.01 | 5.73 | +1.81 | 3.90 | [明细](checks/diag_stop_back05_finish_01.json) |
+| [自车多走 0.5 米](index.html?case=stop_forward05&view=recam&raw=99) | 3.80 | 4.06 | 6.23 | +2.30 | 3.88 | [明细](checks/diag_stop_forward05_finish_01.json) |
+
+正式采样共 400 步，CUDA 采样用时 12,381.0 秒。工程短跑、重载重放及另一窗入口另计 3,095.1 秒。每组检查全部 43 个重叠时刻。切换至完整原图可查看中心裁剪以外的车底。跨窗帧差同时包含物体运动和窗口切换带来的变化，数值只用于定位复查。[统计记录](checks/recam_summary.json)
+<!-- recam-end -->
+
+</details>
+
+## 复核方法
+
+- 三目原生探针共 171 张编辑图和 54 张原位对照。10 个方案都复核了同一时刻的 CPU 与 GPU 渲染，最大单帧通道平均绝对差低于 0.0013 灰阶。全量采集再次逐帧核对探针时刻的原生图和实例归属。
+- a3 删车在 raw070、080、090 分别使用两路当帧独立静态层和同一张固定道路参考。Qwen 采用原组 C 的 40 步、种子 42。将静态层颜色增量按原生可见贡献和独立透明度合成。暗像素按 RGB 三通道均值低于 50 计数。
+- [三路执行](../../../../../_remote/scene065_edit_20261213/progressive/tri_run.py) 分别核对模型、机位、世界状态、输入图和两窗身份。先做 12 步短跑、从保存的编码输入冷重放 12 步和另一窗的 1 步入口验证。短跑和冷重放累计至少 600 秒。[批量推理](../../../../../_remote/scene065_edit_20261213/progressive/tri_fast.py) 在同一启动实例、同一 GPU、采样器、权重及输入方法下沿用这次验证，35K 与 Qwen 输入分别核验。每个新窗口独立保存 50 步记录和图像摘要。[复用核对](../../../../../_remote/scene065_edit_20261213/progressive/tri_reuse.py) · [队列](../../../../../_remote/scene065_edit_20261213/progressive/tri_series.py)
+- [同步和视野检查](../../../../../_remote/scene065_edit_20261213/progressive/tri_audit.py) 逐帧核对世界状态、图像摘要、拼接来源、视频时间戳并检测相机互换和时间错位。前视与两侧分别按标定用 17 个逆深度平面检查重叠区域。固定原生对应点后，对比扩散前后色差，使用预设工程报警阈值。低运动画面单列无足够运动信号的时刻。
+- [下游读取](../../../../../_remote/scene065_edit_20261213/progressive/tri_observation.py) 使用 `Observations(root, root / "tri/audit.json")[raw]`，一次返回世界状态、三个 RGB、各路标定、曝光与原生归属图。同步或跨视角检查未通过时默认拒绝读取。现场为 AutoDL 的 `/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive`，每路回执记录运行目录、采样窗口、输入和校验摘要。
+- [本机解码记录](checks/decoded.json) 逐项核对图片、视频字节及 199 帧解码摘要。同一字节流共用解码结果。像素统计均来自远端原生图，视频采用 H.264 供回放。
+
+**免责声明**　ReCam 双窗为离线观测，同窗内的未来画面可能影响先前时刻。额外横移零米位于模型训练偏移集合以外。同步与重叠区检查用于发现异常，缺少新视角实拍真值，不能单凭这些检查认定全图几何、阴影和时序完全正确。车辆在场、占用和碰撞由原生世界状态决定。

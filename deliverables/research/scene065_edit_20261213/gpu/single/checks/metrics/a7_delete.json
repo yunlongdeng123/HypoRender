@@ -1,0 +1,3499 @@
+{
+ "case": "a7_delete",
+ "source_method": "candidate",
+ "frames": 199,
+ "camera": "front",
+ "output_sha": "7cdfbb1e30945e7ad23da8bfd3c0e655991d536903c006d70348610d729e1690",
+ "windows": [
+  {
+   "complete": "737eaeaa81cf8d90d2229953fb84ecec1c649eb6e3771ee0fc2eaed961c13133",
+   "cuda_seconds": 1546.4697695312504,
+   "start": 0,
+   "peak_bytes": 14835253248,
+   "pair_sha": "b74e16b334fbda05bb11af6072863a97e0566b8b441070b707a0ad71808a2ec9"
+  },
+  {
+   "complete": "5d88cf432279675630e5f040fa607d455c05efa87c22dfec7b657e8c305a102a",
+   "cuda_seconds": 1546.4935019531254,
+   "start": 78,
+   "peak_bytes": 14835253248,
+   "pair_sha": "7851f2a749a599140a144202bb347cc1dfaa15f2c71e696f64081f07d4b98656"
+  }
+ ],
+ "seam": {
+  "first_of_second": 100,
+  "overlap": 43,
+  "midcut_mae": 6.749261379241943,
+  "cut_mae": 6.506325721740723,
+  "before_mae": 3.6097631454467773,
+  "after_mae": 3.3507003784179688
+ },
+ "temporal": {
+  "input": {
+   "mean": 2.8394882078047354,
+   "p95": 4.826702713966369,
+   "peak": 6.532482624053955
+  },
+  "output": {
+   "mean": 3.302794063332105,
+   "p95": 5.56554374694824,
+   "peak": 7.1615190505981445
+  },
+  "excess": {
+   "mean": 0.46330585552736964,
+   "p95": 0.8813270568847654,
+   "peak": 3.9236416816711426
+  }
+ },
+ "top_excess": [
+  {
+   "raw": 100,
+   "output": 6.506325721740723,
+   "input": 2.58268404006958,
+   "excess": 3.9236416816711426
+  },
+  {
+   "raw": 103,
+   "output": 3.7353014945983887,
+   "input": 1.9702073335647583,
+   "excess": 1.7650941610336304
+  },
+  {
+   "raw": 97,
+   "output": 4.833671569824219,
+   "input": 3.3023154735565186,
+   "excess": 1.5313560962677002
+  },
+  {
+   "raw": 65,
+   "output": 5.29214334487915,
+   "input": 4.074165344238281,
+   "excess": 1.2179780006408691
+  },
+  {
+   "raw": 62,
+   "output": 4.919271469116211,
+   "input": 3.7823033332824707,
+   "excess": 1.1369681358337402
+  }
+ ],
+ "different_frames": 199,
+ "pixel_checks": {
+  "input_difference": {
+   "mean": 5.429639955261844,
+   "p95": 7.335011863708496,
+   "peak": 7.695516109466553
+  },
+  "unedited_recam_difference": {
+   "mean": 8.3016863636036,
+   "p95": 10.10433225631714,
+   "peak": 10.660293579101562
+  },
+  "roi_mae": {
+   "mean": 9.766932231097964,
+   "p95": 32.80336227416992,
+   "peak": 36.07343673706055
+  },
+  "roi_vs_base": {
+   "mean": 54.54631318518864,
+   "p95": 66.18601760864257,
+   "peak": 68.6358871459961
+  },
+  "dark_native": {
+   "mean": 0.20271188406592297,
+   "p95": 0.24839285714285714,
+   "peak": 0.3141592920353982
+  },
+  "dark_input": {
+   "mean": 0.023207531939796786,
+   "p95": 0.14635327635327636,
+   "peak": 0.18536585365853658
+  },
+  "dark_final": {
+   "mean": 0.027486565467463628,
+   "p95": 0.0741588954866703,
+   "peak": 0.18354430379746836
+  }
+ },
+ "rows": [
+  {
+   "raw": 0,
+   "input_difference": 6.678159236907959,
+   "unedited_recam_difference": 5.810246467590332,
+   "pixels": 553,
+   "roi_mae": 35.26220703125,
+   "roi_vs_base": 68.12838745117188,
+   "dark_native": 0.06329113924050633,
+   "dark_input": 0.06329113924050633,
+   "dark_final": 0.16636528028933092
+  },
+  {
+   "raw": 1,
+   "input_difference": 6.490741729736328,
+   "unedited_recam_difference": 5.479331016540527,
+   "pixels": 581,
+   "roi_mae": 36.07343673706055,
+   "roi_vs_base": 67.0022964477539,
+   "dark_native": 0.07056798623063683,
+   "dark_input": 0.07056798623063683,
+   "dark_final": 0.1721170395869191
+  },
+  {
+   "raw": 2,
+   "input_difference": 6.448836326599121,
+   "unedited_recam_difference": 5.483142375946045,
+   "pixels": 592,
+   "roi_mae": 34.58671188354492,
+   "roi_vs_base": 66.4183578491211,
+   "dark_native": 0.07432432432432433,
+   "dark_input": 0.06925675675675676,
+   "dark_final": 0.17736486486486486
+  },
+  {
+   "raw": 3,
+   "input_difference": 6.4105024337768555,
+   "unedited_recam_difference": 5.501178741455078,
+   "pixels": 591,
+   "roi_mae": 35.429779052734375,
+   "roi_vs_base": 67.56119537353516,
+   "dark_native": 0.06091370558375635,
+   "dark_input": 0.05922165820642978,
+   "dark_final": 0.18274111675126903
+  },
+  {
+   "raw": 4,
+   "input_difference": 6.247605323791504,
+   "unedited_recam_difference": 5.493155479431152,
+   "pixels": 605,
+   "roi_mae": 35.16638946533203,
+   "roi_vs_base": 67.11735534667969,
+   "dark_native": 0.05454545454545454,
+   "dark_input": 0.05454545454545454,
+   "dark_final": 0.18181818181818182
+  },
+  {
+   "raw": 5,
+   "input_difference": 6.154397964477539,
+   "unedited_recam_difference": 5.497273921966553,
+   "pixels": 625,
+   "roi_mae": 34.96266555786133,
+   "roi_vs_base": 65.93386840820312,
+   "dark_native": 0.0672,
+   "dark_input": 0.0624,
+   "dark_final": 0.1808
+  },
+  {
+   "raw": 6,
+   "input_difference": 6.180943489074707,
+   "unedited_recam_difference": 5.562402248382568,
+   "pixels": 632,
+   "roi_mae": 34.77373504638672,
+   "roi_vs_base": 66.13079833984375,
+   "dark_native": 0.060126582278481014,
+   "dark_input": 0.05379746835443038,
+   "dark_final": 0.18354430379746836
+  },
+  {
+   "raw": 7,
+   "input_difference": 6.204803466796875,
+   "unedited_recam_difference": 5.522366523742676,
+   "pixels": 206,
+   "roi_mae": 32.75242614746094,
+   "roi_vs_base": 47.49190902709961,
+   "dark_native": 0.1941747572815534,
+   "dark_input": 0.14563106796116504,
+   "dark_final": 0.0048543689320388345
+  },
+  {
+   "raw": 8,
+   "input_difference": 6.284401893615723,
+   "unedited_recam_difference": 5.471370220184326,
+   "pixels": 202,
+   "roi_mae": 33.48679733276367,
+   "roi_vs_base": 48.44719314575195,
+   "dark_native": 0.24257425742574257,
+   "dark_input": 0.16831683168316833,
+   "dark_final": 0.01485148514851485
+  },
+  {
+   "raw": 9,
+   "input_difference": 6.1391777992248535,
+   "unedited_recam_difference": 5.456543922424316,
+   "pixels": 205,
+   "roi_mae": 33.26178741455078,
+   "roi_vs_base": 49.89918518066406,
+   "dark_native": 0.23902439024390243,
+   "dark_input": 0.18536585365853658,
+   "dark_final": 0.024390243902439025
+  },
+  {
+   "raw": 10,
+   "input_difference": 6.019534587860107,
+   "unedited_recam_difference": 5.507516860961914,
+   "pixels": 200,
+   "roi_mae": 34.34166717529297,
+   "roi_vs_base": 53.099998474121094,
+   "dark_native": 0.25,
+   "dark_input": 0.17,
+   "dark_final": 0.01
+  },
+  {
+   "raw": 11,
+   "input_difference": 5.83866024017334,
+   "unedited_recam_difference": 5.514129161834717,
+   "pixels": 205,
+   "roi_mae": 31.933332443237305,
+   "roi_vs_base": 51.47642135620117,
+   "dark_native": 0.22926829268292684,
+   "dark_input": 0.15121951219512195,
+   "dark_final": 0.01951219512195122
+  },
+  {
+   "raw": 12,
+   "input_difference": 5.868527889251709,
+   "unedited_recam_difference": 5.506359577178955,
+   "pixels": 227,
+   "roi_mae": 31.082231521606445,
+   "roi_vs_base": 48.60352325439453,
+   "dark_native": 0.2643171806167401,
+   "dark_input": 0.18061674008810572,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 13,
+   "input_difference": 6.14966344833374,
+   "unedited_recam_difference": 5.597318172454834,
+   "pixels": 229,
+   "roi_mae": 29.0393009185791,
+   "roi_vs_base": 47.52692794799805,
+   "dark_native": 0.24017467248908297,
+   "dark_input": 0.1572052401746725,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 14,
+   "input_difference": 6.127281188964844,
+   "unedited_recam_difference": 5.572734832763672,
+   "pixels": 212,
+   "roi_mae": 30.006288528442383,
+   "roi_vs_base": 47.132076263427734,
+   "dark_native": 0.24528301886792453,
+   "dark_input": 0.1509433962264151,
+   "dark_final": 0.0047169811320754715
+  },
+  {
+   "raw": 15,
+   "input_difference": 5.969792366027832,
+   "unedited_recam_difference": 5.558530330657959,
+   "pixels": 217,
+   "roi_mae": 29.86943244934082,
+   "roi_vs_base": 51.3471565246582,
+   "dark_native": 0.22119815668202766,
+   "dark_input": 0.12442396313364056,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 16,
+   "input_difference": 5.994748115539551,
+   "unedited_recam_difference": 5.571956634521484,
+   "pixels": 222,
+   "roi_mae": 29.590089797973633,
+   "roi_vs_base": 57.798797607421875,
+   "dark_native": 0.23423423423423423,
+   "dark_input": 0.13513513513513514,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 17,
+   "input_difference": 5.967042922973633,
+   "unedited_recam_difference": 5.5880560874938965,
+   "pixels": 216,
+   "roi_mae": 30.245370864868164,
+   "roi_vs_base": 56.87654495239258,
+   "dark_native": 0.25925925925925924,
+   "dark_input": 0.14814814814814814,
+   "dark_final": 0.004629629629629629
+  },
+  {
+   "raw": 18,
+   "input_difference": 5.933408260345459,
+   "unedited_recam_difference": 5.606846809387207,
+   "pixels": 222,
+   "roi_mae": 28.887388229370117,
+   "roi_vs_base": 56.21171188354492,
+   "dark_native": 0.24324324324324326,
+   "dark_input": 0.14414414414414414,
+   "dark_final": 0.018018018018018018
+  },
+  {
+   "raw": 19,
+   "input_difference": 5.842073917388916,
+   "unedited_recam_difference": 5.5986714363098145,
+   "pixels": 269,
+   "roi_mae": 26.69764518737793,
+   "roi_vs_base": 47.59727478027344,
+   "dark_native": 0.22676579925650558,
+   "dark_input": 0.13382899628252787,
+   "dark_final": 0.007434944237918215
+  },
+  {
+   "raw": 20,
+   "input_difference": 5.95784330368042,
+   "unedited_recam_difference": 5.564630031585693,
+   "pixels": 225,
+   "roi_mae": 27.340740203857422,
+   "roi_vs_base": 52.554073333740234,
+   "dark_native": 0.28,
+   "dark_input": 0.1688888888888889,
+   "dark_final": 0.022222222222222223
+  },
+  {
+   "raw": 21,
+   "input_difference": 5.972818374633789,
+   "unedited_recam_difference": 5.4951581954956055,
+   "pixels": 226,
+   "roi_mae": 26.483776092529297,
+   "roi_vs_base": 53.34955596923828,
+   "dark_native": 0.3141592920353982,
+   "dark_input": 0.1592920353982301,
+   "dark_final": 0.008849557522123894
+  },
+  {
+   "raw": 22,
+   "input_difference": 5.87999153137207,
+   "unedited_recam_difference": 5.506161689758301,
+   "pixels": 260,
+   "roi_mae": 23.47179412841797,
+   "roi_vs_base": 54.2423095703125,
+   "dark_native": 0.27692307692307694,
+   "dark_input": 0.14615384615384616,
+   "dark_final": 0.023076923076923078
+  },
+  {
+   "raw": 23,
+   "input_difference": 5.820254802703857,
+   "unedited_recam_difference": 5.52228307723999,
+   "pixels": 282,
+   "roi_mae": 22.22694969177246,
+   "roi_vs_base": 49.88298034667969,
+   "dark_native": 0.2127659574468085,
+   "dark_input": 0.10638297872340426,
+   "dark_final": 0.031914893617021274
+  },
+  {
+   "raw": 24,
+   "input_difference": 6.04455041885376,
+   "unedited_recam_difference": 5.5547099113464355,
+   "pixels": 293,
+   "roi_mae": 22.46416473388672,
+   "roi_vs_base": 54.877132415771484,
+   "dark_native": 0.21160409556313994,
+   "dark_input": 0.10238907849829351,
+   "dark_final": 0.030716723549488054
+  },
+  {
+   "raw": 25,
+   "input_difference": 6.091992378234863,
+   "unedited_recam_difference": 5.651907444000244,
+   "pixels": 278,
+   "roi_mae": 22.171463012695312,
+   "roi_vs_base": 52.21702575683594,
+   "dark_native": 0.18705035971223022,
+   "dark_input": 0.1079136690647482,
+   "dark_final": 0.02877697841726619
+  },
+  {
+   "raw": 26,
+   "input_difference": 6.271454334259033,
+   "unedited_recam_difference": 5.68576717376709,
+   "pixels": 310,
+   "roi_mae": 20.834407806396484,
+   "roi_vs_base": 51.61827850341797,
+   "dark_native": 0.17419354838709677,
+   "dark_input": 0.08064516129032258,
+   "dark_final": 0.035483870967741936
+  },
+  {
+   "raw": 27,
+   "input_difference": 6.284268856048584,
+   "unedited_recam_difference": 5.728761672973633,
+   "pixels": 316,
+   "roi_mae": 21.89345932006836,
+   "roi_vs_base": 46.79008483886719,
+   "dark_native": 0.21835443037974683,
+   "dark_input": 0.08544303797468354,
+   "dark_final": 0.0189873417721519
+  },
+  {
+   "raw": 28,
+   "input_difference": 6.566514015197754,
+   "unedited_recam_difference": 5.704582214355469,
+   "pixels": 317,
+   "roi_mae": 21.35226058959961,
+   "roi_vs_base": 51.83491134643555,
+   "dark_native": 0.23974763406940064,
+   "dark_input": 0.08832807570977919,
+   "dark_final": 0.025236593059936908
+  },
+  {
+   "raw": 29,
+   "input_difference": 6.671443462371826,
+   "unedited_recam_difference": 5.6271586418151855,
+   "pixels": 315,
+   "roi_mae": 17.681482315063477,
+   "roi_vs_base": 49.785186767578125,
+   "dark_native": 0.18412698412698414,
+   "dark_input": 0.044444444444444446,
+   "dark_final": 0.012698412698412698
+  },
+  {
+   "raw": 30,
+   "input_difference": 6.773996829986572,
+   "unedited_recam_difference": 5.771000385284424,
+   "pixels": 339,
+   "roi_mae": 19.370698928833008,
+   "roi_vs_base": 50.75417709350586,
+   "dark_native": 0.22123893805309736,
+   "dark_input": 0.06489675516224189,
+   "dark_final": 0.011799410029498525
+  },
+  {
+   "raw": 31,
+   "input_difference": 6.6859450340271,
+   "unedited_recam_difference": 5.878236770629883,
+   "pixels": 357,
+   "roi_mae": 16.720821380615234,
+   "roi_vs_base": 48.984127044677734,
+   "dark_native": 0.20728291316526612,
+   "dark_input": 0.05042016806722689,
+   "dark_final": 0.014005602240896359
+  },
+  {
+   "raw": 32,
+   "input_difference": 6.866560459136963,
+   "unedited_recam_difference": 5.935891628265381,
+   "pixels": 395,
+   "roi_mae": 16.67848014831543,
+   "roi_vs_base": 47.663291931152344,
+   "dark_native": 0.2,
+   "dark_input": 0.04050632911392405,
+   "dark_final": 0.010126582278481013
+  },
+  {
+   "raw": 33,
+   "input_difference": 6.873467445373535,
+   "unedited_recam_difference": 6.016561508178711,
+   "pixels": 398,
+   "roi_mae": 15.65242862701416,
+   "roi_vs_base": 48.43551254272461,
+   "dark_native": 0.16834170854271358,
+   "dark_input": 0.03015075376884422,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 34,
+   "input_difference": 6.948213577270508,
+   "unedited_recam_difference": 6.107133865356445,
+   "pixels": 408,
+   "roi_mae": 14.414216041564941,
+   "roi_vs_base": 45.5906867980957,
+   "dark_native": 0.17892156862745098,
+   "dark_input": 0.022058823529411766,
+   "dark_final": 0.0024509803921568627
+  },
+  {
+   "raw": 35,
+   "input_difference": 6.802951335906982,
+   "unedited_recam_difference": 6.199178695678711,
+   "pixels": 444,
+   "roi_mae": 13.312312126159668,
+   "roi_vs_base": 47.88288116455078,
+   "dark_native": 0.17117117117117117,
+   "dark_input": 0.02027027027027027,
+   "dark_final": 0.0022522522522522522
+  },
+  {
+   "raw": 36,
+   "input_difference": 7.078686714172363,
+   "unedited_recam_difference": 6.391872882843018,
+   "pixels": 451,
+   "roi_mae": 13.158166885375977,
+   "roi_vs_base": 46.00591278076172,
+   "dark_native": 0.1662971175166297,
+   "dark_input": 0.028824833702882482,
+   "dark_final": 0.0022172949002217295
+  },
+  {
+   "raw": 37,
+   "input_difference": 7.245909214019775,
+   "unedited_recam_difference": 6.512394905090332,
+   "pixels": 460,
+   "roi_mae": 12.794927597045898,
+   "roi_vs_base": 45.46014404296875,
+   "dark_native": 0.15217391304347827,
+   "dark_input": 0.01956521739130435,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 38,
+   "input_difference": 7.571625232696533,
+   "unedited_recam_difference": 6.578321933746338,
+   "pixels": 441,
+   "roi_mae": 13.678760528564453,
+   "roi_vs_base": 47.443687438964844,
+   "dark_native": 0.2108843537414966,
+   "dark_input": 0.015873015873015872,
+   "dark_final": 0.0045351473922902496
+  },
+  {
+   "raw": 39,
+   "input_difference": 7.53737735748291,
+   "unedited_recam_difference": 6.629888534545898,
+   "pixels": 495,
+   "roi_mae": 13.057912826538086,
+   "roi_vs_base": 48.82087707519531,
+   "dark_native": 0.2,
+   "dark_input": 0.012121212121212121,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 40,
+   "input_difference": 7.695516109466553,
+   "unedited_recam_difference": 6.664428234100342,
+   "pixels": 542,
+   "roi_mae": 12.080565452575684,
+   "roi_vs_base": 51.00984191894531,
+   "dark_native": 0.1863468634686347,
+   "dark_input": 0.0036900369003690036,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 41,
+   "input_difference": 7.579766750335693,
+   "unedited_recam_difference": 6.735958576202393,
+   "pixels": 610,
+   "roi_mae": 13.093442916870117,
+   "roi_vs_base": 50.67595672607422,
+   "dark_native": 0.2098360655737705,
+   "dark_input": 0.004918032786885246,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 42,
+   "input_difference": 7.633935928344727,
+   "unedited_recam_difference": 6.829219341278076,
+   "pixels": 583,
+   "roi_mae": 12.793596267700195,
+   "roi_vs_base": 50.69468307495117,
+   "dark_native": 0.20926243567753003,
+   "dark_input": 0.0137221269296741,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 43,
+   "input_difference": 7.50341272354126,
+   "unedited_recam_difference": 6.655344486236572,
+   "pixels": 557,
+   "roi_mae": 10.222023010253906,
+   "roi_vs_base": 45.77438735961914,
+   "dark_native": 0.2513464991023339,
+   "dark_input": 0.012567324955116697,
+   "dark_final": 0.005385996409335727
+  },
+  {
+   "raw": 44,
+   "input_difference": 7.200931549072266,
+   "unedited_recam_difference": 6.549905776977539,
+   "pixels": 560,
+   "roi_mae": 10.77738094329834,
+   "roi_vs_base": 44.39583206176758,
+   "dark_native": 0.26785714285714285,
+   "dark_input": 0.005357142857142857,
+   "dark_final": 0.0035714285714285713
+  },
+  {
+   "raw": 45,
+   "input_difference": 6.555307865142822,
+   "unedited_recam_difference": 6.505431175231934,
+   "pixels": 560,
+   "roi_mae": 12.577381134033203,
+   "roi_vs_base": 43.99464416503906,
+   "dark_native": 0.24821428571428572,
+   "dark_input": 0.0035714285714285713,
+   "dark_final": 0.0
+  },
+  {
+   "raw": 46,
+   "input_difference": 6.527108192443848,
+   "unedited_recam_difference": 6.534144401550293,
+   "pixels": 580,
+   "roi_mae": 12.113218307495117,
+   "roi_vs_base": 45.8643684387207,
+   "dark_native": 0.2293103448275862,
+   "dark_input": 0.01206896551724138,
+   "dark_final": 0.008620689655172414
+  },
+  {
+   "raw": 47,
+   "input_difference": 6.411934852600098,
+   "unedited_recam_difference": 6.593835353851318,
+   "pixels": 582,
+   "roi_mae": 10.639747619628906,
+   "roi_vs_base": 49.21363067626953,
+   "dark_native": 0.2508591065292096,
+   "dark_input": 0.01718213058419244,
+   "dark_final": 0.01718213058419244
+  },
+  {
+   "raw": 48,
+   "input_difference": 6.451300621032715,
+   "unedited_recam_difference": 6.62182092666626,
+   "pixels": 655,
+   "roi_mae": 11.81475830078125,
+   "roi_vs_base": 58.02442932128906,
+   "dark_native": 0.24427480916030533,
+   "dark_input": 0.015267175572519083,
+   "dark_final": 0.07633587786259542
+  },
+  {
+   "raw": 49,
+   "input_difference": 6.450127601623535,
+   "unedited_recam_difference": 6.678781986236572,
+   "pixels": 691,
+   "roi_mae": 10.329957008361816,
+   "roi_vs_base": 59.80945587158203,
+   "dark_native": 0.25180897250361794,
+   "dark_input": 0.001447178002894356,
+   "dark_final": 0.0694645441389291
+  },
+  {
+   "raw": 50,
+   "input_difference": 6.353124141693115,
+   "unedited_recam_difference": 6.734686374664307,
+   "pixels": 754,
+   "roi_mae": 10.141468048095703,
+   "roi_vs_base": 62.904510498046875,
+   "dark_native": 0.23474801061007958,
+   "dark_input": 0.014588859416445624,
+   "dark_final": 0.07161803713527852
+  },
+  {
+   "raw": 51,
+   "input_difference": 6.488525867462158,
+   "unedited_recam_difference": 6.768810749053955,
+   "pixels": 816,
+   "roi_mae": 8.320670127868652,
+   "roi_vs_base": 64.50653839111328,
+   "dark_native": 0.2107843137254902,
+   "dark_input": 0.007352941176470588,
+   "dark_final": 0.03308823529411765
+  },
+  {
+   "raw": 52,
+   "input_difference": 6.4309000968933105,
+   "unedited_recam_difference": 6.837048530578613,
+   "pixels": 986,
+   "roi_mae": 9.776200294494629,
+   "roi_vs_base": 67.57200622558594,
+   "dark_native": 0.20385395537525355,
+   "dark_input": 0.014198782961460446,
+   "dark_final": 0.06997971602434078
+  },
+  {
+   "raw": 53,
+   "input_difference": 6.106441974639893,
+   "unedited_recam_difference": 6.809566974639893,
+   "pixels": 1092,
+   "roi_mae": 7.835470199584961,
+   "roi_vs_base": 68.55586242675781,
+   "dark_native": 0.1858974358974359,
+   "dark_input": 0.016483516483516484,
+   "dark_final": 0.024725274725274724
+  },
+  {
+   "raw": 54,
+   "input_difference": 6.015069007873535,
+   "unedited_recam_difference": 6.852535724639893,
+   "pixels": 1278,
+   "roi_mae": 7.5550336837768555,
+   "roi_vs_base": 68.6358871459961,
+   "dark_native": 0.1643192488262911,
+   "dark_input": 0.018779342723004695,
+   "dark_final": 0.017996870109546165
+  },
+  {
+   "raw": 55,
+   "input_difference": 6.171751499176025,
+   "unedited_recam_difference": 6.84737491607666,
+   "pixels": 1495,
+   "roi_mae": 7.974581718444824,
+   "roi_vs_base": 68.28361511230469,
+   "dark_native": 0.15585284280936454,
+   "dark_input": 0.024749163879598662,
+   "dark_final": 0.044816053511705686
+  },
+  {
+   "raw": 56,
+   "input_difference": 6.02716588973999,
+   "unedited_recam_difference": 6.860288143157959,
+   "pixels": 1747,
+   "roi_mae": 7.397824764251709,
+   "roi_vs_base": 68.15264129638672,
+   "dark_native": 0.14653692043503147,
+   "dark_input": 0.024041213508872353,
+   "dark_final": 0.03319977103606182
+  },
+  {
+   "raw": 57,
+   "input_difference": 5.884283065795898,
+   "unedited_recam_difference": 6.899566650390625,
+   "pixels": 2037,
+   "roi_mae": 7.569301128387451,
+   "roi_vs_base": 66.16020202636719,
+   "dark_native": 0.1404025527736868,
+   "dark_input": 0.023073146784486992,
+   "dark_final": 0.031418753068237604
+  },
+  {
+   "raw": 58,
+   "input_difference": 5.7715163230896,
+   "unedited_recam_difference": 6.933395862579346,
+   "pixels": 2264,
+   "roi_mae": 6.845111846923828,
+   "roi_vs_base": 65.20480346679688,
+   "dark_native": 0.14487632508833923,
+   "dark_input": 0.02782685512367491,
+   "dark_final": 0.02871024734982332
+  },
+  {
+   "raw": 59,
+   "input_difference": 5.650542736053467,
+   "unedited_recam_difference": 6.705203533172607,
+   "pixels": 2396,
+   "roi_mae": 7.293684005737305,
+   "roi_vs_base": 63.74860763549805,
+   "dark_native": 0.1419031719532554,
+   "dark_input": 0.025041736227045076,
+   "dark_final": 0.037979966611018365
+  },
+  {
+   "raw": 60,
+   "input_difference": 5.523252010345459,
+   "unedited_recam_difference": 6.682819366455078,
+   "pixels": 2609,
+   "roi_mae": 7.4502363204956055,
+   "roi_vs_base": 63.83531188964844,
+   "dark_native": 0.14143349942506708,
+   "dark_input": 0.027596780375622843,
+   "dark_final": 0.03219624377155998
+  },
+  {
+   "raw": 61,
+   "input_difference": 5.496578693389893,
+   "unedited_recam_difference": 6.759171962738037,
+   "pixels": 2838,
+   "roi_mae": 7.463706970214844,
+   "roi_vs_base": 62.472633361816406,
+   "dark_native": 0.16279069767441862,
+   "dark_input": 0.02854122621564482,
+   "dark_final": 0.03206483439041578
+  },
+  {
+   "raw": 62,
+   "input_difference": 5.7206196784973145,
+   "unedited_recam_difference": 6.967792510986328,
+   "pixels": 2957,
+   "roi_mae": 7.613347053527832,
+   "roi_vs_base": 62.070228576660156,
+   "dark_native": 0.15251944538383497,
+   "dark_input": 0.02536354413256679,
+   "dark_final": 0.03855258708150152
+  },
+  {
+   "raw": 63,
+   "input_difference": 5.805517196655273,
+   "unedited_recam_difference": 7.015305995941162,
+   "pixels": 3133,
+   "roi_mae": 7.313650608062744,
+   "roi_vs_base": 59.77912521362305,
+   "dark_native": 0.16757101819342482,
+   "dark_input": 0.023938716884774978,
+   "dark_final": 0.034790935205872967
+  },
+  {
+   "raw": 64,
+   "input_difference": 5.934126377105713,
+   "unedited_recam_difference": 7.078831195831299,
+   "pixels": 3327,
+   "roi_mae": 7.883178234100342,
+   "roi_vs_base": 58.77898025512695,
+   "dark_native": 0.16862037871956717,
+   "dark_input": 0.02254283137962128,
+   "dark_final": 0.03787195671776375
+  },
+  {
+   "raw": 65,
+   "input_difference": 6.383464336395264,
+   "unedited_recam_difference": 6.961010932922363,
+   "pixels": 3534,
+   "roi_mae": 8.233918190002441,
+   "roi_vs_base": 58.33710479736328,
+   "dark_native": 0.16496887379739672,
+   "dark_input": 0.016129032258064516,
+   "dark_final": 0.04187889077532541
+  },
+  {
+   "raw": 66,
+   "input_difference": 6.448256492614746,
+   "unedited_recam_difference": 6.956642150878906,
+   "pixels": 3629,
+   "roi_mae": 8.33443546295166,
+   "roi_vs_base": 57.992652893066406,
+   "dark_native": 0.16836594103058694,
+   "dark_input": 0.013777900248002205,
+   "dark_final": 0.04574262882336732
+  },
+  {
+   "raw": 67,
+   "input_difference": 6.311140537261963,
+   "unedited_recam_difference": 6.961550235748291,
+   "pixels": 3780,
+   "roi_mae": 8.959611892700195,
+   "roi_vs_base": 59.176368713378906,
+   "dark_native": 0.1724867724867725,
+   "dark_input": 0.017724867724867723,
+   "dark_final": 0.05396825396825397
+  },
+  {
+   "raw": 68,
+   "input_difference": 6.278345584869385,
+   "unedited_recam_difference": 7.0005106925964355,
+   "pixels": 3873,
+   "roi_mae": 8.888802528381348,
+   "roi_vs_base": 58.84077835083008,
+   "dark_native": 0.17712367673638008,
+   "dark_input": 0.013168086754453912,
+   "dark_final": 0.051897753679318356
+  },
+  {
+   "raw": 69,
+   "input_difference": 6.187407970428467,
+   "unedited_recam_difference": 7.091619968414307,
+   "pixels": 4030,
+   "roi_mae": 8.704300880432129,
+   "roi_vs_base": 59.71811294555664,
+   "dark_native": 0.18883374689826302,
+   "dark_input": 0.011662531017369727,
+   "dark_final": 0.05037220843672457
+  },
+  {
+   "raw": 70,
+   "input_difference": 6.136318206787109,
+   "unedited_recam_difference": 7.242737770080566,
+   "pixels": 4229,
+   "roi_mae": 8.821234703063965,
+   "roi_vs_base": 60.60424041748047,
+   "dark_native": 0.18964294159375739,
+   "dark_input": 0.012059588555214,
+   "dark_final": 0.052967604634665405
+  },
+  {
+   "raw": 71,
+   "input_difference": 6.060244560241699,
+   "unedited_recam_difference": 7.43355131149292,
+   "pixels": 4317,
+   "roi_mae": 8.354876518249512,
+   "roi_vs_base": 61.03606033325195,
+   "dark_native": 0.19064164929349084,
+   "dark_input": 0.008802409080379893,
+   "dark_final": 0.051656242761176745
+  },
+  {
+   "raw": 72,
+   "input_difference": 6.117256164550781,
+   "unedited_recam_difference": 7.48572301864624,
+   "pixels": 4421,
+   "roi_mae": 7.75510835647583,
+   "roi_vs_base": 61.40398025512695,
+   "dark_native": 0.19746663650757748,
+   "dark_input": 0.012666817462112644,
+   "dark_final": 0.0567744854105406
+  },
+  {
+   "raw": 73,
+   "input_difference": 6.012141227722168,
+   "unedited_recam_difference": 7.660826683044434,
+   "pixels": 4569,
+   "roi_mae": 7.475523471832275,
+   "roi_vs_base": 61.6552848815918,
+   "dark_native": 0.20048150579995622,
+   "dark_input": 0.014226307725979426,
+   "dark_final": 0.05581089954038083
+  },
+  {
+   "raw": 74,
+   "input_difference": 6.0065412521362305,
+   "unedited_recam_difference": 7.739904880523682,
+   "pixels": 4789,
+   "roi_mae": 7.87506103515625,
+   "roi_vs_base": 62.03382873535156,
+   "dark_native": 0.20171225725621214,
+   "dark_input": 0.010022969304656505,
+   "dark_final": 0.05804969722280225
+  },
+  {
+   "raw": 75,
+   "input_difference": 6.000959873199463,
+   "unedited_recam_difference": 7.711561679840088,
+   "pixels": 5066,
+   "roi_mae": 7.943808555603027,
+   "roi_vs_base": 61.62659454345703,
+   "dark_native": 0.19956573233320174,
+   "dark_input": 0.007895775759968417,
+   "dark_final": 0.061389656533754444
+  },
+  {
+   "raw": 76,
+   "input_difference": 6.014571666717529,
+   "unedited_recam_difference": 7.703387260437012,
+   "pixels": 5372,
+   "roi_mae": 7.6095805168151855,
+   "roi_vs_base": 60.49906921386719,
+   "dark_native": 0.19806403574087864,
+   "dark_input": 0.006329113924050633,
+   "dark_final": 0.0571481757259866
+  },
+  {
+   "raw": 77,
+   "input_difference": 5.981868267059326,
+   "unedited_recam_difference": 7.837808609008789,
+   "pixels": 5716,
+   "roi_mae": 7.525017261505127,
+   "roi_vs_base": 59.907684326171875,
+   "dark_native": 0.19839048285514346,
+   "dark_input": 0.004023792862141357,
+   "dark_final": 0.05738278516445067
+  },
+  {
+   "raw": 78,
+   "input_difference": 6.013428211212158,
+   "unedited_recam_difference": 7.957516193389893,
+   "pixels": 6053,
+   "roi_mae": 7.351065635681152,
+   "roi_vs_base": 59.72762680053711,
+   "dark_native": 0.20122253428052206,
+   "dark_input": 0.005451842061787543,
+   "dark_final": 0.05435321328266975
+  },
+  {
+   "raw": 79,
+   "input_difference": 6.1152567863464355,
+   "unedited_recam_difference": 8.047999382019043,
+   "pixels": 6386,
+   "roi_mae": 7.412986755371094,
+   "roi_vs_base": 59.9896125793457,
+   "dark_native": 0.2063889758847479,
+   "dark_input": 0.0032884434700908237,
+   "dark_final": 0.06028813028499844
+  },
+  {
+   "raw": 80,
+   "input_difference": 6.228910446166992,
+   "unedited_recam_difference": 8.139330863952637,
+   "pixels": 6698,
+   "roi_mae": 7.206579208374023,
+   "roi_vs_base": 60.04633331298828,
+   "dark_native": 0.2079725291131681,
+   "dark_input": 0.002985965959988056,
+   "dark_final": 0.05688265153777247
+  },
+  {
+   "raw": 81,
+   "input_difference": 6.349079132080078,
+   "unedited_recam_difference": 8.310494422912598,
+   "pixels": 7028,
+   "roi_mae": 6.792828559875488,
+   "roi_vs_base": 60.00507354736328,
+   "dark_native": 0.2165623221400114,
+   "dark_input": 0.0018497438816163915,
+   "dark_final": 0.057057484348321
+  },
+  {
+   "raw": 82,
+   "input_difference": 6.454380989074707,
+   "unedited_recam_difference": 8.395841598510742,
+   "pixels": 7297,
+   "roi_mae": 6.72189474105835,
+   "roi_vs_base": 60.669681549072266,
+   "dark_native": 0.2218720021926819,
+   "dark_input": 0.0026038097848430863,
+   "dark_final": 0.06235439221597917
+  },
+  {
+   "raw": 83,
+   "input_difference": 6.744481086730957,
+   "unedited_recam_difference": 8.56446361541748,
+   "pixels": 7664,
+   "roi_mae": 6.756872177124023,
+   "roi_vs_base": 60.73843002319336,
+   "dark_native": 0.22116388308977036,
+   "dark_input": 0.0030010438413361168,
+   "dark_final": 0.068241127348643
+  },
+  {
+   "raw": 84,
+   "input_difference": 6.974363803863525,
+   "unedited_recam_difference": 8.800990104675293,
+   "pixels": 8106,
+   "roi_mae": 6.629780292510986,
+   "roi_vs_base": 60.35023498535156,
+   "dark_native": 0.2241549469528744,
+   "dark_input": 0.0040710584752035525,
+   "dark_final": 0.0694547248951394
+  },
+  {
+   "raw": 85,
+   "input_difference": 6.777989864349365,
+   "unedited_recam_difference": 9.241276741027832,
+   "pixels": 8459,
+   "roi_mae": 6.53359317779541,
+   "roi_vs_base": 59.90463638305664,
+   "dark_native": 0.22544035938054144,
+   "dark_input": 0.0027189975174370493,
+   "dark_final": 0.06832958978602671
+  },
+  {
+   "raw": 86,
+   "input_difference": 6.848982334136963,
+   "unedited_recam_difference": 9.452725410461426,
+   "pixels": 8861,
+   "roi_mae": 6.876161575317383,
+   "roi_vs_base": 60.630252838134766,
+   "dark_native": 0.2245796185532107,
+   "dark_input": 0.0015799571154497235,
+   "dark_final": 0.07911070985216116
+  },
+  {
+   "raw": 87,
+   "input_difference": 7.096746444702148,
+   "unedited_recam_difference": 9.689143180847168,
+   "pixels": 9148,
+   "roi_mae": 6.692282676696777,
+   "roi_vs_base": 60.64841079711914,
+   "dark_native": 0.22933974639265414,
+   "dark_input": 0.002295583734149541,
+   "dark_final": 0.07411456055968518
+  },
+  {
+   "raw": 88,
+   "input_difference": 7.352829456329346,
+   "unedited_recam_difference": 9.841791152954102,
+   "pixels": 9513,
+   "roi_mae": 6.419531345367432,
+   "roi_vs_base": 60.579593658447266,
+   "dark_native": 0.2341007042993798,
+   "dark_input": 0.0017870282770945023,
+   "dark_final": 0.06464837590665405
+  },
+  {
+   "raw": 89,
+   "input_difference": 7.445601463317871,
+   "unedited_recam_difference": 9.565156936645508,
+   "pixels": 9903,
+   "roi_mae": 6.405062675476074,
+   "roi_vs_base": 59.922752380371094,
+   "dark_native": 0.23194991416742403,
+   "dark_input": 0.0018176310209027568,
+   "dark_final": 0.06765626577804705
+  },
+  {
+   "raw": 90,
+   "input_difference": 7.624811172485352,
+   "unedited_recam_difference": 9.557299613952637,
+   "pixels": 10350,
+   "roi_mae": 6.454363822937012,
+   "roi_vs_base": 59.56676483154297,
+   "dark_native": 0.23217391304347826,
+   "dark_input": 0.0014492753623188406,
+   "dark_final": 0.0651207729468599
+  },
+  {
+   "raw": 91,
+   "input_difference": 7.661345481872559,
+   "unedited_recam_difference": 9.594983100891113,
+   "pixels": 10872,
+   "roi_mae": 6.31840181350708,
+   "roi_vs_base": 59.26765823364258,
+   "dark_native": 0.2313281824871229,
+   "dark_input": 0.0019315673289183224,
+   "dark_final": 0.06374172185430464
+  },
+  {
+   "raw": 92,
+   "input_difference": 7.333032131195068,
+   "unedited_recam_difference": 9.635415077209473,
+   "pixels": 11415,
+   "roi_mae": 6.505591869354248,
+   "roi_vs_base": 58.557891845703125,
+   "dark_native": 0.22917214191852825,
+   "dark_input": 0.0019272886552781428,
+   "dark_final": 0.06798072711344721
+  },
+  {
+   "raw": 93,
+   "input_difference": 7.00304651260376,
+   "unedited_recam_difference": 9.729703903198242,
+   "pixels": 11970,
+   "roi_mae": 6.469256401062012,
+   "roi_vs_base": 58.086605072021484,
+   "dark_native": 0.22314118629908103,
+   "dark_input": 0.002756892230576441,
+   "dark_final": 0.07059314954051796
+  },
+  {
+   "raw": 94,
+   "input_difference": 6.763570785522461,
+   "unedited_recam_difference": 10.066176414489746,
+   "pixels": 12554,
+   "roi_mae": 6.72157621383667,
+   "roi_vs_base": 57.78569793701172,
+   "dark_native": 0.2217619882109288,
+   "dark_input": 0.003664170782220806,
+   "dark_final": 0.0745579098295364
+  },
+  {
+   "raw": 95,
+   "input_difference": 6.657495498657227,
+   "unedited_recam_difference": 10.224152565002441,
+   "pixels": 13172,
+   "roi_mae": 6.6362738609313965,
+   "roi_vs_base": 57.00802230834961,
+   "dark_native": 0.219328879441239,
+   "dark_input": 0.003871849377467355,
+   "dark_final": 0.06779532341330094
+  },
+  {
+   "raw": 96,
+   "input_difference": 6.5715179443359375,
+   "unedited_recam_difference": 9.643385887145996,
+   "pixels": 13714,
+   "roi_mae": 6.482718467712402,
+   "roi_vs_base": 56.15495300292969,
+   "dark_native": 0.21780662097127024,
+   "dark_input": 0.00393758203295902,
+   "dark_final": 0.06606387633075689
+  },
+  {
+   "raw": 97,
+   "input_difference": 5.9018988609313965,
+   "unedited_recam_difference": 9.72724723815918,
+   "pixels": 14066,
+   "roi_mae": 6.520380020141602,
+   "roi_vs_base": 55.1845817565918,
+   "dark_native": 0.21498649225081756,
+   "dark_input": 0.0020617090857386606,
+   "dark_final": 0.062277833072657475
+  },
+  {
+   "raw": 98,
+   "input_difference": 5.914458751678467,
+   "unedited_recam_difference": 9.788896560668945,
+   "pixels": 14478,
+   "roi_mae": 6.5263848304748535,
+   "roi_vs_base": 54.88239669799805,
+   "dark_native": 0.21052631578947367,
+   "dark_input": 0.0019339687802182623,
+   "dark_final": 0.05801906340654787
+  },
+  {
+   "raw": 99,
+   "input_difference": 5.651233673095703,
+   "unedited_recam_difference": 10.660293579101562,
+   "pixels": 14932,
+   "roi_mae": 6.804871082305908,
+   "roi_vs_base": 55.47399139404297,
+   "dark_native": 0.2080096437181891,
+   "dark_input": 0.0032145727297080095,
+   "dark_final": 0.06328690061612643
+  },
+  {
+   "raw": 100,
+   "input_difference": 4.575820446014404,
+   "unedited_recam_difference": 9.355775833129883,
+   "pixels": 15283,
+   "roi_mae": 4.087133884429932,
+   "roi_vs_base": 52.45254898071289,
+   "dark_native": 0.2032323496695675,
+   "dark_input": 0.003206176797749133,
+   "dark_final": 0.007720997186416279
+  },
+  {
+   "raw": 101,
+   "input_difference": 4.348211288452148,
+   "unedited_recam_difference": 9.479097366333008,
+   "pixels": 15526,
+   "roi_mae": 4.057194232940674,
+   "roi_vs_base": 51.853126525878906,
+   "dark_native": 0.20166172871312638,
+   "dark_input": 0.0032204044828030402,
+   "dark_final": 0.005410279531109108
+  },
+  {
+   "raw": 102,
+   "input_difference": 4.37001371383667,
+   "unedited_recam_difference": 9.448122024536133,
+   "pixels": 15745,
+   "roi_mae": 4.032264232635498,
+   "roi_vs_base": 51.73187255859375,
+   "dark_native": 0.20273102572245158,
+   "dark_input": 0.0024134645919339473,
+   "dark_final": 0.005589075897110194
+  },
+  {
+   "raw": 103,
+   "input_difference": 4.613344669342041,
+   "unedited_recam_difference": 9.397908210754395,
+   "pixels": 15995,
+   "roi_mae": 4.176388263702393,
+   "roi_vs_base": 51.49188232421875,
+   "dark_native": 0.202063144732729,
+   "dark_input": 0.004814004376367615,
+   "dark_final": 0.00787746170678337
+  },
+  {
+   "raw": 104,
+   "input_difference": 4.633573532104492,
+   "unedited_recam_difference": 9.35700798034668,
+   "pixels": 16183,
+   "roi_mae": 4.082020282745361,
+   "roi_vs_base": 51.6142463684082,
+   "dark_native": 0.2019403077303343,
+   "dark_input": 0.0029660755113390595,
+   "dark_final": 0.009516158932212816
+  },
+  {
+   "raw": 105,
+   "input_difference": 4.6392388343811035,
+   "unedited_recam_difference": 9.337472915649414,
+   "pixels": 16266,
+   "roi_mae": 4.191585540771484,
+   "roi_vs_base": 51.04711151123047,
+   "dark_native": 0.20244682159104882,
+   "dark_input": 0.002766506824050166,
+   "dark_final": 0.0076232632484937906
+  },
+  {
+   "raw": 106,
+   "input_difference": 4.722085475921631,
+   "unedited_recam_difference": 9.370253562927246,
+   "pixels": 16295,
+   "roi_mae": 4.1133270263671875,
+   "roi_vs_base": 51.042877197265625,
+   "dark_native": 0.20423442773857012,
+   "dark_input": 0.003804848112918073,
+   "dark_final": 0.006689168456581774
+  },
+  {
+   "raw": 107,
+   "input_difference": 4.609169006347656,
+   "unedited_recam_difference": 9.748624801635742,
+   "pixels": 16427,
+   "roi_mae": 4.0424299240112305,
+   "roi_vs_base": 51.513423919677734,
+   "dark_native": 0.20557618554818288,
+   "dark_input": 0.002922018627868753,
+   "dark_final": 0.007974675838558471
+  },
+  {
+   "raw": 108,
+   "input_difference": 4.611000061035156,
+   "unedited_recam_difference": 9.950889587402344,
+   "pixels": 16489,
+   "roi_mae": 3.9290637969970703,
+   "roi_vs_base": 51.9063835144043,
+   "dark_native": 0.2060767784583662,
+   "dark_input": 0.0030323245800230455,
+   "dark_final": 0.00733822548365577
+  },
+  {
+   "raw": 109,
+   "input_difference": 4.610564231872559,
+   "unedited_recam_difference": 10.035840034484863,
+   "pixels": 16538,
+   "roi_mae": 3.9204659461975098,
+   "roi_vs_base": 51.51382827758789,
+   "dark_native": 0.20613133389769017,
+   "dark_input": 0.0023582053452654494,
+   "dark_final": 0.007860684484218164
+  },
+  {
+   "raw": 110,
+   "input_difference": 4.514548301696777,
+   "unedited_recam_difference": 9.986175537109375,
+   "pixels": 16604,
+   "roi_mae": 3.8226330280303955,
+   "roi_vs_base": 52.06291580200195,
+   "dark_native": 0.20639604914478438,
+   "dark_input": 0.0027704167670440857,
+   "dark_final": 0.007889665140929897
+  },
+  {
+   "raw": 111,
+   "input_difference": 4.466634273529053,
+   "unedited_recam_difference": 10.035393714904785,
+   "pixels": 16803,
+   "roi_mae": 3.9226527214050293,
+   "roi_vs_base": 52.23216247558594,
+   "dark_native": 0.2054990180324942,
+   "dark_input": 0.0024400404689638756,
+   "dark_final": 0.008331845503779087
+  },
+  {
+   "raw": 112,
+   "input_difference": 4.428205966949463,
+   "unedited_recam_difference": 10.074642181396484,
+   "pixels": 16911,
+   "roi_mae": 3.8670294284820557,
+   "roi_vs_base": 52.127906799316406,
+   "dark_native": 0.20359529300455326,
+   "dark_input": 0.0016557270415705754,
+   "dark_final": 0.008456034533735439
+  },
+  {
+   "raw": 113,
+   "input_difference": 4.247166156768799,
+   "unedited_recam_difference": 10.075483322143555,
+   "pixels": 17009,
+   "roi_mae": 3.882709264755249,
+   "roi_vs_base": 52.2021484375,
+   "dark_native": 0.20148156858133928,
+   "dark_input": 0.0017637721206420131,
+   "dark_final": 0.008701275795167265
+  },
+  {
+   "raw": 114,
+   "input_difference": 4.188630104064941,
+   "unedited_recam_difference": 10.0018949508667,
+   "pixels": 17138,
+   "roi_mae": 3.888415575027466,
+   "roi_vs_base": 52.48440170288086,
+   "dark_native": 0.20492472867312406,
+   "dark_input": 0.00175049597385926,
+   "dark_final": 0.009802777453611857
+  },
+  {
+   "raw": 115,
+   "input_difference": 4.269603252410889,
+   "unedited_recam_difference": 10.029325485229492,
+   "pixels": 17138,
+   "roi_mae": 4.018068790435791,
+   "roi_vs_base": 52.38102340698242,
+   "dark_native": 0.20276578363869763,
+   "dark_input": 0.0016337962422686427,
+   "dark_final": 0.007060333761232349
+  },
+  {
+   "raw": 116,
+   "input_difference": 4.168959617614746,
+   "unedited_recam_difference": 10.060983657836914,
+   "pixels": 17321,
+   "roi_mae": 4.0810770988464355,
+   "roi_vs_base": 52.44190979003906,
+   "dark_native": 0.20368339010449743,
+   "dark_input": 0.001732001616534842,
+   "dark_final": 0.006928006466139368
+  },
+  {
+   "raw": 117,
+   "input_difference": 3.953979730606079,
+   "unedited_recam_difference": 10.060441970825195,
+   "pixels": 17412,
+   "roi_mae": 4.328240871429443,
+   "roi_vs_base": 52.54981231689453,
+   "dark_native": 0.2033080634045486,
+   "dark_input": 0.0017229496898690559,
+   "dark_final": 0.01016540317022743
+  },
+  {
+   "raw": 118,
+   "input_difference": 3.97965407371521,
+   "unedited_recam_difference": 10.033859252929688,
+   "pixels": 17428,
+   "roi_mae": 4.510041236877441,
+   "roi_vs_base": 52.553287506103516,
+   "dark_native": 0.2031787927473032,
+   "dark_input": 0.001606610052788616,
+   "dark_final": 0.014287353683727336
+  },
+  {
+   "raw": 119,
+   "input_difference": 4.39506721496582,
+   "unedited_recam_difference": 10.208056449890137,
+   "pixels": 17452,
+   "roi_mae": 5.222152233123779,
+   "roi_vs_base": 52.46500778198242,
+   "dark_native": 0.20547788219115287,
+   "dark_input": 0.0032661013064405227,
+   "dark_final": 0.01719000687600275
+  },
+  {
+   "raw": 120,
+   "input_difference": 4.567697525024414,
+   "unedited_recam_difference": 9.903196334838867,
+   "pixels": 17449,
+   "roi_mae": 5.065562725067139,
+   "roi_vs_base": 52.08934783935547,
+   "dark_native": 0.21004069001088888,
+   "dark_input": 0.0030947332225342425,
+   "dark_final": 0.015530975987162588
+  },
+  {
+   "raw": 121,
+   "input_difference": 4.629764080047607,
+   "unedited_recam_difference": 9.898375511169434,
+   "pixels": 17455,
+   "roi_mae": 5.276998043060303,
+   "roi_vs_base": 52.24231719970703,
+   "dark_native": 0.21065597250071613,
+   "dark_input": 0.0032655399598968777,
+   "dark_final": 0.01672873102262962
+  },
+  {
+   "raw": 122,
+   "input_difference": 4.68174934387207,
+   "unedited_recam_difference": 9.839746475219727,
+   "pixels": 17465,
+   "roi_mae": 5.085084438323975,
+   "roi_vs_base": 52.28315734863281,
+   "dark_native": 0.21671915259089608,
+   "dark_input": 0.004924133982250215,
+   "dark_final": 0.017864300028628686
+  },
+  {
+   "raw": 123,
+   "input_difference": 4.666075706481934,
+   "unedited_recam_difference": 9.80868148803711,
+   "pixels": 17276,
+   "roi_mae": 4.941961765289307,
+   "roi_vs_base": 52.519893646240234,
+   "dark_native": 0.22042139384116693,
+   "dark_input": 0.0028363047001620746,
+   "dark_final": 0.011924056494558926
+  },
+  {
+   "raw": 124,
+   "input_difference": 4.587920665740967,
+   "unedited_recam_difference": 9.74594497680664,
+   "pixels": 17368,
+   "roi_mae": 4.692557334899902,
+   "roi_vs_base": 52.498504638671875,
+   "dark_native": 0.2196568401658222,
+   "dark_input": 0.001784891754951635,
+   "dark_final": 0.008636573007830493
+  },
+  {
+   "raw": 125,
+   "input_difference": 4.449026584625244,
+   "unedited_recam_difference": 9.717789649963379,
+   "pixels": 17501,
+   "roi_mae": 4.793288230895996,
+   "roi_vs_base": 52.399024963378906,
+   "dark_native": 0.21821610193703217,
+   "dark_input": 0.0016570481686760757,
+   "dark_final": 0.008285240843380379
+  },
+  {
+   "raw": 126,
+   "input_difference": 4.46135139465332,
+   "unedited_recam_difference": 9.710315704345703,
+   "pixels": 17694,
+   "roi_mae": 4.664613246917725,
+   "roi_vs_base": 52.43888854980469,
+   "dark_native": 0.21628800723409064,
+   "dark_input": 0.001525940996948118,
+   "dark_final": 0.008251384650163897
+  },
+  {
+   "raw": 127,
+   "input_difference": 4.5412092208862305,
+   "unedited_recam_difference": 9.571066856384277,
+   "pixels": 17826,
+   "roi_mae": 4.819421291351318,
+   "roi_vs_base": 52.144134521484375,
+   "dark_native": 0.21317177156961742,
+   "dark_input": 0.0015146415348367553,
+   "dark_final": 0.008863457870526198
+  },
+  {
+   "raw": 128,
+   "input_difference": 4.520352363586426,
+   "unedited_recam_difference": 9.466843605041504,
+   "pixels": 17821,
+   "roi_mae": 4.541365146636963,
+   "roi_vs_base": 52.18504333496094,
+   "dark_native": 0.21424162504909938,
+   "dark_input": 0.0014589529207115202,
+   "dark_final": 0.008360922507154481
+  },
+  {
+   "raw": 129,
+   "input_difference": 4.533804893493652,
+   "unedited_recam_difference": 9.548470497131348,
+   "pixels": 17916,
+   "roi_mae": 4.423253059387207,
+   "roi_vs_base": 52.170387268066406,
+   "dark_native": 0.21371958026345167,
+   "dark_input": 0.001507032819825854,
+   "dark_final": 0.009153828979682964
+  },
+  {
+   "raw": 130,
+   "input_difference": 4.699303150177002,
+   "unedited_recam_difference": 9.675317764282227,
+   "pixels": 17840,
+   "roi_mae": 4.472907543182373,
+   "roi_vs_base": 52.28023147583008,
+   "dark_native": 0.2155269058295964,
+   "dark_input": 0.0017376681614349775,
+   "dark_final": 0.010033632286995517
+  },
+  {
+   "raw": 131,
+   "input_difference": 4.921612739562988,
+   "unedited_recam_difference": 9.91968059539795,
+   "pixels": 17861,
+   "roi_mae": 4.681036949157715,
+   "roi_vs_base": 52.192840576171875,
+   "dark_native": 0.21986450926599854,
+   "dark_input": 0.002967359050445104,
+   "dark_final": 0.009573932030681373
+  },
+  {
+   "raw": 132,
+   "input_difference": 4.769219875335693,
+   "unedited_recam_difference": 10.47536563873291,
+   "pixels": 17832,
+   "roi_mae": 4.682499408721924,
+   "roi_vs_base": 52.26011276245117,
+   "dark_native": 0.2189322566173172,
+   "dark_input": 0.005271422162404666,
+   "dark_final": 0.011271870794078062
+  },
+  {
+   "raw": 133,
+   "input_difference": 4.7481303215026855,
+   "unedited_recam_difference": 10.381730079650879,
+   "pixels": 18007,
+   "roi_mae": 4.607004642486572,
+   "roi_vs_base": 52.457027435302734,
+   "dark_native": 0.218526128727717,
+   "dark_input": 0.004165046926195368,
+   "dark_final": 0.01232853890153829
+  },
+  {
+   "raw": 134,
+   "input_difference": 4.933154106140137,
+   "unedited_recam_difference": 9.863587379455566,
+   "pixels": 18002,
+   "roi_mae": 4.590360164642334,
+   "roi_vs_base": 52.64202117919922,
+   "dark_native": 0.21386512609710032,
+   "dark_input": 0.0022219753360737697,
+   "dark_final": 0.012331963115209421
+  },
+  {
+   "raw": 135,
+   "input_difference": 5.046257495880127,
+   "unedited_recam_difference": 9.87331771850586,
+   "pixels": 17990,
+   "roi_mae": 4.76522159576416,
+   "roi_vs_base": 53.15010070800781,
+   "dark_native": 0.21006114508060034,
+   "dark_input": 0.0015564202334630351,
+   "dark_final": 0.011172873818788216
+  },
+  {
+   "raw": 136,
+   "input_difference": 4.917227745056152,
+   "unedited_recam_difference": 9.885019302368164,
+   "pixels": 18148,
+   "roi_mae": 4.758338928222656,
+   "roi_vs_base": 53.018310546875,
+   "dark_native": 0.20894864447873043,
+   "dark_input": 0.0009367423407538021,
+   "dark_final": 0.009422525898170598
+  },
+  {
+   "raw": 137,
+   "input_difference": 4.7843732833862305,
+   "unedited_recam_difference": 10.10145378112793,
+   "pixels": 18370,
+   "roi_mae": 4.575158596038818,
+   "roi_vs_base": 52.66523361206055,
+   "dark_native": 0.210506260206859,
+   "dark_input": 0.0012520413718018508,
+   "dark_final": 0.007348938486663037
+  },
+  {
+   "raw": 138,
+   "input_difference": 4.8508219718933105,
+   "unedited_recam_difference": 10.130949974060059,
+   "pixels": 18607,
+   "roi_mae": 4.442324638366699,
+   "roi_vs_base": 52.1547966003418,
+   "dark_native": 0.20723383672811307,
+   "dark_input": 0.0011286075133014456,
+   "dark_final": 0.006932874724566024
+  },
+  {
+   "raw": 139,
+   "input_difference": 4.841585636138916,
+   "unedited_recam_difference": 10.13023853302002,
+   "pixels": 18806,
+   "roi_mae": 4.367347240447998,
+   "roi_vs_base": 52.34503173828125,
+   "dark_native": 0.20477507178560034,
+   "dark_input": 0.0011166648941827075,
+   "dark_final": 0.004573008614272041
+  },
+  {
+   "raw": 140,
+   "input_difference": 4.672091007232666,
+   "unedited_recam_difference": 10.136033058166504,
+   "pixels": 19059,
+   "roi_mae": 4.282491207122803,
+   "roi_vs_base": 52.2712287902832,
+   "dark_native": 0.2040505797785823,
+   "dark_input": 0.0012592475995592634,
+   "dark_final": 0.004197491998530878
+  },
+  {
+   "raw": 141,
+   "input_difference": 4.602564334869385,
+   "unedited_recam_difference": 10.131898880004883,
+   "pixels": 19137,
+   "roi_mae": 4.3055338859558105,
+   "roi_vs_base": 52.51378631591797,
+   "dark_native": 0.20447301039870408,
+   "dark_input": 0.0011496054763024508,
+   "dark_final": 0.004807441082719339
+  },
+  {
+   "raw": 142,
+   "input_difference": 4.599111080169678,
+   "unedited_recam_difference": 10.135788917541504,
+   "pixels": 19171,
+   "roi_mae": 4.123276710510254,
+   "roi_vs_base": 52.37487030029297,
+   "dark_native": 0.20468415836419593,
+   "dark_input": 0.0013040529967137864,
+   "dark_final": 0.004694590788169631
+  },
+  {
+   "raw": 143,
+   "input_difference": 4.589184284210205,
+   "unedited_recam_difference": 10.093420028686523,
+   "pixels": 19197,
+   "roi_mae": 4.215658664703369,
+   "roi_vs_base": 52.229637145996094,
+   "dark_native": 0.20508412772829088,
+   "dark_input": 0.001198103870396416,
+   "dark_final": 0.0055216960983487
+  },
+  {
+   "raw": 144,
+   "input_difference": 4.5204010009765625,
+   "unedited_recam_difference": 9.960807800292969,
+   "pixels": 19286,
+   "roi_mae": 4.269158840179443,
+   "roi_vs_base": 52.3748664855957,
+   "dark_native": 0.2047599294825262,
+   "dark_input": 0.0010370216737529815,
+   "dark_final": 0.007622109302084413
+  },
+  {
+   "raw": 145,
+   "input_difference": 4.38032865524292,
+   "unedited_recam_difference": 9.851982116699219,
+   "pixels": 19226,
+   "roi_mae": 4.297028541564941,
+   "roi_vs_base": 52.288116455078125,
+   "dark_native": 0.20508686154166234,
+   "dark_input": 0.0009882450847810257,
+   "dark_final": 0.007957973577447207
+  },
+  {
+   "raw": 146,
+   "input_difference": 4.357560634613037,
+   "unedited_recam_difference": 9.765270233154297,
+   "pixels": 19217,
+   "roi_mae": 4.166675567626953,
+   "roi_vs_base": 52.08842849731445,
+   "dark_native": 0.20466253837747828,
+   "dark_input": 0.0015090805016391737,
+   "dark_final": 0.007233178956132591
+  },
+  {
+   "raw": 147,
+   "input_difference": 4.462196350097656,
+   "unedited_recam_difference": 9.7047700881958,
+   "pixels": 19137,
+   "roi_mae": 4.263277053833008,
+   "roi_vs_base": 52.4730110168457,
+   "dark_native": 0.20363693368866592,
+   "dark_input": 0.0010973506819250665,
+   "dark_final": 0.00721116162407901
+  },
+  {
+   "raw": 148,
+   "input_difference": 4.388709545135498,
+   "unedited_recam_difference": 9.541229248046875,
+   "pixels": 19110,
+   "roi_mae": 4.209715843200684,
+   "roi_vs_base": 52.479713439941406,
+   "dark_native": 0.20355834641548928,
+   "dark_input": 0.00141287284144427,
+   "dark_final": 0.00706436420722135
+  },
+  {
+   "raw": 149,
+   "input_difference": 4.321076393127441,
+   "unedited_recam_difference": 9.494767189025879,
+   "pixels": 19161,
+   "roi_mae": 4.259485244750977,
+   "roi_vs_base": 52.24939727783203,
+   "dark_native": 0.20416470956630656,
+   "dark_input": 0.001565680288085173,
+   "dark_final": 0.007202129325191796
+  },
+  {
+   "raw": 150,
+   "input_difference": 4.299256324768066,
+   "unedited_recam_difference": 9.423069953918457,
+   "pixels": 19238,
+   "roi_mae": 4.193297863006592,
+   "roi_vs_base": 52.08917999267578,
+   "dark_native": 0.20225595176213743,
+   "dark_input": 0.0012995113837197213,
+   "dark_final": 0.007433205114876806
+  },
+  {
+   "raw": 151,
+   "input_difference": 4.290663242340088,
+   "unedited_recam_difference": 9.32165813446045,
+   "pixels": 19306,
+   "roi_mae": 4.3738908767700195,
+   "roi_vs_base": 52.0001220703125,
+   "dark_native": 0.20206153527400808,
+   "dark_input": 0.0008287578990987258,
+   "dark_final": 0.009012742152698643
+  },
+  {
+   "raw": 152,
+   "input_difference": 4.204721927642822,
+   "unedited_recam_difference": 9.24631118774414,
+   "pixels": 19280,
+   "roi_mae": 4.352818012237549,
+   "roi_vs_base": 52.19553756713867,
+   "dark_native": 0.20223029045643154,
+   "dark_input": 0.0009854771784232365,
+   "dark_final": 0.00975103734439834
+  },
+  {
+   "raw": 153,
+   "input_difference": 4.199864864349365,
+   "unedited_recam_difference": 9.242223739624023,
+   "pixels": 19249,
+   "roi_mae": 4.460387706756592,
+   "roi_vs_base": 52.389095306396484,
+   "dark_native": 0.20271182918593172,
+   "dark_input": 0.0011429165151436438,
+   "dark_final": 0.010494051639046185
+  },
+  {
+   "raw": 154,
+   "input_difference": 4.164278030395508,
+   "unedited_recam_difference": 9.164992332458496,
+   "pixels": 19216,
+   "roi_mae": 4.336282253265381,
+   "roi_vs_base": 52.21884536743164,
+   "dark_native": 0.20446502914238135,
+   "dark_input": 0.0010928393005828476,
+   "dark_final": 0.00910699417152373
+  },
+  {
+   "raw": 155,
+   "input_difference": 4.172117233276367,
+   "unedited_recam_difference": 9.252602577209473,
+   "pixels": 19290,
+   "roi_mae": 4.4220147132873535,
+   "roi_vs_base": 52.3670654296875,
+   "dark_native": 0.2042509072058061,
+   "dark_input": 0.0013996889580093312,
+   "dark_final": 0.01073094867807154
+  },
+  {
+   "raw": 156,
+   "input_difference": 4.139885425567627,
+   "unedited_recam_difference": 9.281187057495117,
+   "pixels": 19279,
+   "roi_mae": 4.338849067687988,
+   "roi_vs_base": 52.56318664550781,
+   "dark_native": 0.20286321904663104,
+   "dark_input": 0.0012967477566263811,
+   "dark_final": 0.011411380258312153
+  },
+  {
+   "raw": 157,
+   "input_difference": 4.129605770111084,
+   "unedited_recam_difference": 9.369513511657715,
+   "pixels": 19155,
+   "roi_mae": 4.312520503997803,
+   "roi_vs_base": 52.750701904296875,
+   "dark_native": 0.20302793004437483,
+   "dark_input": 0.0008874967371443487,
+   "dark_final": 0.01158966327329679
+  },
+  {
+   "raw": 158,
+   "input_difference": 4.148386478424072,
+   "unedited_recam_difference": 9.391594886779785,
+   "pixels": 19109,
+   "roi_mae": 4.156941890716553,
+   "roi_vs_base": 52.59959411621094,
+   "dark_native": 0.20403998116070962,
+   "dark_input": 0.0009419645193364383,
+   "dark_final": 0.009367313831179025
+  },
+  {
+   "raw": 159,
+   "input_difference": 4.269930839538574,
+   "unedited_recam_difference": 9.468470573425293,
+   "pixels": 19166,
+   "roi_mae": 4.206911563873291,
+   "roi_vs_base": 52.479286193847656,
+   "dark_native": 0.2056245434623813,
+   "dark_input": 0.0015652718355421058,
+   "dark_final": 0.00991338829176667
+  },
+  {
+   "raw": 160,
+   "input_difference": 4.159094333648682,
+   "unedited_recam_difference": 9.458269119262695,
+   "pixels": 19242,
+   "roi_mae": 4.2218756675720215,
+   "roi_vs_base": 52.17964172363281,
+   "dark_native": 0.20470845026504522,
+   "dark_input": 0.0012992412431140213,
+   "dark_final": 0.009250597650971833
+  },
+  {
+   "raw": 161,
+   "input_difference": 4.179427146911621,
+   "unedited_recam_difference": 9.502750396728516,
+   "pixels": 19359,
+   "roi_mae": 4.321297645568848,
+   "roi_vs_base": 52.01765060424805,
+   "dark_native": 0.20512423162353427,
+   "dark_input": 0.0014463557001911256,
+   "dark_final": 0.01043442326566455
+  },
+  {
+   "raw": 162,
+   "input_difference": 4.22413444519043,
+   "unedited_recam_difference": 9.517207145690918,
+   "pixels": 19370,
+   "roi_mae": 4.278385639190674,
+   "roi_vs_base": 51.994667053222656,
+   "dark_native": 0.20557563242127,
+   "dark_input": 0.0013422818791946308,
+   "dark_final": 0.00996386164171399
+  },
+  {
+   "raw": 163,
+   "input_difference": 4.369920253753662,
+   "unedited_recam_difference": 9.610435485839844,
+   "pixels": 19338,
+   "roi_mae": 4.365084171295166,
+   "roi_vs_base": 52.130210876464844,
+   "dark_native": 0.2052952735546592,
+   "dark_input": 0.0014479263626021306,
+   "dark_final": 0.010600889440479884
+  },
+  {
+   "raw": 164,
+   "input_difference": 4.2810540199279785,
+   "unedited_recam_difference": 9.621935844421387,
+   "pixels": 19294,
+   "roi_mae": 4.337496757507324,
+   "roi_vs_base": 52.199302673339844,
+   "dark_native": 0.20617808645174665,
+   "dark_input": 0.0014512283611485435,
+   "dark_final": 0.010469576034000207
+  },
+  {
+   "raw": 165,
+   "input_difference": 4.244203090667725,
+   "unedited_recam_difference": 9.609819412231445,
+   "pixels": 19320,
+   "roi_mae": 4.3427534103393555,
+   "roi_vs_base": 52.23134994506836,
+   "dark_native": 0.20693581780538303,
+   "dark_input": 0.0013975155279503106,
+   "dark_final": 0.010766045548654244
+  },
+  {
+   "raw": 166,
+   "input_difference": 4.281612396240234,
+   "unedited_recam_difference": 9.590010643005371,
+   "pixels": 19274,
+   "roi_mae": 4.251911163330078,
+   "roi_vs_base": 52.38717269897461,
+   "dark_native": 0.2056137802220608,
+   "dark_input": 0.0013489675210127633,
+   "dark_final": 0.010895506900487704
+  },
+  {
+   "raw": 167,
+   "input_difference": 4.360274791717529,
+   "unedited_recam_difference": 9.685276985168457,
+   "pixels": 19243,
+   "roi_mae": 4.404355049133301,
+   "roi_vs_base": 52.4370231628418,
+   "dark_native": 0.2043860104973237,
+   "dark_input": 0.0008834381333471912,
+   "dark_final": 0.010601257600166294
+  },
+  {
+   "raw": 168,
+   "input_difference": 4.313086032867432,
+   "unedited_recam_difference": 9.704145431518555,
+   "pixels": 19288,
+   "roi_mae": 4.322463035583496,
+   "roi_vs_base": 52.30253601074219,
+   "dark_native": 0.20453131480713396,
+   "dark_input": 0.0010887598506843634,
+   "dark_final": 0.010109912899211945
+  },
+  {
+   "raw": 169,
+   "input_difference": 4.383995056152344,
+   "unedited_recam_difference": 9.734458923339844,
+   "pixels": 19220,
+   "roi_mae": 4.383212089538574,
+   "roi_vs_base": 52.546321868896484,
+   "dark_native": 0.204474505723205,
+   "dark_input": 0.0011446409989594173,
+   "dark_final": 0.011186264308012487
+  },
+  {
+   "raw": 170,
+   "input_difference": 4.376498222351074,
+   "unedited_recam_difference": 9.732619285583496,
+   "pixels": 19282,
+   "roi_mae": 4.282802581787109,
+   "roi_vs_base": 52.27519607543945,
+   "dark_native": 0.2058396431905404,
+   "dark_input": 0.001400269681568302,
+   "dark_final": 0.010164920651384711
+  },
+  {
+   "raw": 171,
+   "input_difference": 4.421492099761963,
+   "unedited_recam_difference": 9.8246431350708,
+   "pixels": 19254,
+   "roi_mae": 4.344950199127197,
+   "roi_vs_base": 52.22930145263672,
+   "dark_native": 0.20629479588656902,
+   "dark_input": 0.0015581177937052041,
+   "dark_final": 0.010491326477615042
+  },
+  {
+   "raw": 172,
+   "input_difference": 4.410017013549805,
+   "unedited_recam_difference": 9.851983070373535,
+   "pixels": 19169,
+   "roi_mae": 4.126210689544678,
+   "roi_vs_base": 52.42399978637695,
+   "dark_native": 0.20548802754447285,
+   "dark_input": 0.0009390161197767228,
+   "dark_final": 0.009442328759977046
+  },
+  {
+   "raw": 173,
+   "input_difference": 4.430421829223633,
+   "unedited_recam_difference": 9.873069763183594,
+   "pixels": 19153,
+   "roi_mae": 4.269270420074463,
+   "roi_vs_base": 52.52085876464844,
+   "dark_native": 0.20513757635879495,
+   "dark_input": 0.0011486451208687935,
+   "dark_final": 0.01054665065524983
+  },
+  {
+   "raw": 174,
+   "input_difference": 4.424223899841309,
+   "unedited_recam_difference": 9.88015365600586,
+   "pixels": 19154,
+   "roi_mae": 4.149037837982178,
+   "roi_vs_base": 52.3445930480957,
+   "dark_native": 0.2062232431868017,
+   "dark_input": 0.0014618356479064426,
+   "dark_final": 0.009710765375378511
+  },
+  {
+   "raw": 175,
+   "input_difference": 4.5046772956848145,
+   "unedited_recam_difference": 9.93899154663086,
+   "pixels": 19266,
+   "roi_mae": 4.2764973640441895,
+   "roi_vs_base": 52.40081024169922,
+   "dark_native": 0.20575106405065918,
+   "dark_input": 0.001193812934703623,
+   "dark_final": 0.01115955569396865
+  },
+  {
+   "raw": 176,
+   "input_difference": 4.488605976104736,
+   "unedited_recam_difference": 9.928278923034668,
+   "pixels": 19282,
+   "roi_mae": 4.282163143157959,
+   "roi_vs_base": 52.592281341552734,
+   "dark_native": 0.20568405767036615,
+   "dark_input": 0.0014521315216263872,
+   "dark_final": 0.01182449953324344
+  },
+  {
+   "raw": 177,
+   "input_difference": 4.582014560699463,
+   "unedited_recam_difference": 9.877814292907715,
+   "pixels": 19259,
+   "roi_mae": 4.359606742858887,
+   "roi_vs_base": 52.63158416748047,
+   "dark_native": 0.20567007632795056,
+   "dark_input": 0.0014019419492185472,
+   "dark_final": 0.011890544680409159
+  },
+  {
+   "raw": 178,
+   "input_difference": 4.5625410079956055,
+   "unedited_recam_difference": 9.843215942382812,
+   "pixels": 19260,
+   "roi_mae": 4.392298221588135,
+   "roi_vs_base": 52.57367706298828,
+   "dark_native": 0.20498442367601247,
+   "dark_input": 0.001557632398753894,
+   "dark_final": 0.012045690550363447
+  },
+  {
+   "raw": 179,
+   "input_difference": 4.610727310180664,
+   "unedited_recam_difference": 9.886676788330078,
+   "pixels": 19204,
+   "roi_mae": 4.406356334686279,
+   "roi_vs_base": 52.78290939331055,
+   "dark_native": 0.2050093730472818,
+   "dark_input": 0.0011976671526765256,
+   "dark_final": 0.01176838158716934
+  },
+  {
+   "raw": 180,
+   "input_difference": 4.543260097503662,
+   "unedited_recam_difference": 9.868351936340332,
+   "pixels": 19226,
+   "roi_mae": 4.376798629760742,
+   "roi_vs_base": 52.67788314819336,
+   "dark_native": 0.2040986164568813,
+   "dark_input": 0.0010922708831790284,
+   "dark_final": 0.01191095391657131
+  },
+  {
+   "raw": 181,
+   "input_difference": 4.503958225250244,
+   "unedited_recam_difference": 9.748826026916504,
+   "pixels": 19262,
+   "roi_mae": 4.402069568634033,
+   "roi_vs_base": 52.40459442138672,
+   "dark_native": 0.20444398297165403,
+   "dark_input": 0.0013498079119509917,
+   "dark_final": 0.010746547606686741
+  },
+  {
+   "raw": 182,
+   "input_difference": 4.508248329162598,
+   "unedited_recam_difference": 9.621994018554688,
+   "pixels": 19231,
+   "roi_mae": 4.299499034881592,
+   "roi_vs_base": 52.18737030029297,
+   "dark_native": 0.20633352399771202,
+   "dark_input": 0.0016119806562321251,
+   "dark_final": 0.00894389267328792
+  },
+  {
+   "raw": 183,
+   "input_difference": 4.602644443511963,
+   "unedited_recam_difference": 9.555872917175293,
+   "pixels": 19221,
+   "roi_mae": 4.455543518066406,
+   "roi_vs_base": 52.29025650024414,
+   "dark_native": 0.20618073981582644,
+   "dark_input": 0.0014567400239321575,
+   "dark_final": 0.00926070443785443
+  },
+  {
+   "raw": 184,
+   "input_difference": 4.472626209259033,
+   "unedited_recam_difference": 9.418767929077148,
+   "pixels": 19253,
+   "roi_mae": 4.442684173583984,
+   "roi_vs_base": 52.38087463378906,
+   "dark_native": 0.2064093907442996,
+   "dark_input": 0.0014543188074585779,
+   "dark_final": 0.009505012205889991
+  },
+  {
+   "raw": 185,
+   "input_difference": 4.440924644470215,
+   "unedited_recam_difference": 9.316682815551758,
+   "pixels": 19283,
+   "roi_mae": 4.52232551574707,
+   "roi_vs_base": 52.285362243652344,
+   "dark_native": 0.20691801068298502,
+   "dark_input": 0.0015557745164134211,
+   "dark_final": 0.009490224550121868
+  },
+  {
+   "raw": 186,
+   "input_difference": 4.385395050048828,
+   "unedited_recam_difference": 9.204469680786133,
+   "pixels": 19271,
+   "roi_mae": 4.449812412261963,
+   "roi_vs_base": 52.30295944213867,
+   "dark_native": 0.20730631518862538,
+   "dark_input": 0.0012453946344247833,
+   "dark_final": 0.009132893985781744
+  },
+  {
+   "raw": 187,
+   "input_difference": 4.33941650390625,
+   "unedited_recam_difference": 9.10517692565918,
+   "pixels": 19256,
+   "roi_mae": 4.493093013763428,
+   "roi_vs_base": 52.690521240234375,
+   "dark_native": 0.20528666389696718,
+   "dark_input": 0.0013502285002077274,
+   "dark_final": 0.010334441213128376
+  },
+  {
+   "raw": 188,
+   "input_difference": 4.248405933380127,
+   "unedited_recam_difference": 8.987140655517578,
+   "pixels": 19260,
+   "roi_mae": 4.568085670471191,
+   "roi_vs_base": 52.67573547363281,
+   "dark_native": 0.20441329179646936,
+   "dark_input": 0.001142263759086189,
+   "dark_final": 0.010799584631360333
+  },
+  {
+   "raw": 189,
+   "input_difference": 4.195133209228516,
+   "unedited_recam_difference": 8.905529022216797,
+   "pixels": 19253,
+   "roi_mae": 4.482504844665527,
+   "roi_vs_base": 52.734188079833984,
+   "dark_native": 0.2046434321923856,
+   "dark_input": 0.0016620786370955176,
+   "dark_final": 0.01033605152443775
+  },
+  {
+   "raw": 190,
+   "input_difference": 4.163760185241699,
+   "unedited_recam_difference": 8.840314865112305,
+   "pixels": 19233,
+   "roi_mae": 4.495866298675537,
+   "roi_vs_base": 52.5417594909668,
+   "dark_native": 0.20626007383143555,
+   "dark_input": 0.0014038371548900327,
+   "dark_final": 0.009098944522435398
+  },
+  {
+   "raw": 191,
+   "input_difference": 4.194302558898926,
+   "unedited_recam_difference": 8.835972785949707,
+   "pixels": 19212,
+   "roi_mae": 4.455843448638916,
+   "roi_vs_base": 52.589664459228516,
+   "dark_native": 0.20580886945658963,
+   "dark_input": 0.0012492192379762648,
+   "dark_final": 0.009837601499063086
+  },
+  {
+   "raw": 192,
+   "input_difference": 4.1519975662231445,
+   "unedited_recam_difference": 8.815031051635742,
+   "pixels": 19186,
+   "roi_mae": 4.495691299438477,
+   "roi_vs_base": 52.70714569091797,
+   "dark_native": 0.20551443761075786,
+   "dark_input": 0.0013551548003752736,
+   "dark_final": 0.010684874387574273
+  },
+  {
+   "raw": 193,
+   "input_difference": 4.193358421325684,
+   "unedited_recam_difference": 8.818931579589844,
+   "pixels": 19198,
+   "roi_mae": 4.474146842956543,
+   "roi_vs_base": 52.70476150512695,
+   "dark_native": 0.2052297114282738,
+   "dark_input": 0.0013022189811438692,
+   "dark_final": 0.010365663089905199
+  },
+  {
+   "raw": 194,
+   "input_difference": 4.15024471282959,
+   "unedited_recam_difference": 8.821159362792969,
+   "pixels": 19133,
+   "roi_mae": 4.306329250335693,
+   "roi_vs_base": 52.65666580200195,
+   "dark_native": 0.20482935242774264,
+   "dark_input": 0.0010453143782992735,
+   "dark_final": 0.008832906496628861
+  },
+  {
+   "raw": 195,
+   "input_difference": 4.179408550262451,
+   "unedited_recam_difference": 8.832585334777832,
+   "pixels": 19133,
+   "roi_mae": 4.4340667724609375,
+   "roi_vs_base": 52.76722717285156,
+   "dark_native": 0.20498614958448755,
+   "dark_input": 0.0010453143782992735,
+   "dark_final": 0.009041969372288716
+  },
+  {
+   "raw": 196,
+   "input_difference": 4.1122846603393555,
+   "unedited_recam_difference": 8.821661949157715,
+   "pixels": 19228,
+   "roi_mae": 4.557520389556885,
+   "roi_vs_base": 52.64740753173828,
+   "dark_native": 0.20584564177241524,
+   "dark_input": 0.0013001872269606824,
+   "dark_final": 0.010661535261077595
+  },
+  {
+   "raw": 197,
+   "input_difference": 4.16265869140625,
+   "unedited_recam_difference": 8.830480575561523,
+   "pixels": 19185,
+   "roi_mae": 4.544487953186035,
+   "roi_vs_base": 52.626548767089844,
+   "dark_native": 0.20635913474068282,
+   "dark_input": 0.00109460516028147,
+   "dark_final": 0.009747198332030232
+  },
+  {
+   "raw": 198,
+   "input_difference": 4.226359844207764,
+   "unedited_recam_difference": 8.839829444885254,
+   "pixels": 19149,
+   "roi_mae": 4.47452449798584,
+   "roi_vs_base": 52.71939468383789,
+   "dark_native": 0.2067470886208157,
+   "dark_input": 0.001462217348164395,
+   "dark_final": 0.00939996866677111
+  }
+ ],
+ "temporal_rows": [
+  {
+   "raw": 1,
+   "output": 4.100488185882568,
+   "input": 4.294065475463867,
+   "excess": -0.19357728958129883
+  },
+  {
+   "raw": 2,
+   "output": 3.4068243503570557,
+   "input": 3.4812800884246826,
+   "excess": -0.07445573806762695
+  },
+  {
+   "raw": 3,
+   "output": 4.149194717407227,
+   "input": 3.949098587036133,
+   "excess": 0.20009613037109375
+  },
+  {
+   "raw": 4,
+   "output": 3.6564595699310303,
+   "input": 3.393829345703125,
+   "excess": 0.2626302242279053
+  },
+  {
+   "raw": 5,
+   "output": 4.427380561828613,
+   "input": 3.7849576473236084,
+   "excess": 0.6424229145050049
+  },
+  {
+   "raw": 6,
+   "output": 4.2649006843566895,
+   "input": 3.812061071395874,
+   "excess": 0.45283961296081543
+  },
+  {
+   "raw": 7,
+   "output": 3.6357004642486572,
+   "input": 3.312406539916992,
+   "excess": 0.32329392433166504
+  },
+  {
+   "raw": 8,
+   "output": 4.383322715759277,
+   "input": 4.018272399902344,
+   "excess": 0.3650503158569336
+  },
+  {
+   "raw": 9,
+   "output": 4.505630016326904,
+   "input": 4.043715953826904,
+   "excess": 0.4619140625
+  },
+  {
+   "raw": 10,
+   "output": 3.6924479007720947,
+   "input": 3.34010910987854,
+   "excess": 0.3523387908935547
+  },
+  {
+   "raw": 11,
+   "output": 3.845396041870117,
+   "input": 3.279770851135254,
+   "excess": 0.5656251907348633
+  },
+  {
+   "raw": 12,
+   "output": 4.243340969085693,
+   "input": 3.8073902130126953,
+   "excess": 0.43595075607299805
+  },
+  {
+   "raw": 13,
+   "output": 4.048955917358398,
+   "input": 3.411658763885498,
+   "excess": 0.6372971534729004
+  },
+  {
+   "raw": 14,
+   "output": 3.858487844467163,
+   "input": 3.8664321899414062,
+   "excess": -0.007944345474243164
+  },
+  {
+   "raw": 15,
+   "output": 4.292875289916992,
+   "input": 3.7673161029815674,
+   "excess": 0.5255591869354248
+  },
+  {
+   "raw": 16,
+   "output": 3.878276824951172,
+   "input": 3.4960711002349854,
+   "excess": 0.3822057247161865
+  },
+  {
+   "raw": 17,
+   "output": 3.9022469520568848,
+   "input": 3.38085675239563,
+   "excess": 0.5213901996612549
+  },
+  {
+   "raw": 18,
+   "output": 3.7563092708587646,
+   "input": 3.4367854595184326,
+   "excess": 0.31952381134033203
+  },
+  {
+   "raw": 19,
+   "output": 4.0297465324401855,
+   "input": 3.51257586479187,
+   "excess": 0.5171706676483154
+  },
+  {
+   "raw": 20,
+   "output": 4.296128749847412,
+   "input": 3.8960745334625244,
+   "excess": 0.4000542163848877
+  },
+  {
+   "raw": 21,
+   "output": 4.800366401672363,
+   "input": 4.005468845367432,
+   "excess": 0.7948975563049316
+  },
+  {
+   "raw": 22,
+   "output": 4.553705215454102,
+   "input": 4.177217483520508,
+   "excess": 0.37648773193359375
+  },
+  {
+   "raw": 23,
+   "output": 4.178550720214844,
+   "input": 3.534229040145874,
+   "excess": 0.6443216800689697
+  },
+  {
+   "raw": 24,
+   "output": 3.7755134105682373,
+   "input": 3.1833391189575195,
+   "excess": 0.5921742916107178
+  },
+  {
+   "raw": 25,
+   "output": 4.0160908699035645,
+   "input": 3.3448309898376465,
+   "excess": 0.671259880065918
+  },
+  {
+   "raw": 26,
+   "output": 3.7758588790893555,
+   "input": 3.2665388584136963,
+   "excess": 0.5093200206756592
+  },
+  {
+   "raw": 27,
+   "output": 4.252080917358398,
+   "input": 3.584378242492676,
+   "excess": 0.6677026748657227
+  },
+  {
+   "raw": 28,
+   "output": 4.705093860626221,
+   "input": 4.12985372543335,
+   "excess": 0.5752401351928711
+  },
+  {
+   "raw": 29,
+   "output": 4.326301097869873,
+   "input": 3.736145257949829,
+   "excess": 0.590155839920044
+  },
+  {
+   "raw": 30,
+   "output": 4.38829231262207,
+   "input": 3.9148504734039307,
+   "excess": 0.47344183921813965
+  },
+  {
+   "raw": 31,
+   "output": 4.645090579986572,
+   "input": 4.24821138381958,
+   "excess": 0.3968791961669922
+  },
+  {
+   "raw": 32,
+   "output": 4.49662446975708,
+   "input": 4.068606376647949,
+   "excess": 0.42801809310913086
+  },
+  {
+   "raw": 33,
+   "output": 4.914217948913574,
+   "input": 4.349680423736572,
+   "excess": 0.564537525177002
+  },
+  {
+   "raw": 34,
+   "output": 4.951935768127441,
+   "input": 4.520936012268066,
+   "excess": 0.430999755859375
+  },
+  {
+   "raw": 35,
+   "output": 5.124995708465576,
+   "input": 4.797099590301514,
+   "excess": 0.3278961181640625
+  },
+  {
+   "raw": 36,
+   "output": 5.381886005401611,
+   "input": 4.82103967666626,
+   "excess": 0.5608463287353516
+  },
+  {
+   "raw": 37,
+   "output": 5.778926372528076,
+   "input": 5.116234302520752,
+   "excess": 0.6626920700073242
+  },
+  {
+   "raw": 38,
+   "output": 5.857815742492676,
+   "input": 5.473981857299805,
+   "excess": 0.3838338851928711
+  },
+  {
+   "raw": 39,
+   "output": 6.17953634262085,
+   "input": 5.682422637939453,
+   "excess": 0.4971137046813965
+  },
+  {
+   "raw": 40,
+   "output": 6.503500461578369,
+   "input": 6.142245292663574,
+   "excess": 0.3612551689147949
+  },
+  {
+   "raw": 41,
+   "output": 6.903473854064941,
+   "input": 6.372321605682373,
+   "excess": 0.5311522483825684
+  },
+  {
+   "raw": 42,
+   "output": 6.9569878578186035,
+   "input": 6.532482624053955,
+   "excess": 0.42450523376464844
+  },
+  {
+   "raw": 43,
+   "output": 7.1615190505981445,
+   "input": 6.445155620574951,
+   "excess": 0.7163634300231934
+  },
+  {
+   "raw": 44,
+   "output": 6.547736167907715,
+   "input": 5.730993747711182,
+   "excess": 0.8167424201965332
+  },
+  {
+   "raw": 45,
+   "output": 5.638835430145264,
+   "input": 4.744864463806152,
+   "excess": 0.8939709663391113
+  },
+  {
+   "raw": 46,
+   "output": 4.479687690734863,
+   "input": 4.339864730834961,
+   "excess": 0.13982295989990234
+  },
+  {
+   "raw": 47,
+   "output": 4.492280006408691,
+   "input": 4.319098949432373,
+   "excess": 0.17318105697631836
+  },
+  {
+   "raw": 48,
+   "output": 4.3945465087890625,
+   "input": 4.318647384643555,
+   "excess": 0.07589912414550781
+  },
+  {
+   "raw": 49,
+   "output": 4.783456802368164,
+   "input": 4.595513820648193,
+   "excess": 0.1879429817199707
+  },
+  {
+   "raw": 50,
+   "output": 4.780274391174316,
+   "input": 4.537799835205078,
+   "excess": 0.24247455596923828
+  },
+  {
+   "raw": 51,
+   "output": 4.6276116371154785,
+   "input": 4.616839408874512,
+   "excess": 0.010772228240966797
+  },
+  {
+   "raw": 52,
+   "output": 4.649519443511963,
+   "input": 4.595062255859375,
+   "excess": 0.05445718765258789
+  },
+  {
+   "raw": 53,
+   "output": 4.697021961212158,
+   "input": 4.7239089012146,
+   "excess": -0.026886940002441406
+  },
+  {
+   "raw": 54,
+   "output": 4.315598487854004,
+   "input": 4.3855133056640625,
+   "excess": -0.0699148178100586
+  },
+  {
+   "raw": 55,
+   "output": 4.8752121925354,
+   "input": 3.9953157901763916,
+   "excess": 0.8798964023590088
+  },
+  {
+   "raw": 56,
+   "output": 3.982353448867798,
+   "input": 3.5406391620635986,
+   "excess": 0.4417142868041992
+  },
+  {
+   "raw": 57,
+   "output": 4.061926364898682,
+   "input": 3.6055004596710205,
+   "excess": 0.45642590522766113
+  },
+  {
+   "raw": 58,
+   "output": 4.0298309326171875,
+   "input": 3.6601979732513428,
+   "excess": 0.3696329593658447
+  },
+  {
+   "raw": 59,
+   "output": 4.050386428833008,
+   "input": 3.753099203109741,
+   "excess": 0.2972872257232666
+  },
+  {
+   "raw": 60,
+   "output": 4.12039852142334,
+   "input": 3.7128729820251465,
+   "excess": 0.40752553939819336
+  },
+  {
+   "raw": 61,
+   "output": 4.387762069702148,
+   "input": 3.962620973587036,
+   "excess": 0.4251410961151123
+  },
+  {
+   "raw": 62,
+   "output": 4.919271469116211,
+   "input": 3.7823033332824707,
+   "excess": 1.1369681358337402
+  },
+  {
+   "raw": 63,
+   "output": 4.5605082511901855,
+   "input": 3.711219549179077,
+   "excess": 0.8492887020111084
+  },
+  {
+   "raw": 64,
+   "output": 4.580678462982178,
+   "input": 3.8870017528533936,
+   "excess": 0.6936767101287842
+  },
+  {
+   "raw": 65,
+   "output": 5.29214334487915,
+   "input": 4.074165344238281,
+   "excess": 1.2179780006408691
+  },
+  {
+   "raw": 66,
+   "output": 4.627713680267334,
+   "input": 3.931042194366455,
+   "excess": 0.6966714859008789
+  },
+  {
+   "raw": 67,
+   "output": 4.630901336669922,
+   "input": 3.8413729667663574,
+   "excess": 0.7895283699035645
+  },
+  {
+   "raw": 68,
+   "output": 4.677713394165039,
+   "input": 4.222743034362793,
+   "excess": 0.4549703598022461
+  },
+  {
+   "raw": 69,
+   "output": 4.825112819671631,
+   "input": 4.064568996429443,
+   "excess": 0.7605438232421875
+  },
+  {
+   "raw": 70,
+   "output": 4.82179069519043,
+   "input": 4.362652778625488,
+   "excess": 0.4591379165649414
+  },
+  {
+   "raw": 71,
+   "output": 4.9241943359375,
+   "input": 4.236395835876465,
+   "excess": 0.6877985000610352
+  },
+  {
+   "raw": 72,
+   "output": 5.552609920501709,
+   "input": 5.008148670196533,
+   "excess": 0.5444612503051758
+  },
+  {
+   "raw": 73,
+   "output": 4.9306440353393555,
+   "input": 4.359403610229492,
+   "excess": 0.5712404251098633
+  },
+  {
+   "raw": 74,
+   "output": 4.841870307922363,
+   "input": 4.342991352081299,
+   "excess": 0.49887895584106445
+  },
+  {
+   "raw": 75,
+   "output": 4.715564250946045,
+   "input": 4.315736770629883,
+   "excess": 0.3998274803161621
+  },
+  {
+   "raw": 76,
+   "output": 4.717574119567871,
+   "input": 4.463627815246582,
+   "excess": 0.25394630432128906
+  },
+  {
+   "raw": 77,
+   "output": 5.1948652267456055,
+   "input": 4.858793258666992,
+   "excess": 0.3360719680786133
+  },
+  {
+   "raw": 78,
+   "output": 4.7195820808410645,
+   "input": 4.273900032043457,
+   "excess": 0.4456820487976074
+  },
+  {
+   "raw": 79,
+   "output": 4.397314071655273,
+   "input": 4.085698127746582,
+   "excess": 0.3116159439086914
+  },
+  {
+   "raw": 80,
+   "output": 4.252902984619141,
+   "input": 3.8522636890411377,
+   "excess": 0.40063929557800293
+  },
+  {
+   "raw": 81,
+   "output": 4.340867042541504,
+   "input": 3.8678019046783447,
+   "excess": 0.4730651378631592
+  },
+  {
+   "raw": 82,
+   "output": 4.136803150177002,
+   "input": 3.7455921173095703,
+   "excess": 0.39121103286743164
+  },
+  {
+   "raw": 83,
+   "output": 4.157157897949219,
+   "input": 3.760051965713501,
+   "excess": 0.3971059322357178
+  },
+  {
+   "raw": 84,
+   "output": 4.663885593414307,
+   "input": 4.4755859375,
+   "excess": 0.18829965591430664
+  },
+  {
+   "raw": 85,
+   "output": 4.801491737365723,
+   "input": 3.978795289993286,
+   "excess": 0.8226964473724365
+  },
+  {
+   "raw": 86,
+   "output": 4.20347785949707,
+   "input": 3.585139513015747,
+   "excess": 0.6183383464813232
+  },
+  {
+   "raw": 87,
+   "output": 4.075314044952393,
+   "input": 3.6469175815582275,
+   "excess": 0.42839646339416504
+  },
+  {
+   "raw": 88,
+   "output": 3.9600110054016113,
+   "input": 3.637099266052246,
+   "excess": 0.32291173934936523
+  },
+  {
+   "raw": 89,
+   "output": 4.295619487762451,
+   "input": 3.681819200515747,
+   "excess": 0.6138002872467041
+  },
+  {
+   "raw": 90,
+   "output": 3.8744616508483887,
+   "input": 3.5789387226104736,
+   "excess": 0.29552292823791504
+  },
+  {
+   "raw": 91,
+   "output": 4.095361709594727,
+   "input": 3.603140115737915,
+   "excess": 0.4922215938568115
+  },
+  {
+   "raw": 92,
+   "output": 4.599857330322266,
+   "input": 3.6397111415863037,
+   "excess": 0.9601461887359619
+  },
+  {
+   "raw": 93,
+   "output": 4.141846179962158,
+   "input": 3.34477162361145,
+   "excess": 0.797074556350708
+  },
+  {
+   "raw": 94,
+   "output": 4.148080348968506,
+   "input": 3.258646249771118,
+   "excess": 0.8894340991973877
+  },
+  {
+   "raw": 95,
+   "output": 3.764024019241333,
+   "input": 3.234285593032837,
+   "excess": 0.5297384262084961
+  },
+  {
+   "raw": 96,
+   "output": 3.6604225635528564,
+   "input": 3.136871576309204,
+   "excess": 0.5235509872436523
+  },
+  {
+   "raw": 97,
+   "output": 4.833671569824219,
+   "input": 3.3023154735565186,
+   "excess": 1.5313560962677002
+  },
+  {
+   "raw": 98,
+   "output": 3.231739044189453,
+   "input": 2.8918235301971436,
+   "excess": 0.33991551399230957
+  },
+  {
+   "raw": 99,
+   "output": 3.6097631454467773,
+   "input": 2.916067361831665,
+   "excess": 0.6936957836151123
+  },
+  {
+   "raw": 100,
+   "output": 6.506325721740723,
+   "input": 2.58268404006958,
+   "excess": 3.9236416816711426
+  },
+  {
+   "raw": 101,
+   "output": 3.3507003784179688,
+   "input": 3.1186940670013428,
+   "excess": 0.23200631141662598
+  },
+  {
+   "raw": 102,
+   "output": 3.783844232559204,
+   "input": 2.789574146270752,
+   "excess": 0.9942700862884521
+  },
+  {
+   "raw": 103,
+   "output": 3.7353014945983887,
+   "input": 1.9702073335647583,
+   "excess": 1.7650941610336304
+  },
+  {
+   "raw": 104,
+   "output": 2.2070956230163574,
+   "input": 1.874563455581665,
+   "excess": 0.3325321674346924
+  },
+  {
+   "raw": 105,
+   "output": 2.6276133060455322,
+   "input": 2.209500312805176,
+   "excess": 0.41811299324035645
+  },
+  {
+   "raw": 106,
+   "output": 3.8863155841827393,
+   "input": 3.297175407409668,
+   "excess": 0.5891401767730713
+  },
+  {
+   "raw": 107,
+   "output": 3.7976863384246826,
+   "input": 2.988151788711548,
+   "excess": 0.8095345497131348
+  },
+  {
+   "raw": 108,
+   "output": 3.5128097534179688,
+   "input": 3.5190913677215576,
+   "excess": -0.006281614303588867
+  },
+  {
+   "raw": 109,
+   "output": 2.2982254028320312,
+   "input": 2.13303279876709,
+   "excess": 0.1651926040649414
+  },
+  {
+   "raw": 110,
+   "output": 2.2371435165405273,
+   "input": 1.8180838823318481,
+   "excess": 0.4190596342086792
+  },
+  {
+   "raw": 111,
+   "output": 2.5535290241241455,
+   "input": 1.842004656791687,
+   "excess": 0.7115243673324585
+  },
+  {
+   "raw": 112,
+   "output": 2.436931610107422,
+   "input": 2.2959394454956055,
+   "excess": 0.1409921646118164
+  },
+  {
+   "raw": 113,
+   "output": 2.393813371658325,
+   "input": 2.0521416664123535,
+   "excess": 0.3416717052459717
+  },
+  {
+   "raw": 114,
+   "output": 2.334203004837036,
+   "input": 1.9271175861358643,
+   "excess": 0.4070854187011719
+  },
+  {
+   "raw": 115,
+   "output": 2.6988131999969482,
+   "input": 2.360391616821289,
+   "excess": 0.3384215831756592
+  },
+  {
+   "raw": 116,
+   "output": 2.447037696838379,
+   "input": 2.2855935096740723,
+   "excess": 0.16144418716430664
+  },
+  {
+   "raw": 117,
+   "output": 2.586609363555908,
+   "input": 2.372636318206787,
+   "excess": 0.2139730453491211
+  },
+  {
+   "raw": 118,
+   "output": 2.5314078330993652,
+   "input": 2.2028236389160156,
+   "excess": 0.3285841941833496
+  },
+  {
+   "raw": 119,
+   "output": 3.2348098754882812,
+   "input": 2.266205072402954,
+   "excess": 0.9686048030853271
+  },
+  {
+   "raw": 120,
+   "output": 2.8205103874206543,
+   "input": 2.223153829574585,
+   "excess": 0.5973565578460693
+  },
+  {
+   "raw": 121,
+   "output": 2.543168306350708,
+   "input": 2.0700671672821045,
+   "excess": 0.4731011390686035
+  },
+  {
+   "raw": 122,
+   "output": 2.4532244205474854,
+   "input": 2.1198742389678955,
+   "excess": 0.33335018157958984
+  },
+  {
+   "raw": 123,
+   "output": 2.7158546447753906,
+   "input": 2.269228219985962,
+   "excess": 0.4466264247894287
+  },
+  {
+   "raw": 124,
+   "output": 2.344486951828003,
+   "input": 2.028756856918335,
+   "excess": 0.31573009490966797
+  },
+  {
+   "raw": 125,
+   "output": 2.2260851860046387,
+   "input": 1.9542968273162842,
+   "excess": 0.2717883586883545
+  },
+  {
+   "raw": 126,
+   "output": 2.114321231842041,
+   "input": 1.6244374513626099,
+   "excess": 0.48988378047943115
+  },
+  {
+   "raw": 127,
+   "output": 2.2651617527008057,
+   "input": 1.8812742233276367,
+   "excess": 0.38388752937316895
+  },
+  {
+   "raw": 128,
+   "output": 2.4483306407928467,
+   "input": 1.7486528158187866,
+   "excess": 0.6996778249740601
+  },
+  {
+   "raw": 129,
+   "output": 2.211827278137207,
+   "input": 1.812447428703308,
+   "excess": 0.3993798494338989
+  },
+  {
+   "raw": 130,
+   "output": 4.020211696624756,
+   "input": 3.405172348022461,
+   "excess": 0.6150393486022949
+  },
+  {
+   "raw": 131,
+   "output": 2.6898820400238037,
+   "input": 2.6562609672546387,
+   "excess": 0.03362107276916504
+  },
+  {
+   "raw": 132,
+   "output": 3.6068718433380127,
+   "input": 3.3268814086914062,
+   "excess": 0.27999043464660645
+  },
+  {
+   "raw": 133,
+   "output": 2.585280656814575,
+   "input": 2.605912685394287,
+   "excess": -0.020632028579711914
+  },
+  {
+   "raw": 134,
+   "output": 2.872650384902954,
+   "input": 2.4471020698547363,
+   "excess": 0.4255483150482178
+  },
+  {
+   "raw": 135,
+   "output": 3.013979911804199,
+   "input": 2.8853533267974854,
+   "excess": 0.12862658500671387
+  },
+  {
+   "raw": 136,
+   "output": 2.323298931121826,
+   "input": 2.091721773147583,
+   "excess": 0.23157715797424316
+  },
+  {
+   "raw": 137,
+   "output": 2.662353992462158,
+   "input": 2.459789752960205,
+   "excess": 0.20256423950195312
+  },
+  {
+   "raw": 138,
+   "output": 2.42718505859375,
+   "input": 1.7236837148666382,
+   "excess": 0.7035013437271118
+  },
+  {
+   "raw": 139,
+   "output": 2.5108983516693115,
+   "input": 1.804227590560913,
+   "excess": 0.7066707611083984
+  },
+  {
+   "raw": 140,
+   "output": 2.4276299476623535,
+   "input": 2.108304023742676,
+   "excess": 0.31932592391967773
+  },
+  {
+   "raw": 141,
+   "output": 2.4013612270355225,
+   "input": 2.1089227199554443,
+   "excess": 0.2924385070800781
+  },
+  {
+   "raw": 142,
+   "output": 2.367877721786499,
+   "input": 1.7936381101608276,
+   "excess": 0.5742396116256714
+  },
+  {
+   "raw": 143,
+   "output": 2.3938777446746826,
+   "input": 1.6977330446243286,
+   "excess": 0.696144700050354
+  },
+  {
+   "raw": 144,
+   "output": 2.104498863220215,
+   "input": 1.753527283668518,
+   "excess": 0.3509715795516968
+  },
+  {
+   "raw": 145,
+   "output": 2.117780923843384,
+   "input": 1.7958976030349731,
+   "excess": 0.32188332080841064
+  },
+  {
+   "raw": 146,
+   "output": 1.9041858911514282,
+   "input": 1.4682483673095703,
+   "excess": 0.4359375238418579
+  },
+  {
+   "raw": 147,
+   "output": 2.015470504760742,
+   "input": 1.697730541229248,
+   "excess": 0.31773996353149414
+  },
+  {
+   "raw": 148,
+   "output": 1.7269706726074219,
+   "input": 1.3492103815078735,
+   "excess": 0.37776029109954834
+  },
+  {
+   "raw": 149,
+   "output": 1.6876343488693237,
+   "input": 1.1859066486358643,
+   "excess": 0.5017277002334595
+  },
+  {
+   "raw": 150,
+   "output": 1.5499640703201294,
+   "input": 0.9548802971839905,
+   "excess": 0.5950837731361389
+  },
+  {
+   "raw": 151,
+   "output": 1.6154379844665527,
+   "input": 0.9840503334999084,
+   "excess": 0.6313876509666443
+  },
+  {
+   "raw": 152,
+   "output": 1.3129574060440063,
+   "input": 0.9435471892356873,
+   "excess": 0.3694102168083191
+  },
+  {
+   "raw": 153,
+   "output": 1.304985523223877,
+   "input": 1.0899405479431152,
+   "excess": 0.21504497528076172
+  },
+  {
+   "raw": 154,
+   "output": 1.134852409362793,
+   "input": 0.7935613393783569,
+   "excess": 0.34129106998443604
+  },
+  {
+   "raw": 155,
+   "output": 1.2641509771347046,
+   "input": 0.6818693280220032,
+   "excess": 0.5822816491127014
+  },
+  {
+   "raw": 156,
+   "output": 1.1432116031646729,
+   "input": 0.7471930384635925,
+   "excess": 0.3960185647010803
+  },
+  {
+   "raw": 157,
+   "output": 1.2833366394042969,
+   "input": 0.9488815665245056,
+   "excess": 0.33445507287979126
+  },
+  {
+   "raw": 158,
+   "output": 1.2771501541137695,
+   "input": 0.8746469616889954,
+   "excess": 0.40250319242477417
+  },
+  {
+   "raw": 159,
+   "output": 1.4800914525985718,
+   "input": 1.120627999305725,
+   "excess": 0.3594634532928467
+  },
+  {
+   "raw": 160,
+   "output": 1.373552680015564,
+   "input": 1.2832006216049194,
+   "excess": 0.09035205841064453
+  },
+  {
+   "raw": 161,
+   "output": 1.4699184894561768,
+   "input": 1.1359541416168213,
+   "excess": 0.33396434783935547
+  },
+  {
+   "raw": 162,
+   "output": 1.4468190670013428,
+   "input": 1.1291098594665527,
+   "excess": 0.31770920753479004
+  },
+  {
+   "raw": 163,
+   "output": 1.658353328704834,
+   "input": 1.177913784980774,
+   "excess": 0.48043954372406006
+  },
+  {
+   "raw": 164,
+   "output": 1.5796540975570679,
+   "input": 1.27243173122406,
+   "excess": 0.3072223663330078
+  },
+  {
+   "raw": 165,
+   "output": 1.7093216180801392,
+   "input": 1.3278127908706665,
+   "excess": 0.38150882720947266
+  },
+  {
+   "raw": 166,
+   "output": 1.644329309463501,
+   "input": 1.151057481765747,
+   "excess": 0.4932718276977539
+  },
+  {
+   "raw": 167,
+   "output": 1.809748888015747,
+   "input": 1.3311798572540283,
+   "excess": 0.47856903076171875
+  },
+  {
+   "raw": 168,
+   "output": 1.7013345956802368,
+   "input": 1.1855376958847046,
+   "excess": 0.5157968997955322
+  },
+  {
+   "raw": 169,
+   "output": 1.8276976346969604,
+   "input": 1.3168044090270996,
+   "excess": 0.5108932256698608
+  },
+  {
+   "raw": 170,
+   "output": 1.789952278137207,
+   "input": 1.3270366191864014,
+   "excess": 0.46291565895080566
+  },
+  {
+   "raw": 171,
+   "output": 1.9111528396606445,
+   "input": 1.2787526845932007,
+   "excess": 0.6324001550674438
+  },
+  {
+   "raw": 172,
+   "output": 1.793607234954834,
+   "input": 1.5550389289855957,
+   "excess": 0.23856830596923828
+  },
+  {
+   "raw": 173,
+   "output": 1.8937983512878418,
+   "input": 1.6651984453201294,
+   "excess": 0.2285999059677124
+  },
+  {
+   "raw": 174,
+   "output": 1.8756176233291626,
+   "input": 1.261311411857605,
+   "excess": 0.6143062114715576
+  },
+  {
+   "raw": 175,
+   "output": 2.0530173778533936,
+   "input": 1.5264931917190552,
+   "excess": 0.5265241861343384
+  },
+  {
+   "raw": 176,
+   "output": 1.9843266010284424,
+   "input": 1.3607847690582275,
+   "excess": 0.6235418319702148
+  },
+  {
+   "raw": 177,
+   "output": 2.071627140045166,
+   "input": 1.4303067922592163,
+   "excess": 0.6413203477859497
+  },
+  {
+   "raw": 178,
+   "output": 1.9218257665634155,
+   "input": 1.5651825666427612,
+   "excess": 0.3566431999206543
+  },
+  {
+   "raw": 179,
+   "output": 2.0172183513641357,
+   "input": 1.5504173040390015,
+   "excess": 0.4668010473251343
+  },
+  {
+   "raw": 180,
+   "output": 1.9117704629898071,
+   "input": 1.4376009702682495,
+   "excess": 0.4741694927215576
+  },
+  {
+   "raw": 181,
+   "output": 1.8588650226593018,
+   "input": 1.3910073041915894,
+   "excess": 0.4678577184677124
+  },
+  {
+   "raw": 182,
+   "output": 1.6315312385559082,
+   "input": 1.2027184963226318,
+   "excess": 0.42881274223327637
+  },
+  {
+   "raw": 183,
+   "output": 1.623298168182373,
+   "input": 1.1753730773925781,
+   "excess": 0.4479250907897949
+  },
+  {
+   "raw": 184,
+   "output": 1.3444669246673584,
+   "input": 0.9586480259895325,
+   "excess": 0.3858188986778259
+  },
+  {
+   "raw": 185,
+   "output": 1.2808092832565308,
+   "input": 0.8993898630142212,
+   "excess": 0.38141942024230957
+  },
+  {
+   "raw": 186,
+   "output": 1.1175673007965088,
+   "input": 0.6595886945724487,
+   "excess": 0.45797860622406006
+  },
+  {
+   "raw": 187,
+   "output": 1.1478307247161865,
+   "input": 0.8319536447525024,
+   "excess": 0.3158770799636841
+  },
+  {
+   "raw": 188,
+   "output": 0.9041967391967773,
+   "input": 0.7707198262214661,
+   "excess": 0.13347691297531128
+  },
+  {
+   "raw": 189,
+   "output": 0.8350101709365845,
+   "input": 0.6843816637992859,
+   "excess": 0.15062850713729858
+  },
+  {
+   "raw": 190,
+   "output": 0.595818281173706,
+   "input": 0.5847597718238831,
+   "excess": 0.011058509349822998
+  },
+  {
+   "raw": 191,
+   "output": 0.7114090919494629,
+   "input": 0.3811439871788025,
+   "excess": 0.3302651047706604
+  },
+  {
+   "raw": 192,
+   "output": 0.5736194849014282,
+   "input": 0.30743607878685,
+   "excess": 0.26618340611457825
+  },
+  {
+   "raw": 193,
+   "output": 0.6221821308135986,
+   "input": 0.4099408984184265,
+   "excess": 0.21224123239517212
+  },
+  {
+   "raw": 194,
+   "output": 0.5788670182228088,
+   "input": 0.3436990976333618,
+   "excess": 0.23516792058944702
+  },
+  {
+   "raw": 195,
+   "output": 0.6794679760932922,
+   "input": 0.06015291064977646,
+   "excess": 0.6193150654435158
+  },
+  {
+   "raw": 196,
+   "output": 0.5726771354675293,
+   "input": 0.5279889702796936,
+   "excess": 0.04468816518783569
+  },
+  {
+   "raw": 197,
+   "output": 0.6235009431838989,
+   "input": 0.42553919553756714,
+   "excess": 0.1979617476463318
+  },
+  {
+   "raw": 198,
+   "output": 0.5845110416412354,
+   "input": 0.36311933398246765,
+   "excess": 0.2213917076587677
+  }
+ ]
+}

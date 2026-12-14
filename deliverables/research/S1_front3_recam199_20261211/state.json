@@ -1,0 +1,142 @@
+{
+  "phase": "gpu_routes_complete",
+  "supervisor_pid": 151261,
+  "active": null,
+  "jobs": {
+    "qwen_layers": {
+      "status": "complete",
+      "attempt": "queue/attempts/qwen_layers/1796979051598958330",
+      "receipt": {
+        "path": "qwen/layers_complete.json",
+        "sha256": "42de396a9ab026c41efface0a3a4a7a1d0ab60da0ad326fffd19d7ce12f1fda8"
+      },
+      "at_sgt": "2026-12-11T16:53:46+08:00"
+    },
+    "recam_smoke": {
+      "status": "complete",
+      "attempt": "queue/attempts/recam_smoke/1797010028745285922",
+      "receipt": {
+        "path": "recam/checks/smoke_passed.json",
+        "sha256": "4434996a0c7ea5c8971f2ee761f4a950a953ab4702f9e7408e403eb6e58a7048"
+      },
+      "at_sgt": "2026-12-12T01:43:48+08:00"
+    },
+    "qwen_smoke": {
+      "status": "complete",
+      "attempt": "queue/attempts/qwen_smoke/1796980483315148873",
+      "receipt": {
+        "path": "qwen/smoke_complete.json",
+        "sha256": "d41d18e864d29643b4794e1969665c667aa17ed17aaeb1de4e5d214da790fb01"
+      },
+      "at_sgt": "2026-12-11T17:33:11+08:00"
+    },
+    "qwen_layers_full": {
+      "status": "complete",
+      "attempt": "queue/attempts/qwen_layers_full/1796979235175900162",
+      "receipt": {
+        "path": "qwen/layers_full_complete.json",
+        "sha256": "7022cff65463419cc3221fffaaa4e9e492b253d891e36c28b712ab5a742f94d8"
+      },
+      "at_sgt": "2026-12-11T17:07:04+08:00"
+    },
+    "recam_keep_front": {
+      "status": "complete",
+      "attempt": "queue/attempts/recam_keep_front/1797011036906027406",
+      "receipt": {
+        "path": "recam/merged/keep/CAM_FRONT/complete.json",
+        "sha256": "c2d0cd12ad490431a38cd626e7985b5d6fd693a71d2140f5f616ecaf93382185"
+      },
+      "at_sgt": "2026-12-12T02:37:55+08:00"
+    },
+    "recam_keep_left": {
+      "status": "complete",
+      "attempt": "queue/attempts/recam_keep_left/1797014279400270142",
+      "receipt": {
+        "path": "recam/merged/keep/CAM_FRONT_LEFT/complete.json",
+        "sha256": "899dc2f8c485628b0d422621b36a334bea339b98c6d403be026cede9d9894a73"
+      },
+      "at_sgt": "2026-12-12T03:31:56+08:00"
+    },
+    "recam_keep_right": {
+      "status": "complete",
+      "attempt": "queue/attempts/recam_keep_right/1797017517514036284",
+      "receipt": {
+        "path": "recam/merged/keep/CAM_FRONT_RIGHT/complete.json",
+        "sha256": "6015dd681bf5fbfb8a45555ae03fc2c6a1f809107fc364e6544bb6a6fc8165ee"
+      },
+      "at_sgt": "2026-12-12T04:25:58+08:00"
+    },
+    "qwen_all": {
+      "status": "complete",
+      "attempt": "queue/attempts/qwen_all/1797020763867917430",
+      "receipt": {
+        "path": "qwen/all_complete.json",
+        "sha256": "b473150f08659872027c1fb1fa61abe8159237d100b0b1e29a5df59f777722b2"
+      },
+      "at_sgt": "2026-12-12T08:47:46+08:00"
+    },
+    "recam_edit_front": {
+      "status": "complete",
+      "attempt": "queue/attempts/recam_edit_front/1797036467993714605",
+      "receipt": {
+        "path": "recam/merged/delete_a9_qwen/CAM_FRONT/complete.json",
+        "sha256": "4a5465fbc60e43db6d090d06b69d502276e3002ecde8ab646350e235190a3e9c"
+      },
+      "at_sgt": "2026-12-12T09:44:53+08:00"
+    }
+  },
+  "updated_at_sgt": "2026-12-12T09:44:55+08:00",
+  "host": "autodl-container-396445a2a1-1984c713",
+  "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4080 SUPER",
+    "uuid": "GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10",
+    "utilization_percent": 0,
+    "used_mib": 1,
+    "total_mib": 32760,
+    "compute_pids": []
+  },
+  "power_policy": "KEEP_ON",
+  "selected_checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "selected_step": 35000,
+  "qwen_progress": {
+    "phase": "COMPLETE",
+    "checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+    "unix": 1797036466.1727712,
+    "pid": 230656
+  },
+  "recam_smoke_progress": {
+    "status": "PASSED",
+    "time": "2026-12-11T17:43:48Z",
+    "real_cuda_sampling_seconds": 760.743927734375
+  },
+  "recam_release": {
+    "status": "UP_TO_DATE",
+    "time": "2026-12-12T01:44:58Z",
+    "rows": 1990,
+    "artifacts": 12,
+    "complete": 4
+  },
+  "qwen_35k_audit": {
+    "status": "PASSED",
+    "checkpoint_step": 35000,
+    "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/adaptive_r1/formal_035000_r01/complete_035000.pt",
+    "checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+    "native_front_playback_pixel_error": 0,
+    "audited_frames": 199,
+    "reproduced_current_inputs": 398,
+    "source_manifest_sha256": "15a371f7895ce54f0b10f96ea46798ab8e37c0f0a7a8fbf340d8765160e32242",
+    "fixed_reference_sha256": {
+      "static": "b9a249f51d285eb418f61879798a5cb40ed7b57ec929ab19ac72e0ba83a51f5e",
+      "a20": "0b570c7bee96304f0c48f53ae3e3132874d320e29402a0218cbd4a103416ad9b"
+    },
+    "old_prediction_reuse": 0,
+    "manual_anchor_bypass": 0,
+    "verified_model_calls": 398,
+    "current_35k_smoke_calls_reused": 6,
+    "handoff_preserved_predictions": 258,
+    "verified_composites": 199,
+    "captured_at_sgt": "2026-12-12T08:48:36+08:00",
+    "audit_elapsed_s": 47.83130742050707
+  }
+}
