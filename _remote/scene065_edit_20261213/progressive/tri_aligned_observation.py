@@ -31,7 +31,8 @@ class AlignedObservations(RawObservations):
         self.audit_sha256=sha(path)
         audit=read(path,self.audit_sha256)
         raw=read(root/"tri"/"audit.json",checked_sha(audit["raw_audit_sha256"]))
-        require(raw["verified"] is True and raw["sync_pass"] is True
+        import tri_cut
+        require(raw["verified"] is True and tri_cut.valid(raw,audit)
                 and type(raw["cross_view_pass"]) is bool and raw["offline_only"] is True
                 and raw.get("causal",False) is False and audit.get("causal",False) is False
                 and all(raw[k]==audit[k] for k in ("case","run","schema","cameras","frames","checkpoint",

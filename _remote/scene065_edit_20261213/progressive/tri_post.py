@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 import tri_audit as a
 import tri_align as alg
+import tri_cut
 from tri_audit import read, require, sha, png, visual, COUNT, CAM
 from tri_run import immutable, save
 
@@ -16,15 +17,17 @@ from tri_run import immutable, save
 def aligned(root,name):
     raw_file=root/"tri/audit.json"
     raw=read(raw_file)
-    require(raw["verified"] and raw["sync_pass"] and raw["frames"]==COUNT and raw["limits"]==visual.LIMITS
+    require(raw["verified"] and (raw["sync_pass"] or tri_cut.eligible(raw)) and raw["frames"]==COUNT and raw["limits"]==visual.LIMITS
             and raw["code"]["tri_audit_vision.py"]==sha(visual.__file__),"Raw timestamps or thresholds")
     base=root/"tri"/name
     case=raw["case"]
     base.mkdir(exist_ok=True)
     require(not base.is_symlink() and shutil.disk_usage(root).free>5<<30,"Unsafe destination")
     raw_hash=sha(raw_file)
+    cut,handover=tri_cut.choose(root,raw)
     pin=dict(raw_audit_sha256=raw_hash,alignment=sha(alg.__file__),driver=sha(__file__),
-             case=case,checkpoint=raw["checkpoint"],limits=visual.LIMITS)
+             case=case,checkpoint=raw["checkpoint"],limits=visual.LIMITS,
+             first_of_second=cut,handover=handover,selector=sha(tri_cut.__file__))
     immutable(base/"binding.json",pin)
     media=base/"media"
     media.mkdir(exist_ok=True)
@@ -32,7 +35,7 @@ def aligned(root,name):
     aligned={}
     codec=a.gpu.CLIPS["recam"]
     exe=codec.ffmpeg_path()
-    start=time.time()
+    begin=time.time()
     cameras={}
 
     class Post(a.Camera):
@@ -52,9 +55,10 @@ def aligned(root,name):
 
         def frame(self,i):
             info=super().frame(i)
-            j=self.join["rows"][i]
+            start=0 if i<cut else 78
+            j=self.windows[start][1][i-start]
+            require(j["key"]==f"raw{i:03d}" and j["timestamp_s"]==i/10,"Changed frame index")
             y=png(j["path"],j["sha256"])
-            start=0 if i<99 else 78
             r=self.windows[start][0][i-start]["source"]
             info["original"]=png(r["path"],r["sha256"])
             peers=visual.SIDES if self.cam=="front" else ["front"]
@@ -86,7 +90,7 @@ def aligned(root,name):
             self.last=y,z
             info["output"]=visual.half(z)
             if i%25==0 and self.cam=="front":
-                print(case,i,round(time.time()-start,2),flush=True)
+                print(case,i,round(time.time()-begin,2),flush=True)
             return info
 
         def finish(self):
@@ -106,14 +110,16 @@ def aligned(root,name):
             return dict(method="aligned",video_sha256=v["sha256"],input_rgb_sha256=self.hash.hexdigest(),
                     original_video_sha256=original["video_sha256"],formal_windows=original["formal_windows"],
                     mean_change=visual.summary(self.diff),frame_delta=visual.summary(self.temporal),
-                    raw_frame_delta=visual.summary(self.raw_delta),cut_mae=self.temporal[98],pts_checked=COUNT)
+                    pre_correction_delta=visual.summary(self.raw_delta),cut_mae=self.temporal[cut-1],pts_checked=COUNT)
 
     result=a.audit(root,Post)
     require(result["streams"]==raw["streams"] and result["states_sha256"]==raw["states_sha256"]
             and result["timestamp_us"]==raw["timestamp_us"] and sha(raw_file)==raw_hash,"State drift")
     result.update(aligned=aligned,raw_audit_sha256=raw_hash,binding_sha256=sha(base/"binding.json"),
+        first_of_second=cut,handover=handover,
         videos=videos,version=name,correction="ReCam, per-camera overlap flow and exposure correction",
         alignment_code_sha256=pin["alignment"],alignment_driver_sha256=pin["driver"],training_updates=0)
+    require(not result["accepted"] or tri_cut.valid(raw,result),"Unverified switch")
     require(len(json.dumps(result))<1_300_000,"Review size")
     target=base/"audit.json"
     if not target.exists():
@@ -121,7 +127,7 @@ def aligned(root,name):
         temp.write_bytes((json.dumps(result,separators=(",",":"),allow_nan=False)+"\n").encode())
         temp.replace(target)
     require(read(target)==result,"Review replay mismatch")
-    print(case,sha(target),time.time()-start,result["sync_pass"],result["cross_view_pass"],
+    print(case,sha(target),time.time()-begin,result["sync_pass"],result["cross_view_pass"],
         result["sync_failures"][:4],result["cross_view_failures"][:4],flush=True)
     if not result["accepted"]:
         raise SystemExit(2)

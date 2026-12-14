@@ -298,8 +298,10 @@
   function note(i) {
     const warning=view==="qwen" && i===90 && ["front_right","pair"].includes(cam);
     $("note").dataset.warning=warning;
-    if (view!=="qwen")
-      return notes[group]+(view==="recam"?" ReCam 上下裁剪，raw099 切至第二窗。":"");
+    if (view!=="qwen") {
+      const cut=version==="aligned" ? (cases[variant]?.aligned?.cut??99) : 99;
+      return notes[group]+(view==="recam"?" ReCam 上下裁剪，raw"+String(cut).padStart(3,"0")+" 切至第二窗。":"");
+    }
     if (warning) return "右前 raw090 · 车影减轻，右下方新增两条斜白线。该帧未通过道路标线检查。";
     if (i===70 && ["front","pair"].includes(cam))
       return "正前 raw070 · 车影减轻。请对照白车和皮卡的车底阴影、路面纹理。";
@@ -391,7 +393,7 @@
   function metrics(p,i) {
     const {k,c}=p;
     if (k==="recam") return [cases[items[0]].reused?.[c] ? "同摄双窗复用" : cases[items[0]].inputMethods?.[c]==="qwen" ? "含 Qwen 修复" : "35K 原生输入",
-      "832 × 480 · "+(i<99?"第一窗":"第二窗")];
+      "832 × 480 · "+(i<(version==="aligned" ? (cases[items[0]].aligned?.cut??99) : 99)?"第一窗":"第二窗")];
     if (k==="qwen") return ["固定外观参考",c==="front_right" && i===90 ? "新增斜白线" : "静态层修复"];
     const log=k==="log";
     const row=cases[log ? items[0] : k][isMovie(view)?"video":"probe"][c][i];

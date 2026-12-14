@@ -4,15 +4,19 @@
  "scenarios": 10,
  "accepted": [
   "creep05",
-  "creep10"
+  "creep10",
+  "stop_back05",
+  "stop_forward05"
  ],
  "downstream_checked": [
   "creep05",
-  "creep10"
+  "creep10",
+  "stop_back05",
+  "stop_forward05"
  ],
  "issues": [],
- "camera_sequences": 9,
- "images": 1791,
+ "camera_sequences": 14,
+ "images": 2786,
  "exact_reuse": [
   [
    "creep10",
@@ -27,12 +31,34 @@
    "front_left"
   ]
  ],
- "matrix_gate": [],
- "unique_windows": 12,
+ "matrix_gate": [
+  [
+   "stop_back05",
+   "front_left"
+  ],
+  [
+   "stop_back05",
+   "front_right"
+  ],
+  [
+   "stop_forward05",
+   "front_left"
+  ],
+  [
+   "stop_forward05",
+   "front_right"
+  ]
+ ],
+ "unique_windows": 22,
  "corrected": [
   "creep05",
-  "creep10"
+  "creep10",
+  "stop_back05",
+  "stop_forward05"
  ],
+ "corrected_cuts": {
+  "stop_forward05": 111
+ },
  "raw_alerts": [
   {
    "case": "creep05",
@@ -43,9 +69,19 @@
    "case": "creep10",
    "sync": 0,
    "cross_view": 186
+  },
+  {
+   "case": "stop_back05",
+   "sync": 0,
+   "cross_view": 8
+  },
+  {
+   "case": "stop_forward05",
+   "sync": 3,
+   "cross_view": 215
   }
  ],
- "formal_cuda_seconds": 18449.627,
- "smoke_and_cold_replay_seconds": 4426.8145,
- "delivery_sha256": "e2adf68af515f0fb2b5aa96810a3de436afcfbc3fe237e0ab8c526be82a41325"
+ "formal_cuda_seconds": 33614.3219,
+ "smoke_and_cold_replay_seconds": 5154.9978,
+ "delivery_sha256": "497b1a40579d096449614831bfe4411bd39942934a273eb92e1220a0cce133df"
 }

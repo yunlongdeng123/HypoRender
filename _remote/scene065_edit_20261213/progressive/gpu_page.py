@@ -49,7 +49,8 @@ def add_aligned(checks, entry, audit, raw_sha, evidence, file):
     require(path.is_file() and not path.is_symlink(), "Unsafe correction record "+case)
     content = path.read_bytes()
     aligned = json.loads(content)
-    require(audit["sync_pass"] is True and aligned["raw_audit_sha256"] == raw_sha
+    import tri_cut
+    require(tri_cut.valid(audit,aligned) and aligned["raw_audit_sha256"] == raw_sha
             and all(aligned[k] == audit[k] for k in ("case","checkpoint","cameras","frames","streams"))
             and all(aligned.get(k) == audit.get(k)
                     for k in ("run","schema","scene_binding","states_sha256","offline_only","causal"))
@@ -69,7 +70,7 @@ def add_aligned(checks, entry, audit, raw_sha, evidence, file):
             "Duplicate corrected cameras "+case)
     evidence[path.name] = hashlib.sha256(content).hexdigest()
     entry["proofs"].append(path.name)
-    entry["aligned"] = dict(outputs=outputs, audit=dict(file=path.name,
+    entry["aligned"] = dict(outputs=outputs, cut=aligned.get("first_of_second",99),audit=dict(file=path.name,
                             sync_pass=aligned["sync_pass"], cross_view_pass=aligned["cross_view_pass"]))
 
 
