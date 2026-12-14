@@ -136,9 +136,10 @@ scene-065 每个编辑场景按 raw000–198 交付左前、正前、右前**各
 | [Renderer.render](../../_remote/scene065_edit_20261213/renderer.py) | 固定 raw070，支持自车和多车绝对位姿、实例开关。未指定对象留在锚点。 |
 | [Editor.render](../../_remote/scene065_edit_20261213/single/editor.py) 与 [Adapter.render](../../_remote/scene065_edit_20261213/progressive/native_adapter.py) | 原始时钟下的预设单变量编辑。后者每次选择自车平移、a9 平移或删除 a3。 |
 | [Rig.render](../../_remote/scene065_edit_20261213/ego/rig.py) | 按已核验的预设轨迹回放自车与 a9 联合运动。 |
+| [ClosedLoop.query](../../motion_proj/hyporender/loop.py) 与 [StreetWorldBridge](../../motion_proj/hyporender/traffic.py) | 读取同一时刻的多实例快照，联动 S1 35K 原生三目、纯视觉纵向控制、IDM、运动学与碰撞。外部适配器覆盖 raw070–150，首轮[短程复验](../../deliverables/research/hyporender_closed_loop_20261214/README.md)覆盖 raw070–086。 |
 | [a3 原生删除](../../deliverables/research/scene065_edit_20261213/progressive/gpu/checks/a3_sequence.json) 与 [标线诊断](../../deliverables/research/scene065_edit_20261213/progressive/gpu/checks/bands.json) | 原生同步删除与生成式外观分开核验。归属清零后仍需检查新增标线与阴影。 |
 
-下一步先接入任意时刻的完整快照，验证联合查询、编辑顺序交换和恢复重放。随后在同一场景做三组配对实验。
+原生 CPU 路径已接入完整交通快照，并在短程内验证联合查询、编辑顺序交换和恢复重放。以下三组实验分别按已验证的干预、策略和时间范围记录进度。
 
 - **a20 → a9 → 自车**。让前方黑色皮卡 a20 先起步或制动，比较白色 Mazda a9 跟随及自车视觉响应。区分预设轨迹和真实控制反馈。
 - **a3 删除与漏检**。分别执行世界删除、仅屏蔽检测、仅中断相机。只有世界删除改变右侧黑色轿车 a3 的在场状态。

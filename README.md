@@ -4,7 +4,7 @@
 
 **面向自动驾驶闭环仿真的高保真反事实编辑与传感器渲染引擎**
 
-[v9.1 系统协议](docs/v91/PROTOCOL.md) · [三目实验报告](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md) · [控制量与间距](deliverables/research/scene065_edit_20261213/progressive/README.md) · [相机和车辆接口](deliverables/research/scene065_edit_20261213/README.md) · [固定参考方法](docs/v9/METHOD.md)
+[v9.1 系统协议](docs/v91/PROTOCOL.md) · [原生闭环接入](deliverables/research/hyporender_closed_loop_20261214/README.md) · [离线三目报告](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md) · [控制量与间距](deliverables/research/scene065_edit_20261213/progressive/README.md) · [相机和车辆接口](deliverables/research/scene065_edit_20261213/README.md) · [固定参考方法](docs/v9/METHOD.md)
 
 当前车起步、侧方车辆并线、自车制动时，三台相机各自应该看到什么？HypoRender 从同一份世界状态生成各路观测，研究如何在大规模、多实例干预后保持高画质，让车辆身份、遮挡关系、路面和阴影在不同视角和连续时刻相互吻合。
 
@@ -38,7 +38,9 @@ flowchart TB
 
 ## v9.1 实验基线
 
-Waymo scene-065 使用 S1 35K。固定 raw070 的接口可同时设置多辆车的位姿，原始时钟接口可回放预设编辑。协议将任意时刻的多实例联合查询、新资产插入与实时因果渲染列为后续验收目标。
+Waymo scene-065 使用 S1 35K。[动态联合查询](motion_proj/hyporender/loop.py)接收外部仿真器的完整快照，按三路曝光重算车辆、阴影与可见性。现有 StreetWorld 下游实现负责 IDM 跟车、自行车运动学、道路与碰撞。视觉策略根据原生 RGB 和自车速度控制纵向加速度。下一步用新状态重新渲染。
+
+[CPU 接入实验](deliverables/research/hyporender_closed_loop_20261214/README.md)验证短程因果反馈、同状态跨镜查询和删车恢复。全程三目 ReCam 仍按离线协议单独验收。新资产插入、实时性能和生成式在线观测仍待验证。
 
 <details>
 <summary>scene-065 离线三目实验流程</summary>
