@@ -28,6 +28,8 @@ def make():
     total=0
     reused=[]
     shared=[]
+    corrected=[]
+    original_errors=[]
     for case,title in CASES.items():
         doc=release["cases"].get(case,dict(streams={},audit=None))
         streams=doc["streams"]
@@ -67,16 +69,32 @@ def make():
             sync="通过" if a["sync_pass"] else "未过"
             vision=("通过" if a["cross_view_pass"] else "未过")
             vision=f"[{vision}](checks/{path.name})"
+            alt=META/f"tri_aligned_{case}.json"
+            if not a["accepted"]:
+                original_errors.append(dict(case=case,sync=len(a["sync_failures"]),cross_view=len(a["cross_view_failures"])))
+            orig=a
+            if alt.exists():
+                a=read(alt)
+                require(a["raw_audit_sha256"]==sha(path) and a["accepted"] and
+                    a["sync_pass"] and a["cross_view_pass"] and a["streams"]==orig["streams"]
+                    and a["limits"]==orig["limits"] and a["states_sha256"]==orig["states_sha256"]
+                    and a["timestamp_us"]==orig["timestamp_us"],"Changed test or original")
+                require(all(sha(BASE/"media"/v["file"])==v["sha256"] for v in a["videos"].values()),
+                        "Missing aligned clip")
+                corrected.append(case)
+                vision=f"[校正通过](checks/{alt.name}) · [原始{('通过' if orig['cross_view_pass'] else '未过')}](checks/{path.name})"
+                path=alt
             for other,label in [("front_left","左"),("front_right","右")]:
                 p=a["pairs"][other]
                 if p["supported"]:
                     stats=p["stats"]
-                    pairs.append(f'| {title} · 正前与{label}前 | {p["supported"]} | {stats["native"]["mean"]:.2f} | {stats["source"]["mean"]:.2f} | {stats["output"]["mean"]:.2f} | {stats["excess"]["p95"]:.2f} |')
+                    prior=orig["pairs"][other]["stats"]["output"]["mean"]
+                    pairs.append(f'| {title} · 正前与{label}前 | {p["supported"]} | {stats["native"]["mean"]:.2f} | {stats["source"]["mean"]:.2f} | {prior:.2f} | {stats["output"]["mean"]:.2f} | {stats["excess"]["p95"]:.2f} |')
             if a["sync_pass"] and a["cross_view_pass"]:
                 accepted.append(case)
             else:
                 issues.append([case,len(a["sync_failures"]),len(a["cross_view_failures"])])
-            sample=META/("tri_observation_"+case+".json")
+            sample=META/(("tri_readout_" if case in corrected else "tri_observation_")+case+".json")
             if sample.is_file():
                 obs=read(sample)
                 require(obs["count"]==199 and obs["audit_sha256"]==sha(path) and obs["case"]==case
@@ -91,6 +109,7 @@ def make():
     summary=dict(verified_review_files=True,checkpoint=MODEL,scenarios=len(CASES),accepted=accepted,
                  downstream_checked=inspected,issues=issues,camera_sequences=total,images=199*total,
                  exact_reuse=reused,matrix_gate=shared,unique_windows=2*(total-len(reused)),
+                 corrected=corrected,raw_alerts=original_errors,
                  formal_cuda_seconds=round(formal,4),smoke_and_cold_replay_seconds=round(smoke,4),
                  delivery_sha256=sha(META/"tri_delivery.json"))
     (META/"tri_summary.json").write_bytes((json.dumps(summary,indent=1)+"\n").encode())
@@ -103,7 +122,7 @@ def make():
     if pairs:
         content+=["### 重叠视野","",
            "先在原生相机的重叠区域寻找投影和实例归属一致的局部匹配，再固定对应点计算输入及输出 RGB 平均通道绝对差。表中各项按时刻汇总，单位为 8 位灰阶。详细记录保留逐帧检查、报警位置、相机互换和时间错位对照。","",
-           "| 相机对 | 有匹配时刻 | 35K | ReCam 输入 | ReCam 输出 | 额外差异 P95 |","|---|---:|---:|---:|---:|---:|",*pairs,""]
+           "| 相机对 | 有匹配时刻 | 35K | ReCam 输入 | ReCam 原始 | 交付版 | 交付版额外差异 P95 |","|---|---:|---:|---:|---:|---:|---:|",*pairs,""]
     content.append("<!-- tri-end -->")
     path=BASE/"README.md"
     md=path.read_text(encoding="utf8")

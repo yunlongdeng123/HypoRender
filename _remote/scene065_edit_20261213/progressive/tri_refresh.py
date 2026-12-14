@@ -1,10 +1,9 @@
 """Update the local scene-065 workbench from reviewed clips and small receipts only."""
 import argparse
 import json
-from pathlib import PurePosixPath
 import subprocess
 from tri_receive import (CAM, CASES, TARGET, META, MEDIA, SSH, REMOTE, BASE, get_json, receive,
-                         require, sha, write)
+                         require, sha, write, fetch_clip)
 from tri_report import make
 from gpu_page import build, browser_check
 from check_download import verify
@@ -33,6 +32,7 @@ def refresh():
             paths[case,c]=root+c+"/video.json"
         paths[case,"audit"]=root+"audit.json"
         paths[case,"read"]="logs/tri_observation_"+case+".json"
+        paths[case,"post"]=root+"align04/readout.json"
     qwen=folder("delete_a3")+"/tri_a3_01/"
     for name in ("summary","gate","handoff"):
         paths["qwen",name]=qwen+name+".json"
@@ -53,6 +53,25 @@ def refresh():
                 doc=transfer(paths[case,"read"],name)
                 require(doc["case"]==case and doc["count"]==199 and doc["offline_only"]
                         and doc["audit_sha256"]==sha(META/("tri_audit_"+case+".json")),"Wrong readback")
+        aligned=META/("tri_aligned_"+case+".json")
+        if paths[case,"post"] in ready and not aligned.exists():
+            root=folder(case)+"/tri/align04"
+            a,body,h=get_json(root+"/audit.json")
+            doc,data,_=get_json(paths[case,"post"])
+            require(doc["case"]==case and doc["count"]==199 and doc["audit_pass"]
+                and doc["audit_sha256"]==h and a["verified"] and a["accepted"]
+                and a["case"]==case and a["checkpoint"]==release["checkpoint"]
+                and a["raw_audit_sha256"]==sha(META/("tri_audit_"+case+".json"))
+                and a["sync_pass"] and a["cross_view_pass"],"Unverified correction")
+            for cam in CAM:
+                v=a["videos"][cam]
+                require(v["case"]==case and v["camera"]==cam and v["frames"]==199 and v["fps"]==10
+                        and v["file"]==case+"_"+cam+"_aligned.mp4" and v["method"]=="aligned",
+                        "Unknown aligned video")
+                fetch_clip(root,v)
+            write(META/("tri_readout_"+case+".json"),data)
+            write(aligned,body)
+            print(case,"aligned",h,flush=True)
     for name in ("gate","summary","handoff"):
         if paths["qwen",name] in ready and not (META/("tri_a3_"+name+".json")).exists():
             transfer(paths["qwen",name],"tri_a3_"+name)

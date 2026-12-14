@@ -149,6 +149,27 @@ def verify(page=PAGE, ffmpeg=None):
                     require(all(v[k]==v["local_decoded"][k]==x for k,x in stats.items()),"ReCam decode drift")
                     streams[name]=dict(rgb_exact=True,**stats)
             results[path.name]=dict(verified=True,review_sha256=manifests[path.name],decoded=streams)
+            for case,scenario in tri["cases"].items():
+                alt=checks/f"tri_aligned_{case}.json"
+                if not alt.exists():
+                    continue
+                doc=review.read(alt)
+                require(doc["case"]==case and doc["checkpoint"]==MODEL and doc["accepted"] and
+                    doc["raw_audit_sha256"]==scenario["audit"]["sha256"] and doc["verified"]
+                    and doc["sync_pass"] and doc["cross_view_pass"],"Unbound correction")
+                manifests[alt.name]=sha(alt)
+                streams={}
+                for cam in CAM:
+                    v=doc["videos"][cam]
+                    name=v["file"]
+                    require(name==f"{case}_{cam}_aligned.mp4" and v["method"]=="aligned" and
+                            v["frames"]==199 and v["fps"]==10 and v["camera"]==cam and v["case"]==case and
+                            not (media/name).is_symlink() and sha(media/name)==v["sha256"] and
+                            digests.setdefault(name,v["sha256"])==v["sha256"],"Aligned video mismatch")
+                    stats=review.CLIPS["recam"].decode(exe,media/name,832)
+                    require(all(v[k]==x for k,x in stats.items()),"Aligned decode drift")
+                    streams[name]=dict(rgb_exact=True,**stats)
+                results[alt.name]=dict(verified=True,review_sha256=manifests[alt.name],decoded=streams)
     require(results and all(sha(checks/name) == digest for name, digest in manifests.items()),
             "Missing or changed review. Retry after download")
     videos = {name: digest for name, digest in digests.items() if name.endswith(".mp4")}

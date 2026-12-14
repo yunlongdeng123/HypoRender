@@ -347,9 +347,9 @@ def lag_checks(source, output, cam, failures):
                 worst=sorted(rows,key=lambda r:r["ratio"])[:8])
 
 
-def audit(root):
+def audit(root, camera_factory=Camera):
     done,scene=checks(root)
-    cameras={k:Camera(root,scene,k,done) for k in CAM}
+    cameras={k:camera_factory(root,scene,k,done) for k in CAM}
     src={cam:[] for cam in CAM}
     dst={cam:[] for cam in CAM}
     exposure={cam:[] for cam in CAM}

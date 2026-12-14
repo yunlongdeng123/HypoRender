@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from gpu_review import CLIPS
@@ -37,9 +38,16 @@ def fetch_clip(path,video):
     if not dest.exists():
         tmp=dest.with_suffix(".part")
         remote=path+"/media/"+video["file"]
-        with tmp.open("wb") as sink:
-            subprocess.run(SSH+[f"cd {REMOTE} && test ! -L {remote} && test $(stat -c %s {remote}) -eq {video['bytes']} && cat {remote}"],
-                           stdout=sink,check=True,timeout=240)
+        kind="aligned" if video["method"]=="aligned" else "recam"
+        origin=MEDIA/("creep05_"+video["camera"]+"_"+kind+".mp4")
+        if origin.is_file() and not origin.is_symlink() and sha(origin)==video["sha256"]:
+            actual=subprocess.check_output(SSH+[f"cd {REMOTE} && test ! -L {remote} && sha256sum {remote}"],timeout=45)
+            require(actual.split()[0].decode()==video["sha256"],"Changed remote video")
+            shutil.copyfile(origin,tmp)
+        else:
+            with tmp.open("wb") as sink:
+                subprocess.run(SSH+[f"cd {REMOTE} && test ! -L {remote} && test $(stat -c %s {remote}) -eq {video['bytes']} && cat {remote}"],
+                               stdout=sink,check=True,timeout=240)
         require(sha(tmp)==video["sha256"],"Transfer digest")
         tmp.replace(dest)
     require(not dest.is_symlink() and dest.stat().st_size==video["bytes"] and sha(dest)==video["sha256"],"Video mismatch")

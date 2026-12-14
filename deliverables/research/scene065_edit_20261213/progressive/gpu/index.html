@@ -26,6 +26,7 @@
     </section>
     <details id="coverage" hidden>
       <summary><span>ReCam 交付进度</span><strong id="progress"></strong></summary>
+      <p id="version-counts" hidden></p>
       <table aria-label="按场景列出各相机 ReCam 交付帧数与同步、跨视角验收结果">
         <thead><tr><th>编辑方案</th><th>左前</th><th>正前</th><th>右前</th><th>同步</th><th>跨视角</th></tr></thead>
         <tbody id="matrix"></tbody>
@@ -36,6 +37,7 @@
       <div class="tools">
         <div id="views" class="switch" role="group" aria-label="处理阶段"></div>
         <div id="variants" class="switch" role="group" aria-label="编辑幅度"></div>
+        <div id="versions" class="switch" role="group" aria-label="ReCam 版本" hidden></div>
         <div id="cameras" class="switch" role="group" aria-label="相机"></div>
         <div id="sizes" class="switch" role="group" aria-label="目标距离"></div>
         <div id="framing" class="switch" role="group" aria-label="原生画面范围" hidden></div>
@@ -61,6 +63,7 @@
       <div class="flow" aria-label="三目编辑交付流程">
         <span>同帧世界状态<br>三目标定</span><b>→</b><span>S1 35K<br>三目重渲染</span><b>→</b>
         <span>按需修复<br>固定参考 Qwen</span><b>→</b><span>三路独立<br>ReCam 双窗</span><b>→</b>
+        <span>保留原版<br>按需校正重叠区</span><b>→</b>
         <span>同帧同步<br>跨视角验收</span><b>→</b><span>下游<br>观测接口</span>
       </div>
       <div class="links"><a href="README.md">GPU 实验记录</a><a href="../README.md">实验设计</a><a href="../checks/longitudinal.json">纵向轨迹</a><a href="../checks/lateral.json">横移与删除</a></div>
