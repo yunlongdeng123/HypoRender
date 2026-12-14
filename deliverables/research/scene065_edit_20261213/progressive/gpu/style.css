@@ -19,7 +19,8 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
 }
 @keyframes show-wait { to {opacity:1} }
 #gallery[aria-busy=true] .shot { cursor:progress }
-#gallery[data-view=recam] canvas { aspect-ratio:3/2 }
+#gallery[data-view=recam] canvas { aspect-ratio:26/15 }
+#gallery[data-view=recam][data-framing=full] canvas { aspect-ratio:3/2 }
 #gallery[data-view=recam] .imageTitle span { white-space:nowrap }
 .imageTitle span { font-size:12px }
 #stamp { white-space:nowrap }
@@ -36,7 +37,30 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
 #gallery[data-pair=true] .imageTitle span { color:var(--tone) }
 #gallery[data-pair=true] .imageTitle, #gallery[data-pair=true] .caption { padding:7px 10px }
 .links { overflow-wrap:anywhere }
-#pipeline .flow { margin-top:10px }
+#coverage { margin:0 0 14px; border:1px solid var(--line); border-radius:10px; background:#0e1721 }
+#coverage summary { padding:10px 14px; font-size:14px }
+#coverage summary span { margin-right:16px }
+#progress { color:var(--accent); font-weight:500; white-space:nowrap }
+#coverage table { width:100%; border-collapse:collapse; font-size:14px; text-align:center }
+#coverage th, #coverage td { border-top:1px solid var(--line); color:var(--muted); padding:5px }
+#coverage th { font-weight:500; font-size:13px }
+#coverage :is(td,th):first-child { text-align:left; padding-left:20px }
+#coverage td button { padding:2px 8px; color:var(--accent); font-size:inherit }
+#coverage td:first-child button { margin-left:-8px; color:var(--text) }
+#matrix [data-state=通过] { color:var(--accent) }
+#matrix [data-state=未过] { color:#ffbfb0 }
+#pending { color:var(--muted); background:var(--surface); padding:22px 16px; text-align:center; border-radius:9px }
+.stream-line { display:flex; align-items:baseline; flex-wrap:wrap; margin:0 0 10px; gap:6px 12px }
+#stream-status { color:var(--muted); font-size:14px }
+#stream-status a { margin-left:14px; white-space:nowrap }
+#stream-status[data-state=pass] { color:var(--accent) }
+#stream-status[data-state=failed] { color:#ffbfb0 }
+#variants small { color:var(--muted); font-family:var(--mono) }
+#variants:has(>button:only-child) { display:none }
+#cameras button:disabled { opacity:.62 }
+#gallery[data-view=recam][data-triple=true] .imageTitle,
+#gallery[data-view=recam][data-triple=true] .caption { padding:7px 10px }
+#gallery[data-view=recam][data-triple=true] .imageTitle span { color:var(--text) }
 @media(max-width:1080px) {
   #gallery[data-count="4"][data-triple=true] { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
@@ -45,12 +69,25 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
   .meta strong { font-size:13px }
 }
 @media(max-width:680px) {
+  #coverage summary { padding:8px; font-size:12px }
+  #coverage summary span { margin-right:6px }
+  #coverage :is(td,th):first-child { padding-left:6px }
+  #coverage th, #coverage td { padding:6px 1px; font-size:12px }
+  #coverage td button { padding:3px; font-size:12px }
+  #coverage td:first-child button { margin-left:-3px }
+  #stream-status { font-size:13px }
   #views { width:100% }
+  #views:has(>button:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr }
   #views button { padding:8px 5px; flex:1 }
   #gallery[data-count="4"][data-triple=true] { grid-template-columns:1fr }
   input[type=range] { margin:0 2px }
   #play { min-width:52px }
   #cameras:has([data-camera=pair]) button { font-size:13px; padding:8px 1px }
+  #gallery[data-view=recam][data-triple=true] { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+  #gallery[data-view=recam][data-triple=true] .imageTitle { padding:5px 0; gap:0; flex-direction:column }
+  #gallery[data-view=recam][data-triple=true] .imageTitle strong { font-size:12px }
+  #gallery[data-view=recam][data-triple=true] .imageTitle strong::before,
+  #gallery[data-view=recam][data-triple=true] .caption { display:none }
   #gallery[data-pair=true] { gap:5px }
   #gallery[data-pair=true] .imageTitle { padding:6px 0; gap:0; flex-direction:column }
   #gallery[data-pair=true] .imageTitle strong { font-size:12px }
@@ -58,6 +95,7 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
   #groups button { font-size:13px }
   #frames button { padding:8px 0 }
   #variants button { font-size:13px; padding:8px 6px }
+  #variants:has(>button:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; width:100% }
   #framing button { font-size:13px; padding:8px 9px }
   #stamp { margin-left:0 }
   .meta { align-items:center }

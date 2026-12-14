@@ -12,12 +12,18 @@ flowchart LR
     D --> E[运动编辑原生图]
     D --> F[a3 双路独立静态层]
     F --> G[固定参考 Qwen]
-    E --> H[正前 ReCam]
+    E --> H[左前、正前、右前各 199 帧 ReCam]
     C --> I[同帧核验]
     D --> I
-    G --> I
+    G --> H
     H --> I
+    I --> J[跨视角验收]
+    J --> K[离线观测接口]
 ```
+
+## 三目验收
+
+按场景统计 [三路覆盖和验收结果](deliverables/research/scene065_edit_20261213/progressive/gpu/README.md)。每个场景需要三路各 199 帧真实 ReCam 输出，包括原生画面与原轨迹相同的机位。对齐世界状态、相机、曝光和视频时刻，再比较相邻机位重叠区域。通过后开放 [离线观测接口](_remote/scene065_edit_20261213/progressive/tri_observation.py)。[逐路记录](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/tri_delivery.json) 与 [按场景汇总](deliverables/research/scene065_edit_20261213/progressive/gpu/checks/tri_summary.json) 分开保存。
 
 ## a3 同帧删除
 
