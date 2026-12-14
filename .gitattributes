@@ -6,6 +6,11 @@
 *.sh text eol=lf
 /deliverables/research/hyporender_closed_loop_20261214/checks/*.json text eol=lf
 
+# Byte-for-byte inputs to the v9.1 scene and experiment validators.
+/context/reference_actor_candidates/actor_aliases.csv text eol=lf
+/_remote/scene065_edit_20261213/**/*.json text eol=lf
+/deliverables/research/scene065_edit_20261213/**/*.json text eol=lf
+
 # v8.2 是历史源码补丁与证据归档：保留原字节和 patch 上下文空行，不做换行/空白改写。
 /compatibility/DrivingEditor-v82/** -text -whitespace
 /docs/autoresearch/worldsim_v82/** -text -whitespace
