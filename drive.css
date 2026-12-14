@@ -7,6 +7,11 @@ body{background:radial-gradient(ellipse 65% 560px at 50% 0,#10293f 0%,#081525 52
 h1{font-size:clamp(56px,5.2vw,84px)}
 .title{font-size:clamp(23px,2vw,31px);margin:10px auto 9px}
 .author{font-size:14px}
+.source{display:inline-flex;gap:.28em;align-items:center;color:var(--accent);font-weight:600}
+.source:hover,.source:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.footrow div{flex-wrap:wrap;row-gap:10px}
+@media(max-width:400px){.author{gap:8px}.footrow div{column-gap:12px}}
+@media(max-width:340px){.footrow div{font-size:12px}}
 .player{padding-bottom:clamp(50px,6.5vw,98px);--gap:clamp(9px,1vw,16px)}
 .rail,.switch,.rig-id,.objects,.jog,.note,.note>div,.map-hud,.plot>div,.pairs figcaption,#loupe>div{display:flex;align-items:center}
 .rail,.note,.map-hud,.plot>div,.pairs figcaption{justify-content:space-between}

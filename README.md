@@ -1,13 +1,13 @@
-# Motion-Proj 项目页
+# HypoRender 项目页
 
-[在线查看](https://yunlongdeng123.github.io/Motion-Proj/) · [实验记录与素材校验值](results.json)
+[GitHub 源码](https://github.com/yunlongdeng123/HypoRender) · [在线查看](https://yunlongdeng123.github.io/HypoRender/) · [实验记录与素材校验值](results.json)
 
-首页在同一个 10 Hz 时钟下显示俯视轨迹、三目前视和车辆运动。选择地图中的 A9、A20 或 A3，在相机画面中查看同一物体的投影。点击相机放大，再次拖动进度条可逐帧检查。
+首页在同一个 10 Hz 时钟下显示俯视轨迹、三目前视和车辆运动。选择地图中的 a9、a20 或 a3，在相机画面中查看同一物体的投影。点击相机放大，再次拖动进度条可逐帧检查。
 
-- [驶近路口](https://yunlongdeng123.github.io/Motion-Proj/#drive) 显示原轨迹的三目 ReCam。第 70 帧的自车和周围参与者位置与两个闭环回合的首帧对齐。
-- [制动响应峰值](https://yunlongdeng123.github.io/Motion-Proj/?trip=brake&frame=52#drive) 显示第 5.2 秒的三目前视和后车位置差。可在「视觉跟车」和「制动干预」之间切换，保留时间位置。
-- [行人让行](https://yunlongdeng123.github.io/Motion-Proj/#feedback) 保持行人路径和跟车约束相同，只切换行人运动预测。图中选取一对轨迹，汇总包含两个种子各 32 次推演。
-- [路口候行](https://yunlongdeng123.github.io/Motion-Proj/?edit=119#editing) 取第 119–150 帧，[驶近路口](https://yunlongdeng123.github.io/Motion-Proj/?edit=004#editing) 取第 004–028 帧。拖动缩略图或并排画面逐帧比较，选择「滑动」移动分界线。链接中的 edit 指定原始帧号。
+- [驶近路口](https://yunlongdeng123.github.io/HypoRender/#drive) 显示原轨迹的三目 ReCam。第 70 帧的自车和周围参与者位置与两个闭环回合的首帧对齐。
+- [制动响应峰值](https://yunlongdeng123.github.io/HypoRender/?trip=brake&frame=52#drive) 显示第 5.2 秒的三目前视和后车位置差。可在「视觉跟车」和「制动干预」之间切换，保留时间位置。
+- [行人让行](https://yunlongdeng123.github.io/HypoRender/#feedback) 保持行人路径和跟车约束相同，只切换行人运动预测。图中选取一对轨迹，汇总包含两个种子各 32 次推演。
+- [路口候行](https://yunlongdeng123.github.io/HypoRender/?edit=119#editing) 取第 119–150 帧，[驶近路口](https://yunlongdeng123.github.io/HypoRender/?edit=004#editing) 取第 004–028 帧。拖动缩略图或并排画面逐帧比较，选择「滑动」移动分界线。链接中的 edit 指定原始帧号。
 
 ~~~mermaid
 flowchart LR
@@ -39,4 +39,4 @@ python tools/edit_frames.py --workspace "/path/to/workspace" --output "assets/fr
 python tools/prepare_assets.py --workspace "/path/to/workspace" --output "preview-gallery"
 ```
 
-**免责声明**　单场景结果按[实验设置](https://github.com/yunlongdeng123/Motion-Proj/tree/01928bbc821accd387c16d6d13410ac8e6f235ba/research/streetworld_iteration_20261212)解释。投影框使用场景标签，A20 在首帧缺少标注。行人让行只检查物理轨迹。评测区折叠的制动曲线使用三维框辅助关联，与首页视觉策略分开统计。
+**免责声明**　单场景结果按[实验设置](https://github.com/yunlongdeng123/HypoRender/tree/01928bbc821accd387c16d6d13410ac8e6f235ba/research/streetworld_iteration_20261212)解释。投影框使用场景标签，a20 在首帧缺少标注。行人让行只检查物理轨迹。评测区折叠的制动曲线使用三维框辅助关联，与首页视觉策略分开统计。

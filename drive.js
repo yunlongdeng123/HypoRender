@@ -129,7 +129,7 @@
       if(a==='ego'||a===target||a==='rear'&&key==='brake'){
         const dir=a==='3'?1:-1;
         const tx=bound(x+dir*(W*z/2+25),17,w-17);
-        if(y>24&&y<h-21)tags.push([x,y,tx,a==='ego'?'EGO':a==='rear'?'后车':'A'+a,paint]);
+        if(y>24&&y<h-21)tags.push([x,y,tx,a==='ego'?'EGO':a==='rear'?'后车':'a'+a,paint]);
       }
     }
     for(const [x,y,tx,name,color] of tags){
@@ -177,7 +177,7 @@
       c.beginPath();c.moveTo(a+dx*sz,b);c.lineTo(a,b);c.lineTo(a,b+dy*sz);c.stroke();
     }
     c.shadowBlur=0;
-    label(c,bound((x+X)/2,18,398),max(y-11,10),'A'+id,ink[id],11);
+    label(c,bound((x+X)/2,18,398),max(y-11,10),'a'+id,ink[id],11);
     c.restore();
   }
   function paint(){
@@ -383,7 +383,7 @@
         if(y>15)label(c,min(w-22,x+32),y,'行人',paint);
       }else{
         vehicle(c,x,y,-a[2],paired.dims[j][0]*z,paired.dims[j][1]*z,paint,j===1);
-        label(c,x,y-z*1.85,j?'A20':'A9',paint);
+        label(c,x,y-z*1.85,j?'a20':'a9',paint);
       }
     }
     if(hot){

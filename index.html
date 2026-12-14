@@ -3,40 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Motion-Proj · 可编辑三维世界与闭环驾驶仿真</title>
+  <title>HypoRender · 反事实编辑与闭环驾驶仿真</title>
   <meta name="theme-color" content="#060d19">
   <meta name="description" content="同步查看三目前视、俯视轨迹与车辆运动，比较跟车、制动与行人让行。探索三维场景编辑和遮挡区域修复。">
-  <meta property="og:title" content="Motion-Proj · 可编辑三维世界与闭环驾驶仿真">
+  <meta property="og:title" content="HypoRender · 反事实编辑与闭环驾驶仿真">
   <meta property="og:description" content="前车移除与遮挡恢复 · 三前视闭环驾驶 · 多车交互">
+  <link rel="canonical" href="https://yunlongdeng123.github.io/HypoRender/">
+  <meta property="og:url" content="https://yunlongdeng123.github.io/HypoRender/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://yunlongdeng123.github.io/Motion-Proj/assets/gallery/junction-keep.webp">
-  <link rel="icon" href="assets/icon.svg?v=show1">
+  <meta property="og:image" content="https://raw.githubusercontent.com/yunlongdeng123/HypoRender/main/docs/v91/hyporender.png">
+  <link rel="icon" href="assets/icon.svg?v=hr14">
   <link rel="preload" as="image" href="assets/drive/approach.webp">
   <link rel="stylesheet" href="style.css?v=frames13">
-  <link rel="stylesheet" href="drive.css?v=syn13">
-  <script defer src="data.js?v=syn13"></script>
+  <link rel="stylesheet" href="drive.css?v=hr14">
+  <script defer src="data.js?v=hr14"></script>
   <script defer src="assets/drive/frames.js?v=syn13"></script>
   <script defer src="edit.js?v=frames13"></script>
-  <script defer src="drive.js?v=frames13"></script>
+  <script defer src="drive.js?v=hr14"></script>
   <script defer src="app.js?v=frames13"></script>
 </head>
 <body>
 <a class="skip" href="#drive">跳至同步回放</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#project"><img src="assets/icon.svg?v=show1" width="30" height="25" alt="">Motion-Proj</a>
+    <a class="brand" href="#project" aria-label="HypoRender 首页"><img src="assets/icon.svg?v=hr14" width="30" height="25" alt="">HypoRender</a>
     <nav aria-label="项目导航">
       <a href="#drive">驾驶回放</a><a href="#editing">场景编辑</a><a href="#feedback">交通交互</a><a href="#benchmarks">实验评测</a><a href="#research">系统架构</a></nav>
-    <a class="repo" href="https://github.com/yunlongdeng123/Motion-Proj" aria-label="在 GitHub 查看项目">
+    <a class="repo" href="https://github.com/yunlongdeng123/HypoRender" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 HypoRender 代码">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>GitHub ↗</span>
     </a>
   </div>
 </header>
 <main id="project">
   <div class="hero wrap">
-    <h1>Motion<span>-Proj</span></h1>
-    <p class="title">可编辑三维世界与闭环驾驶仿真</p>
-    <p class="author">邓云龙 <i></i> 独立研究项目</p>
+    <h1>Hypo<span>Render</span></h1>
+    <p class="title">反事实编辑与闭环驾驶仿真</p>
+    <p class="author">邓云龙 <i></i> 独立研究项目 <i></i> <a class="source" href="https://github.com/yunlongdeng123/HypoRender" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 HypoRender 主分支源码">GitHub 源码 <span aria-hidden="true">↗</span></a></p>
   </div>
   <section class="wrap player" id="drive" aria-label="三目相机与俯视轨迹同步回放">
   <div class="rail">
@@ -60,9 +62,9 @@
     <div class="instrument">
       <div class="objects" role="group" aria-label="在三目与地图中标出同一辆车">
         <span>三维投影</span>
-        <button data-car="9" aria-pressed="true">A9 前车</button>
-        <button data-car="20" aria-pressed="false">A20 皮卡</button>
-        <button data-car="3" aria-pressed="false">A3 右侧车</button>
+        <button data-car="9" aria-pressed="true">a9 前车</button>
+        <button data-car="20" aria-pressed="false">a20 皮卡</button>
+        <button data-car="3" aria-pressed="false">a3 右侧车</button>
         <button id="clean" aria-pressed="false">隐藏框</button>
       </div>
       <div class="stats">
@@ -152,7 +154,7 @@
           <dd>225 组两阶段 EPDMS 百分制。只用自车历史，将一半真实训练样本替换为合成轨迹。配对差的 95% 区间为 [-4.67, -0.46] 分。三个训练种子均下降。</dd></div>
       </dl>
       <p class="eval-finding"><strong>逐步更新三维观测</strong>　相同随机输入下，关闭里程计保护后，首帧重投影加 ReCam 的 32 次推演全部发生自车碰撞。按当前三维状态逐步渲染，原生与加入 ReCam 两组均为 0/32，自车平均位移误差分别为 0.405 米和 0.430 米。开启里程计保护后，包括首帧重投影在内的四组均为零碰撞。</p>
-      <a href="https://github.com/yunlongdeng123/Motion-Proj/tree/01928bbc821accd387c16d6d13410ac8e6f235ba/research/streetworld_iteration_20261212">实验设置、分组结果与复核代码 ↗</a>
+      <a href="https://github.com/yunlongdeng123/HypoRender/tree/01928bbc821accd387c16d6d13410ac8e6f235ba/research/streetworld_iteration_20261212">实验设置、分组结果与复核代码 ↗</a>
     </div>
 
     <details class="extra"><summary>三维框辅助跟车 · 配对制动曲线与检测分析</summary>
@@ -191,8 +193,8 @@
       </div>
       <div>
         <h3>同一世界状态下，外观变化会影响检测匹配</h3>
-        <p>固定 81 个世界状态，243 张原生图与在线底图逐字节一致。引入 ReCam 后，检测框与三维投影框的匹配帧数在正前车 A9 上保持 81 帧，在右侧车 A3 上从 81 帧降至 52 帧。</p>
-        <p>其余 29 帧均有与 A3 投影框交并比（IoU）大于 0.18 的车辆候选，每帧最高置信度为 0.206–0.296，低于固定阈值 0.30。</p>
+        <p>固定 81 个世界状态，243 张原生图与在线底图逐字节一致。引入 ReCam 后，检测框与三维投影框的匹配帧数在正前车 a9 上保持 81 帧，在右侧车 a3 上从 81 帧降至 52 帧。</p>
+        <p>其余 29 帧均有与 a3 投影框交并比（IoU）大于 0.18 的车辆候选，每帧最高置信度为 0.206–0.296，低于固定阈值 0.30。</p>
       </div>
     </div>
     <p class="caption">增加时序关联后，右侧车恢复至 81 帧匹配。另用两条新轨迹检查突然删车后的表现，加入可见性复核后，误报从 30/100 降到 0/100。</p>
@@ -213,8 +215,8 @@
   </section>
 </main>
 <footer class="wrap">
-  <div class="footrow"><a href="#project" class="brand"><img width="26" height="22" alt="" src="assets/icon.svg?v=show1">Motion-Proj</a>
-    <div><a href="results.json?v=syn13">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/Motion-Proj">GitHub ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
+  <div class="footrow"><a href="#project" class="brand"><img width="26" height="22" alt="" src="assets/icon.svg?v=hr14">HypoRender</a>
+    <div><a href="results.json?v=hr14">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/HypoRender/tree/research/worldsim-v91-controllable-scene-editing" target="_blank" rel="noopener noreferrer">GitHub · v9.1 ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
   </div>
   <p><strong>免责声明</strong>　本页取自 scene-065。驶近路口和场景编辑使用原机位离线扩散结果。跟车与制动使用在线三维渲染和离线外观先验，彩框是三维包围盒的投影，可能包含被遮挡部分。行人让行按物理轨迹验证。配对制动曲线为独立的三维框辅助实验。WorldLens 动作项按论文适配，SimScale 使用自车历史策略。</p>
 </footer>

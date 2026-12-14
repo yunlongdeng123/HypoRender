@@ -13,7 +13,7 @@ import numpy as np
 
 
 PROJECT = "deliverables/research/S1_front3_recam199_20261211"
-PUBLIC = ("https://github.com/yunlongdeng123/Motion-Proj/blob/"
+PUBLIC = ("https://github.com/yunlongdeng123/HypoRender/blob/"
           "8dbd00547ed5258de6e424c1ea4f3a78db882f80/" + PROJECT)
 CUTS = [("junction", 119, 150), ("approach", 4, 28)]
 MANIFEST = "bc468091856565f8d41b0a19359b0ed64c35baa1bc6f822257c5e8817188071e"
