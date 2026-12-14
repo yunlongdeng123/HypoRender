@@ -1,6 +1,6 @@
 {
  "plan": "8063b1ba76784c9a9a414ac4cdf2475eb7871ca060f56931774dc2e2da4119ce",
- "created": "2026-12-15 01:32:44 +0800",
+ "created": "2026-12-15 02:46:58 +0800",
  "hardware": {
   "hardware": {
    "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
@@ -98,16 +98,314 @@
      "steps": 1
     }
    ]
+  },
+  "text_benchmark": {
+   "identity": {
+    "driver": "d91bbbd3aabd31a257ef4c59f28a67a2d2d9a0cb533084f45d12cb3e4c9deaf5",
+    "resident": "9db0cbeb6d2d2216a63e869f3c63c4072ca01a0562fda10b479a69614ae1edba",
+    "original_gate": "227e579df5708a80f23638be7457a0954e191c61113ac59d26bc95ee368f9c58",
+    "base": "272e1cab6a4b2f88cc2ba5e7ed017405c2e5e1ff6dfcb369f99a5fcf3221cc7e",
+    "engine": "01fdb260d1946839687959f16653b27da41001663e8257b4d19928e68cd5293e",
+    "hardware": {
+     "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+     "hostname": "autodl-container-396445a2a1-1984c713",
+     "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+    }
+   },
+   "trials": [
+    {
+     "stage": "cold",
+     "camera": "front",
+     "count": 2,
+     "wall_s": 281.586093692109,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "770ac25652763befff3180bbd453a1f1744b91f684a72a002929fe55986ae393"
+    },
+    {
+     "stage": "cold",
+     "camera": "front_right",
+     "count": 2,
+     "wall_s": 278.33529593609273,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "f1f2d5116866eaad7259da7f91b9744648a5f80840610a9f4af4276c4eb68f43"
+    },
+    {
+     "stage": "test",
+     "camera": "front",
+     "count": 3,
+     "wall_s": 412.71644659899175,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "97f3fb1044d61aced81612beee244459002b71f7fd3b532877bd66e6c71ce92c"
+    },
+    {
+     "stage": "test",
+     "camera": "front_right",
+     "count": 3,
+     "wall_s": 407.18875687383115,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "f7cab63b50bce24becc4e494d0610481158e9d1b0e1e52ac4ed3e8875bdec502"
+    }
+   ],
+   "passed": false,
+   "records": 10,
+   "total_trial_s": 1379.8265931010246
+  },
+  "encoder_test": {
+   "identity": {
+    "driver": "tri_qwen_kernel.py",
+    "code": {
+     "tri_qwen_kernel.py": "1ec68f400aa340ae4c985186a9e3189acb1d0c13c2260c08e193c7ef3b6a2150",
+     "tri_encoder_gate.py": "783a152453c04f7473a36145226f430a2c294b0d778f12d2b6894b92e9606e3a",
+     "tri_qwen_resident.py": "9db0cbeb6d2d2216a63e869f3c63c4072ca01a0562fda10b479a69614ae1edba",
+     "tri_qwen_prefill.py": "d91bbbd3aabd31a257ef4c59f28a67a2d2d9a0cb533084f45d12cb3e4c9deaf5",
+     "tri_qwen_speed.py": "1dc5a7582a2eceeaa982eb2ecac479bc690bccb19394b7d1a030576388759347"
+    },
+    "hardware": {
+     "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+     "hostname": "autodl-container-396445a2a1-1984c713",
+     "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+    },
+    "original": "227e579df5708a80f23638be7457a0954e191c61113ac59d26bc95ee368f9c58",
+    "prepared": "272e1cab6a4b2f88cc2ba5e7ed017405c2e5e1ff6dfcb369f99a5fcf3221cc7e"
+   },
+   "trials": [
+    {
+     "stage": "cold",
+     "camera": "front",
+     "count": 2,
+     "wall_s": 237.08601692132652,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "39ff88b1cff836d47d41ddab537e462fd44624943807410418f899d43b48aebb"
+    },
+    {
+     "stage": "cold",
+     "camera": "front_right",
+     "count": 2,
+     "wall_s": 236.0520485676825,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "2e374b0cb8602e86cd1580c362cc43160f4dd7eaae2552f4566b39d75f4efa1c"
+    },
+    {
+     "stage": "smoke",
+     "camera": "front",
+     "count": 3,
+     "wall_s": 334.2683297973126,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "c6ca5710c322e59d72d01bcdc41685357f7dd4e8b752a56a78b9cf4e03f2cd72"
+    },
+    {
+     "stage": "smoke",
+     "camera": "front_right",
+     "count": 3,
+     "wall_s": 333.0458050798625,
+     "peak_gib": 25.076171875,
+     "trace_sha256": "aec31e29aea15e12fb37b959da6b1deea41ef1d1fb4fdf156267c8355c8351e6"
+    }
+   ],
+   "passed": true,
+   "records": 10,
+   "total_trial_s": 1140.4522003661841,
+   "gate_sha256": "973ea1a240848ca5797499b7beb898706b3fc4b70bca5a896561f57d35361ae0",
+   "cold_matches": 4,
+   "projection_runs": [
+    {
+     "stage": "cold",
+     "camera": "front",
+     "count": 2,
+     "includes_warmup": true,
+     "session": "encoder_test/cold/front/encoder_sessions/1797273168985897491",
+     "first_s": 128.4169674050063,
+     "first_projection_s": 56.043109096586704,
+     "rejected_mismatches": {
+      "linear": 3938,
+      "linear_separate": 1479076,
+      "linear_last": 4753,
+      "linear_last_separate": 1479119
+     },
+     "fixed_patches": 4096,
+     "primary_patches": 4056,
+     "warm_s": [
+      97.97321541234851
+     ],
+     "warm_raw": [
+      90
+     ],
+     "warm_projection_s": [
+      29.416078923270106
+     ],
+     "peak_gib": 25.076171875
+    },
+    {
+     "stage": "cold",
+     "camera": "front_right",
+     "count": 2,
+     "includes_warmup": true,
+     "session": "encoder_test/cold/front_right/encoder_sessions/1797273407607132461",
+     "first_s": 128.6229116488248,
+     "first_projection_s": 56.52265955135226,
+     "rejected_mismatches": {
+      "linear": 3742,
+      "linear_separate": 1487065,
+      "linear_last": 4758,
+      "linear_last_separate": 1487127
+     },
+     "fixed_patches": 4096,
+     "primary_patches": 4056,
+     "warm_s": [
+      98.17346970923245
+     ],
+     "warm_raw": [
+      90
+     ],
+     "warm_projection_s": [
+      29.647910982370377
+     ],
+     "peak_gib": 25.076171875
+    },
+    {
+     "stage": "smoke",
+     "camera": "front",
+     "count": 3,
+     "includes_warmup": true,
+     "session": "encoder_test/smoke/front/encoder_sessions/1797272496466504291",
+     "first_s": 127.55499452725053,
+     "first_projection_s": 56.21879928559065,
+     "rejected_mismatches": {
+      "linear": 3938,
+      "linear_separate": 1479076,
+      "linear_last": 4753,
+      "linear_last_separate": 1479119
+     },
+     "fixed_patches": 4096,
+     "primary_patches": 4056,
+     "warm_s": [
+      97.81129067763686,
+      99.34063015133142
+     ],
+     "warm_raw": [
+      80,
+      90
+     ],
+     "warm_projection_s": [
+      29.198306117206812,
+      30.72681563720107
+     ],
+     "peak_gib": 25.076171875
+    },
+    {
+     "stage": "smoke",
+     "camera": "front_right",
+     "count": 3,
+     "includes_warmup": true,
+     "session": "encoder_test/smoke/front_right/encoder_sessions/1797272833499226437",
+     "first_s": 128.00902225263417,
+     "first_projection_s": 56.202652256935835,
+     "rejected_mismatches": {
+      "linear": 3742,
+      "linear_separate": 1487065,
+      "linear_last": 4758,
+      "linear_last_separate": 1487127
+     },
+     "fixed_patches": 4096,
+     "primary_patches": 4056,
+     "warm_s": [
+      97.66373232007027,
+      97.96427410282195
+     ],
+     "warm_raw": [
+      80,
+      90
+     ],
+     "warm_projection_s": [
+      29.433644335716963,
+      29.53084945306182
+     ],
+     "peak_gib": 25.076171875
+    },
+    {
+     "stage": "formal",
+     "camera": "front",
+     "count": 3,
+     "includes_warmup": true,
+     "session": "formal/front/encoder_sessions/1797273645451595202",
+     "first_s": 128.1563708819449,
+     "first_projection_s": 57.184345465153456,
+     "rejected_mismatches": {
+      "linear": 3575,
+      "linear_separate": 1469321,
+      "linear_last": 4736,
+      "linear_last_separate": 1469415
+     },
+     "fixed_patches": 4096,
+     "primary_patches": 4056,
+     "warm_s": [
+      98.05267291329801,
+      98.28301659785211
+     ],
+     "warm_raw": [
+      1,
+      2
+     ],
+     "warm_projection_s": [
+      29.61778899654746,
+      29.586469501256943
+     ],
+     "peak_gib": 25.076171875
+    }
+   ],
+   "profiled_patch_embed_s": 62.438141118735075
   }
  },
  "qwen": {
   "front": {
-   "smoke": null,
-   "formal": null
+   "smoke": {
+    "count": 2,
+    "warm_count": 1,
+    "mean_s": 128.18256988748908,
+    "warm_mean_s": 127.69673941656947,
+    "warm_or_first_stage_s": {
+     "text_encoder_1": 62.418616285547614,
+     "vae_input_1": 0.13256535306572914,
+     "vae_input_2": 0.0008536353707313538,
+     "dit_prefill": 3.2080590277910233,
+     "dit_cached_steps": 60.02796611748636,
+     "vae_decode": 0.6842358224093914
+    },
+    "peak_gib": 25.037109375,
+    "fixed_vae_hits": 1,
+    "kv_bytes": 4344774656
+   },
+   "formal": null,
+   "gate_sha256": "227e579df5708a80f23638be7457a0954e191c61113ac59d26bc95ee368f9c58",
+   "resident_approved": true,
+   "cold_s": 137.9776759929955,
+   "cold_matches": 2,
+   "formal_predictions": 3,
+   "recorded_prediction_s": 324.492060393095
   },
   "front_right": {
-   "smoke": null,
-   "formal": null
+   "smoke": {
+    "count": 2,
+    "warm_count": 1,
+    "mean_s": 127.08020586147904,
+    "warm_mean_s": 126.97031643614173,
+    "warm_or_first_stage_s": {
+     "text_encoder_1": 61.61176294647157,
+     "vae_input_1": 0.1324925571680069,
+     "vae_input_2": 0.0008114036172628403,
+     "dit_prefill": 3.2069047652184963,
+     "dit_cached_steps": 60.23451793938875,
+     "vae_decode": 0.6709501352161169
+    },
+    "peak_gib": 25.037109375,
+    "fixed_vae_hits": 1,
+    "kv_bytes": 4344774656
+   },
+   "formal": null,
+   "gate_sha256": "227e579df5708a80f23638be7457a0954e191c61113ac59d26bc95ee368f9c58",
+   "resident_approved": true,
+   "cold_s": 136.16265718825161,
+   "cold_matches": 2
   }
  },
  "recam_windows": [],

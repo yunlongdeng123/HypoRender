@@ -46,7 +46,7 @@ def timing():
             label={"smoke":"首窗 12 步","restore":"冷重放 12 步","entry":"第二窗 1 步"}[r["stage"]]
             text.append(f'| {label} | {r["reference_cuda_s"]:.2f} 秒 | {r["cuda_s"]:.2f} 秒 | '
                         f'{r["peak_bytes"]/2**30:.2f} GiB | {r["rgb_equal"]}/121 |')
-        text += ["",f'两次 12 步去噪合计用时减少 {(1-a["relative_time"])*100:.1f}%。'
+        text += ["",f'两次 12 步去噪合计用时减少 {(1-a["relative_time"])*100:.2f}%。'
                  '首窗冷重放使用已保存的两路编码。第二窗重新读取并独立编码。'
                  '正式 50 步结果按窗口单独计时。',""]
     active=[w for w in speed["recam_windows"] if w["execution"]["mode"]=="window_local_attention"]
@@ -56,13 +56,38 @@ def timing():
     for cam,label in (("front","正前"),("front_right","右前")):
         d=speed["qwen"][cam]
         if d.get("cold_matches")==2 and d["smoke"]:
-            mode="启用" if d["resident_approved"] else "停用"
+            mode="通过" if d["resident_approved"] else "未通过"
             stats=d["formal"] or d["smoke"]
             group="正式" if d["formal"] else "短跑"
-            text += [f'a3 {label}视{mode} Qwen 去噪模型与 VAE 同时常驻。'
+            text += [f'a3 {label}视{mode} Qwen 去噪模型与 VAE 同时常驻测试。'
                      f'{group}常驻样本 {stats["count"]} 张，每张平均 {stats["mean_s"]:.2f} 秒，'
                      f'预留显存峰值 {stats["peak_gib"]:.2f} GiB。仅复用相同的固定参考 VAE 编码。',""]
-    text += [f'本轮独立测速与重放墙钟合计 {sum(i["seconds"] for i in speed["probes"].values())/60:.1f} 分钟，'
+    for key,title in (("text_benchmark","图文编码器分阶段常驻"),("encoder_test","图文编码优化")):
+        data=speed["stages"].get(key)
+        if not data or not data["records"]:
+            continue
+        status="已通过" if data["passed"] else ("耗时未改善，保留为对照" if key=="text_benchmark" else "待验")
+        text += [f'{title}测试{status}。{data["records"]} 张已比对输出，'
+                 f'含模型加载、预处理和搬运的平均耗时为 {data["total_trial_s"]/data["records"]:.2f} 秒/张。',""]
+        if key=="encoder_test" and data["passed"]:
+            logs=data["projection_runs"]
+            first=logs[0]
+            text += [f'独立计时中，图像块投影耗时 {data["profiled_patch_embed_s"]:.2f} 秒。'
+                     f'用线性层替代原始三维卷积时，首张对照的 {first["rejected_mismatches"]["linear"]:,} 个元素不同，已排除。'
+                     '保留原始三维卷积，每张独立计算当前静态层的 4,056 个图像块。'
+                     '固定参考的 4,096 个图像块逐位核对后，从显存读取其投影。'
+                     '两路分别验证 3 张预测和合成，另有每路 2 张冷重放。',"",
+                     "| Qwen 运行阶段 | 首张数 | 缓存命中数 | 首张均时 | 命中均时 | 峰值预留显存 |",
+                     "|---|---:|---:|---:|---:|---:|"]
+            for key2,title2 in [("smoke","短跑"),("cold","冷重放"),("formal","正式")]:
+                runs=[r for r in logs if r["stage"]==key2]
+                times=[t for r in runs for t in r["warm_s"]]
+                if runs and times:
+                    text.append(f'| {title2} | {len(runs)} | {len(times)} | '
+                                f'{sum(r["first_s"] for r in runs)/len(runs):.2f} 秒 | '
+                                f'{sum(times)/len(times):.2f} 秒 | {max(r["peak_gib"] for r in runs):.2f} GiB |')
+            text+=["","表内采用每张图的原始预测记录计时。每次重新启动均先完整处理首张，再决定是否命中。",""]
+    text += [f'ReCam 独立测速与重放墙钟合计 {sum(i["seconds"] for i in speed["probes"].values())/60:.1f} 分钟，'
              '单列于正式采样以外。Qwen 短跑与冷重放另计。',""]
     return text
 

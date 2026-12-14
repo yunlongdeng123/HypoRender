@@ -11,6 +11,46 @@ LOG=HERE/"logs"
 WORK=HERE/"gpu_runs/delete_a3_full01/tri_a3_01"
 
 
+def projections():
+    """Read only completed records; keep per-frame processing time separate from wall time."""
+    root=WORK/"encoder_test"
+    driver=sha(HERE/"tri_qwen_kernel.py")
+    require(read(root/"identity.json")["code"]["tri_qwen_kernel.py"]==driver,"Projection script changed")
+    report=[]
+    for prefix,pattern in [(root,"*/*/encoder_sessions/*/memory.jsonl"),
+                           (WORK/"formal","*/encoder_sessions/*/memory.jsonl")]:
+        for log in sorted(prefix.glob(pattern)):
+            session=log.parent
+            cam=session.parents[1].name
+            phase=session.parents[2].name
+            seen=[]
+            for line in log.open():
+                if not line.endswith("\n"):
+                    break
+                r=json.loads(line)
+                if r["status"]!="prediction_complete":
+                    continue
+                rec=Path(r["record"])
+                proof=read(rec)
+                require(r["camera"]==cam and r["script_sha256"]==driver and r["strategy"]=="half"
+                        and r["patches"]==8152 and r["seconds"]==proof["seconds"]
+                        and proof["job"]["new_source_binding"]["camera"]==cam
+                        and proof["num_steps"]==r["steps"]==40 and r["peak_reserved_gib"]<=27
+                        and rec.parents[2]==session.parents[1],"Changed execution or different prediction")
+                require((not seen and r.get("reference_check") and min(r["trial_errors"].values())>0)
+                        or (seen and r.get("identical_patches")==4096),"Unexpected projection route")
+                seen.append(r)
+            if not seen:
+                continue
+            warm=seen[1:]
+            report.append(dict(stage=phase,camera=cam,count=len(seen),includes_warmup=True,
+                session=str(session.relative_to(WORK)),first_s=seen[0]["seconds"],first_projection_s=seen[0]["projection_s"],
+                rejected_mismatches=seen[0]["trial_errors"],fixed_patches=4096,primary_patches=4056,
+                warm_s=[r["seconds"] for r in warm],warm_raw=[r["raw"] for r in warm],
+                warm_projection_s=[r["projection_s"] for r in warm],peak_gib=max(r["peak_reserved_gib"] for r in seen)))
+    return report
+
+
 def memory_trace(stage,cam):
     out=WORK/stage/cam
     rows=[]
@@ -78,10 +118,45 @@ def collect():
             data["cold_s"]=[x["prediction"]["seconds"] for x in doc["calls"]
                             if x["stage"]=="cold" and x["camera"]==cam][0]
             data["cold_matches"]=doc["cold_matches"]
+        completed=[]
         for rec in (WORK/"formal"/cam).glob("predictions/*/static.json"):
-            if read(rec)["status"]=="prediction_complete":
-                data["formal_predictions"]=data.get("formal_predictions",0)+1
+            item=read(rec)
+            if item["status"]=="prediction_complete":
+                require(item["num_steps"]==40 and item["job"]["new_source_binding"]["camera"]==cam,
+                        "Wrong production trace")
+                completed.append(item["seconds"])
+        if completed:
+            data["formal_predictions"]=len(completed)
+            data["recorded_prediction_s"]=sum(completed)
         profile["qwen"][cam]=data
+    for key in ("text_benchmark","encoder_test"):
+        base=WORK/key
+        if not (base/"identity.json").exists():
+            continue
+        ready=base/"pass.json"
+        runs=[]
+        for p in sorted(base.glob("*/*/*_sessions/*/verified.json")):
+            z=read(p)
+            require(z["stage"] in ("test","smoke","cold") and
+                    z["count"]==len(z["outputs"]) and sha(p.parent/"memory.jsonl")==z["trace_sha256"],
+                    "Changed encoder timing")
+            runs.append({f:z[f] for f in ("stage","camera","count","wall_s","peak_gib","trace_sha256")})
+        section=dict(identity=read(base/"identity.json"),trials=runs,passed=ready.exists(),
+                     records=sum(x["count"] for x in runs),total_trial_s=sum(x["wall_s"] for x in runs))
+        if ready.exists():
+            doc=read(ready)
+            require(doc["verified"] and doc["cold"]==4 and doc["matched"]==10,"Missing new replay checks")
+            section.update(gate_sha256=sha(ready),cold_matches=doc["cold"])
+        if key=="encoder_test":
+            section["projection_runs"]=projections()
+            stamps=dict(read(WORK/"text_benchmark/profile/profile/stages.json"))
+            section["profiled_patch_embed_s"]=stamps["model.visual.patch_embed.end"]-stamps["model.visual.patch_embed.start"]
+        for cam in ("front","front_right"):
+            final=base/(cam+".json")
+            if final.exists():
+                item=read(final)
+                section[cam]=dict(count=item["count"],wall_s=item["wall_s"],sha256=sha(final))
+        profile["stages"][key]=section
     for path in sorted((HERE/"gpu_runs").glob("*_full*/tri/*/stream.json")):
         s=read(path)
         for w in s["windows"]:

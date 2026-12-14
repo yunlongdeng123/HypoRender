@@ -12,6 +12,47 @@ import tri_qwen_speed as qspeed
 
 
 class TestMemory(unittest.TestCase):
+    def test_fixed_patch_projection(self):
+        import tri_qwen_kernel as k
+        class Vision(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.patch_embed=torch.nn.Module()
+                self.patch_embed.proj=torch.nn.Conv3d(3,1152,(2,16,16),stride=(2,16,16)).bfloat16()
+
+            def forward(self,x,grid_thw):
+                return self.patch_embed.proj(x)
+
+        torch.manual_seed(42)
+        vision=Vision()
+        pipe=SimpleNamespace(text_encoder=SimpleNamespace(model=SimpleNamespace(visual=vision)))
+        obj=k.Projection()
+        stats={}
+        obj.frame=SimpleNamespace(stats=stats)
+        x=torch.randn((6,3,2,16,16),dtype=torch.bfloat16)
+        grid=torch.tensor([[1,1,2],[1,1,4]])
+        def different(x,w,b=None):
+            return torch.zeros((len(x),len(w)),dtype=torch.bfloat16)
+        with torch.inference_mode(),patch.object(k.base.Resident,"attach"),patch("torch.cuda.synchronize"), \
+             patch("torch.nn.functional.linear",different):
+            try:
+                obj.attach(pipe,"cuda",torch)
+                first=vision(x,grid)
+                self.assertEqual(obj.strategy,"half")
+                other=x.clone()
+                other[0].fill_(7)
+                next_output=vision(other,grid)
+                self.assertEqual(stats["identical_patches"],4)
+                self.assertTrue(torch.equal(first[2:],next_output[2:]))
+                self.assertFalse(torch.equal(first[0],next_output[0]))
+                other[2,0,0,0,0]+=10
+                with self.assertRaisesRegex(ValueError,"Fixed image patches"):
+                    vision(other,grid)
+            finally:
+                obj.frame=None
+                obj.close()
+            self.assertNotIn("_conv_forward",vars(vision.patch_embed.proj))
+
     def test_tensor_bits(self):
         for dt in (torch.float32,torch.bfloat16,torch.complex64,torch.complex128):
             a=torch.tensor([0.,1.],dtype=dt)
