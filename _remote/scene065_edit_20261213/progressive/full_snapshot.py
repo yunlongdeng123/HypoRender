@@ -65,7 +65,11 @@ def snapshot(queue):
     a7=get(r16/"status.json")
     if a7:
         a7.update(alive=(Path("/proc")/str(a7["pid"])).exists(),task=status(r16))
-    return dict(asof=int(time.time()),queue=queue,r16=a7,protocol=get(top/"protocol.json"),early=get(top/"overlap.json"),
+    guarded=BASE/"full_guard01"
+    arm=get(guarded/"status.json")
+    if arm:
+        arm.update(alive=(Path("/proc")/str(arm["pid"])).exists(),task=status(guarded/"tri/front_right"))
+    return dict(asof=int(time.time()),queue=queue,r16=a7,guard=arm,protocol=get(top/"protocol.json"),early=get(top/"overlap.json"),
               grid=dict(cameras=coverage,expected=len(setup.get("keys",[])),summary=sha(grid/"summary.json")),
               state=snap,groups=count,earlier=old,a3_revision=get(logs/"a3_revision01/status.json").get("stage"))
 if __name__=="__main__":

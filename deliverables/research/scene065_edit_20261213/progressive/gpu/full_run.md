@@ -61,6 +61,16 @@ flowchart LR
 
 使用 `full_geom_study.py watch full_series02` 跟随原始合成批次，分别复核两组 3 摄像头的 17 帧与 75 个偏移时刻。独立执行 `full_geom_check.py watch`，在 1 米组正式视频交付后比对相同 17 帧的构图与位移。两者均限 CPU、读取签署记录。平滑修复尚未写入原始推理输入。
 
+### 全段的右前视对照
+
+[75 个时刻初筛](checks/tri_full_right10_geom_full.json) · [同帧四图](checks/tri_full_right10_color_pilot.json) · [连续 17 帧](checks/tri_full_right10_color_clip.json) · [整段候选](checks/tri_full_right10_color_full.json)
+
+1 米组中右前视 raw021–055 共 35 帧触发构图告警，左前和正前未触发。相邻原生图最多传递 10 帧，最初 25 帧缺少足够近的可信锚点。第二条链路在静态内部，把同摄实拍与原位 35K 的外观差值沿原位到目标的 35K 光流转移，按往返流误差、亮度一致性、实例边界距离和局部颜色差降低权重。距离可信邻帧越来越近时逐步切回邻帧传递。raw039 树冠仍有淡影。
+
+75 个偏移时刻均可与 35K 配准。按同一静态掩膜的 74 对运动补偿残差，合成源最大值从 34.40 降至 7.19，中位数从 6.93 降至 3.50。重新组装的 199 时刻中只改 35 张右前源图，597 张几何条件和左前、正前源图保持一致。右前重新采样两个完整的 121 帧窗口。左前、正前直接绑定本轮同一个 1 米实验的正式双窗结果。两组的原版与校正版各自验收，分别保留。
+
+远端 CPU 在 `full_geom_study.py` 写出全段诊断后按顺序对 `full_geom_donor.py` 和 `full_geom_color.py` 分别执行 `right10 pilot`、`right10 clip`、`right10 full`。然后用 ReCam 环境的 `full_guard_stream.py prepare` 准备原版与修复版配对输入，在 drivingeditor 环境执行 `full_guard_audit.py --preflight`。独立控制器 `full_guard_stream.py run` 等待 R16 后获取 GPU 锁，执行 12 步采样与冷重放、第二窗验证、双窗独立的 50 步正式采样和三路读回。状态见 `full_guard01/status.json`。
+
 ## 闭环验收
 
 [全段五层核对](checks/tri_full_grid.json) 已核对 51 条分支，每条 199 个世界状态，合计 30,447 路相机请求、16,950 次独立渲染。变速四档从 raw108、三档原横移从 raw096、a9 恢复从 raw101、a3 位姿四档从 raw105 起，颜色、深度、归属、透明度和阴影摘要均与同环境原轨一致。逐项证据见 [需求矩阵](../../../scene065_closed_loop_matrix_20261214/index.html)。本机执行 `full_matrix.py` 同步 22 项实测，追加 `--check` 可只读回验。

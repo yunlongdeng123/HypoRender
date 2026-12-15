@@ -36,6 +36,9 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <summary>右前视 · raw055 到 raw056 的构图跳变</summary>
 <p>横移 1 米时，raw048–055 有 8 帧沿用了固定参考的构图。用 35K 目标机位筛掉错位帧，再按静态区域的运动从相邻帧传递修复细节。17 帧都能和目标配准，未再检出参考锁定。</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center" id="wall"></div>
+<p>全段筛查发现 raw021–055 共 35 帧构图异常。邻帧距离过大时，把同一曝光实拍与原位 35K 的外观差异沿 35K 光流迁移到目标，限制无几何支持的颜色。其余 40 个偏移时刻保留 Qwen 输入。75 个偏移时刻均可配准，最大运动补偿误差从 34.40 降至 7.19。</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center" id="donor"></div>
+<div class="legend"><span id="guardPhase">右前视独立复测</span><nav><a href="checks/tri_full_right10_color_pilot.json">四帧 ↗</a><a href="checks/tri_full_right10_color_clip.json">17 帧 ↗</a><a href="checks/tri_full_right10_color_full.json">75 个时刻 ↗</a></nav></div>
 <div class="table"><table id="walls"><thead><tr><th>右前视</th><th>参考锁定</th><th>墙边额外跳动</th><th>屋顶额外跳动</th></tr></thead>
 <tbody><tr><td>8 步合成源</td><td>8 帧</td><td>23 px</td><td>31 px</td></tr>
 <tr><td>平滑修复试验 · 17 帧</td><td>0 帧</td><td>1 px</td><td>1 px</td></tr></tbody></table></div>

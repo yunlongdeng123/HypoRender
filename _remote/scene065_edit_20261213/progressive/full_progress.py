@@ -129,7 +129,49 @@ def collect(job):
                             fetch_clip(p.rstrip("/"),v)
                             (folder/v["file"]).replace(name)
                         finally:api.MEDIA=old
+    if data.get("guard",{}).get("readback"):
+        fetch_guard(data["guard"])
     return data
+
+
+def fetch_guard(doc):
+    base="full_guard01/tri/"
+    stream=receipt(base+"front_right/stream.json","tri_full_guard_stream",doc["stream"])
+    gate=receipt("full_guard01/recam_gate.json","tri_full_guard_gate",doc["gate"])
+    require(stream["gate_sha256"]==doc["gate"] and stream["method"]=="geometry04" and stream["frames"]==199
+        and stream["verified"] and stream["checkpoint"]==MODEL and gate["cuda_seconds"]>=600 and
+        gate["verified"] and gate["geometry"]==sha(META/"tri_full_right10_color_full.json") and
+        [(r["start"],r["steps"]) for r in stream["windows"]]==[(0,50),(78,50)],"Guard stream")
+    raw=receipt(base+"audit.json","tri_full_guard_raw",doc["raw"])
+    require(raw["verified"] and raw["images"]==597 and raw["streams"]["front_right"]==doc["stream"] and
+        all(raw["streams"][c]==sha(META/("tri_full_right10_"+c+"_stream.json")) for c in CAM[:2]),"Original streams")
+    def collect_clip(path,v,expected):
+        import tri_receive as api
+        require(v["file"]==expected and v["frames"]==199 and v["fps"]==10,"Guard playback")
+        dst=MEDIA/("guard_"+expected)
+        if dst.exists():
+            require(sha(dst)==v["sha256"],"Changed local playback")
+            return
+        isolated=MEDIA/"guard_receive"
+        isolated.mkdir(exist_ok=True)
+        prev=api.MEDIA
+        try:
+            api.MEDIA=isolated
+            fetch_clip(path,v)
+            (isolated/expected).replace(dst)
+        finally:api.MEDIA=prev
+    video=receipt(base+"front_right/video.json","tri_full_guard_video",doc["video"])
+    require(video["stream_sha256"]==doc["stream"],"Right receipt")
+    collect_clip(base+"front_right",video,"right10_front_right_recam.mp4")
+    if doc["aligned"]:
+        aligned=receipt(base+"align04/audit.json","tri_full_guard_aligned",doc["aligned"])
+        require(aligned["verified"] and aligned["raw_audit_sha256"]==doc["raw"] and aligned["images"]==597,"Correction")
+        for cam in CAM:
+            collect_clip(base+"align04",aligned["videos"][cam],"right10_"+cam+"_aligned.mp4")
+    result=receipt(base+"readback.json","tri_full_guard_readback",doc["readback"])
+    require(result["frames"]==199 and result["audit_sha256"]==doc["raw" if result["version"]=="raw" else "aligned"],
+            "Unbound guard readback")
+
 
 def clip_metrics(data):
     # Secondary checks must not block collection of the primary 199-frame runs.
@@ -191,6 +233,14 @@ def make():
                     paths[cam]="media/"+name
             if len(paths)==3:videos[variant]=paths
         groups[c]=dict(videos=videos,rows=rows,receipt="checks/tri_full_view_"+c+".json")
+    if local("tri_full_guard_readback").get("frames")==199:
+        videos=groups["right10"]["videos"]
+        g=dict(videos["raw"])
+        g[CAM[2]]="media/guard_right10_front_right_recam.mp4"
+        videos["guard"]=g
+        if local("tri_full_guard_aligned").get("verified"):
+            videos["guardAligned"]={cam:"media/guard_right10_"+cam+"_aligned.mp4" for cam in CAM}
+        groups["right10"]["guard"]=local("tri_full_guard_readback")
     a7=local("tri_full_a7_inputs")
     a7_audit=local("tri_full_a7_audit")
     if a7.get("verified"):
@@ -412,7 +462,8 @@ if __name__=="__main__":
                 subprocess.run([os.sys.executable,"-Bu","-X","utf8",str(Path(__file__).with_name("full_matrix.py"))],check=True)
             a7=result.get("r16",{})
             if result["state"]["status"] in ("finished","incomplete","review_only") or not result["state"]["alive"]:
-                if not a7.get("alive") or a7.get("stage") in ("finished","review_only","incomplete"):break
+                alive=lambda x:x.get("alive") and x.get("stage") not in ("finished","review_only","incomplete","prepared")
+                if not any(alive(x) for x in (a7,result.get("guard",{}))):break
         except Exception:
             traceback.print_exc()
             if not args.watch:raise

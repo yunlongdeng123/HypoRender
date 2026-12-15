@@ -135,7 +135,13 @@ function init(c,prefer){
   if(mode!=="native"&&!g.audit.accepted)$("caption").textContent="工程告警 · 仅供回放　|　上方为删车后 ReCam，下方为未编辑 ReCam";
  }
  buttons("choose",cases,c,x=>init(x,mode));
- buttons("modes",modes,mode,m=>init(c,m),k=>Boolean(g.videos[k]));
+ const opts={...modes};
+ if(g.videos.guard)opts.guard="构图修复 · ReCam";
+ if(g.videos.guardAligned)opts.guardAligned="构图修复 · 校正";
+ buttons("modes",opts,mode,m=>init(c,m),k=>Boolean(g.videos[k]));
+ if(mode.startsWith("guard"))$("caption").textContent="上方为右前视独立重采样 · 下方为原轨 ReCam";
+ const check=mode.startsWith("guard")?g.guard:state?.readback;
+ if(mode!=="native"&&check?.review_only)$("caption").textContent+="　·　工程告警，仅供回放";
  buttons("keys",Object.fromEntries((c==="a7_delete"?[0,7,8,88,93,99,100,119,145,198]:[0,20,39,58,77,96,99,145,198]).map(i=>[i,fmt(i)])),String(wanted),select);
  gallery("views",mode);
  if(mode!=="native"&&$("native").open)gallery("nativeViews","native");
@@ -212,6 +218,18 @@ for(const [k,z] of Object.entries(window.R04.zoom||{})){
  for(const x of [{raw:"原合成源 → ReCam",aligned:"ReCam 重叠区校正",full:"平滑修复试验 · 全段"}[k],z.locked+" 帧",mag(z.wall),mag(z.roof)])row.insertCell().textContent=x;
  $("fullZoom").hidden=false;
 }
+for(const [k,title] of [["tri","raw039 · 35K 目标"],["source","8 步合成源"],["color_pilot","同帧静态细节迁移"]]){
+ const a=document.createElement("a"),img=new Image();
+ img.alt=title;img.loading="lazy";img.style.cssText="display:block;width:100%;margin:5px 0";
+ img.src="media/r04_preview/right10_front_right_39_"+k+".png";a.href=img.src;
+ a.append(img,title);$("donor").append(a);
+}
+const arm=s.guard||{}, g=groups.right10?.guard;
+const detail=arm.task?.[0], label=({prepared:"199 张输入已备",waiting_for_r16:"已排在 a7 之后",awaiting_gpu:"等待显卡",sampling:"正式采样或重放",review:"三目核验中",incomplete:"需排查"})[arm.stage];
+$("guardPhase").textContent="构图修复 · 右前 ReCam　"+(g?(g.review_only?"工程告警，仅供回放":"三目工程检查通过"):(label||"准备中"))+(detail?.total?"　"+detail.step+" / "+detail.total+" 步":"");
+if(g){
+ const link=document.createElement("a");link.href="checks/tri_full_guard_readback.json";link.textContent="　三目读回 ↗";$("guardPhase").append(link);
+}
 const current=s.state;
 const vision=window.R04.vision||[];
 $("follow").hidden=!vision.length;
@@ -254,7 +272,7 @@ const now=!current.alive&&!["finished","review_only","incomplete"].includes(curr
  current.status==="waiting_for_earlier_jobs"?(s.early?.stage==="four"?"1 米 · Qwen 首批生成中":s.a3_revision==="sampling"?"a3 右前视采样中":"等待已有任务"):
  current.status==="executing"?cases[current.case]+" · "+(current.stage.startsWith("turbo")?({turbo_four:"Qwen 四帧",turbo_replay:"Qwen 冷重放",turbo_clip:"Qwen 连续 17 帧",turbo_full:"Qwen 全段生成"}[current.stage]||"Qwen 生成"):current.stage.startsWith("recam")?"ReCam 采样":current.stage==="audit"?"三目核验":"输入预检"):
  current.status==="auditing"?"三目验收中":current.status==="finished"?"队列结束":current.status==="review_only"?"工程告警 · 仅回放":current.status==="incomplete"?"部分任务需复核":"准备中";
-$("stamp").textContent=(current.status==="finished"&&s.r16?.stage==="sampling"?"a7 删除 · 右前 ReCam":now)+"　·　"+new Date(s.asof*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})+" UTC+8";
+$("stamp").textContent=(arm.stage==="sampling"?"1 米 · 构图修复 ReCam":current.status==="finished"&&s.r16?.stage==="sampling"?"a7 删除 · 右前 ReCam":now)+"　·　"+new Date(s.asof*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})+" UTC+8";
 $("slider").oninput=e=>select(e.target.value);$("prev").onclick=()=>select(wanted-1);$("next").onclick=()=>select(wanted+1);
 $("play").onclick=()=>{if(playing)return stop();playing=true;$("play").textContent="暂停";if(wanted===198)wanted=0;paint()};
 $("native").ontoggle=()=>{if(mode!=="native")init(key,mode)};
