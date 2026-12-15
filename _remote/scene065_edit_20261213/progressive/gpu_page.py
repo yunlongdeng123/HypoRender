@@ -825,7 +825,13 @@ def browser_check(folder, every_frame=False):
                 alignedVideoFrames,links:Array.from(links)};
             }""",every_frame)
             links=stats.pop("links")
-            require(all((folder/link).is_file() for link in links),"Unresolved link "+str(links))
+            from urllib.parse import unquote, urlsplit
+            missing=[]
+            for link in links:
+                parsed=urlsplit(link)
+                if parsed.scheme or parsed.netloc or not (folder/unquote(parsed.path)).is_file():
+                    missing.append(link)
+            require(not missing,"Unresolved link "+str(missing))
             stats["links"]=len(links)
             routes=[]
             if stats["pairVideoFrames"]:

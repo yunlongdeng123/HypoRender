@@ -91,6 +91,7 @@ function checkAppearance(c){
   if(!p&&!["raw","source"].includes(k))continue;
   const r=t.insertRow();
   const vals=p?[label,p.reliable?p.x_px.toFixed(1)+" px":"未检出",p.reliable&&Number.isFinite(p.target_error_px)&&["old","source","raw","aligned"].includes(k)?p.target_error_px.toFixed(1)+" px":"—",v.cyan.toFixed(2)+"%",v.mae.toFixed(2)]:[label,"待生成","—","—","—"];
+  if(!p&&k==="source"&&c==="right10")vals.splice(0,3,label+" · 单帧","93.6 px","0.06 px");
   vals.forEach(x=>r.insertCell().textContent=x);
  }
 }
@@ -98,6 +99,27 @@ function init(c,prefer){
  stop();stamp++;
  for(const p of slots)if(p.video){p.video.removeAttribute("src");p.video.load()}
  slots=[];key=c;const g=groups[c],state=s.groups[c];
+ $("probe").hidden=c!=="right10";
+ const review=window.R04.clips?.[c], table=$("motion").tBodies[0];
+ $("clip").hidden=!review;
+ table.replaceChildren();
+ cams.forEach((cam,i)=>{
+  const result=review?.[cam];if(!result)return;
+  const data=result.summary, s=data.source, r=table.insertRow();
+  const residual=k=>data[k]?.median_mae.toFixed(2)||"—";
+  for(const x of [names[i+1],...["condition","source","raw","aligned"].map(residual),
+    s.pole_pairs?s.pole_max_px.toFixed(2)+" px · "+s.pole_pairs+" 帧":"—"])r.insertCell().textContent=x;
+  const cell=r.insertCell(), trial=result.exposure;
+  if(trial){
+   const l=document.createElement("a");
+   l.href="checks/"+trial.src+".json";
+   l.textContent=trial.summary.source.peak_mae.toFixed(2)+" → "+trial.summary.candidate.peak_mae.toFixed(2);
+   const ids=trial.raws.map(fmt).join("、");
+   cell.append(l,document.createElement("br"),ids||"无调整");
+  }else cell.textContent="—";
+  const a=document.createElement("a");a.href="checks/"+result.src+".json";
+  a.textContent="逐帧 ↗";r.insertCell().append(a);
+ });
  checkAppearance(c);
  mode=g.videos[prefer]?prefer:Object.keys(modes).find(k=>g.videos[k]);
  $("views").replaceChildren();$("nativeViews").replaceChildren();
@@ -142,6 +164,19 @@ for(const [c,g] of Object.entries(groups)){
   return a.windows.length?"1 / 2 窗":"待生成";
  };
  for(const v of [cases[c],"597 / 597",t?n+" / 225":"—",...cams.map(progress),x])r.insertCell().textContent=v;
+ if(t){
+  const progressLabel=document.createElement("small");
+  progressLabel.style.display="block";
+  progressLabel.textContent="左 / 中 / 右　"+cams.map(k=>t.cameras[k].predictions).join(" / ");
+  r.cells[2].append(progressLabel);
+  for(const [id,label] of Object.entries({four:"四帧",replay:"冷重放",clip:"连续 17 帧",full:"全段合成",gate:"ReCam 复验"})){
+   if(!(id==="gate"?t.gate:t.stages[id]))continue;
+   const a=document.createElement("a");
+   a.href="checks/tri_full_"+c+"_"+id+".json";
+   a.style.cssText="display:inline-block;font-size:12px;margin:6px 9px 0 0";
+   a.textContent=label+" ↗";r.cells[2].append(a);
+  }
+ }
 }
 const current=s.state;
 const vision=window.R04.vision||[];
@@ -163,7 +198,7 @@ $("coverage").textContent=grid.verified?"51 条分支的 199 个时刻已核对�
 if(grid.verified){const l=document.createElement("a");l.href="checks/tri_full_grid.json";l.textContent="五层核验 ↗";$("coverage").append(l)}
 const now=!current.alive&&!["finished","review_only","incomplete"].includes(current.status)?"队列待复核":
  current.status==="waiting_for_earlier_jobs"?(s.early?.stage==="four"?"1 米 · Qwen 首批生成中":s.a3_revision==="sampling"?"a3 右前视采样中":"等待已有任务"):
- current.status==="executing"?cases[current.case]+" · "+(current.stage.startsWith("turbo")?"Qwen 生成":current.stage.startsWith("recam")?"ReCam 采样":current.stage==="audit"?"三目核验":"输入预检"):
+ current.status==="executing"?cases[current.case]+" · "+(current.stage.startsWith("turbo")?({turbo_four:"Qwen 四帧",turbo_replay:"Qwen 冷重放",turbo_clip:"Qwen 连续 17 帧",turbo_full:"Qwen 全段生成"}[current.stage]||"Qwen 生成"):current.stage.startsWith("recam")?"ReCam 采样":current.stage==="audit"?"三目核验":"输入预检"):
  current.status==="auditing"?"三目验收中":current.status==="finished"?"队列结束":current.status==="review_only"?"工程告警 · 仅回放":current.status==="incomplete"?"部分任务需复核":"准备中";
 $("stamp").textContent=now+"　·　"+new Date(s.asof*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})+" UTC+8";
 $("slider").oninput=e=>select(e.target.value);$("prev").onclick=()=>select(wanted-1);$("next").onclick=()=>select(wanted+1);
@@ -171,4 +206,10 @@ $("play").onclick=()=>{if(playing)return stop();playing=true;$("play").textConte
 $("native").ontoggle=()=>{if(mode!=="native")init(key,mode)};
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();select(wanted+(e.key==="ArrowRight"?1:-1))}});
 filter("all");init(key,params.get("mode"));
+function openDetail(){
+ const link=$(location.hash.slice(1));
+ if(link?.tagName==="DETAILS"&&!link.hidden){link.open=true;link.scrollIntoView()}
+}
+addEventListener("hashchange",openDetail);
+openDetail();
 })();

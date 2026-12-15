@@ -1,5 +1,5 @@
 {
- "asof": 1797343164,
+ "asof": 1797346033,
  "queue": "full_series02",
  "protocol": {
   "code": "fce241d789758b2c1dd1a58a0f1352ac9db92de2cd2597142d64387429eeec2e",
@@ -47,19 +47,42 @@
   "cameras": {
    "front_left": [
     "a20_early",
+    "a20_short",
+    "a20_slow",
+    "a20_start",
+    "a3_forward",
+    "a3_joint",
+    "a3_left",
+    "a3_yaw",
     "a9_fast",
     "a9_hard_stop",
     "a9_slow",
     "creep05",
     "creep10",
+    "delayed_base",
+    "delayed_brake",
+    "delete_a3",
+    "delete_a7",
     "delete_a9",
     "ego_forward_yaw2",
     "ego_yaw4",
     "fast2",
     "fast4",
     "fixed_right10",
+    "idm_base",
+    "idm_brake",
+    "instant_base",
+    "instant_brake",
     "left05",
     "log",
+    "pair_brake",
+    "pair_normal",
+    "pair_rest",
+    "pair_slow",
+    "replay_base",
+    "replay_brake",
+    "residual_base",
+    "residual_brake",
     "restore_a9",
     "right025",
     "right05",
@@ -69,44 +92,50 @@
     "stop_back05",
     "stop_back10",
     "stop_forward05",
-    "stop_forward10"
+    "stop_forward10",
+    "three_brake",
+    "three_normal",
+    "three_rest",
+    "three_slow"
    ],
    "front": [
-    "a9_fast",
-    "a9_hard_stop",
-    "delete_a9",
-    "ego_forward_yaw2",
-    "ego_yaw4",
-    "fast2",
-    "fast4",
-    "fixed_right10",
-    "left05",
-    "log",
-    "restore_a9",
-    "right025",
-    "right05",
-    "slow2",
-    "slow4",
-    "steer060",
-    "stop_back05",
-    "stop_back10",
-    "stop_forward05",
-    "stop_forward10"
-   ],
-   "front_right": [
+    "a20_early",
+    "a20_short",
+    "a20_slow",
+    "a20_start",
+    "a3_forward",
+    "a3_joint",
+    "a3_left",
+    "a3_yaw",
     "a9_fast",
     "a9_hard_stop",
     "a9_slow",
     "creep05",
     "creep10",
+    "delayed_base",
+    "delayed_brake",
+    "delete_a3",
+    "delete_a7",
     "delete_a9",
     "ego_forward_yaw2",
     "ego_yaw4",
     "fast2",
     "fast4",
     "fixed_right10",
+    "idm_base",
+    "idm_brake",
+    "instant_base",
+    "instant_brake",
     "left05",
     "log",
+    "pair_brake",
+    "pair_normal",
+    "pair_rest",
+    "pair_slow",
+    "replay_base",
+    "replay_brake",
+    "residual_base",
+    "residual_brake",
     "restore_a9",
     "right025",
     "right05",
@@ -116,15 +145,72 @@
     "stop_back05",
     "stop_back10",
     "stop_forward05",
-    "stop_forward10"
+    "stop_forward10",
+    "three_brake",
+    "three_normal",
+    "three_rest",
+    "three_slow"
+   ],
+   "front_right": [
+    "a20_early",
+    "a20_short",
+    "a20_slow",
+    "a20_start",
+    "a3_forward",
+    "a3_joint",
+    "a3_left",
+    "a3_yaw",
+    "a9_fast",
+    "a9_hard_stop",
+    "a9_slow",
+    "creep05",
+    "creep10",
+    "delayed_base",
+    "delayed_brake",
+    "delete_a3",
+    "delete_a7",
+    "delete_a9",
+    "ego_forward_yaw2",
+    "ego_yaw4",
+    "fast2",
+    "fast4",
+    "fixed_right10",
+    "idm_base",
+    "idm_brake",
+    "instant_base",
+    "instant_brake",
+    "left05",
+    "log",
+    "pair_brake",
+    "pair_normal",
+    "pair_rest",
+    "pair_slow",
+    "replay_base",
+    "replay_brake",
+    "residual_base",
+    "residual_brake",
+    "restore_a9",
+    "right025",
+    "right05",
+    "slow2",
+    "slow4",
+    "steer060",
+    "stop_back05",
+    "stop_back10",
+    "stop_forward05",
+    "stop_forward10",
+    "three_brake",
+    "three_normal",
+    "three_rest",
+    "three_slow"
    ]
   },
   "expected": 51,
-  "summary": null
+  "summary": "2e3a2c551cd90836f6e8d91c2355bd43a5ad4473a147b49673315690a1f04927"
  },
  "state": {
-  "status": "waiting_for_earlier_jobs",
-  "updated": 1797343153.5389338,
+  "status": "executing",
+  "updated": 1797344469.452134,
   "controller": 256122,
   "remaining": [
    "right025",
@@ -134,17 +220,15 @@
    "right10",
    "right025"
   ],
-  "stages": 12,
+  "stages": 14,
   "errors": {},
   "reviews": {},
   "keep_on": true,
-  "pids": [
-   243399
-  ],
-  "prepared": [
-   "right025",
-   "right10"
-  ],
+  "case": "right10",
+  "stage": "turbo_clip",
+  "gpu": true,
+  "attempt": 0,
+  "log": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/logs/full_series02/right10_turbo_clip_1797344469452098676.log",
   "alive": true
  },
  "groups": {
@@ -152,8 +236,8 @@
    "prepared": "ba1f9a50a4cb983a127c882d016a2f56ea3184fb18f0775455c8f737267e62ab",
    "cameras": {
     "front_left": {
-     "predictions": 0,
-     "seconds": 0,
+     "predictions": 19,
+     "seconds": 1067.7144662328064,
      "source": null,
      "stream": null,
      "video": null,
@@ -161,8 +245,8 @@
      "current": []
     },
     "front": {
-     "predictions": 0,
-     "seconds": 0,
+     "predictions": 15,
+     "seconds": 830.7410326246172,
      "source": null,
      "stream": null,
      "video": null,
@@ -170,8 +254,8 @@
      "current": []
     },
     "front_right": {
-     "predictions": 0,
-     "seconds": 0,
+     "predictions": 3,
+     "seconds": 180.6006010901183,
      "source": null,
      "stream": null,
      "video": null,
@@ -180,8 +264,8 @@
     }
    },
    "stages": {
-    "four": null,
-    "replay": null,
+    "four": "6bdc9d4014c71b9330a1096b6b5b86ea043e0321cb7cfb3178eb5db1ae28dca4",
+    "replay": "42abe3905113792d9432dc486b820cfd9e28c20c7b2ddae5b5e138d1e0b8cc6f",
     "clip": null,
     "full": null
    },
@@ -248,26 +332,14 @@
    }
   },
   "delete_a3": {
-   "aligned": null,
-   "raw": null,
+   "aligned": "a24394a84d8a9e945189bd90e2ae3ca5b27aac7f39b1257b44b90aeb4988c602",
+   "raw": "35b963c226c6e7b98f01f257762cfb9e0ee83ae9fad9bfea16c9540902a0fb17",
    "video": {
     "front_left": "b20915f6f9106e42c4b3deb22d6296fbd3341caa06fef149579eedf5385813cf",
     "front": "2ec128d9f4616638c6e54610db88cff5138d7e66681330b45b29e7c07435b261",
-    "front_right": null
-   },
-   "current": {
-    "cam": "front_right",
-    "progress": [
-     {
-      "window": "78",
-      "phase": "formal",
-      "status": "DENOISING",
-      "step": 37,
-      "total": 50
-     }
-    ]
+    "front_right": "ae6716fc1da7f114e47168848423a144450883afb7360e3f0d47762110498c85"
    }
   }
  },
- "a3_revision": "sampling"
+ "a3_revision": "verified"
 }

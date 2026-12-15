@@ -41,7 +41,19 @@ flowchart LR
 - 每组从 12 步起做双输入保存与冷重放，核验 121 帧逐像素一致，另测第二窗入口，合计 CUDA 事件至少 600 秒后进行正式推理。遇到中断时保留原尝试，重放未完成的窗口。正式结果完成后运行 `full_audit.py right10` 复核已选结果，`full_audit.Observations(case, version)` 提供离线读回。告警组只能显式指定 `review_only=True`。
 - 本机按 `python -Bu full_progress.py --job full_series02` 刷新。可用 `--watch` 追踪到队列结束，`--offline` 按本机回执重建数据。用 `full_browser.py` 验证播放、同步滑块、屏幕宽度与需求筛选。仅取回必要的回放与小型 JSON，媒体放在 D 盘。
 
+## 1 米峰值与时序复核
+
+[左前 17 帧](checks/tri_full_right10_motion_clip_front_left.json) · [亮度对照](checks/tri_full_right10_exposure_front_left.json)
+
+在同一组 35K 条件上用双向 DIS 光流估计帧间对应关系，只保留往返误差不超过 1 像素、远离实例边缘的静态像素。逐对统计运动补偿后 RGB 平均绝对差，按 8 位图报告。左前 raw048–064 的 16 对中位数为原生 1.71、Qwen 合成源 3.84。raw054–058 的灯杆中心相对目标偏移最大 0.97 像素。
+
+1 米左前 raw049、050、051 的合成源全图 RGB 均值为 117.39、128.12、114.75。独立 CPU 试验只取同摄像头实拍的全图均值，计算每帧曝光差值与五帧中位数的偏差。用 17 帧的中位绝对偏差估算波动幅度，超过 4 倍波动幅度和 4 个灰阶才处理。静态像素使用同一标量，离受保护对象 3 到 8 像素逐渐增加修正比例。左前只有 raw050 触发，均值降至 115.22，峰值残差从 12.97 降至 7.85，中位数不变。正式采样保留原合成源，以便直接检查 ReCam 对该问题的影响。
+
+在远端使用 CPU 执行 `full_clip_audit.py right10 front_left clip` 和 `full_exposure.py right10 front_left`。完成采样后用 `full_clip_audit.py right10 front_left release` 对照最终结果。另两路分别替换为 `front` 和 `front_right`，小幅对照使用 `right025`。
+
 ## 闭环验收
+
+[全段五层核对](checks/tri_full_grid.json) 已核对 51 条分支，每条 199 个世界状态，合计 30,447 路相机请求、16,950 次独立渲染。变速四档从 raw108、三档原横移从 raw096、a9 恢复从 raw101、a3 位姿四档从 raw105 起，颜色、深度、归属、透明度和阴影摘要均与同环境原轨一致。逐项证据见 [需求矩阵](../../../scene065_closed_loop_matrix_20261214/index.html)。本机执行 `full_matrix.py` 同步 22 项实测，追加 `--check` 可只读回验。
 
 [状态与标定](checks/tri_full_state.json) · [仅改变传感器或世界状态](checks/tri_full_counter.json) · [车距和未来输入隔离](checks/tri_full_controls.json) · [a3 并线与放弃](checks/tri_full_merge_render.json) · [后车、行人与联合重放](checks/full_rig_physics.json)
 
@@ -67,4 +79,4 @@ run_cpu full_vision_fallback.py
 
 [首版策略](checks/tri_full_vision.json) · [改进策略](checks/tri_full_vision_guard.json) · [失图与恢复](checks/tri_full_vision_cold.json)
 
-免责声明　横移缺少目标机位实拍真值，1 米偏移不代表完整换道。静态层修复不直接重建 a10 车体。ReCam 使用未来图像，不能用于因果闭环评分。视觉跟车为这个场景的诊断策略，改进版同时调整近车选择和制动余量，首版接触后轨迹只作诊断。物理指标和三目原生复验不替代每个场景的 ReCam 生成与画质验收。
+免责声明　光流以原生图估计，新增纹理和对应误差均会改变残差。曝光试验使用相邻帧和整段统计，仅供离线诊断。横移缺少目标机位实拍真值，1 米偏移不代表完整换道。静态层修复不直接重建 a10 车体。ReCam 使用未来图像，不能用于因果闭环评分。视觉跟车为这个场景的诊断策略，改进版同时调整近车选择和制动余量，首版接触后轨迹只作诊断。物理指标和三目原生复验不替代每个场景的 ReCam 生成与画质验收。

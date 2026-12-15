@@ -40,6 +40,20 @@ def collect(job):
             require(v["file"]=="r04_"+c+"_"+cam+"_35k.mp4" and v["frames"]==199 and v["fps"]==10,"Native clip")
             if not (MEDIA/v["file"]).exists():fetch_clip(root+"/display",dict(v,method="native",camera=cam))
         if not state:continue
+        for k,h in state.get("stages",{}).items():
+            if not h:continue
+            require(k in ("four","replay","clip","full"),"Unknown inference stage")
+            step=receipt(root+"/turbo/"+k+".json","tri_full_"+c+"_"+k,h)
+            require(step["case"]==c and step["checkpoint"]==MODEL and step["verified"] and
+                    step["stage"]==k and step["seed"]==42 and step["steps"]==8 and
+                    step["calls"]==dict(four=9,replay=3,clip=48,full=168)[k] and
+                    set(step["cameras"])==set(CAM),"Qwen release mismatch")
+            if k=="replay":require(step["matched_rgb"]==3 and step["real_cuda_s"]>=600,"Qwen warmup")
+        if state.get("gate"):
+            gate=receipt(root+"/recam_gate.json","tri_full_"+c+"_gate",state["gate"])
+            require(gate["verified"] and gate["case"]==c and gate["checkpoint"]==MODEL and
+                    gate["turbo"]==state["stages"]["full"] and gate["cuda_seconds"]>=600 and
+                    gate["cold_frames"]==121,"ReCam cold replay")
         if state.get("appearance"):
             receipt(root+"/display/appearance_release.json","tri_full_appearance_"+c+"_release",state["appearance"])
         for cam,m in state["cameras"].items():
@@ -91,6 +105,38 @@ def collect(job):
                             (folder/v["file"]).replace(name)
                         finally:api.MEDIA=old
     return data
+
+def clip_metrics(data):
+    # Secondary checks must not block collection of the primary 199-frame runs.
+    for c in CASES[:2]:
+        r=data["groups"].get(c)
+        if not r:continue
+        for cam in CAM:
+            for phase in ("clip","release","exposure"):
+                if phase!="release" and r["cameras"][cam]["predictions"]<19:continue
+                if phase=="release" and not r["appearance"]:continue
+                key="exposure_"+cam if phase=="exposure" else "motion_"+phase+"_"+cam
+                runner="full_exposure.py "+c+" "+cam if phase=="exposure" else "full_clip_audit.py "+c+" "+cam+" "+phase
+                stem="tri_full_"+c+"_"+key
+                if local(stem):continue
+                file="full_"+c+"_01/display/"+key+".json"
+                folder="full_"+c+"_01/source/"+c+"/"+cam
+                cmd=("cd "+REMOTE+" && test -f "+folder+"/clip.json || exit 3; "
+                     "CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 "
+                     "/root/autodl-tmp/envs/drivingeditor/bin/python -Bu "+runner)
+                res=subprocess.run(SSH+[cmd],timeout=150,capture_output=True)
+                if res.returncode==3:continue
+                require(res.returncode==0,res.stderr[-400:].decode(errors="replace"))
+                job=receipt(file,stem)
+                if phase=="exposure":
+                    original=local("tri_full_"+c+"_motion_clip_"+cam)
+                    require(job["checkpoint"]==MODEL and job["verified"] and job["case"]==c and
+                            job["camera"]==cam and job["clip"]==original["proof"]["clip"] and
+                            job["summary"]["source"]["peak_mae"]==original["summary"]["source"]["peak_mae"],"Photometry")
+                    continue
+                require(job["checkpoint"]==MODEL and job["verified"] and job["phase"]==phase and
+                        job["case"]==c and job["camera"]==cam and job["raws"]==[48,64] and
+                        job["protected_changed"]==0 and len(job["pairs"])==16,"Motion evidence")
 
 def make():
     status=local("tri_full_status")
@@ -174,6 +220,27 @@ def make():
     grid=local("tri_full_grid")
     grid_now=status.get("grid",{}).get("cameras",{})
     done=set.intersection(*(set(grid_now.get(k,[])) for k in CAM))
+    if grid.get("verified"):
+        require(grid["checkpoint"]==MODEL and grid["branches"]==51 and grid["query_count"]==51*597 and
+                set(grid["cases"])==done,"Grid snapshot incomplete")
+        def restored(branches,raw):
+            for key in branches.split():
+                cams=grid["cases"][key]["cameras"]
+                require(set(cams)==set(CAM) and all(a["frames"]==199 and len(a["changes"])==5 for a in cams.values())
+                    and max(x[2] if x[2] is not None else -1 for a in cams.values() for x in a["changes"].values())==raw-1,
+                    "Unverified return to baseline "+key)
+        restored("fast2 fast4 slow2 slow4",108)
+        restored("left05 right05 right025",96)
+        restored("ego_yaw4 ego_forward_yaw2 a3_forward a3_left a3_yaw a3_joint",105)
+        restored("steer060",91)
+        restored("restore_a9",101)
+        for t in tasks:
+            code=t["key"]
+            if code=="R03":t["gap"]="四档变速从 raw108 起，1,092 张原生图的颜色、深度、实例归属、阴影和透明度摘要均与原轨相同。"
+            if code=="R04":t["gap"]="原三档从 raw096 起共 927 张原生图五层摘要一致。新外观链路单列。"
+            if code=="R05":t["done"]+=" 两组偏航从 raw105、连续转向从 raw091 起五层均恢复。"
+            if code=="R06":t["done"]+=" 恢复分支 raw101–198 全部 294 张五层一致。"
+            if code=="R14":t["done"]+=" raw105–198 共 1,128 张五层一致。"
     cases=local("tri_full_state_cases").get("cases",{})
     if isinstance(cases,dict):
         for t in tasks:
@@ -184,7 +251,21 @@ def make():
         r=local("tri_full_appearance_"+c+"_release") or local("tri_full_appearance_"+c+"_native")
         if r:
             appearances[c]=dict(phase=r["phase"],pole=r["anchors"]["58"],vehicle=r["raw145"]["a10"])
-    state=dict(status=status,groups=groups,tasks=tasks,existing=support,appearance=appearances,vision=vision,
+    clips={}
+    for c in CASES[:2]:
+        for cam in CAM:
+            for phase in ("release","clip"):
+                stem="tri_full_"+c+"_motion_"+phase+"_"+cam
+                doc=local(stem)
+                if doc.get("verified"):
+                    item=dict(phase=phase,protected=doc["protected"],summary=doc["summary"],src=stem)
+                    name="tri_full_"+c+"_exposure_"+cam
+                    photometry=local(name)
+                    if photometry.get("verified") and photometry["clip"]==doc["proof"]["clip"]:
+                        item.update(exposure=dict(raws=photometry["changed_raw"],summary=photometry["summary"],src=name))
+                    clips.setdefault(c,{})[cam]=item
+                    break
+    state=dict(status=status,groups=groups,tasks=tasks,existing=support,appearance=appearances,vision=vision,clips=clips,
         grid={k:grid.get(k) for k in ["verified","branches","query_count","distinct_camera_calls"]})
     write(BASE/"full_data.js",("window.R04="+json.dumps(state,ensure_ascii=False,separators=(",",":"),allow_nan=False)+";\n").encode())
 
@@ -200,6 +281,11 @@ if __name__=="__main__":
     while True:
         try:
             result=local("tri_full_status") if args.offline else collect(args.job)
+            if not args.offline:
+                try:clip_metrics(result)
+                except Exception:
+                    if not args.watch:raise
+                    traceback.print_exc()
             make()
             print(time.ctime(),result["state"]["status"],flush=True)
             old=previous_release(result)
@@ -213,6 +299,8 @@ if __name__=="__main__":
                     subprocess.run([os.sys.executable,"-Bu",str(Path(__file__).with_name("tri_refresh.py"))],check=True)
                 last=old
                 make()
+            if args.watch and local("tri_full_grid").get("verified"):
+                subprocess.run([os.sys.executable,"-Bu","-X","utf8",str(Path(__file__).with_name("full_matrix.py"))],check=True)
             if result["state"]["status"] in ("finished","incomplete","review_only") or not result["state"]["alive"]:break
         except Exception:
             traceback.print_exc()

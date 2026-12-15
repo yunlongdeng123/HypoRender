@@ -24,6 +24,14 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <div id="views" class="gallery" aria-live="off"></div>
 <div class="legend"><span id="caption"></span><span>左前 · 正前 · 右前　点击画面可放大</span></div>
 <details id="native" hidden><summary>查看同帧 35K 原生对照</summary><div id="nativeViews" class="gallery"></div></details>
+<details id="probe" open>
+<summary>右移 1 米 · raw058 左前视 · ReCam 前两路输入</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
+<figure class="panel"><figcaption class="title">35K 几何条件 <small>灯杆中心 93.70 px</small></figcaption><a href="media/r04_preview/tri.png"><img style="display:block;width:100%" src="media/r04_preview/tri.png" alt="右移 1 米的 35K 条件"></a></figure>
+<figure class="panel"><figcaption class="title">8 步 Qwen 合成源 <small>灯杆中心 93.64 px</small></figcaption><a href="media/r04_preview/source.png"><img style="display:block;width:100%" src="media/r04_preview/source.png" alt="同机位静态修复结果"></a></figure>
+</div>
+<div class="legend"><span>灯杆中心差 0.06 像素，局部折点由 3.34 增至 4.11 像素。336 个受保护像素均未改动。</span><a href="checks/tri_full_preview.json">测量回执 ↗</a></div>
+</details>
 <h2>三目生成进度</h2>
 <div class="legend" style="margin-bottom:10px"><span id="older"></span><a href="index.html">查看既有回放 ↗</a></div>
 <div class="table"><table id="runs"><thead><tr><th>轨迹</th><th>35K 原生</th><th>Qwen 8 步</th><th>左前 ReCam</th><th>正前 ReCam</th><th>右前 ReCam</th><th>同步与跨视角</th></tr></thead><tbody></tbody></table></div>
@@ -33,6 +41,10 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <details open><summary>左前视画质检查 · 灯杆位移与 a10 车身偏色</summary>
 <div class="table"><table id="quality"><thead><tr><th>输入或结果</th><th>raw058 灯杆中心</th><th>距目标中心</th><th>raw145 青色像素</th><th>车身实拍误差</th></tr></thead><tbody></tbody></table></div>
 <div class="legend"><span>灯杆以 832 × 480 画面中的 35K 目标机位为参照。回正后按 a10 原生归属计算，误差为 RGB 平均绝对差。</span><a id="appearance">测量记录 ↗</a></div>
+</details>
+<details id="clip" hidden><summary>峰值附近的连续 17 帧 · raw048–064</summary>
+<div class="table"><table id="motion"><thead><tr><th>视角</th><th>35K 残差</th><th>合成源残差</th><th>ReCam 残差</th><th>校正后残差</th><th>合成源灯杆最大偏差</th><th>亮度试验前后峰值</th><th>回执</th></tr></thead><tbody></tbody></table></div>
+<p class="note">用 35K 光流对齐连续帧，只统计静态区域中双向误差不超过 1 像素的对应点。表中为 16 对画面的 RGB 平均绝对差中位数，范围 0–255。新增纹理和光流误差都会影响残差。左前视灯杆单独比较 raw054–058。亮度试验在静态区单独抑制异常曝光，列出 16 对画面的最大残差，正式 ReCam 输入保持原样。</p>
 </details>
 <p class="note"><strong>闭环应使用当前和过去的观测。</strong> a9 两档缓起的正前原生图从 raw131 才产生差异。离线 ReCam 在 raw099 已出现差异，重叠区校正后依旧提前 32 帧。<a href="checks/tri_full_controls.json">配对记录 ↗</a></p>
 <div class="title" style="padding:0"><h2>闭环需求进度</h2><div class="segment" id="filters"></div></div>
@@ -44,13 +56,19 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <nav><a href="checks/tri_full_vision.json">首版回执 ↗</a><a id="guard" hidden href="checks/tri_full_vision_guard.json">配对复测 ↗</a></nav></div>
 <p class="note">首版 6 组均与前车接触。改进版 6 组无接触，零延迟制动组后距不足 2 米。延迟 3 帧时 raw065 有一次目标失配。<br>三路失图时，目标速度曾反升 0.248 米/秒。加上失图时只允许持平或减速的保护后，4 组反升次数从 2 次降至 0 次，1,176 次正常动作重放不变。<a href="checks/tri_full_vision_cold.json">原故障 ↗</a>　<a href="checks/tri_full_vision_fallback.json">保护复测 ↗</a></p>
 </details>
-<details><summary>R12 · 三车制动传播</summary>
+<details id="traffic12"><summary>R12 · 三车制动传播</summary>
 <p>独立的停车起步试验从静止车队出发，a20 在 7.0 秒提高制动强度，a9、自车、a0 的控制指令分别在 7.4、7.8、8.2 秒首次分叉。固定 a9 轨迹后，自车指令不再分叉。<a href="https://github.com/yunlongdeng123/HypoRender/blob/a681a70de834923fbc77784cdabb64ee6e8bcd62/_remote/scene065_traffic_r12_20261215/reports/README.md">物理评测 ↗</a></p>
 </details>
-<details><summary>R15 · a3 并线与放弃对照</summary>
+<details><summary>R13 · a3 同步删除与右前视标线复测</summary>
+<p>199 个时刻均通过同步检查。ReCam 原版有 7 项跨视角告警，重叠区校正后通过。raw090 的旧误线区域映射到回放分辨率后共 2,663 像素，其中满足异常增亮判据的像素由原试验的 2,538 降至 0。白色工程车边缘仍有模糊。</p>
+<p><a href="checks/tri_full_a3_final.json">误线复查 ↗</a>　<a href="checks/tri_readout_delete_a3.json">199 组读回 ↗</a>　<a href="checks/tri_aligned_delete_a3.json">校正后验收 ↗</a></p>
+<img loading="lazy" width="832" style="max-width:100%;height:auto" src="media/r04_preview/a3_right090.png" alt="删除 a3 后 raw090 的右前视 ReCam 校正结果">
+</details>
+<details id="traffic15"><summary>R15 · a3 并线与放弃对照</summary>
 <p class="muted">左列为受阻放弃，右列为让行后并入。每格依次为正前视和右前视。自上而下为 raw020、023、043、090、145。</p>
 <p><a href="checks/tri_full_actors.json">让行条件 ↗</a>　<a href="checks/tri_full_merge_render.json">原生核验 ↗</a>　<a href="checks/tri_full_merge_probe.json">静态暗痕对照 ↗</a></p>
 <img loading="lazy" src="media/merge/crossing.jpg" alt="a3 两组并线控制的五时刻本机回放" style="width:100%;max-width:1550px">
+<p>另有一组独立的互动决策实验。允许自车让行时，a3 在 3.4 秒接受并线，6.9 秒回正。自车保持速度时，a3 在 4 秒后放弃。上图使用停车位置预约，两个实验的时钟与轨迹不同。<a href="https://github.com/yunlongdeng123/HypoRender/blob/11c41011d5e045c64fdc54a8bdb20293e1415143/_remote/scene065_traffic_r15_20261215/reports/README.md">互动决策与后距扫描 ↗</a></p>
 </details>
 <details><summary>查看诊断与早期对照</summary><nav><a href="lateral.html">横移诊断</a><a href="lane.html">跨线轨迹</a><a href="qwen.html">四帧参考</a><a href="sequence.html">17 帧</a><a href="checks/tri_full_state.json">状态接口</a><a href="checks/full_rig_physics.json">物理重放</a></nav></details>
 <footer>免责声明　1 米横移用于新机位测试，未覆盖完整换道。Qwen 本轮只改静态层，a10 等独立车辆的外观仍需单独评估。三目同步和跨视角检查属于工程核验，画质需另行验收。离线生成视频仅供回放。</footer>
