@@ -51,6 +51,16 @@ flowchart LR
 
 在远端使用 CPU 执行 `full_clip_audit.py right10 front_left clip` 和 `full_exposure.py right10 front_left`。完成采样后用 `full_clip_audit.py right10 front_left release` 对照最终结果。另两路分别替换为 `front` 和 `front_right`，小幅对照使用 `right025`。
 
+### 右前视的固定参考构图
+
+[三目初筛](checks/tri_full_right10_geom_clip.json) · [特征和地标](checks/tri_full_right10_zoom_soft.json) · [同网格运动残差](checks/tri_full_right10_soft.json)
+
+1 米右前视 raw048–055 的生成图更接近原参考裁剪的构图。raw055 与参考图有 394 个一致特征点，与同帧 35K 只有 6 个。先用原生图与合成源的低频颜色、双向边缘重合度初筛。遇到错位时以原生几何为底，仅在可信静态区域按相邻原生图光流传递外观差值。运动不确定处降低传递量，车辆周围保留保护带。两次扫描使用过去和未来各最多十帧。
+
+在 `full_geom_soft.py right10 front_right clip` 的 17 帧试验中，8 帧触发修复，其余 9 帧的 RGB 不变。配准复核使用 `full_geometry_probe.py --candidate full_right10_01/geometry02/clip/front_right`。从 raw055 到 raw056，扣除 35K 目标本身的位移，墙体下沿和屋顶上缘额外跳动的绝对值由 23 和 31 像素降到 1 和 1 像素。8 帧中位相对尺度 0.99961，动态像素和保护带与条件图一致。第一轮直接按阈值决定是否传递，天空与路面出现明显分界，单列为 [早期对照](checks/tri_full_right10_zoom.json)。
+
+使用 `full_geom_study.py watch full_series02` 跟随原始合成批次，分别复核两组 3 摄像头的 17 帧与 75 个偏移时刻。独立执行 `full_geom_check.py watch`，在 1 米组正式视频交付后比对相同 17 帧的构图与位移。两者均限 CPU、读取签署记录。平滑修复尚未写入原始推理输入。
+
 ## 闭环验收
 
 [全段五层核对](checks/tri_full_grid.json) 已核对 51 条分支，每条 199 个世界状态，合计 30,447 路相机请求、16,950 次独立渲染。变速四档从 raw108、三档原横移从 raw096、a9 恢复从 raw101、a3 位姿四档从 raw105 起，颜色、深度、归属、透明度和阴影摘要均与同环境原轨一致。逐项证据见 [需求矩阵](../../../scene065_closed_loop_matrix_20261214/index.html)。本机执行 `full_matrix.py` 同步 22 项实测，追加 `--check` 可只读回验。
@@ -75,8 +85,22 @@ run_cpu full_vision_report.py
 run_cpu full_vision_guard_report.py
 run_cpu full_vision_fault.py
 run_cpu full_vision_fallback.py
+run_cpu full_vision_margin.py pilot
+run_cpu full_vision_margin_check.py remaining
+run_cpu full_vision_margin_check.py report
+run_cpu full_vision_midpoint.py run
 ```
 
 [首版策略](checks/tri_full_vision.json) · [改进策略](checks/tri_full_vision_guard.json) · [失图与恢复](checks/tri_full_vision_cold.json)
 
-免责声明　光流以原生图估计，新增纹理和对应误差均会改变残差。曝光试验使用相邻帧和整段统计，仅供离线诊断。横移缺少目标机位实拍真值，1 米偏移不代表完整换道。静态层修复不直接重建 a10 车体。ReCam 使用未来图像，不能用于因果闭环评分。视觉跟车为这个场景的诊断策略，改进版同时调整近车选择和制动余量，首版接触后轨迹只作诊断。物理指标和三目原生复验不替代每个场景的 ReCam 生成与画质验收。
+停车余量 3.60 米、[3.50 米](checks/tri_full_vision_margin.json) 和 [3.55 米](checks/tri_full_vision_midpoint.json) 均使用三档延迟、原轨和制动两种轨迹。三个固定余量分别有 5、5、6 组达到 2 米。3.55 米组共完成 1,194 个三目状态、1,176 个可用三目输入和 1,128 次实际执行。三次连续失图后指令归零，恢复三步与正常输入对照一致。
+
+## R16 · a7 删除
+
+[三路输入](checks/tri_full_a7_inputs.json) · [右前双窗计划](checks/tri_full_a7_binding.json)
+
+左前两窗的源和条件与删后 35K 逐像素相同，沿用已有完整 ReCam。正前复核旧整图 199 帧，使用原始的 raw100 接窗。右前 106 帧来自 5 个同摄静态层锚点和既有正前道路参考，余下 93 帧取删后原生，源与条件相同。左前、右前从 raw099 取第二窗。预检与正式检查分开记录，三路均按实际 raw 和曝光时间核对。
+
+在 drivingeditor 环境先执行 `full_a7_inputs.py prepare` 与 `full_a7_inputs.py verify`。切到 ReCam 环境依次执行 `full_a7_run.py prepare`、`full_a7_run.py bind`。后者以 CPU 运行 `full_a7_audit.py --preflight`。已登记的独立控制器 `full_a7_run.py run full_series02` 等待两个横移组结束，使用相同 GPU 锁及独立的 600 秒真实试跑、保存、冷恢复和第二窗验证。正式窗口各 50 步、seed 0。随后对 597 张图执行 `full_a7_audit.py`，逐路解码回放并验证读回。进度在 `full_a7_windows01/status.json`。
+
+免责声明　3.55 米由同场景调参得到，最窄裕量为 2.99 毫米。失图验证针对指令与恢复。右前视修复仍存在近车拖影和显露区画质问题。光流以原生图估计，新增纹理和对应误差均会改变残差。曝光试验使用相邻帧和整段统计，仅供离线诊断。横移缺少目标机位实拍真值，1 米偏移不代表完整换道。静态层修复不直接重建 a10 车体。ReCam 使用未来图像，不能用于因果闭环评分。视觉跟车为这个场景的诊断策略，改进版同时调整近车选择和制动余量，首版接触后轨迹只作诊断。物理指标和三目原生复验不替代每个场景的 ReCam 生成与画质验收。

@@ -13,7 +13,9 @@ def run():
         p.goto((BASE/"full.html").resolve().as_uri())
         p.wait_for_selector("#views[data-raw='58']",timeout=20000)
         require(p.locator("#cases tbody tr").count()==22,"Missing tests")
-        for width,idx in ((1500,0),(900,1),(390,2)):
+        layouts=[(1500,0),(900,1),(390,2)]
+        if p.locator("#choose button").count()==4:layouts.append((1280,3))
+        for width,idx in layouts:
             p.set_viewport_size({"width":width,"height":1000})
             p.locator("#choose button").nth(idx).click()
             p.wait_for_selector("#views:not(.reveal)")
@@ -27,8 +29,10 @@ def run():
                  return h})""")
                 require(len(sums)==8 and len(set(sums[1:4]))==3 and len(set(sums[5:]))==3,"Empty or duplicated camera")
                 checks.append([width,idx,i,sums])
-            p.locator("#filters button").nth(idx+1).click()
-            require(p.locator("#cases tbody tr").count()==[15,4,3][idx],"Filter")
+            p.locator("#filters button").nth((idx+1)%4).click()
+            require(p.locator("#cases tbody tr").count()==[15,4,3,22][idx],"Filter")
+            if idx==3:
+                require("a7" in p.locator("#phase").inner_text(),"R16 identity")
             p.locator("#play").click()
             p.wait_for_function("()=>Number(document.querySelector('#views').dataset.raw)<198")
             p.locator("#play").click()

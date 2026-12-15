@@ -1,0 +1,92 @@
+{
+ "verified": true,
+ "source_sha256": "4d9599d631c8ca574fde352d83a3b58352fe3dfe2bfbb0635014036956e52659",
+ "driver": "2659fa7cddb58175f4313787f04e07a153b43ec20aca3ececcfb3fa15b75598d",
+ "case": "right10",
+ "stage": "clip",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "cameras": {
+  "front_left": {
+   "metrics_sha256": "c462493f0efcd8be8a7437955689f6dc7dce2e86e35541110c2cb18d0a9db104",
+   "rejected": [],
+   "after": [],
+   "metrics": {
+    "source": {
+     "median_mae": 3.8326000000000002,
+     "peak_mae": 12.97081,
+     "peak_raw": 51
+    },
+    "candidate": {
+     "median_mae": 3.8326000000000002,
+     "peak_mae": 12.97081,
+     "peak_raw": 51
+    },
+    "condition": {
+     "median_mae": 1.71487,
+     "peak_mae": 5.36576,
+     "peak_raw": 50
+    }
+   },
+   "no_anchor": []
+  },
+  "front": {
+   "metrics_sha256": "739ab451154fac361966c9a06601a3bcda768184778af1a61f2b7b8f54615298",
+   "rejected": [],
+   "after": [],
+   "metrics": {
+    "source": {
+     "median_mae": 3.83376,
+     "peak_mae": 7.2813,
+     "peak_raw": 50
+    },
+    "candidate": {
+     "median_mae": 3.83376,
+     "peak_mae": 7.2813,
+     "peak_raw": 50
+    },
+    "condition": {
+     "median_mae": 1.96161,
+     "peak_mae": 3.25171,
+     "peak_raw": 49
+    }
+   },
+   "no_anchor": []
+  },
+  "front_right": {
+   "metrics_sha256": "481e4229c09e835119c523857338aee9dae317160b664622abbf34e13186383f",
+   "rejected": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "after": [],
+   "metrics": {
+    "source": {
+     "median_mae": 9.69185,
+     "peak_mae": 34.40442,
+     "peak_raw": 56
+    },
+    "candidate": {
+     "median_mae": 3.426135,
+     "peak_mae": 7.15826,
+     "peak_raw": 60
+    },
+    "condition": {
+     "median_mae": 1.363225,
+     "peak_mae": 1.57926,
+     "peak_raw": 51
+    }
+   },
+   "no_anchor": []
+  }
+ },
+ "recam": false,
+ "production": false,
+ "visual_acceptance": null,
+ "report": "Identical source outside marked frames. Rejected frames use the native condition and only supported motion-compensated corrections from accepted neighbours. Offline only."
+}

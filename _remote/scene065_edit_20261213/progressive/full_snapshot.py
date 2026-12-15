@@ -42,6 +42,8 @@ def snapshot(queue):
                 current=status(path))
         count[case]=dict(prepared=sha(top/(case+"_prepared.json")),cameras=cameras,
                  stages={s:sha(root/"turbo"/(s+".json")) for s in ("four","replay","clip","full")},
+                 geometry={k:sha(root/"geometry02"/k/"summary.json") for k in ("clip","full")},
+                 zoom={k:sha(root/"geometry02/readback"/(k+".json")) for k in ("clip","full")},
                  native=sha(root/"complete.json"),gate=sha(root/"recam_gate.json"),
                  appearance=sha(root/"display/appearance_release.json"),
                  raw=sha(raw/"audit.json"),aligned=sha(raw/"align04/audit.json"),readback=get(raw/"readback.json"))
@@ -59,7 +61,11 @@ def snapshot(queue):
     grid=BASE/"full_state02/grid01"
     setup=get(grid/"binding.json")
     coverage={c:sorted(f.stem for f in (grid/c).glob("*.json") if f.stem in setup.get("keys",[])) for c in CAM}
-    return dict(asof=int(time.time()),queue=queue,protocol=get(top/"protocol.json"),early=get(top/"overlap.json"),
+    r16=BASE/"full_a7_windows01"
+    a7=get(r16/"status.json")
+    if a7:
+        a7.update(alive=(Path("/proc")/str(a7["pid"])).exists(),task=status(r16))
+    return dict(asof=int(time.time()),queue=queue,r16=a7,protocol=get(top/"protocol.json"),early=get(top/"overlap.json"),
               grid=dict(cameras=coverage,expected=len(setup.get("keys",[])),summary=sha(grid/"summary.json")),
               state=snap,groups=count,earlier=old,a3_revision=get(logs/"a3_revision01/status.json").get("stage"))
 if __name__=="__main__":

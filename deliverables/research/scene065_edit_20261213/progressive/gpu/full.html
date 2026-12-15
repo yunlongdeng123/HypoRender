@@ -32,6 +32,16 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 </div>
 <div class="legend"><span>灯杆中心差 0.06 像素，局部折点由 3.34 增至 4.11 像素。336 个受保护像素均未改动。</span><a href="checks/tri_full_preview.json">测量回执 ↗</a></div>
 </details>
+<details id="zoom">
+<summary>右前视 · raw055 到 raw056 的构图跳变</summary>
+<p>横移 1 米时，raw048–055 有 8 帧沿用了固定参考的构图。用 35K 目标机位筛掉错位帧，再按静态区域的运动从相邻帧传递修复细节。17 帧都能和目标配准，未再检出参考锁定。</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center" id="wall"></div>
+<div class="table"><table id="walls"><thead><tr><th>右前视</th><th>参考锁定</th><th>墙边额外跳动</th><th>屋顶额外跳动</th></tr></thead>
+<tbody><tr><td>8 步合成源</td><td>8 帧</td><td>23 px</td><td>31 px</td></tr>
+<tr><td>平滑修复试验 · 17 帧</td><td>0 帧</td><td>1 px</td><td>1 px</td></tr></tbody></table></div>
+<p>按 35K 同时刻的位移扣除正常运动。原合成源按计划进入正式 ReCam，平滑修复单独评估。下方近车仍有拖影。</p>
+<nav><a href="checks/tri_full_right10_zoom_soft.json">地标与特征 ↗</a><a href="checks/tri_full_right10_soft.json">平滑修复 ↗</a><a href="checks/tri_full_right10_zoom.json">第一版 ↗</a><a id="fullZoom" hidden href="checks/tri_full_right10_read_full.json">整段对照 ↗</a></nav>
+</details>
 <h2>三目生成进度</h2>
 <div class="legend" style="margin-bottom:10px"><span id="older"></span><a href="index.html">查看既有回放 ↗</a></div>
 <div class="table"><table id="runs"><thead><tr><th>轨迹</th><th>35K 原生</th><th>Qwen 8 步</th><th>左前 ReCam</th><th>正前 ReCam</th><th>右前 ReCam</th><th>同步与跨视角</th></tr></thead><tbody></tbody></table></div>
@@ -51,10 +61,11 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <p id="coverage" class="muted" style="margin:6px 0 12px"></p>
 <div class="table"><table id="cases"><thead><tr><th>编号</th><th>需求</th><th>已验证</th><th>后续验收与范围</th><th>证据</th></tr></thead><tbody></tbody></table></div>
 <details id="follow" open><summary>R11 · 自车跟车与观测延迟</summary>
-<div class="table"><table id="driving"><thead><tr><th>延迟</th><th>a9 轨迹</th><th>首版首次接触</th><th>改进后接触检查</th><th>最小前距</th><th>最小后距</th><th>2 米检查</th></tr></thead><tbody></tbody></table></div>
+<div id="marginStats" class="note"></div>
+<div class="table"><table id="driving"><thead><tr><th>延迟</th><th>a9 轨迹</th><th>首版首次接触</th><th>3.60 米 · 接触</th><th>前距</th><th>后距</th><th>2 米检查</th></tr></thead><tbody></tbody></table></div>
 <div class="legend"><span>后车 a0 从 raw050 才有标注。改进版按车身下缘选车，并增加 1 秒制动余量。</span>
 <nav><a href="checks/tri_full_vision.json">首版回执 ↗</a><a id="guard" hidden href="checks/tri_full_vision_guard.json">配对复测 ↗</a></nav></div>
-<p class="note">首版 6 组均与前车接触。改进版 6 组无接触，零延迟制动组后距不足 2 米。延迟 3 帧时 raw065 有一次目标失配。<br>三路失图时，目标速度曾反升 0.248 米/秒。加上失图时只允许持平或减速的保护后，4 组反升次数从 2 次降至 0 次，1,176 次正常动作重放不变。<a href="checks/tri_full_vision_cold.json">原故障 ↗</a>　<a href="checks/tri_full_vision_fallback.json">保护复测 ↗</a></p>
+<p class="note">首版 6 组均与前车接触。3.60 米版本 6 组无接触，零延迟制动组后距不足 2 米。延迟 3 帧时 raw065 有一次目标失配。<br>三路失图时，目标速度曾反升 0.248 米/秒。加上失图时只允许持平或减速的保护后，4 组反升次数从 2 次降至 0 次，1,176 次正常动作重放不变。<a href="checks/tri_full_vision_cold.json">原故障 ↗</a>　<a href="checks/tri_full_vision_fallback.json">保护复测 ↗</a></p>
 </details>
 <details id="traffic12"><summary>R12 · 三车制动传播</summary>
 <p>独立的停车起步试验从静止车队出发，a20 在 7.0 秒提高制动强度，a9、自车、a0 的控制指令分别在 7.4、7.8、8.2 秒首次分叉。固定 a9 轨迹后，自车指令不再分叉。<a href="https://github.com/yunlongdeng123/HypoRender/blob/a681a70de834923fbc77784cdabb64ee6e8bcd62/_remote/scene065_traffic_r12_20261215/reports/README.md">物理评测 ↗</a></p>
@@ -71,5 +82,9 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <p>另有一组独立的互动决策实验。允许自车让行时，a3 在 3.4 秒接受并线，6.9 秒回正。自车保持速度时，a3 在 4 秒后放弃。上图使用停车位置预约，两个实验的时钟与轨迹不同。<a href="https://github.com/yunlongdeng123/HypoRender/blob/11c41011d5e045c64fdc54a8bdb20293e1415143/_remote/scene065_traffic_r15_20261215/reports/README.md">互动决策与后距扫描 ↗</a></p>
 </details>
 <details><summary>查看诊断与早期对照</summary><nav><a href="lateral.html">横移诊断</a><a href="lane.html">跨线轨迹</a><a href="qwen.html">四帧参考</a><a href="sequence.html">17 帧</a><a href="checks/tri_full_state.json">状态接口</a><a href="checks/full_rig_physics.json">物理重放</a></nav></details>
-<footer>免责声明　1 米横移用于新机位测试，未覆盖完整换道。Qwen 本轮只改静态层，a10 等独立车辆的外观仍需单独评估。三目同步和跨视角检查属于工程核验，画质需另行验收。离线生成视频仅供回放。</footer>
+<details id="r16"><summary>R16 · a7 删除与遮挡恢复</summary>
+<p>左前视全段没有可见变化，复用与删车后输入逐像素一致的两窗 ReCam。正前视沿用此前整图结果。右前视从删车后的 35K 静态层取得 5 个 Qwen 锚点，沿用原道路外观参考，把修复投回右前视的 106 帧，其余 93 帧用当帧删后原生图。三路均按原始时刻对齐。</p>
+<p>右前视修复区仍有 241 个核心像素未覆盖，边界平均色差从 5.18 增至 7.28。复核重点为 raw088–093 首次显露、raw099–100 接窗和行人边缘。</p>
+<nav><a href="checks/tri_full_a7_inputs.json">三目输入 ↗</a><a href="../../gpu/single/README.md">最初补全过程 ↗</a></nav></details>
+<footer>免责声明　3.55 米停车余量来自同场景调参，最小后距仅超出 2 米检查线约 3 毫米。1 米横移用于新机位测试，未覆盖完整换道。Qwen 本轮只改静态层，a10 等独立车辆的外观仍需单独评估。三目同步和跨视角检查属于工程核验，画质需另行验收。离线生成视频仅供回放。</footer>
 </main></body></html>

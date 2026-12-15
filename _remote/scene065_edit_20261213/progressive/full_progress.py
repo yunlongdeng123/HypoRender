@@ -29,6 +29,23 @@ def collect(job):
     record("tri_full_status",data)
     if data.get("grid",{}).get("summary"):
         receipt("full_state02/grid01/summary.json","tri_full_grid",data["grid"]["summary"])
+    r16=data.get("r16",{})
+    if r16.get("audit"):
+        root="full_a7_01"
+        token=local("tri_full_a7_inputs")["manifest"]["sha256"]
+        gate=receipt(root+"/recam_gate.json","tri_full_a7_gate",r16["gate"])
+        stream=receipt(root+"/tri/front_right/stream.json","tri_full_a7_stream",r16["stream"])
+        check=receipt(root+"/tri/audit.json","tri_full_a7_audit",r16["audit"])
+        require(gate["verified"] and gate["cuda_seconds"]>=600 and stream["gate_sha256"]==r16["gate"]
+            and stream["checkpoint"]==MODEL and stream["verified"] and stream["frames"]==199
+            and check["verified"] and check["images"]==597 and check["stream_sha256"]==r16["stream"]
+            and check["manifest_sha256"]==token==stream["manifest_sha256"],"R16 release")
+        for cam in CAM:
+            path=root+"/tri/"+cam
+            v=receipt(path+"/video.json","tri_full_a7_"+cam+"_video",r16["videos"][cam])
+            require(v["manifest_sha256"]==token and v["camera"]==cam and v["source"]=="ReCam" and
+                v["frames"]==199 and v["fps"]==10 and v["file"]=="r16_a7_delete_"+cam+"_recam.mp4","R16 video")
+            if not (MEDIA/v["file"]).exists():fetch_clip(path,v)
     for c in CASES:
         root="full_"+c+"_01"
         state=data["groups"].get(c,{})
@@ -49,6 +66,14 @@ def collect(job):
                     step["calls"]==dict(four=9,replay=3,clip=48,full=168)[k] and
                     set(step["cameras"])==set(CAM),"Qwen release mismatch")
             if k=="replay":require(step["matched_rgb"]==3 and step["real_cuda_s"]>=600,"Qwen warmup")
+        for k in ("clip","full"):
+            if state.get("geometry",{}).get(k):
+                audit=receipt(root+"/geometry02/"+k+"/summary.json","tri_full_"+c+"_geom_"+k,state["geometry"][k])
+                require(audit["source_sha256"]==state["stages"][k] and audit["verified"] and audit["case"]==c,
+                        "Geometry review not bound to this source")
+            if state.get("zoom",{}).get(k):
+                zoom=receipt(root+"/geometry02/readback/"+k+".json","tri_full_"+c+"_read_"+k,state["zoom"][k])
+                require(zoom["verified"] and zoom["case"]==c and zoom["checkpoint"]==MODEL,"Geometry stage")
         if state.get("gate"):
             gate=receipt(root+"/recam_gate.json","tri_full_"+c+"_gate",state["gate"])
             require(gate["verified"] and gate["case"]==c and gate["checkpoint"]==MODEL and
@@ -166,6 +191,36 @@ def make():
                     paths[cam]="media/"+name
             if len(paths)==3:videos[variant]=paths
         groups[c]=dict(videos=videos,rows=rows,receipt="checks/tri_full_view_"+c+".json")
+    a7=local("tri_full_a7_inputs")
+    a7_audit=local("tri_full_a7_audit")
+    if a7.get("verified"):
+        singles=BASE.parents[1]/"gpu/single"
+        info=json.loads((singles/"checks/manifest.json").read_bytes())
+        require(a7["checkpoint"]==info["checkpoint"]==MODEL and a7["frames"]==199,"R16 checkpoint")
+        sources=info["cases"]["a7_delete"]["videos"]
+        videos={}
+        for method in ("base","native"):
+            files={}
+            for cam in CAM:
+                row=sources[method][cam]
+                if method=="native":require(row["complete_sha256"]==a7["native_sha256"][cam],"R16 native")
+                file=singles/"media"/row["path"]
+                if file.exists():
+                    require(row["frames"]==199 and row["fps"]==10 and sha(file)==row["sha256"],"A7 clip")
+                files[cam]="../../gpu/single/media/"+row["path"]
+            videos[method]=files
+        if a7_audit.get("verified"):
+            paths={}
+            for cam in CAM:
+                item=local("tri_full_a7_"+cam+"_video")
+                if not item:continue
+                if (MEDIA/item["file"]).exists():
+                    require(sha(MEDIA/item["file"])==item["sha256"],"R16 corrected")
+                    paths[cam]="media/"+item["file"]
+            if len(paths)==3:videos["raw"]=paths
+        groups["a7_delete"]=dict(videos=videos,rows=[[0,0,0,gap] for gap in d["gap"]],
+            receipt="checks/tri_full_a7_"+("audit" if a7_audit.get("verified") else "inputs")+".json",
+            audit={k:a7_audit.get(k) for k in ("verified","accepted","sync_pass","cross_view_pass")})
     proofs={}
     for k in ("state","actors","counter","vision"):
         doc=local("tri_full_"+k)
@@ -178,6 +233,13 @@ def make():
         "R19":("32 条 × 80 步 × 27 个对象重放一致，WOSAC 16 项指标复算差为零。","原始重叠单列，未新增联合三目序列。")
     }.items():
         if local("full_rig_physics").get(k):proofs[k]=dict(done=done,gap=gap,src="full_rig_physics")
+    if a7.get("verified"):
+        r16=proofs["R16"]
+        r16.update(done="三目原生中 a7 归属为零。左前 199 帧双窗完整复用，正前 199 帧保留原整图 ReCam。右前 106 帧修复、93 帧按删后原生输入。",
+                   gap="右前 ReCam 待验。显露的 a13 在 raw007 已有视觉贡献，物理记录从 raw008 开始。",src="tri_full_a7_inputs")
+        if a7_audit.get("verified"):
+            note="通过三目同步与跨视角检查。" if a7_audit["accepted"] else "有工程告警，仅供复核。"
+            r16.update(gap="三路 ReCam 各 199 帧。"+note+"右侧画面边缘与行人外观另验。",src="tri_full_a7_audit")
     proofs["R04"]=dict(done="新增平滑右移 1 米、0.25 米对照和固定右移 1 米，原生各 597 张。",gap="新外观链路按上方进度单列。",src="full_rig_right10")
     if local("tri_full_merge_render").get("verified"):
         proofs["R15"]=dict(done="让行与受阻各 597 张原生图。让行组 raw023 跨线，车体左移 26 像素，投影预计 26.05 像素。受阻组 raw020 放弃。",
@@ -200,6 +262,45 @@ def make():
                         rear=geom["rear_a0"]["min_m"],screen=geom["gap_screen_2m"],
                         stop=new["series"]["speed_mps"][-1])
                 vision.append(row)
+    retests=[]
+    for name,margin in [("margin",3.50),("midpoint",3.55)]:
+        stem="tri_full_vision_"+name
+        doc=local(stem)
+        if not doc:continue
+        require(doc["verified"] and doc["checkpoint"]==MODEL and doc["fixed_stop_m"]==margin
+                and doc["includes_loss_guard"] and doc["accounting"]["rendered_triples"]==199*len(doc["streams"]),
+                "Wrong policy or number of states")
+        runs={}
+        issues=[]
+        mismatches=[]
+        for k,stream in doc["streams"].items():
+            require(stream["frames"]==199 and stream["inputs_exclusively_rgb"],"Not a full visual trial")
+            geom=stream["geometry"]
+            front,rear=geom["front_a9"]["min_m"],geom["rear_a0"]["min_m"]
+            runs[k]=dict(front=front,rear=rear,screen=geom["gap_screen_2m"],certified=stream["safety"]["certified"])
+            delay=stream["delay"]
+            if not geom["gap_screen_2m"]:
+                issues.append(("制动" if k.startswith("brake") else "原轨")+str(delay)+" 帧延迟下"+
+                    ("前距" if front<=rear else "后距")+f"{min(front,rear):.3f} 米")
+            mismatches+=stream.get("posterior_low_iou_raw",[])
+        n=len(runs)
+        count=doc["gap_pass_count"]
+        require(n in (2,6) and count==sum(x["screen"] for x in runs.values()),"Coverage check")
+        free=doc["all_contact_free_certified"]
+        require(free==all(x["certified"] for x in runs.values()),"Contact mismatch")
+        lo=min(r["front"] for r in runs.values())
+        hi=min(r["rear"] for r in runs.values())
+        detail=f"停车余量 {margin:.2f} 米，{count}/{n} 组达到 2 米，"+("均无接触。" if free else "接触检查有告警。")
+        detail+="、".join(issues)+"。" if issues else f"前后最小净距分别为 {lo:.3f}、{hi:.3f} 米。"
+        faults=doc["fault"]
+        require(all(f["image_and_detection_hashes_exact"] and f["restored_actions_exact"]==3 and
+                    f["lost_mps"][-1]==0 for f in faults),"Fault evidence")
+        retests.append(dict(src=stem,margin=margin,runs=runs,done=detail,
+            gap=f"同场景调参。失图与恢复复验 {len(faults)} 组。低交并比观测 {len(mismatches)} 次。",
+            status="六组净距达标" if doc["all_six_pass"] else "净距部分未达标"))
+    if retests:
+        proofs["R11"]["done"]="首版 6 组发生接触。3.60 米余量下 6 组无接触，5 组达到 2 米。"+retests[-1]["done"]
+        proofs["R11"]["gap"]=retests[-1]["gap"]
     controls=local("tri_full_controls")
     if controls:
         proofs["R20"]=dict(done="raw160 按毫米取整，两档前距分别相同，为 4.193 米、4.693 米。",gap="右前视仅自车移动支发生变化。",src="tri_full_controls")
@@ -267,6 +368,14 @@ def make():
                     break
     state=dict(status=status,groups=groups,tasks=tasks,existing=support,appearance=appearances,vision=vision,clips=clips,
         grid={k:grid.get(k) for k in ["verified","branches","query_count","distinct_camera_calls"]})
+    state["geometry"]={c:local("tri_full_"+c+"_geom_full").get("cameras",{}) for c in CASES[:2]}
+    measures=local("tri_full_right10_read_full")
+    state["zoom"]={k:dict(wall=v["summary"]["transition"]["excess_step_px"]["wall_y"],
+                              roof=v["summary"]["transition"]["excess_step_px"]["roof_top_y"],
+                              locked=sum(len(v["summary"][p]["reference_locked"]) for p in ("early","late")),
+                              alerts=v["events"]) for k,v in measures.get("results",{}).items()}
+    if retests:
+        state.update(vision_retest=retests[-1],vision_versions=retests)
     write(BASE/"full_data.js",("window.R04="+json.dumps(state,ensure_ascii=False,separators=(",",":"),allow_nan=False)+";\n").encode())
 
 if __name__=="__main__":
@@ -301,7 +410,9 @@ if __name__=="__main__":
                 make()
             if args.watch and local("tri_full_grid").get("verified"):
                 subprocess.run([os.sys.executable,"-Bu","-X","utf8",str(Path(__file__).with_name("full_matrix.py"))],check=True)
-            if result["state"]["status"] in ("finished","incomplete","review_only") or not result["state"]["alive"]:break
+            a7=result.get("r16",{})
+            if result["state"]["status"] in ("finished","incomplete","review_only") or not result["state"]["alive"]:
+                if not a7.get("alive") or a7.get("stage") in ("finished","review_only","incomplete"):break
         except Exception:
             traceback.print_exc()
             if not args.watch:raise

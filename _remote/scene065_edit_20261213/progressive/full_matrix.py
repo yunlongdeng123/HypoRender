@@ -170,6 +170,10 @@ def report(task, data, grid, stage, progress):
         if retest:
             check(receipt(retest["src"])["verified"] and retest["status"] and retest["done"], "R11 retest")
             status = retest["status"]
+            for other in data.get("vision_versions",[])[:-1]:
+                check(receipt(other["src"])["verified"], "R11 history")
+                refs.append((f'{other["margin"]:.2f} 米', other["src"]))
+                done += other["done"]
             done += retest["done"]
             gap = "前次复测 · " + gap + "本次 · " + retest["gap"]
             refs.append(("最新复测", retest["src"]))
@@ -191,7 +195,11 @@ def report(task, data, grid, stage, progress):
         gap = "两组自车早停 1.30 米、a20 前移 2.20 米，让行组 a9 再前移 3.65 米。原车位静态暗痕待修。"
         refs.extend([("让行条件", "tri_full_actors"), ("暗痕", "tri_full_merge_probe")])
     if k == "R16":
+        a7 = data["groups"].get("a7_delete")
         status = "ReCam 仅正前"
+        if a7:
+            result = a7["audit"]
+            status = ("三目工程通过" if result["accepted"] else "三目工程告警") if result["verified"] else "右前 ReCam 待验"
     if k in ("R17", "R18", "R19"):
         status = "物理层已测"
     if k == "R20":

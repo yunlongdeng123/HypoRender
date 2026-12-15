@@ -181,7 +181,7 @@
     label(g,meters+" m",end+10,455,21,dim);
   }
   function deltaText(plan,d,edited){
-    if(plan.kind==="delete") return edited?"a3 已移除":"a3 在场";
+    if(plan.kind==="delete") return nameOf(plan.target)+(edited?" 已移除":" 在场");
     const id=nameOf(plan.target);
     const direction=plan.kind==="lateral"?(d<0?"左移":"右移"):(d<0?"后移":"前移");
     const axis=plan.kind==="lateral"?"横移":"纵移";
