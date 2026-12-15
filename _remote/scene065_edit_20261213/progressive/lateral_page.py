@@ -129,6 +129,14 @@ def data(base):
             assert hashlib.sha256(clip.read_bytes()).hexdigest()==r["video"]["sha256"]
         trials[key]=dict(stats=r["stats"],car=r["rows"][145]["actors"],file=f"checks/tri_lateral_{name}.json",
                          video=r.get("video",{}).get("file"))
+    if "actual" in first and "dynamic" in first:
+        import statistics
+        pair=[record(k+"_right025_front_left_first")["rows"] for k in ("actual","dynamic")]
+        common=[(x["motion"]["retention"],y["motion"]["retention"]) for x,y in zip(*pair)
+                if x.get("motion",{}).get("reliable") and y.get("motion",{}).get("reliable")]
+        assert len(common)==20 and all(y>x for x,y in common)
+        assert abs(statistics.median(y for x,y in common)-.192)<.001
+        assert record("dynamic_decision")["first"]["control_latents_identical"]
     streams={"keep":json.loads((checks/"tri_reference.json").read_bytes())["streams"]["front_left"],
              "original":json.loads((checks/"tri_delivery.json").read_bytes())["cases"]["right025"]["streams"]["front_left"]}
     for name,v in streams.items():

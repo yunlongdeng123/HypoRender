@@ -1,0 +1,127 @@
+{
+ "verified": true,
+ "case": "right025",
+ "camera": "front_left",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "script_sha256": "28f2f3cb61f870b811cba5ed80625d78cd4bbbc9e578ea3d97fcb5e1efdf069a",
+ "input_size": [
+  1536,
+  1024
+ ],
+ "model_recipe": {
+  "model": "Qwen/Qwen-Image-2.1",
+  "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+  "runtime": {
+   "torch": "2.9.1+cu128",
+   "diffusers": "0.43.0",
+   "transformers": "5.17.0",
+   "accelerate": "1.13.0"
+  },
+  "num_steps": 40,
+  "seed": 42,
+  "defaults": {
+   "num_inference_steps": 40,
+   "true_cfg_scale": 1.0,
+   "negative_prompt": null,
+   "output_resolution": 1024,
+   "use_kv_cache": true,
+   "sigmas": null
+  },
+  "scheduler_class": "FlowMatchEulerDiscreteScheduler",
+  "static_input_wh": [
+   1536,
+   1024
+  ],
+  "a20_input_wh": [
+   480,
+   320
+  ],
+  "a20_mode": "RGBA",
+  "prompt_enhancer_model": "Qwen/Qwen-Image-2.1-PE-I2I",
+  "prompt_enhancer_revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+  "input_source": "Native independent layer of the same frame",
+  "gpu_rerun_during_v9_publication": false
+ },
+ "sampling": {
+  "true_cfg_scale": 1.0,
+  "negative_prompt": null,
+  "output_resolution": 1024,
+  "use_kv_cache": true
+ },
+ "seed": 42,
+ "num_inference_steps": 40,
+ "history_disabled": true,
+ "reference_raw": 70,
+ "reference": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/reference.png",
+ "reference_sha256": "5a69e7aac5077fd56b71622d7fe99395dacb824b61208e4e86e19cf03dcdd6fc",
+ "prompt": "编辑第一张图像中的独立静态街景层，修复高斯重建造成的模糊、重影、破碎边缘、路面暗斑和漂浮噪点，恢复自然清晰的路面、树木、天空和远景纹理。严格保留第一张图的当前机位、透视、构图、道路布局、真实标线、路缘、树木投影、交通设施及电线。保持已有灯杆的数量、位置、宽度、倾斜和连续轮廓，不得复制或移动物体，不添加车辆、行人和车辆关联阴影。第二张仅提供同一左前摄像头的固定外观、材质和色彩参考，不复制其构图、物体、标线和阴影位置。输出的空间布局、视角和可见性始终由第一张确定。",
+ "prompt_sha256": "ef9005923accd40e342c4e0186ad9befdc856edd2a997c44f01ffada3748c567",
+ "original_prompt": "编辑第一张图像中的独立静态街景层，清除道路上的车辆残影、银白色车形、紫红色污染和车辆关联阴影，恢复与周围一致的沥青路面。保留当前机位、道路布局、真实标线、路缘、树木投影、交通设施和远景。后续图像若存在，第二张仅提供固定道路材质与色彩参考，第三张仅提供历史外观参考；输出的空间布局、视角和可见性始终由第一张确定。历史图像中的标线和阴影位置不直接复制到当前帧。",
+ "original_reference_sha256": "b9a249f51d285eb418f61879798a5cb40ed7b57ec929ab19ac72e0ba83a51f5e",
+ "original_manifest_sha256": "15a371f7895ce54f0b10f96ea46798ab8e37c0f0a7a8fbf340d8765160e32242",
+ "reference_change": "Full original left-camera raw070 colour and texture instead of road crop",
+ "raster_sha256": "b323b4319afb14454e115b0d688a2e5f1ad60552a4c1c702c4f13a0a08d4b796",
+ "observer_sha256": "6012d0852e6aa9445df9080fb9a0c39ddf98e7d1480f9e465b3daf90ae121b0d",
+ "rows": [
+  {
+   "raw": 39,
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw039.png",
+   "sha256": "97128f170c6fe39015ffdc3dbbe653550e679cf105d92d9e4cdd8296edf6e2b9",
+   "primary": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw039.png",
+   "raw_sha256": "b21ba04b632bbcf2652442929e868567051c47ffc43d78a246b9106e094609d4",
+   "native_sha256": "f68573b99b522f493ef0ca89320ab68ff3bb76eaaf28def8aa039dfa3e0006d4",
+   "layers_sha256": "a53a5318325bd8680576984284633a6039acd30a51721af9d2ceda36a40d68aa",
+   "exposure": -1.1929008293151855,
+   "receipt_sha256": "7c090762383d4bd144e923e7904a467f5afbed0feb545af725ff6502085dc1fb",
+   "owner_n": 539,
+   "a10_n": 0,
+   "static_weight_error": 1.5497207641601562e-06,
+   "cpu_mae": 0.00035807291666666664
+  },
+  {
+   "raw": 58,
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw058.png",
+   "sha256": "928d932f46faab5289c7818fc75cd3ff8e0b74523b35443270c87e04cacdaccb",
+   "primary": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw058.png",
+   "raw_sha256": "8491601401007d9f9b524f84038b654e9763b4c80fa874187f70306156edf9e8",
+   "native_sha256": "fe0f0af6b9eecbd6bd1cb11b22b490956d8e87fb383eaf5934cd0097aec6507e",
+   "layers_sha256": "0ded5f41d42ee885970c7920b0a7ef2edfd396b0a42bc90490e1219658f32697",
+   "exposure": -0.8129147338867186,
+   "receipt_sha256": "3b35e5ba2f9c2148a148f7275d5172ba547691fa43a23f3375bfdd3be9f10065",
+   "owner_n": 200,
+   "a10_n": 0,
+   "static_weight_error": 2.086162567138672e-06,
+   "cpu_mae": 0.0002517361111111111
+  },
+  {
+   "raw": 77,
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw077.png",
+   "sha256": "d15f3667b56d522161bfba1b1c4a4de80c351daeb8da433555744337040ddcd2",
+   "primary": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw077.png",
+   "raw_sha256": "a4b6447780e1a8776500f6ee44d40acffdc5da7503237b83e73e7ba8079d9d48",
+   "native_sha256": "e8572f0f936fe95a5817d8a57a59756e254de70325ebfd615f37a600709c80f6",
+   "layers_sha256": "c42acb1e52acf3a0ae39b941af81e15ab35d6da999c58ddf529c561a9fc4c000",
+   "exposure": -0.4329263973236084,
+   "receipt_sha256": "e9a8ad235452e29943d8168830f76a3fb913b97259ce6031a26da2dd41f4eaea",
+   "owner_n": 0,
+   "a10_n": 0,
+   "static_weight_error": 1.6689300537109375e-06,
+   "cpu_mae": 0.00033203125
+  },
+  {
+   "raw": 145,
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw145.png",
+   "sha256": "4bb74d7e9004a4cec0b915f70ecd7ea938d23c837bf1a6bfdeb7a46df629d677",
+   "primary": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/quick_qwen01/static/raw145.png",
+   "raw_sha256": "3115ff76c2f8d23adafd986d50e304f564f04020776adc84f8a3f946c2468f8d",
+   "native_sha256": "764b90925a1a3beaed7ab8119eec618b11e5582fe268280e598628825146a7c7",
+   "layers_sha256": "bd84a12627077784b24a93e691ad00bef32306b638ae12265393de8e7f1e9676",
+   "exposure": 0.9270267677307129,
+   "receipt_sha256": "5a95bfe1f7efbcefc4febe34b0124b89005e01150fd2a6e6b05a847583b24278",
+   "owner_n": 7851,
+   "a10_n": 4943,
+   "static_weight_error": 1.6093254089355469e-06,
+   "cpu_mae": 0.0004123263888888889
+  }
+ ]
+}

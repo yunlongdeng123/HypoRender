@@ -68,7 +68,7 @@ footer{margin-top:18px;font-size:13px}
 <main>
 <header>
 <div><code>SCENE 065　/　S1 35K　/　左前视</code><h1>横移画质诊断 <small>右移 0.25 米 · 车道内</small></h1></div>
-<nav><a href="index.html?case=right025&view=recam&camera=triple&raw=145&version=aligned" id="back">三目回放 ↗</a><a href="lane.html?case=right_merge_soft&raw=100">换道三目 · 199 帧 ↗</a></nav>
+<nav><a href="qwen.html?raw=58&focus=roi">Qwen 四帧对照 ↗</a><a href="index.html?case=right025&view=recam&camera=triple&raw=145&version=aligned" id="back">三目回放 ↗</a><a href="lane.html?case=right_merge_soft&raw=100">换道三目 · 199 帧 ↗</a></nav>
 </header>
 <div class="bar">
 <div class="tabs" id="cases">
@@ -103,6 +103,7 @@ footer{margin-top:18px;font-size:13px}
 <section class="box">
 <h2>横移保留率 · 首窗 50 步</h2>
 <p>第一窗生成 121 帧，按最终拼接范围取 raw000–098。横移期抽测 33 个时刻，保留通过特征双向匹配和覆盖检查的时刻。以未编辑 ReCam 为起点，比较生成位移沿原生预期方向的分量与预期长度之比。</p>
+<p><strong>直接实拍参考未通过。</strong> 20 个共同可靠时刻中，逐时刻相机位移让 20 个时刻都有改善，但中位保留率仍只有 0.192。两条试验的源图与渲染条件编码完全相同。辅助相机输入不同。</p>
 <div class="scroll"><table><thead><tr><th>输入方案</th><th>可靠时刻</th><th>中位保留率</th><th>中位位移误差</th></tr></thead><tbody id="first"></tbody></table></div>
 </section>
 <section class="box">
@@ -187,7 +188,7 @@ for(const [k,row] of Object.entries(window.LATERAL.poles)){
 }
 for(const [k,name] of Object.entries({keep:"实拍 + 原位 35K",original:"编辑 35K + 编辑 35K",actual:"实拍 + 编辑 35K",dynamic:"实拍 + 逐时刻位姿",warp:"重投影 + 修复 35K"})){
  const ref=k==="keep",r=trials[ref?"original":k],tr=document.createElement("tr");
- if(!r){tr.innerHTML="<td>"+name+"</td><td colspan='6'>待验证</td>";$("results").append(tr);continue}
+ if(!r){tr.innerHTML="<td>"+name+"</td><td colspan='6'>"+(window.LATERAL.first[k]?"首窗未通过位移筛查，未生成第二窗":"待验证")+"</td>";$("results").append(tr);continue}
  const key=ref?"keep":"edited",u=r.car.a10[key],v=r.car.a1[key];
  const last=r.video?"<a href='media/"+r.video+"'>左前视 ↗</a>":"<a href='index.html?case=right025&view=recam&camera=triple&raw=145&version=raw'>三目 ↗</a>";
  tr.innerHTML="<td><a href='"+r.file+"'>"+name+"</a></td><td>199</td><td>"+num(u.cyan)+"%</td><td>"+num(u.mae)+"</td><td>"+num(v.mae)+"</td><td>"+num(ref?r.stats.reference_mae_actual:r.stats.returned_mae_actual)+"</td><td>"+last+"</td>";

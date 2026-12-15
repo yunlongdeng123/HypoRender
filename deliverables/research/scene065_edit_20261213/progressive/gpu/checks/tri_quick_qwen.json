@@ -1,0 +1,249 @@
+{
+ "roi": {
+  "58": [
+   32,
+   112,
+   224,
+   160
+  ],
+  "145": [
+   160,
+   240,
+   288,
+   160
+  ],
+  "39": [
+   464,
+   144,
+   224,
+   160
+  ],
+  "77": [
+   432,
+   96,
+   224,
+   160
+  ]
+ },
+ "summary": [
+  {
+   "raw": 58,
+   "title": "灯杆 · 目标向左 19.04 px",
+   "body": "实拍直注只移动 0.07 px。相对目标轴线的中位误差，原生 5.06 px、重投影 5.56 px、Qwen 3.75 px。Qwen 偏左。"
+  },
+  {
+   "raw": 145,
+   "title": "a10 · 车身颜色与细节",
+   "body": "对同帧实拍的车身平均绝对误差，原生 24.83 → Qwen 18.58。青色占比 8.04% → 0.31%。已回到原机位，实拍与重投影共用同一输入。"
+  }
+ ],
+ "recam": true,
+ "recam_raw": [
+  39,
+  58,
+  77,
+  145
+ ],
+ "status": "右移 0.25 m · 4 个独立时刻 · 同一 35K 条件 · 12 步 ReCam 局部对照",
+ "verdict": "选择 Qwen 进入 17 帧短测",
+ "note": "灯杆按同一裁块逐行定位。车辆用 35K 可见归属取样。raw145 只检验回正后的外观。",
+ "qwen": {
+  "camera": "front_left",
+  "steps": 40,
+  "seed": 42,
+  "static_reference": 70,
+  "a10_reference": 146,
+  "protected_vehicle_pixels": 8590,
+  "protected_changed": 0
+ },
+ "measurements": {
+  "test": "b4bac5e6268db32d82f9bf9f4007adb1451ed2870d77ef3b7e5fe6150004a364",
+  "composite": "a2dbcfa63081405b959776a7ed1d65ebdfbd1a70b9e51f94d0122a006e4e7cf3",
+  "code": "ad072ffeb1bab166e736ebb09551ccd48373ab47999fb306119d83e800b65787",
+  "actor": {
+   "photo": {
+    "n": 14879,
+    "mae": 0.0,
+    "cyan": 0.128,
+    "rgb": [
+     36.86,
+     48.05,
+     61.47
+    ]
+   },
+   "unshifted35K": {
+    "n": 14879,
+    "mae": 23.3906,
+    "cyan": 29.041,
+    "rgb": [
+     6.93,
+     34.46,
+     51.02
+    ]
+   },
+   "target35K": {
+    "n": 14879,
+    "mae": 23.3906,
+    "cyan": 29.041,
+    "rgb": [
+     6.93,
+     34.46,
+     51.02
+    ]
+   },
+   "input_qwen": {
+    "n": 14879,
+    "mae": 16.8492,
+    "cyan": 2.709,
+    "rgb": [
+     34.99,
+     42.53,
+     52.09
+    ]
+   },
+   "input_warp": {
+    "n": 14879,
+    "mae": 0.0,
+    "cyan": 0.128,
+    "rgb": [
+     36.86,
+     48.05,
+     61.47
+    ]
+   },
+   "reference": {
+    "n": 14879,
+    "mae": 5.6232,
+    "cyan": 0.027,
+    "rgb": [
+     35.02,
+     45.32,
+     57.62
+    ]
+   },
+   "actual": {
+    "n": 14879,
+    "mae": 5.6232,
+    "cyan": 0.027,
+    "rgb": [
+     35.02,
+     45.32,
+     57.62
+    ]
+   },
+   "warp": {
+    "n": 14879,
+    "mae": 5.6232,
+    "cyan": 0.027,
+    "rgb": [
+     35.02,
+     45.32,
+     57.62
+    ]
+   },
+   "native": {
+    "n": 14879,
+    "mae": 24.832,
+    "cyan": 8.045,
+    "rgb": [
+     17.34,
+     29.04,
+     37.41
+    ]
+   },
+   "qwen": {
+    "n": 14879,
+    "mae": 18.5842,
+    "cyan": 0.309,
+    "rgb": [
+     34.58,
+     39.71,
+     47.82
+    ]
+   }
+  },
+  "shaft": {
+   "photo": {
+    "rows": 152,
+    "dx": 0.0,
+    "retained": 0.0,
+    "axis_error": 19.0224,
+    "width": 23.2143
+   },
+   "unshifted35K": {
+    "rows": 152,
+    "dx": 0.2062,
+    "retained": -0.0108,
+    "axis_error": 19.0363,
+    "width": 21.7355
+   },
+   "target35K": {
+    "rows": 152,
+    "dx": -19.0224,
+    "retained": 0.9892,
+    "axis_error": 0.0,
+    "width": 20.4929
+   },
+   "input_qwen": {
+    "rows": 152,
+    "dx": -19.2195,
+    "retained": 1.0346,
+    "axis_error": 0.7906,
+    "width": 20.9275
+   },
+   "input_warp": {
+    "rows": 152,
+    "dx": -18.4754,
+    "retained": 0.9921,
+    "axis_error": 0.2603,
+    "width": 21.4622
+   },
+   "reference": {
+    "rows": 152,
+    "dx": 0.0569,
+    "retained": -0.0029,
+    "axis_error": 18.6881,
+    "width": 24.9647
+   },
+   "actual": {
+    "rows": 152,
+    "dx": -0.0667,
+    "retained": 0.0035,
+    "axis_error": 18.6099,
+    "width": 25.0127
+   },
+   "warp": {
+    "rows": 152,
+    "dx": -12.8773,
+    "retained": 0.684,
+    "axis_error": 5.5647,
+    "width": 22.5691
+   },
+   "native": {
+    "rows": 142,
+    "dx": -13.1739,
+    "retained": 0.7157,
+    "axis_error": 5.0615,
+    "width": 22.406
+   },
+   "qwen": {
+    "rows": 152,
+    "dx": -22.5222,
+    "retained": 1.1987,
+    "axis_error": 3.7503,
+    "width": 18.2524
+   }
+  },
+  "target_dx_px": -19.0363
+ },
+ "files": {
+  "tri_quick_composite.json": "a2dbcfa63081405b959776a7ed1d65ebdfbd1a70b9e51f94d0122a006e4e7cf3",
+  "tri_quick06_patches.json": "b65c87f45b74809c25dafa336e47a082f1f7696482263b544aa2164f88420342",
+  "tri_quick_measurement.json": "2864f6e0b57fc0a10de1ccfc50227fc1c16edf6160cc27c1c450f57547ee4f8f",
+  "tri_quick_originals.json": "d6b7097a377ad6fdc56b7895e7a7a00e4130c3758ecc4c07a5d9aff8b25f3766",
+  "tri_quick_invalid_controls.json": "e5b958f6ab22a57a0fca3977c385e69a1fbeff5587b3481431d2939e2e6d7b80"
+ },
+ "formal": false,
+ "training": 0,
+ "full_run": false
+}

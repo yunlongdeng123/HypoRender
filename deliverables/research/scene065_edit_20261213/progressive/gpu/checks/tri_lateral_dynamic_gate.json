@@ -1,0 +1,88 @@
+{
+ "verified": true,
+ "code": {
+  "parent": {
+   "parent": {
+    "base": {
+     "parent": {
+      "helpers": {
+       "common.py": "321c165a9956caf257a714fd565c6529e251358f3cd5429b748d57a003386662",
+       "run_window.py": "7981e3ecddb34fdb622a1e05025b0bcb9ab92b440965a09f62f7ae62f208b027",
+       "prepare_inputs.py": "9b688d37350e4cdb634e029f09a49010ecf4055ca3740d45f7239bd01ce74f65"
+      },
+      "vendor": {
+       "video.py": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a",
+       "camera.py": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+       "pipeline.py": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f"
+      },
+      "bridge": "6c8d0c34c0af5ec7a08adcdb7b77d1517ea2b4585307da0cfb850a8616c7724b"
+     },
+     "single": "672e29bac4cc234af40d7adbc1fe2563d178e196d02f82d98925f2f2d12561d5",
+     "controller": "98a673a0c2b8c75f4964b6ae462847bacee446d95d1bcb8d29666b260d8675fa",
+     "driver": "a27483ac7065cfce585c7835d2474c108892c695fbe0e7026e778909b0fd5bd9",
+     "progressive": "b3d8b6ffdb4482ac2c75276dff7859eb0e1eeac0f3f70cf5dbc0c388ecc58fe3",
+     "schedule": "4006da76a41808697beb2fccf67c4035a06646822d0a80642f4f43137b0de53c",
+     "native": "125315de61431cb1107088e05cd870440f29b54ef3db80a64ab4a7d04e06bb6d"
+    },
+    "tri": "1c700f0c8cea0d320dfa6433eb90a6117a5b9686ec3064b60e68a3bb85f28125"
+   },
+   "version": "4d387472e2fabd88038738a626b66ee0820b6c6bb894ace90540116e66ff5f4f",
+   "engine": {
+    "cache": "902292d760aff1a9957cc8022d1e0c65940ed39a4db950c537c2479e5395a89c",
+    "driver": "c218bd2d541a0824cc6aba1fafa7d75954d2f13d3effab16e83e95cbd36727e4",
+    "blocks": {
+     "recamdriving_dit.py": "0032feadc908066a7e5b8ac28edda0bb42053e6bb19d3bb1959c841ba8c89992",
+     "attention.py": "ad3c6ab7c9279137fe61e9a748bcdf4fc1449bb09e5917711314f00269e6233b"
+    }
+   }
+  },
+  "protocol": "31e8356fdb6cbbe5e6b60b411999859c36ce4e78807efed56542af3a89c7b3d1",
+  "calibration": "49c76cc934db1da3d340f7d97152020f4bb5cf1f49627c67409051a3fc85b74f"
+ },
+ "device": {
+  "container": "1321318585",
+  "hardware": {
+   "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+   "hostname": "autodl-container-396445a2a1-1984c713",
+   "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+  }
+ },
+ "matched_rgb": 121,
+ "records": [
+  {
+   "start": 0,
+   "job": "smoke",
+   "steps": 12,
+   "cuda_s": 362.5791953125,
+   "sha256": "4369ab4a8a5c932fbbac1e1f0ed174e704c0df7463f1ba06e4582c4f998bacba",
+   "pose_sha256": "4c0e5c655f9693f5c83b0771d51fbe7bd2bd3c093488caec3cb18804ebfbda4c",
+   "effective_tensor_sha256": "8b97dd30e8553558d3b12a89db63687abf70cdb65b7442d4e9302d668067bcad",
+   "peak_bytes": 14835253248,
+   "control_latents_identical": true
+  },
+  {
+   "start": 0,
+   "job": "restore",
+   "steps": 12,
+   "cuda_s": 308.62027734374993,
+   "sha256": "ea5248d74eb04ac5afbfde4c2aa5901bf5039524a577aafddfb16353cd9ab09f",
+   "pose_sha256": "cfb434128fc81d8ed8550c5be473aa606a9cecd2d86d8954d67857751e9a66ca",
+   "effective_tensor_sha256": "8b97dd30e8553558d3b12a89db63687abf70cdb65b7442d4e9302d668067bcad",
+   "peak_bytes": 22766682112,
+   "control_latents_identical": true
+  },
+  {
+   "start": 78,
+   "job": "entry",
+   "steps": 1,
+   "cuda_s": 30.162208984375,
+   "sha256": "15dbca1170690219af4bc4b1f938bfd16fb7f09fc93eeda8de640813a827ab05",
+   "pose_sha256": "db6d250d2deb5d690743241c8783f9ae7e4e772f94b42541d51d2e7afb1785d0",
+   "effective_tensor_sha256": "2ee0d6d7beb14cbe09c88db19d87acde1155d7dc7d86380205a8e3486708b78e",
+   "peak_bytes": 22961717248,
+   "control_latents_identical": true
+  }
+ ],
+ "real_cuda_s": 701.361681640625,
+ "training": 0
+}
