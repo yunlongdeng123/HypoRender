@@ -325,6 +325,17 @@ def build(page=PAGE, check=False):
     data=dict(checkpoint=MODEL, groups={k:list(v[0]) for k,v in GROUPS.items()}, keys=KEYS, cases=cases,
               media_count=len(assets), proofs=evidence, log_video=log_video, log_still=log_still,
               log_gaps=[round(r["gap_m"],4) for r in plans["delete_a3"]])
+    speed=checks/"tri_speed_receipt.json"
+    if speed.is_file():
+        profile=json.loads(speed.read_bytes())
+        require(profile["native_checkpoint"]==MODEL and profile["shared_partial_windows"]==0,"Wrong timing data")
+        active=profile.get("sampling")
+        if active:
+            require(active["case"] in cases and active["camera"] in CAM and active["start"] in (0,78)
+                    and 0<=active["steps"]<=active["total"]==50,"Invalid sampling state")
+        evidence[speed.name]=digest(speed)
+        data["asOf"]=profile["created"][:16]
+        data["sampling"]=active
     text="window.GPU="+json.dumps(data,allow_nan=False,ensure_ascii=False,separators=(",",":"))+";\n"
     target=page/"data.js"
     if not check:

@@ -81,6 +81,40 @@ def memory_trace(stage,cam):
                 fixed_vae_hits=sum(x["cache_hits"] for x in rows),kv_bytes=rows[-1]["kv_released_bytes"])
 
 
+def active_sampling():
+    """Only report a sampler backed by a matching live process and attempt."""
+    for path in (HERE/"gpu_runs").glob("*_full*/tri/*/state.json"):
+        if (path.parent/"video.json").is_file():
+            continue
+        state=read(path)
+        if state.get("job")!="formal" or state.get("start") not in (0,78):
+            continue
+        pid=state.get("pid")
+        proc=Path("/proc",str(pid),"cmdline")
+        log=Path(state["log"])
+        if not proc.is_file() or log.parent.parent!=path.parent:
+            continue
+        try:
+            if str(path.parents[2]).encode() not in proc.read_bytes():
+                continue
+        except FileNotFoundError:
+            continue
+        start=state["start"]
+        folder=log.parent/str(start)/"formal"
+        progress=folder/"progress.json"
+        if not progress.exists() or (folder/"complete.json").exists():
+            continue
+        data=read(progress)
+        if data.get("status")!="DENOISING" or data.get("steps_total")!=50:
+            continue
+        attempt=Path(data["attempt"])
+        if attempt.parent!=folder/"attempts" or not attempt.name.endswith("_"+str(pid)):
+            continue
+        return dict(case=path.parents[2].name.split("_full")[0],camera=path.parent.name,
+            start=start,steps=data["steps_done"],total=50,observed=data["time"])
+    return None
+
+
 def collect():
     plan=selection(WORK)
     profile=dict(plan=plan["plan_sha256"],created=time.strftime("%F %T %z"),hardware=read(LOG/"tri_matrix01/status.json")["identity"],
@@ -167,6 +201,7 @@ def collect():
             if w.get("execution"):
                 profile["recam_windows"].append(dict(case=s["case"],camera=s["camera"],start=w["start"],
                     stream_sha256=sha(path),cuda_s=w["cuda_s"],peak_bytes=w["peak_bytes"],execution=w["execution"]))
+    profile["sampling"]=active_sampling()
     return profile
 
 

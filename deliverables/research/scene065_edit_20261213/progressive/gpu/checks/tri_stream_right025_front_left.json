@@ -1,0 +1,113 @@
+{
+ "case": "right025",
+ "camera": "front_left",
+ "method": "native",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "root": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01",
+ "capture_sha256": "98c434e6290f8f9710fa31217aac5f2e8e527881cc3414188ea449041ec3c071",
+ "native_sha256": "aba4a150dbc292b5aea07aa806685e7b8c956250b914e22aa763747a14a3e49d",
+ "source_sha256": "aba4a150dbc292b5aea07aa806685e7b8c956250b914e22aa763747a14a3e49d",
+ "container": "1321318585",
+ "hardware": {
+  "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+  "hostname": "autodl-container-396445a2a1-1984c713",
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+ },
+ "code": {
+  "base": {
+   "parent": {
+    "helpers": {
+     "common.py": "321c165a9956caf257a714fd565c6529e251358f3cd5429b748d57a003386662",
+     "run_window.py": "7981e3ecddb34fdb622a1e05025b0bcb9ab92b440965a09f62f7ae62f208b027",
+     "prepare_inputs.py": "9b688d37350e4cdb634e029f09a49010ecf4055ca3740d45f7239bd01ce74f65"
+    },
+    "vendor": {
+     "video.py": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a",
+     "camera.py": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+     "pipeline.py": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f"
+    },
+    "bridge": "6c8d0c34c0af5ec7a08adcdb7b77d1517ea2b4585307da0cfb850a8616c7724b"
+   },
+   "single": "672e29bac4cc234af40d7adbc1fe2563d178e196d02f82d98925f2f2d12561d5",
+   "controller": "98a673a0c2b8c75f4964b6ae462847bacee446d95d1bcb8d29666b260d8675fa",
+   "driver": "a27483ac7065cfce585c7835d2474c108892c695fbe0e7026e778909b0fd5bd9",
+   "progressive": "b3d8b6ffdb4482ac2c75276dff7859eb0e1eeac0f3f70cf5dbc0c388ecc58fe3",
+   "schedule": "4006da76a41808697beb2fccf67c4035a06646822d0a80642f4f43137b0de53c",
+   "native": "125315de61431cb1107088e05cd870440f29b54ef3db80a64ab4a7d04e06bb6d"
+  },
+  "tri": "1c700f0c8cea0d320dfa6433eb90a6117a5b9686ec3064b60e68a3bb85f28125"
+ },
+ "dependencies": {
+  "vendor_commit": "f4ef01edd1acef7437809c1dd975bb882976017b",
+  "model": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/ReCamDriving.ckpt",
+  "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+  "vae": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/weights/Wan2.1_VAE.pth",
+  "vae_sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+  "ffmpeg": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/env/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2",
+  "ffmpeg_sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+  "pipeline_sha256": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f",
+  "camera_sha256": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+  "video_preprocessing_sha256": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a"
+ },
+ "verified": true,
+ "windows": [
+  {
+   "start": 0,
+   "receipt": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01/tri/front_left/boot_1321318585/0/formal/complete.json",
+   "pair": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01/tri/front_left/boot_1321318585/0/inputs/pair.json",
+   "receipt_sha256": "0a9fed2adaffc7cdc453d89b3c914e7e2344662cdb65080d75d6e7367788dd50",
+   "pair_sha256": "1c9cb1f88a8eb764b5cd65626cf3df0321154ae88eddc0f2f55a08c621d1cb08",
+   "mode": "formal",
+   "steps": 50,
+   "cuda_s": 1272.495673828125,
+   "peak_bytes": 23506976768,
+   "execution": {
+    "mode": "window_local_attention",
+    "stats_sha256": "1bf4742556667b666b5bf1d3ca237255c3fb78a5e62d30e3d8e7258bd24f6252",
+    "hits": 1470,
+    "cache_bytes": 10399334400,
+    "vae_hits": 1
+   }
+  },
+  {
+   "start": 78,
+   "receipt": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01/tri/front_left/boot_1321318585/78/formal/complete.json",
+   "pair": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01/tri/front_left/boot_1321318585/78/inputs/pair.json",
+   "receipt_sha256": "2eb308ef6b668e8128ba4a0272ca8982567dee62f40a5dde11990b87508ab7ea",
+   "pair_sha256": "41091d6588fbbc547c7d527730774cf3a518b87f315d198c32f0cc000c2cbacb",
+   "mode": "formal",
+   "steps": 50,
+   "cuda_s": 1272.1747207031249,
+   "peak_bytes": 23506976768,
+   "execution": {
+    "mode": "window_local_attention",
+    "stats_sha256": "80a77f4e02a814247b0f79afa2ed45c6d657f91db7ec2d6054d7d183890962c4",
+    "hits": 1470,
+    "cache_bytes": 10399334400,
+    "vae_hits": 1
+   }
+  }
+ ],
+ "gate": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01/tri/front_left/boot_1321318585/gate.json",
+ "gate_sha256": "78095aa0df6798a0bd529862241f50a96ecd99228b0df531431a0ebcd8822e5e",
+ "matrix_gate": {
+  "case": "creep05",
+  "camera": "front_left",
+  "stream_sha256": "18151247126574d0769d8544d9e603d4bb1e424750de08e155af571cb7866399",
+  "gate_sha256": "d3a75a33c35243bcaa00243d0377c2d34d1bfaefd131c488eb7fe8be5fe07008",
+  "seconds": 728.044099609375,
+  "driver_sha256": "1edf65541ebb42146d065edd280295243f91f796bc5ba6c3c3748e021f6c5c63",
+  "method": "native",
+  "execution_proof_sha256": "c33ca1959bafc194c009f8aa3718bbeaaf88829cc4df0edd06070ecb216bc6d0"
+ },
+ "smoke_seconds": 728.044099609375,
+ "legacy": false,
+ "frames": 199,
+ "formal_steps": 100,
+ "joined_sha256": "b42ff49ffcc102380dedb80ea2f562e7f2e536dadf6baa1ed129acc66f56dc02",
+ "joined": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/gpu_runs/right025_full01/outputs/right025/front_left.json",
+ "training": 0,
+ "first_of_second": 99,
+ "cut_mae": 3.79655281784188,
+ "overlap_mean": 3.725505925760286
+}

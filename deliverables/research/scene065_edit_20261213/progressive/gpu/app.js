@@ -121,6 +121,17 @@
     $("viewer").scrollIntoView({block:"nearest"});
   }
   $("coverage").hidden=false;
+  if (location.hash==="#coverage") $("coverage").open=true;
+  if (data.asOf) {
+    const job=data.sampling;
+    const items=[data.asOf.slice(5)+" 更新"];
+    if (job && !playable(job.case,job.camera,"raw"))
+      items.push(labels[job.case]+" · "+cameras[job.camera]+" · 第 "+(job.start?2:1)+" 窗 "+job.steps+"/50 步");
+    if (cases.delete_a3?.qwenFrames && !playable("delete_a3","front_right","raw") && job?.case!=="delete_a3")
+      items.push("a3 右前 · 修复版待采样");
+    $("as-of").textContent=items.join("　");
+    $("as-of").hidden=false;
+  }
   $("progress").textContent="三目交付 "+caseKeys.filter(accepted).length+"/"+caseKeys.length+
     " 组 · 已接入 "+count(streamCount*199)+" 帧";
   const corrections=caseKeys.filter(k=>passes(k,"aligned")).length;

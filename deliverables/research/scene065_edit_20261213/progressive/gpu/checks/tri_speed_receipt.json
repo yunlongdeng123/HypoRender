@@ -1,6 +1,6 @@
 {
  "plan": "8063b1ba76784c9a9a414ac4cdf2475eb7871ca060f56931774dc2e2da4119ce",
- "created": "2026-12-15 12:02:09 +0800",
+ "created": "2026-12-15 12:27:09 +0800",
  "hardware": {
   "hardware": {
    "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
@@ -1215,6 +1215,36 @@
     "cache_bytes": 10399334400,
     "vae_hits": 1
    }
+  },
+  {
+   "case": "right025",
+   "camera": "front_left",
+   "start": 0,
+   "stream_sha256": "e95be72a1ee327ab192229c853e63e8edd0db2363fe415b3de7d26b32478714e",
+   "cuda_s": 1272.495673828125,
+   "peak_bytes": 23506976768,
+   "execution": {
+    "mode": "window_local_attention",
+    "stats_sha256": "1bf4742556667b666b5bf1d3ca237255c3fb78a5e62d30e3d8e7258bd24f6252",
+    "hits": 1470,
+    "cache_bytes": 10399334400,
+    "vae_hits": 1
+   }
+  },
+  {
+   "case": "right025",
+   "camera": "front_left",
+   "start": 78,
+   "stream_sha256": "e95be72a1ee327ab192229c853e63e8edd0db2363fe415b3de7d26b32478714e",
+   "cuda_s": 1272.1747207031249,
+   "peak_bytes": 23506976768,
+   "execution": {
+    "mode": "window_local_attention",
+    "stats_sha256": "80a77f4e02a814247b0f79afa2ed45c6d657f91db7ec2d6054d7d183890962c4",
+    "hits": 1470,
+    "cache_bytes": 10399334400,
+    "vae_hits": 1
+   }
   }
  ],
  "probes": {
@@ -1228,5 +1258,13 @@
    "returncode": 0,
    "log_sha256": "944422d943a73fc9a1d2b5ab499301b7aaabde92e0ab37b001a58cc9c37786bc"
   }
+ },
+ "sampling": {
+  "case": "right025",
+  "camera": "front_right",
+  "start": 0,
+  "steps": 2,
+  "total": 50,
+  "observed": "2026-12-15T04:27:01Z"
  }
 }
