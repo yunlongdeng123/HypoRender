@@ -25,7 +25,7 @@
   if (!data) { reportOnly(); return; }
   const {cases,groups} = data;
   const titles = {creep:"a9 缓起",park:"自车停车",matched:"同车距对照",side:"机位横移",delete:"a3 删除"};
-  const cameras = {front_left:"左前视",front:"正前视",front_right:"右前视",triple:"三目同步",pair:"正前 + 右前"};
+  const cameras = {front_left:"左前视",front:"正前视",front_right:"右前视",triple:"三目同步",pair:"正前 + 右前",bev:"BEV 轨迹"};
   const stages = {video:"原生视频",probe:"原生关键帧",recam:"ReCam",qwen:"Qwen"};
   const labels = {
     log:"原轨迹",creep05:"a9 前进 0.5 米",creep10:"a9 前进 1 米",
@@ -276,7 +276,9 @@
       $(id).disabled=ticks.length<2;
     }
     for (const id of ["play","zoom-play"]) $(id).hidden=!canPlay();
-    evidence(items.flatMap(k=>cases[k].proofs));
+    evidence([...items.flatMap(k=>cases[k].proofs),...(selectOne && data.baseline?[data.baseline.proof]:[])]);
+    $("native-check").hidden=!selectOne || unavailable;
+    if ($("native-check").hidden) $("native-check").open=false;
     $("stream-status").hidden=!selectOne;
     $("pending").hidden=!unavailable;
     $("pending").textContent=unavailable ? labels[variant]+" · "+cameras[cam]+" · "+versions[version]+" 尚未接入。" : "";
@@ -345,10 +347,15 @@
     gallery.replaceChildren();
     delete gallery.dataset.raw;
     $("stamp").textContent="raw"+pad(raw);
-    const triplet=view==="recam" && cam==="triple";
-    const modes=triplet ? ["recam",...items] : ["log",...items];
-    if (!triplet && (view==="recam" || view==="qwen")) modes.push(view);
-    gallery.style.setProperty("--cols",cam==="triple" ? 3 : modes.length);
+    const compare=view==="recam";
+    const modes=compare ? ["recam","baseline"] : ["log",...items];
+    if (view==="qwen") modes.push(view);
+    const chosen=members(cam);
+    gallery.style.setProperty("--cols",compare ? chosen.length+1 : cam==="triple" ? 3 : modes.length);
+    const native=$("native-gallery");
+    native.replaceChildren();
+    delete native.dataset.raw;
+    native.style.setProperty("--cols",chosen.length);
     gallery.dataset.count=modes.length;
     gallery.dataset.triple=cam==="triple";
     gallery.dataset.pair=cam==="pair";
@@ -359,14 +366,17 @@
     gallery.dataset.framing=framing;
     gallery.setAttribute("aria-busy","false");
     if (gallery.hidden) return;
-    // In pair mode rows are cameras and columns are processing stages.
-    const layout=cam==="pair" ? pair.map(c=>modes.map(k=>[k,c]))
+    // Both ReCam rows use one clock and camera order. Native is loaded on demand.
+    const layout=compare ? modes.map(k=>["bev",...chosen].map(c=>[k,c]))
+      : cam==="pair" ? pair.map(c=>modes.map(k=>[k,c]))
       : modes.map(k=>(cam==="triple" ? cams : [cam]).map(c=>[k,c]));
+    if (compare && $("native-check").open) layout.push(chosen.map(c=>[variant,c]));
     for (const row of layout) {
       for (const [k,c] of row) {
         const index=modes.indexOf(k);
         const el=document.createElement("button");
-        const title=k==="recam" ? versions[version] : triplet ? "35K 原生"
+        const diagnostic=compare && !modes.includes(k), bev=c==="bev";
+        const title=compare ? (diagnostic ? "35K 原生" : k==="recam" ? "编辑后" : "编辑前")
           : cam==="pair" ? {log:"原轨迹",delete_a3:"原生删除",qwen:"固定参考"}[k]
           : k==="qwen" ? "Qwen · 删除 a3" : labels[k];
         el.className="shot";
@@ -375,13 +385,17 @@
         el.style.setProperty("--tone",k==="recam" ? colors[1] : view==="recam" ? colors[0] : colors[index]);
         el.innerHTML='<span class="imageTitle"><strong>'+title+'</strong><span>'+cameras[c]+'</span></span>'+
           '<canvas width="480" height="320"></canvas><span class="caption"><b></b><span></span></span>';
-        const p={k,c,el,title,canvas:el.querySelector("canvas"),caption:el.querySelector(".caption")};
-        if (isMovie(view)) {
+        const p={k,c,el,title,diagnostic,bev,canvas:el.querySelector("canvas"),caption:el.querySelector(".caption")};
+        if (bev) {
+          p.canvas.width=832;
+          p.canvas.height=480;
+        } else if (isMovie(view)) {
           const v=p.video=document.createElement("video");
           v.muted=true;
           v.playsInline=true;
           v.preload="auto";
-          v.src=k==="log" ? data.log_video[c] : k==="recam" ? streams(items[0],version)[c] : cases[k].files[c];
+          v.src=k==="log" ? data.log_video[c] : k==="recam" ? streams(items[0],version)[c] :
+            k==="baseline" ? data.baseline.files[c] : cases[k].files[c];
         }
         const idx=panels.length;
         el.onclick=()=>{
@@ -389,7 +403,7 @@
           pause(); zoomIndex=idx; $("zoom").showModal(); zoom();
         };
         panels.push(p);
-        gallery.append(el);
+        (diagnostic ? native : gallery).append(el);
       }
     }
   }
@@ -418,10 +432,21 @@
   }
   function metrics(p,i) {
     const {k,c}=p;
+    if (p.bev) {
+      const edited=k==="recam", item=cases[variant];
+      const gap=(edited?item.gaps:data.log_gaps)[i];
+      const delta=edited?(item.offsets?.[i]||0):0;
+      const stamp=group==="delete" ? (edited?"a3 已删除":"a3 在场")
+        : group==="side" ? (delta>0?"右移 ":delta<0?"左移 ":"横移 ")+Math.abs(delta).toFixed(2)+" m"
+        : "车距 "+gap.toFixed(2)+" m";
+      return [stamp,edited ? labels[variant] : "原轨迹"];
+    }
+    if (k==="baseline")
+      return ["未编辑 ReCam","实拍 + 35K"];
     if (k==="recam") {
       const item=cases[items[0]];
       const qwen=item.inputMethods?.[c]==="qwen" && (item.qwenFrames?.[c]?.[i] ?? true);
-      const label=item.reused?.[c] ? "同摄双窗复用" : qwen ? "含 Qwen 修复" : "35K 原生输入";
+      const label=item.reused?.[c] ? "ReCam · 同摄双窗复用" : qwen ? "Qwen + ReCam" : "35K + ReCam";
       return [label,"832 × 480 · "+(i<(release(items[0],version)?.cut??99)?"第一窗":"第二窗")];
     }
     if (k==="qwen") return ["固定外观参考",c==="front_right" && i===90 ? "新增斜白线" : "静态层修复"];
@@ -450,12 +475,12 @@
     canvas.height=source.videoHeight || source.naturalHeight || source.height;
     canvas.getContext("2d").drawImage(source,0,0);
   }
-  function paintPanel(p,source) {
-    const native=view==="recam" && p.k!=="recam";
-    const crop=native && framing==="match";
-    if (native && cam!=="triple" && cam!=="pair")
-      p.el.querySelector(".imageTitle span").textContent=crop?"同视场裁剪":"完整原图";
-    paint(p.canvas,source,crop);
+  function paintPanel(p,source,i) {
+    if (p.bev) {
+      window.drawSceneBev(p.canvas,variant,i,p.k==="recam");
+      return;
+    }
+    paint(p.canvas,source,p.diagnostic && framing==="match");
   }
   function setFraming(next) {
     framing=next;
@@ -464,12 +489,12 @@
       b.setAttribute("aria-pressed",String(b.dataset.framing===next));
     // An outstanding seek will paint all panels together with the new choice.
     if ($("gallery").getAttribute("aria-busy")==="true" || !$("error").hidden) return;
-    for (const p of panels) if (p.k!=="recam") paintPanel(p,p.video);
+    for (const p of panels) if (p.diagnostic) paintPanel(p,p.video);
   }
   function zoom() {
     const p=panels[zoomIndex];
     paint($("zoom-image"),p.canvas);
-    const framingLabel=view==="recam" && p.k!=="recam" ? (framing==="match"?" · 同视场裁剪":" · 完整原图") : "";
+    const framingLabel=p.diagnostic ? (framing==="match"?" · 同视场裁剪":" · 完整原图") : "";
     $("zoom-title").textContent=p.title+" · "+cameras[p.c]+framingLabel;
     $("zoom-caption").textContent=Array.from(p.caption.children,n=>n.textContent).join(" · ");
     $("zoom-stamp").textContent="raw"+pad(Number($("gallery").dataset.raw));
@@ -482,16 +507,17 @@
     gallery.setAttribute("aria-busy","true");
     $("error").hidden=true;
     try {
-      const sources=await Promise.all(panels.map(p=>p.video?seek(p.video,i):picture(p,i)));
+      const sources=await Promise.all(panels.map(p=>p.bev?null:p.video?seek(p.video,i):picture(p,i)));
       if (seq!==epoch) return;
       const stats=panels.map(p=>metrics(p,i));
       for (const [idx,p] of panels.entries()) {
-        paintPanel(p,sources[idx]);
+        paintPanel(p,sources[idx],i);
         p.caption.firstChild.textContent=stats[idx][0];
         p.caption.lastChild.textContent=stats[idx][1];
         p.el.dataset.raw=i;
       }
       gallery.dataset.raw=i;
+      if ($("native-gallery").childElementCount) $("native-gallery").dataset.raw=i;
       $("note").textContent=note(i);
       const pos=ticks.indexOf(i);
       $("prev").disabled=!pos;
@@ -545,6 +571,13 @@
     zoomIndex=(zoomIndex+d+panels.length)%panels.length;
     zoom();
   }
+  $("native-check").ontoggle=()=>{
+    if (view!=="recam" || $("gallery").hidden ||
+        $("native-check").open===Boolean($("native-gallery").childElementCount)) return;
+    pause();
+    rebuild();
+    draw(raw);
+  };
   $("play").onclick=$("zoom-play").onclick=toggle;
   $("prev").onclick=()=>advance(-1);
   $("next").onclick=()=>advance(1);

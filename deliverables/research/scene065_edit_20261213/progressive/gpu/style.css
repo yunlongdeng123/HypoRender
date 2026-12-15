@@ -112,3 +112,59 @@ input[type=range] { flex:1 1 0; min-width:0; accent-color:var(--accent); cursor:
   .bar { gap:5px }
   #zoom-caption { font-size:12px }
 }
+
+/* ReCam comparison. The two rows always keep the same camera columns. */
+#gallery[data-view=recam] {
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  gap:clamp(5px,.8vw,12px);
+}
+#gallery[data-view=recam][data-framing] .shot canvas { aspect-ratio:26/15 }
+#gallery[data-view=recam] .shot .imageTitle,
+#gallery[data-view=recam] .shot .caption { padding:5px 10px; line-height:1.35 }
+#gallery[data-view=recam] .imageTitle strong { color:var(--tone); font-size:14px }
+#gallery[data-view=recam] .shot .imageTitle span { color:var(--text); font-weight:500; font-size:14px }
+#gallery[data-view=recam] .caption b { font-size:12px; color:var(--muted) }
+#gallery[data-view=recam] .shot[data-case=recam] { border-color:#2d5755 }
+#gallery[data-view=recam] .shot[data-case=recam]:hover { border-color:var(--tone) }
+#gallery[data-view=recam] .shot[data-camera=bev] { background:#0e1721 }
+#native-check { margin-top:12px; border:1px solid var(--line); border-radius:10px; background:#0e1721 }
+#native-check summary { padding:9px 14px; color:var(--text); font-size:14px }
+#native-check summary span { margin-left:12px; font-size:13px; color:var(--muted) }
+#native-gallery { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:10px; padding:0 12px 12px }
+#native-gallery .shot { width:100%; max-width:832px; justify-self:center }
+#native-check #framing { margin:0 12px 10px; width:max-content }
+#native-gallery .caption { padding:6px 9px }
+#native-gallery .imageTitle { padding:7px 9px }
+@media(min-width:851px) {
+  main:has(#gallery[data-view=recam]) { padding-top:16px }
+  body:has(#gallery[data-view=recam]) .mast { margin-bottom:11px }
+  body:has(#gallery[data-view=recam]) .groups button { padding-block:9px }
+  #viewer:has(#gallery[data-view=recam]) .tools { margin:10px 0; gap:7px 10px }
+  #viewer:has(#gallery[data-view=recam]) .switch button { font-size:14px; padding:6px 10px }
+  #viewer:has(#gallery[data-view=recam]) #frames { margin-bottom:10px }
+  #viewer:has(#gallery[data-view=recam]) #frames button { padding:5px 0 }
+  #viewer:has(#gallery[data-view=recam]) .stream-line { margin-bottom:7px }
+  #viewer:has(#gallery[data-view=recam]) #timeline { margin-bottom:7px }
+  #viewer:has(#gallery[data-view=recam]) .arrow { padding-block:7px }
+}
+@media(max-width:1150px) {
+  #gallery[data-view=recam] .shot .caption { font-size:11px; gap:3px }
+  #gallery[data-view=recam][data-triple=true] .shot .caption span { display:none }
+}
+@media(max-width:850px) {
+  #gallery[data-view=recam] .shot .imageTitle { padding:5px 6px }
+  #gallery[data-view=recam] .shot .imageTitle :is(strong,span) { font-size:12px }
+  #gallery[data-view=recam] .shot .caption { display:none }
+}
+@media(max-width:680px) {
+  #gallery[data-view=recam][data-triple=true] { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+  #gallery[data-view=recam] .shot .imageTitle { flex-direction:column; padding:4px 0; gap:1px }
+  #gallery[data-view=recam] .shot .imageTitle strong::before { display:none }
+  #gallery[data-view=recam] .shot .imageTitle :is(strong,span) { font-size:11px }
+  #gallery[data-view=recam] .shot { border-radius:6px }
+  #native-gallery { gap:4px; padding:0 6px 6px }
+  #native-gallery .caption { display:none }
+  #native-gallery .imageTitle { gap:1px; flex-direction:column; padding:5px 0 }
+  #native-gallery .imageTitle strong { font-size:11px }
+  #native-gallery .imageTitle strong::before { display:none }
+}

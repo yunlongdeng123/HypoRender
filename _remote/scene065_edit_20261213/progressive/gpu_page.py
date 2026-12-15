@@ -336,6 +336,23 @@ def build(page=PAGE, check=False):
         evidence[speed.name]=digest(speed)
         data["asOf"]=profile["created"][:16]
         data["sampling"]=active
+    ref=checks/"tri_reference.json"
+    if ref.exists():
+        before=json.loads(ref.read_bytes())
+        require(before["case"]=="keep" and before["checkpoint"]==MODEL and before["frames"]==N
+                and before["fps"]==10 and before["raw"]==[0,198] and before["cut"]==99
+                and before["source"]=="actual" and before["condition"]=="35K"
+                and set(before["streams"])==set(CAM),"Wrong unedited basis")
+        files={}
+        for c in CAM:
+            v=before["streams"][c]
+            require(v["camera"]==c and v["file"]=="unedited_"+c+"_recam.mp4" and
+                    v["stage"]==v["method"]=="recam" and v["pts_verified"]==N,"Wrong baseline camera")
+            files[c]=file(v["file"],v["sha256"],v)
+        require(len(set(v["sha256"] for v in before["streams"].values()))==3,"Duplicate baseline")
+        evidence[ref.name]=digest(ref)
+        data.update(baseline=dict(files=files,cut=before["cut"],source=before["source"],proof=ref.name),
+                    media_count=len(assets))
     text="window.GPU="+json.dumps(data,allow_nan=False,ensure_ascii=False,separators=(",",":"))+";\n"
     target=page/"data.js"
     if not check:
@@ -362,7 +379,66 @@ def browser_check(folder, every_frame=False):
               const orig=CanvasRenderingContext2D.prototype.drawImage;
               CanvasRenderingContext2D.prototype.drawImage=function(src,...args){
                 orig.call(this,src,...args);
-                this.canvas.drawn={src:src.currentSrc,time:src.currentTime,args};
+                this.canvas.drawn={src:src.currentSrc,time:src.currentTime,args,
+                  from:src instanceof HTMLCanvasElement?src:null};
+              };
+              // Observe the actual BEV renderer, including the initial deep link.
+              let renderBev;
+              Object.defineProperty(window,'drawSceneBev',{configurable:true,
+                get(){return renderBev;},
+                set(fn){renderBev=function(canvas,key,raw,edited){
+                  const result=fn.apply(this,arguments);
+                  canvas.bevDraw={key,raw,edited};
+                  return result;
+                };}
+              });
+              // Detached videos are invisible to querySelectorAll. Track source
+              // assignment as well as canvas paints to catch eager native loads.
+              const sources=window.__mediaLoads=[];
+              const record=url=>{
+                if(url) sources.push({url:new URL(url,location.href).href,
+                  view:document.querySelector('#gallery')?.dataset.view,
+                  open:!!document.querySelector('#native-check')?.open});
+              };
+              const proto=HTMLMediaElement.prototype;
+              const src=Object.getOwnPropertyDescriptor(proto,'src');
+              Object.defineProperty(proto,'src',{...src,set(value){
+                record(value);src.set.call(this,value);
+              }});
+              const attr=proto.setAttribute;
+              proto.setAttribute=function(k,value){
+                if(k.toLowerCase()==='src') record(value);
+                return attr.call(this,k,value);
+              };
+              window.__nativeLoads=()=>{
+                const originals=[window.GPU.log_video,...Object.values(window.GPU.cases).map(rec=>rec.files)];
+                const files=new Set(originals.flatMap(v=>Object.values(v||{}).map(f=>new URL(f,location.href).href)));
+                return sources.filter(r=>files.has(r.url));
+              };
+              window.__checkReCam=(chosen,cams,version,i)=>{
+                const data=window.GPU, gallery=document.querySelector('#gallery');
+                const names={bev:'BEV 轨迹',front_left:'左前视',front:'正前视',front_right:'右前视'};
+                const item=data.cases[chosen];
+                const paths=version==='aligned'?item.aligned?.outputs:item.outputs||{front:item.recam};
+                const cols=['bev',...cams], cards=Array.from(gallery.children);
+                return cards.length===cols.length*2 && cards.every((card,j)=>{
+                  const edited=j<cols.length, c=cols[j%cols.length], canvas=card.querySelector('canvas');
+                  if(!card.matches('button.shot') || card.dataset.case!==(edited?'recam':'baseline') ||
+                     card.dataset.camera!==c || +card.dataset.raw!==i || !canvas ||
+                     canvas.width!==832 || canvas.height!==480 ||
+                     card.querySelector('strong')?.textContent!==(edited?'编辑后':'编辑前') ||
+                     card.querySelector('.imageTitle span')?.textContent!==names[c] ||
+                     card.offsetTop!==cards[edited?0:cols.length].offsetTop ||
+                     (!edited && (card.offsetTop<=cards[0].offsetTop ||
+                                   card.offsetLeft!==cards[j-cols.length].offsetLeft))) return false;
+                  if(c==='bev'){
+                    const call=canvas.bevDraw;
+                    return call?.key===chosen && call.raw===i && call.edited===edited;
+                  }
+                  const path=edited?paths[c]:data.baseline.files[c], draw=canvas.drawn;
+                  return Boolean(path && draw && draw.src===new URL(path,location.href).href &&
+                    Math.floor(draw.time*10)===i && draw.args.join(',')==='0,0');
+                });
               };
             }""")
             url=(folder/"index.html").resolve().as_uri()
@@ -384,7 +460,8 @@ def browser_check(folder, every_frame=False):
               const available=k=>delivered(data.cases[k]) || delivered(data.cases[k]?.aligned);
               const paired=(data.keys.delete_a3 || []).filter(i=>
                 ['front','front_right'].every(c=>deletion?.qwen?.[c]?.[i]));
-              let shots=0, draws=0, movie=false;
+              let shots=0, draws=0, movie=false, recamMovie=false, comparisons=0, nativeToggles=0, recamZooms=0;
+              const native=one('#native-check'), originals=one('#native-gallery');
               const links=new Set(), pairVideo=new Set(), triFrames={}, alignedFrames={};
               function test(ok,label){ if(!ok) throw Error(label+" "+JSON.stringify(gallery.dataset)); }
               async function ready(){
@@ -404,7 +481,9 @@ def browser_check(folder, every_frame=False):
                 const camera=one('#cameras [aria-pressed=true]').dataset.camera;
                 const waiting=v==='recam' && !selected(camera).every(c=>streams(chosen,version)[c]);
                 test(gallery.hidden===waiting && one('#pending').hidden===!waiting,'unavailable display');
-                test(one('#framing').hidden===(v!=='recam'||waiting),'framing controls');
+                test(native.hidden===(v!=='recam'||waiting),'native disclosure');
+                test(native.contains(one('#framing')) && native.contains(originals),'native controls');
+                if(native.hidden || !native.open) test(!originals.childElementCount,'collapsed native gallery');
                 if(v==='recam'){
                   const item=data.cases[chosen], fixed=version==='aligned';
                   const current=fixed ? item.aligned : item, a=current?.audit;
@@ -430,14 +509,26 @@ def browser_check(folder, every_frame=False):
                 }
                 const i=+gallery.dataset.raw;
                 const match=one('#framing [aria-pressed=true]')?.dataset.framing==='match';
-                if(v==='recam' && camera==='triple'){
-                  test(gallery.childElementCount===6 && +one('#scrub').value===i,'triplet size');
-                  test(['recam',chosen].flatMap(k=>cams.map(c=>k+'/'+c)).join()===
-                    Array.from(gallery.children,e=>e.dataset.case+'/'+e.dataset.camera).join(),'triple layout');
-                  test(gallery.firstChild.offsetTop===gallery.children[2].offsetTop &&
-                    gallery.firstChild.offsetTop<gallery.children[3].offsetTop,'triplet rows');
-                  const triplets=version==='aligned'?alignedFrames:triFrames;
-                  (triplets[chosen] ??= new Set()).add(i);
+                if(v==='recam'){
+                  const shown=selected(camera);
+                  test(window.__checkReCam(chosen,shown,version,i),'comparison order, title, BEV or video');
+                  for(const id of ['#scrub','#zoom-scrub']){
+                    const s=one(id);
+                    test(+s.min===0 && +s.max===198 && +s.step===1 && +s.value===i,'comparison timeline');
+                  }
+                  if(native.open){
+                    test(!one('#framing').hidden && originals.childElementCount===shown.length &&
+                      Array.from(originals.children).every((e,j)=>e.matches('button.shot') &&
+                        e.dataset.case===chosen && e.dataset.camera===shown[j] &&
+                        e.offsetTop===originals.firstElementChild.offsetTop &&
+                        e.querySelector('strong').textContent==='35K 原生'),'native row');
+                  }
+                  if(camera==='triple'){
+                    const triplets=version==='aligned'?alignedFrames:triFrames;
+                    (triplets[chosen] ??= new Set()).add(i);
+                  }
+                  shots+=gallery.childElementCount;
+                  comparisons++;
                 }
                 if(gallery.dataset.group==='delete'){
                   const label=key=>one('#views [data-view="'+key+'"]').textContent;
@@ -448,8 +539,8 @@ def browser_check(folder, every_frame=False):
                   if(v==='qwen' && camera!=='pair')
                     test(label('qwen').includes(Object.keys(deletion.qwen[camera]).length+' 张关键帧'),'Qwen count');
                 }
-                if(camera==='pair'){
-                  const columns=['qwen','recam'].includes(v)?['log','delete_a3',v]:['log','delete_a3'];
+                if(camera==='pair' && v!=='recam'){
+                  const columns=v==='qwen'?['log','delete_a3',v]:['log','delete_a3'];
                   const expected=['front','front_right'].flatMap(c=>columns.map(k=>c+'/'+k));
                   const actual=Array.from(gallery.children,e=>e.dataset.camera+'/'+e.dataset.case);
                   test(gallery.dataset.group==='delete' && expected.join()===actual.join(),'pair layout');
@@ -477,18 +568,15 @@ def browser_check(folder, every_frame=False):
                   test(one('#note').textContent.includes('raw070')===(i===70 && camera!=='front_right'),'front note');
                   test(one('#note').textContent.includes('raw090')===(i===90 && camera!=='front'),'right note');
                 }
-                for(const card of gallery.children){
+                for(const card of (v==='recam'?originals:gallery).children){
                   const {camera:c,case:k,raw}=card.dataset;
                   const canvas=card.querySelector('canvas'), drawn=canvas.drawn;
                   test(+raw===i && drawn && (camera==='triple'||camera==='pair'||camera===c),'sync');
-                  const crop=v==='recam' && k!=='recam' && match;
-                  const wide=k==='recam'||crop;
-                  test(canvas.width===(wide?832:480) && canvas.height===(wide?480:320),'size');
+                  const crop=v==='recam' && match;
+                  test(canvas.width===(crop?832:480) && canvas.height===(crop?480:320),'size');
                   test(drawn.args.join(',')===(crop?'0,-38,832,555':'0,0'),'crop extent');
                   if(full){
-                    if(k==='recam') test(card.querySelector('strong').textContent===
-                      (version==='aligned'?'ReCam · 重叠区校正':'ReCam 原版'),'version label');
-                    const src=k==='log'?data.log_video[c]:k==='recam'?streams(chosen,version)[c]:data.cases[k].files[c];
+                    const src=k==='log'?data.log_video[c]:data.cases[k].files[c];
                     test(drawn.src.endsWith(src) && Math.floor(drawn.time*10)===i,'video index');
                   } else {
                     const src=k==='log'?data.log_still[c][i]:k==='qwen'?data.cases.delete_a3.qwen[c][i]:data.cases[k].probe[c][i].src;
@@ -503,7 +591,44 @@ def browser_check(folder, every_frame=False):
                 const node=one('#'+id);
                 node.value=val;node.dispatchEvent(new Event('input'));await ready();
               }
+              async function disclose(open){
+                test(!native.hidden && native.open!==open,'native toggle start');
+                await new Promise((resolve,reject)=>{
+                  const timer=setTimeout(()=>reject(Error('native toggle timed out')),5000);
+                  native.addEventListener('toggle',()=>{
+                    clearTimeout(timer);requestAnimationFrame(resolve);
+                  },{once:true});
+                  native.querySelector('summary').click();
+                });
+                await ready();
+                test(native.open===open,'native toggle end');
+                nativeToggles++;
+              }
+              const comparisonState=()=>JSON.stringify(Array.from(gallery.children,card=>{
+                const canvas=card.querySelector('canvas');
+                return [card.dataset.case,card.dataset.camera,card.dataset.raw,canvas.clientWidth,canvas.clientHeight,
+                  canvas.bevDraw,canvas.drawn?.src,canvas.drawn?.time];
+              }));
+              function zoomCard(card){
+                const canvas=card.querySelector('canvas'), box=one('#zoom-image');
+                const title=card.querySelector('strong').textContent;
+                const camera=card.querySelector('.imageTitle span').textContent;
+                card.click();
+                const check=()=>{
+                  test(one('#zoom').open && box.drawn?.from===canvas &&
+                    box.width===canvas.width && box.height===canvas.height,'zoom canvas');
+                  const text=one('#zoom-title').textContent;
+                  test(text.includes(title) && (card.closest('#native-gallery') || text.includes(camera)),
+                    'zoom title '+title+' '+camera);
+                  test(one('#zoom-stamp').textContent==='raw'+gallery.dataset.raw.padStart(3,'0'),'zoom stamp');
+                };
+                check();
+                recamZooms++;
+                return check;
+              }
               await ready();
+              test(!native.open && !originals.childElementCount,'35K collapsed initially');
+              if(gallery.dataset.view==='recam') test(!window.__nativeLoads().length,'cold ReCam native request');
               one('#coverage summary').click();
               test(document.body.scrollWidth<=innerWidth,'coverage overflow');
               const edits=Object.values(data.groups).flat();
@@ -586,23 +711,56 @@ def browser_check(folder, every_frame=False):
                             test(+gallery.dataset.raw===raw,'ReCam frame');
                           }
                         }
+                        test(!native.open,'35K stays collapsed');
+                        if(cam==='triple' && !recamMovie){
+                          await scrub('scrub',97);
+                          one('#play').click();
+                          const t=performance.now();
+                          while(+gallery.dataset.raw<100){
+                            test(performance.now()-t<12000,'comparison playback');
+                            await new Promise(r=>setTimeout(r,40));
+                          }
+                          one('#play').click();
+                          await ready();
+                          recamMovie=true;
+                        }
                         await scrub('scrub',160);
+                        for(const row of ['recam','baseline']){
+                          for(const column of ['bev',selected(cam)[0]]){
+                            const card=one('#gallery [data-case='+row+'][data-camera='+column+']');
+                            const check=zoomCard(card);
+                            if(column==='bev') {
+                              await scrub('zoom-scrub',99);
+                              check();
+                              test(+gallery.dataset.raw===99,'zoom timeline');
+                              await scrub('zoom-scrub',160);
+                              check();
+                            }
+                            one('#close').click();
+                          }
+                        }
+                        const before=comparisonState();
+                        await disclose(true);
+                        test(comparisonState()===before,'comparison changed on native expansion');
                         test(one('#framing [data-framing=match]').getAttribute('aria-pressed')==='true','default crop');
-                        const geometry=()=>Array.from(gallery.children,n=>n.querySelector('canvas').clientWidth).join(',');
+                        const geometry=()=>Array.from(originals.children,n=>n.querySelector('canvas').clientWidth).join(',');
                         const widths=geometry();
                         for(const framing of ['full','match']){
                           await hit('#framing [data-framing='+framing+']');
-                          test(geometry()===widths && +gallery.dataset.raw===160,'stable toggle');
-                          one('#gallery [data-case="'+k+'"]').click();
+                          test(geometry()===widths && comparisonState()===before,'stable toggle');
+                          const check=zoomCard(originals.firstElementChild);
                           test(one('#zoom-image').width===(framing==='full'?480:832),'zoom crop');
-                          one('#close').click();
-                          one('#gallery [data-case=recam]').click();
-                          test(one('#zoom-image').width===832 && one('#zoom-image').height===480,'zoom ReCam');
                           await scrub('zoom-scrub',99);
-                          test(one('#zoom-stamp').textContent==='raw099','zoom frame');
+                          check();
+                          test(+gallery.dataset.raw===99,'zoom frame');
                           one('#close').click();
                           await scrub('scrub',160);
                         }
+                        await disclose(false);
+                        test(comparisonState()===before,'comparison changed on native collapse');
+                        const loaded=window.__mediaLoads.length;
+                        await scrub('scrub',103);
+                        test(window.__mediaLoads.length===loaded,'collapsed seek loaded media');
                       }
                     }
                     continue;
@@ -651,6 +809,7 @@ def browser_check(folder, every_frame=False):
               }
               one('#records summary').click();
               test(document.body.scrollWidth<=innerWidth,'links');
+              test(!window.__nativeLoads().some(r=>r.view==='recam'&&!r.open),'eager native video load');
               test(pairVideo.size===(data.cases.delete_a3?.video?199:0),'paired video coverage');
               for(const k of edits){
                 if(data.cases[k] && cams.every(c=>streams(k)[c]))
@@ -660,7 +819,8 @@ def browser_check(folder, every_frame=False):
               }
               const triVideoFrames=Object.fromEntries(Object.entries(triFrames).map(([k,v])=>[k,v.size]));
               const alignedVideoFrames=Object.fromEntries(Object.entries(alignedFrames).map(([k,v])=>[k,v.size]));
-              return {width:innerWidth,draws,shots,movie,pairVideoFrames:pairVideo.size,paired,accepted,triVideoFrames,
+              return {width:innerWidth,draws,shots,movie,recamMovie,comparisons,nativeToggles,recamZooms,
+                pairVideoFrames:pairVideo.size,paired,accepted,triVideoFrames,
                 deleteDefault:available('delete_a3')?'recam':'video',
                 alignedVideoFrames,links:Array.from(links)};
             }""",every_frame)
@@ -682,8 +842,11 @@ def browser_check(folder, every_frame=False):
                   const layout=stage==='recam'?'triple':'pair';
                   return one('#error').hidden && gallery.dataset.group==='delete' &&
                     gallery.dataset.view===stage && gallery.dataset[layout]==='true' && +gallery.dataset.raw===raw &&
-                    +one('#scrub').max===count-1 && gallery.children.length===(stage==='video'?4:6) &&
-                    [...gallery.children].every(card=>+card.dataset.raw===raw && card.querySelector('canvas').drawn) &&
+                    +one('#scrub').max===count-1 && (stage==='recam'?
+                      window.__checkReCam('delete_a3',['front_left','front','front_right'],gallery.dataset.version,raw)
+                        && !one('#native-check').open && !window.__nativeLoads().length :
+                      gallery.children.length===(stage==='video'?4:6) &&
+                      [...gallery.children].every(card=>+card.dataset.raw===raw && card.querySelector('canvas').drawn)) &&
                     document.body.scrollWidth<=innerWidth;
                 }""",[stage,raw,count]),"Direct route failed "+query)
             stats["deleteRoutes"]=len(routes)
@@ -696,6 +859,7 @@ def browser_check(folder, every_frame=False):
                 const o=v.outputs || (v.recam?{front:v.recam}:{});
                 if(o.front) picked.set('front',[k,'front',1,'']);
                 else picked.set('missing',[k,'front',0,'']);
+                if(k==='delete_a3' && o.front && o.front_right) picked.set('pair',[k,'pair',2,'']);
                 if(cams.every(c=>o[c])) picked.set('triple',[k,'triple',3,'']);
                 else picked.set('partial',[k,'triple',0,'']);
                 if(v.aligned){
@@ -720,14 +884,14 @@ def browser_check(folder, every_frame=False):
                   if(gallery.dataset.variant!==k || gallery.dataset.view!=='recam' ||
                     gallery.dataset.version!==v || selected.dataset.camera!==c ||
                     !document.querySelector('#error').hidden) return false;
-                  if(!n) return gallery.hidden && !gallery.children.length && !document.querySelector('#pending').hidden;
-                  const out=v==='aligned'?item.aligned.outputs:item.outputs || {front:item.recam};
-                  const views=[...gallery.querySelectorAll('[data-case=recam]')];
-                  return !gallery.hidden && views.length===n && views.every(card=>{
-                    const drawn=card.querySelector('canvas').drawn;
-                    return +card.dataset.raw===103 && Math.floor(drawn.time*10)===103 &&
-                      drawn.src.endsWith(out[card.dataset.camera]);
-                  });
+                  const native=document.querySelector('#native-check');
+                  if(native.open || document.querySelector('#native-gallery').childElementCount ||
+                     window.__nativeLoads().length) return false;
+                  if(!n) return gallery.hidden && native.hidden && !gallery.children.length &&
+                    !document.querySelector('#pending').hidden;
+                  const cams=c==='triple'?['front_left','front','front_right']:c==='pair'?['front','front_right']:[c];
+                  return !gallery.hidden && !native.hidden && cams.length===n && +gallery.dataset.raw===103 &&
+                    window.__checkReCam(k,cams,v,103) && document.body.scrollWidth<=innerWidth;
                 }""",[case,cam,count,version]), "ReCam route failed "+query)
             stats["recamRoutes"]=len(samples)
             require(not errors,errors)
