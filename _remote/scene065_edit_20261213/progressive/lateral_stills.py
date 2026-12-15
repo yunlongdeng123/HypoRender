@@ -38,9 +38,17 @@ def collect(stage,top):
                 continue
             res=read(complete)
             inputs=read(root/"pair.json",res["identity"]["pair_sha256"])
+            if stage=="warp":
+                require(inputs["warp_sha256"]==sha(top/case/cam/"complete.json") and
+                        inputs["rows"][j]["source"]==read(top/case/cam/"complete.json")["rows"][i]["source"],
+                        "Unverified reprojected source")
+            if stage=="dynamic":
+                logs=read(root/"formal/pose.json")
+                require(logs["verified"] and logs["effective_poses"]==[logs["key"]]*50 and
+                        logs["sha256"]==sha(complete),"Camera mismatch")
             require(res["finite_model_outputs"]==res["identity"]["steps"]==50 and
                     res["phase"]=="formal" and res["identity"]["seed"]==0 and
-                    inputs["rows"][j]["source"]==p["source"] and
+                    (stage=="warp" or inputs["rows"][j]["source"]==p["source"]) and
                     inputs["rows"][j]["raw"]==i and inputs["edited_pair_sha256"]==w["pair_sha256"],
                     "Unexpected sample")
             samples={stage:res["frames"][j]}
@@ -65,7 +73,7 @@ def collect(stage,top):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage",choices=["control","actual","surface"])
+    p.add_argument("stage",choices=["control","actual","surface","dynamic","warp"])
     p.add_argument("top",type=Path)
     a=p.parse_args()
     collect(a.stage,a.top.resolve())

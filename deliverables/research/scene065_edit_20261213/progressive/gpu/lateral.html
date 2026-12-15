@@ -78,6 +78,7 @@ footer{margin-top:18px;font-size:13px}
 </div>
 <p id="desc"></p>
 <div id="grid" aria-live="polite"></div>
+<div class="proofs"><a href="#migration">查看三目迁移实验 ↓</a><a href="#results">查看 199 帧定量对照 ↓</a></div>
 <p id="hint" hidden>回放素材保留在实验服务器与本机 D 盘。当前可查看下方实测指标与核验记录。</p>
 <details id="sequence">
 <summary>左前视同步视频 · 199 帧</summary>
@@ -100,6 +101,11 @@ footer{margin-top:18px;font-size:13px}
 <p><small>上方重建诊断采用 480 × 320 原生图。表内为 832 × 480 的 50 步 ReCam 直接输出，统计 raw145 同一实例区域及 raw096–198 全图。误差为相对同帧实拍的 RGB 平均绝对误差，回正段取帧中位数。偏青指 G 和 B 均高于 R 超过 40 灰阶。</small></p>
 </section>
 <section class="box">
+<h2>横移保留率 · 首窗 50 步</h2>
+<p>第一窗生成 121 帧，按最终拼接范围取 raw000–098。横移期抽测 33 个时刻，保留通过特征双向匹配和覆盖检查的时刻。以未编辑 ReCam 为起点，比较生成位移沿原生预期方向的分量与预期长度之比。</p>
+<div class="scroll"><table><thead><tr><th>输入方案</th><th>可靠时刻</th><th>中位保留率</th><th>中位位移误差</th></tr></thead><tbody id="first"></tbody></table></div>
+</section>
+<section class="box">
 <h2>raw054–059 · 灯杆位置与形状</h2>
 <p>相对原位实拍，横移目标应向左约 19 像素。编辑 ReCam 原版却向右偏了 8.26 像素。只换实拍参考时，杆身与未编辑 ReCam 相差不到 0.02 像素。首窗的 21 个可靠采样时刻中，位移保留率中位数接近 0。</p>
 <div class="scroll"><table>
@@ -108,9 +114,22 @@ footer{margin-top:18px;font-size:13px}
 <p><small>单位为像素。杆心横坐标按亮杆两侧边缘估计，偏差取共同行的中位数。最大局部弯折反映杆身偏离上下轮廓连线的距离。帧间变化是相对目标的中心偏差在相邻帧间变化的绝对值均值。</small></p>
 </section>
 <p><small>杆轴校正为独立的 6 帧局部实验。用三维投影约束杆身位置，保留该帧的 ReCam 纹理。原杆位后方仍有模糊带，raw055 的电箱附近局部弯折增加。</small></p>
+<section class="box" id="migration">
+<h2>实拍如何迁移到新机位</h2>
+<p>优先使用同摄像头、同一时刻的实拍。把目标像素沿深度投回原机位，检查前后深度和实例归属。只在可见表面取色。新显露区域保留修复后的 35K。</p>
+<div class="path" aria-label="实拍在三摄之间迁移的条件"><span>目标机位与深度</span><i>→</i><span>物体运动补偿</span><i>→</i><span>深度与归属核对</span><i>→</i><span>同摄可见纹理</span><i>＋</i><span>35K 回填</span><i>→</i><span>同机位源视频</span></div>
+<p>下表统计 <strong>进入 ReCam 之前</strong> 的位移保留率和实拍覆盖率。保留率为 1 表示特征点沿 35K 目标方向移动了预期距离。9 个回正视图均沿用原始实拍。</p>
+<div class="scroll"><table><thead><tr><th>横移</th><th>时刻</th><th>左前</th><th>正前</th><th>右前</th><th>邻摄可补射线</th></tr></thead><tbody id="views"></tbody></table></div>
+<p><small>27 个横移视图中 26 个有可靠位移估计。邻摄只在同摄不可见区域试填稀疏射线，未写入正式视频。右前与正前重叠区的颜色误差仍较大。</small></p>
+<h2>跨摄补色 · 留出区域检验</h2>
+<p>每 24 行分带，交替留出部分静态区域做检验，边界弃用 4 行。用静态表面估计两路实拍的颜色增益和偏置。a3 未参与拟合。</p>
+<div class="scroll"><table><thead><tr><th>双向对应</th><th>对象</th><th>评分射线</th><th>原始误差</th><th>校正后误差</th></tr></thead><tbody id="colours"></tbody></table></div>
+<p><small>实际作色彩检验的共同射线与上方邻摄补全候选分开计数。动态车只按同一实例复核，颜色校正无法消除曝光时差、视差或遮挡。</small></p>
+<div class="proofs"><a href="checks/tri_lateral_warp_colour.json">跨摄颜色核验 ↗</a><a href="checks/tri_lateral_warp_tri.json">三摄共同可见性 ↗</a><a href="checks/tri_lateral_warp_source.json">左前 199 帧源图 ↗</a><a href="media/lateral/warp_source.png">输入预览 ↗</a></div>
+</section>
 <details><summary>相机位移 · 各视角的参考系</summary>
 <p>raw058 自车向右 0.25 米。正前光心在自身坐标系向右 0.250 米，左前为向右 0.178 米、向后 0.176 米，右前为向右 0.177 米、向前 0.177 米。</p>
-<p>现有 ReCam 入口按整窗固定偏移生成相机条件，模型的训练偏移量为左右各 1、2、3、4 米。参考图对照保持原实验的辅助位移 0，位移变化由 35K 条件图表示。已为每窗 31 个潜空间时刻核对三摄坐标，动态相机条件尚未用于采样。</p>
+<p>现有 ReCam 入口按整窗固定偏移生成相机条件，模型的训练偏移量为左右各 1、2、3、4 米。参考图对照保持原实验的辅助位移 0，位移变化由 35K 条件图表示。已为每窗 31 个潜空间时刻核对三摄坐标，逐时刻位姿实验在模型输入处注入对应的光心位移。重投影实验先对齐实拍，再使用 0 偏移，避免重复移动。</p>
 <a href="checks/tri_lateral_camera.json">三目坐标核对 ↗</a>
 </details>
 <details><summary>三维表面修复 · 查看输入与局部残差</summary>
@@ -120,6 +139,9 @@ footer{margin-top:18px;font-size:13px}
 <p>raw056–059　首列为原位实拍，随后依次为原位、右移 0.25 米、右移 0.5 米、左移 0.5 米各自的修复前后。各列以灯杆为中心裁切。</p>
 <img class="preview" src="media/lateral/pole.png" alt="四帧灯杆原生对照">
 </details>
+<details><summary>方法依据与实验边界</summary>
+<p><a href="https://github.com/Iron-LYK/ReCamDriving">ReCamDriving 官方实现</a> 同时使用原轨迹视频、目标轨迹渲染和相对位移。<a href="https://recamdriving.github.io/">论文方法</a> 以相机位姿控制大致视角，用 3DGS 渲染提供几何细节。</p>
+<p><a href="https://zju3dv.github.io/street_crafter/">StreetCrafter</a> 利用着色点云渲染做像素级控制。<a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wu_RecEdit-Drive_3D_Reconstruction-Guided_Spatiotemporal_Video_Editing_for_Autonomous_Driving_Scenes_CVPR_2026_paper.pdf">RecEdit-Drive</a> 使用掩码和多视角特征投影处理编辑。这里验证的是冻结 35K 与 ReCam 上的输入对照和几何约束。</p></details>
 <div class="proofs"><a href="checks/tri_lateral_identity.json">机位与车辆归属 ↗</a><a href="checks/tri_lateral_surface.json">表面修复 ↗</a><a href="checks/tri_lateral_stills_control.json">关键帧摘要 ↗</a><a href="checks/tri_lane_anchor.json">换道站位校正 ↗</a></div>
 <footer>免责声明　实拍来自原轨迹。横移时没有同机位实拍真值。实拍参考参与生成，回正段误差只用于诊断。a10 轮廓仍有青边，修复后运动补偿的帧间色差增大。单摄结果不计入三目验收。</footer>
 </main>
@@ -127,7 +149,7 @@ footer{margin-top:18px;font-size:13px}
 "use strict";
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), {shots,trials}=window.LATERAL;
 let raw=Number(q.get("raw"))===58?58:145, focus="all";
-const labels={source:"原位实拍",render0:"35K · 原位",keep:"未编辑 ReCam",render:"35K · 编辑轨迹",original:"编辑 ReCam · 原版",aligned:"编辑 ReCam · 当前校正版",repaired:"35K · 表面修复",actual:"ReCam · 实拍参考",surface:"ReCam · 实拍参考 + 表面修复",pole_control:"杆轴校正 · 原版",pole_actual:"杆轴校正 · 实拍参考",pole_surface:"杆轴校正 · 表面修复"};
+const labels={source:"原位实拍",render0:"35K · 原位",keep:"未编辑 ReCam",render:"35K · 编辑轨迹",original:"编辑 ReCam · 原版",aligned:"编辑 ReCam · 当前校正版",repaired:"35K · 表面修复",actual:"ReCam · 实拍参考",surface:"ReCam · 实拍参考 + 表面修复",dynamic:"实拍 + 逐时刻位姿",warp:"重投影 + 修复 35K",reprojected:"实拍重投影 · ReCam 输入",pole_control:"杆轴校正 · 原版",pole_actual:"杆轴校正 · 实拍参考",pole_surface:"杆轴校正 · 表面修复"};
 function render(){
   const car=raw===145;
   const g=shots[raw];
@@ -157,19 +179,34 @@ $("cases").onclick=e=>{if(e.target.dataset.raw){raw=Number(e.target.dataset.raw)
 if((raw===58?["pole"]:["car","truck"]).includes(q.get("focus")))focus=q.get("focus");
 render();
 const num=x=>Number.isFinite(x)?x.toFixed(2):"—";
-const names={target:"35K 横移目标",control:"编辑 ReCam 原版",actual:"实拍参考",surface:"实拍参考 + 表面修复",pole_control:"原版 + 杆轴校正",pole_actual:"实拍参考 + 杆轴校正",pole_surface:"表面修复 + 杆轴校正"};
+const names={target:"35K 横移目标",dynamic:"实拍 + 逐时刻位姿",warp:"重投影 + 修复 35K",control:"编辑 ReCam 原版",actual:"实拍参考",surface:"实拍参考 + 表面修复",pole_control:"原版 + 杆轴校正",pole_actual:"实拍参考 + 杆轴校正",pole_surface:"表面修复 + 杆轴校正"};
 for(const [k,row] of Object.entries(window.LATERAL.poles)){
  const tr=document.createElement("tr");
  tr.innerHTML="<td><a href='"+row.evidence+"'>"+names[k]+"</a></td><td>"+num(row.position)+"</td><td>"+(row.reliable?num(row.error):"支撑不足")+"</td><td>"+num(row.max_bend)+"</td><td>"+num(row.motion)+"</td>";
  $("pole-table").append(tr);
 }
-for(const [k,name] of Object.entries({keep:"实拍 + 原位 35K",original:"编辑 35K + 编辑 35K",actual:"实拍 + 编辑 35K",surface:"实拍 + 修复 35K"})){
+for(const [k,name] of Object.entries({keep:"实拍 + 原位 35K",original:"编辑 35K + 编辑 35K",actual:"实拍 + 编辑 35K",dynamic:"实拍 + 逐时刻位姿",warp:"重投影 + 修复 35K"})){
  const ref=k==="keep",r=trials[ref?"original":k],tr=document.createElement("tr");
  if(!r){tr.innerHTML="<td>"+name+"</td><td colspan='6'>待验证</td>";$("results").append(tr);continue}
  const key=ref?"keep":"edited",u=r.car.a10[key],v=r.car.a1[key];
  const last=r.video?"<a href='media/"+r.video+"'>左前视 ↗</a>":"<a href='index.html?case=right025&view=recam&camera=triple&raw=145&version=raw'>三目 ↗</a>";
  tr.innerHTML="<td><a href='"+r.file+"'>"+name+"</a></td><td>199</td><td>"+num(u.cyan)+"%</td><td>"+num(u.mae)+"</td><td>"+num(v.mae)+"</td><td>"+num(ref?r.stats.reference_mae_actual:r.stats.returned_mae_actual)+"</td><td>"+last+"</td>";
  $("results").append(tr);
+}
+for(const [k,x] of Object.entries(window.LATERAL.first)){
+ const tr=document.createElement("tr"),s=x.stats;
+ tr.innerHTML="<td><a href='"+x.file+"'>"+names[k]+"</a></td><td>"+s.supported+" / "+s.sampled+"</td><td>"+(s.displacement_ratio==null?"支撑不足":s.displacement_ratio.toFixed(4))+"</td><td>"+num(s.median_epe)+" px</td>";
+ $("first").append(tr);
+}
+for(const x of window.LATERAL.colour){
+ const tr=document.createElement("tr");
+ tr.innerHTML="<td>正前 ↔ "+(x.cam==="front_left"?"左前":"右前")+"</td><td>"+(x.region==="static"?"静态背景":"a3 · raw077")+"</td><td>"+x.n.toLocaleString("en-US")+"</td><td>"+num(x.before)+"</td><td>"+num(x.after)+"</td>";
+ $("colours").append(tr);
+}
+for (const item of window.LATERAL.views){
+ const tr=document.createElement("tr"), names={right025:"右移 0.25 米",right05:"右移 0.5 米",left05:"左移 0.5 米"};
+ tr.innerHTML="<td>"+names[item.case]+"</td><td>raw"+String(item.raw).padStart(3,"0")+"</td>"+item.views.map(x=>"<td>"+(x.retention==null?"支撑不足":x.retention.toFixed(3))+" · "+(x.photo*100).toFixed(1)+"%</td>").join("")+"<td>"+item.cross+"</td>";
+ $("views").append(tr)
 }
 const players=[], slider=$("range");
 let active=false, token=0, timer=0;

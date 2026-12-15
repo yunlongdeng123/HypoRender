@@ -19,7 +19,7 @@ def data(base):
     assert sum(i["restored_rgb_and_owner"] for c in a["cases"].values() for i in c["cameras"].values())==927
     assert all(c["active"]==[21,95] and c["return_raw"]==96 for c in a["cases"].values())
     roles={58:{},145:{}}
-    for stage in ("control","actual","surface"):
+    for stage in ("control","actual","surface","dynamic","warp"):
         if stage!="control" and not (checks/f"tri_lateral_stills_{stage}.json").exists():continue
         d=record("stills_"+stage)
         assert d["verified"] and d["checkpoint"]==a["checkpoint"] and d["camera"]=="front_left" and d["case"]=="right025"
@@ -47,7 +47,7 @@ def data(base):
             assert row["source_sha256"]==roles[raw]["source"]["sha256"]
             roles[raw]["repaired"]=dict(file=fn,sha256=digest)
     poles={}
-    for variant in ("control","actual","surface"):
+    for variant in ("control","actual","surface","dynamic","warp"):
         key="assess_"+variant
         if not (checks/f"tri_lateral_{key}.json").exists():continue
         test=record(key)
@@ -79,8 +79,46 @@ def data(base):
             poles[key]=dict(position=m["x_px"],error=m["comparison"]["shift_target_px"],
                 reliable=m["comparison"]["reliable"],max_bend=s["kink_px"]["px"],
                 motion=s["centre_residual_change"]["mean_px"],evidence=f"checks/tri_lateral_refit_{variant}.json")
+    warp=record("warp_source")
+    assert warp["verified"] and warp["frames"]==199 and warp["moved"]==75 and not warp["recam"]
+    row=warp["rows"][58]
+    assert row["raw"]==58 and row["condition_sha256"]==roles[58]["repaired"]["sha256"]
+    fn="reprojected_058.png"
+    assert hashlib.sha256((media/fn).read_bytes()).hexdigest()==row["source"]["sha256"]
+    roles[58]["reprojected"]=dict(file=fn,sha256=row["source"]["sha256"])
+    tri=record("warp_tri")
+    assert tri["verified"] and not tri["recam"] and len(tri["rows"])==12
+    views=[]
+    for r in tri["rows"]:
+        if r["raw"]==96:
+            assert all(x["zero"] for x in r["cameras"].values())
+            continue
+        stats=[]
+        for key in ("front_left","front","front_right"):
+            x=r["cameras"][key]
+            m=x["native_motion"]
+            stats.append(dict(retention=m["retention"] if m["reliable"] else None,photo=x["photo_fraction"]))
+        views.append(dict(case=r["case"],raw=r["raw"],views=stats,
+                cross=sum(x["all"]["cross_fill_rays"] for x in r["cross"].values())))
+    assert len(views)==9 and sum(r["cross"] for r in views)==24975
+    exposure=record("warp_colour")
+    assert exposure["verified"] and not exposure["recam"]
+    colour=[]
+    for cam,region in (("front_left","static"),("front_right","static"),("front_right","a3")):
+        group=[r[region] for r in exposure["rows"] if cam in (r["donor"],r["target"])
+               and (region=="static" or r["raw"]==77)]
+        n=sum(r["scored"] for r in group)
+        mean=lambda key:sum((r[key] or 0)*r["scored"] for r in group)/n
+        colour.append(dict(cam=cam,region=region,n=n,before=mean("mae"),after=mean("corrected_mae")))
     trials={}
-    for key in ("original","actual","surface"):
+    first={}
+    for key in ("original","actual","surface","dynamic","warp"):
+        f=key+"_right025_front_left_first"
+        if (checks/f"tri_lateral_{f}.json").exists():
+            probe=record(f)
+            assert probe["count"]==99 and probe["case"]=="right025" and probe["camera"]=="front_left"
+            assert probe["route"]==key and probe["checkpoint"]==a["checkpoint"]
+            first[key]=dict(stats=probe["stats"],file=f"checks/tri_lateral_{f}.json")
         name=key+"_right025_front_left"
         if not (checks/f"tri_lateral_{name}.json").exists():continue
         r=record(name)
@@ -98,7 +136,7 @@ def data(base):
         assert hashlib.sha256((base/"media"/v["file"]).read_bytes()).hexdigest()==v["sha256"]
     clips={k:r["file"] for k,r in streams.items()}
     clips.update({k:r["video"] for k,r in trials.items() if r.get("video")})
-    return dict(shots=roles,trials=trials,poles=poles,clips=clips)
+    return dict(shots=roles,trials=trials,poles=poles,clips=clips,views=views,first=first,colour=colour)
 
 
 def build(base=BASE,check=False):
