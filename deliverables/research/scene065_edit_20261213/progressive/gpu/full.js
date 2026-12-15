@@ -79,10 +79,26 @@ async function paint(){
  }
 }
 function select(i){stop();wanted=Math.min(198,Math.max(0,+i));paint()}
+function checkAppearance(c){
+ const d=window.R04.appearance[c],t=$("quality").tBodies[0];
+ $("quality").closest("details").hidden=!d;
+ if(!d)return;
+ t.replaceChildren();
+ $("appearance").href="checks/tri_full_appearance_"+c+"_"+d.phase+".json";
+ const names={photo:"原位实拍",unedited:"未编辑 ReCam",target:"横移 35K",old:"原横移 ReCam",source:"新外观源",raw:"新横移 ReCam",aligned:"新横移 ReCam · 校正"};
+ for(const [k,label] of Object.entries(names)){
+  const p=d.pole[k],v=d.vehicle[k];
+  if(!p&&!["raw","source"].includes(k))continue;
+  const r=t.insertRow();
+  const vals=p?[label,p.reliable?p.x_px.toFixed(1)+" px":"未检出",p.reliable&&Number.isFinite(p.target_error_px)&&["old","source","raw","aligned"].includes(k)?p.target_error_px.toFixed(1)+" px":"—",v.cyan.toFixed(2)+"%",v.mae.toFixed(2)]:[label,"待生成","—","—","—"];
+  vals.forEach(x=>r.insertCell().textContent=x);
+ }
+}
 function init(c,prefer){
  stop();stamp++;
  for(const p of slots)if(p.video){p.video.removeAttribute("src");p.video.load()}
  slots=[];key=c;const g=groups[c],state=s.groups[c];
+ checkAppearance(c);
  mode=g.videos[prefer]?prefer:Object.keys(modes).find(k=>g.videos[k]);
  $("views").replaceChildren();$("nativeViews").replaceChildren();
  $("views").classList.add("reveal");
@@ -103,6 +119,11 @@ function filter(k){
  tasks.filter(t=>k==="all"||t.level===k).forEach(t=>{
   const row=tbody.insertRow();
   for(const x of [t.key+" · "+t.level,t.name,t.done||"待验证",t.gap||"见需求表"])row.insertCell().textContent=x;
+  if(t.native){
+   const small=document.createElement("small");small.style.display="block";
+   small.textContent="三目全段复测　"+t.native.done+" / "+t.native.total;
+   row.cells[1].append(small);
+  }
   const a=document.createElement("a");a.href=t.src?"checks/"+t.src+".json":"../../../scene065_closed_loop_matrix_20261214/index.html#"+t.key;
   a.textContent=t.src?"回执 ↗":"需求 ↗";row.insertCell().append(a);
  });
@@ -123,15 +144,27 @@ for(const [c,g] of Object.entries(groups)){
  for(const v of [cases[c],"597 / 597",t?n+" / 225":"—",...cams.map(progress),x])r.insertCell().textContent=v;
 }
 const current=s.state;
+const vision=window.R04.vision||[];
+$("follow").hidden=!vision.length;
+for(const row of vision){
+ const tr=$("driving").tBodies[0].insertRow(), ready="certified" in row;
+ const values=[row.delay+" 帧",row.branch==="base"?"原轨":"制动",row.contact==null?"无":"raw"+row.contact.toFixed(2),
+  ready?(row.certified?"无接触":"待复核"):"待复测",ready?row.front.toFixed(3)+" m":"—",ready?row.rear.toFixed(3)+" m":"—",ready?(row.screen?"通过":"未通过"):"—"];
+ values.forEach(x=>tr.insertCell().textContent=x);
+ if(ready){$("guard").hidden=false;tr.cells[6].className=row.screen?"selected":"warn"}
+}
 const prev=Object.keys(window.R04.existing),prior=s.earlier.delete_a3.current?.progress[0];
 const revision=prev.includes("delete_a3")?"a3 删除已通过":prior?"a3 右前视第 "+(+prior.window===0?1:2)+" 窗 "+prior.step+" / "+prior.total+" 步":"a3 修订版待复核";
 $("older").textContent="既有十组中 "+prev.length+" 组通过三目工程检查　·　"+revision;
 const grid=window.R04.grid;
-$("coverage").textContent=grid.verified?"51 条分支的 199 个时刻已核对。共 "+grid.query_count+" 路原生查询，"+grid.distinct_camera_calls+" 次独立渲染。":"状态接口已覆盖 51 条分支，每条 199 个时刻。三目渲染和闭环测试按项列出。";
-const now=!current.alive&&current.status!=="finished"?"队列待复核":
- current.status==="waiting_for_earlier_jobs"?(s.a3_revision==="sampling"?"a3 右前视采样中":"等待已有任务"):
+const coverage=s.grid?.cameras;
+const complete=coverage?coverage.front.filter(k=>cams.every(c=>coverage[c].includes(k))).length:0;
+$("coverage").textContent=grid.verified?"51 条分支的 199 个时刻已核对。共 "+grid.query_count+" 路原生查询，"+grid.distinct_camera_calls+" 次独立渲染。":"状态接口已覆盖 51 条分支，每条 199 个时刻。三目原生全段复测进度为 "+complete+" / 51。";
+if(grid.verified){const l=document.createElement("a");l.href="checks/tri_full_grid.json";l.textContent="五层核验 ↗";$("coverage").append(l)}
+const now=!current.alive&&!["finished","review_only","incomplete"].includes(current.status)?"队列待复核":
+ current.status==="waiting_for_earlier_jobs"?(s.early?.stage==="four"?"1 米 · Qwen 首批生成中":s.a3_revision==="sampling"?"a3 右前视采样中":"等待已有任务"):
  current.status==="executing"?cases[current.case]+" · "+(current.stage.startsWith("turbo")?"Qwen 生成":current.stage.startsWith("recam")?"ReCam 采样":current.stage==="audit"?"三目核验":"输入预检"):
- current.status==="finished"?"队列结束":current.status==="incomplete"?"部分任务需复核":"准备中";
+ current.status==="auditing"?"三目验收中":current.status==="finished"?"队列结束":current.status==="review_only"?"工程告警 · 仅回放":current.status==="incomplete"?"部分任务需复核":"准备中";
 $("stamp").textContent=now+"　·　"+new Date(s.asof*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})+" UTC+8";
 $("slider").oninput=e=>select(e.target.value);$("prev").onclick=()=>select(wanted-1);$("next").onclick=()=>select(wanted+1);
 $("play").onclick=()=>{if(playing)return stop();playing=true;$("play").textContent="暂停";if(wanted===198)wanted=0;paint()};

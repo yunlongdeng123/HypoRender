@@ -166,6 +166,8 @@ def audit(case,native_only=False):
         offline_only=True,review_only=not dataset.accepted,sync_pass=dataset.audit["sync_pass"],
         cross_view_pass=dataset.audit["cross_view_pass"],visual_acceptance=None)
     immutable(base/"readback.json",summary)
+    from full_appearance import compare
+    compare(case,"release")
     print(json.dumps(summary))
 
 if __name__=="__main__":

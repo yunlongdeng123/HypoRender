@@ -1,9 +1,9 @@
 {
- "asof": 1797341581,
- "queue": "full_series01",
+ "asof": 1797343164,
+ "queue": "full_series02",
  "protocol": {
-  "code": "bc295add4543d309d470692cf87a92d589b04b1d541d990b810acf5689bcf9e3",
-  "pid": 236969,
+  "code": "fce241d789758b2c1dd1a58a0f1352ac9db92de2cd2597142d64387429eeec2e",
+  "pid": 256122,
   "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
   "cases": [
    "right10",
@@ -18,9 +18,11 @@
    }
   },
   "wait_for": {
-   "15888": "1321651313",
-   "153924": "1329424177"
+   "243399": "1332793300",
+   "236969": "1332711144",
+   "254411": "1332946662"
   },
+  "prepared_from": "full_series01",
   "training": 0,
   "keep_on": true,
   "windows": [
@@ -40,10 +42,90 @@
    480
   ]
  },
+ "early": {},
+ "grid": {
+  "cameras": {
+   "front_left": [
+    "a20_early",
+    "a9_fast",
+    "a9_hard_stop",
+    "a9_slow",
+    "creep05",
+    "creep10",
+    "delete_a9",
+    "ego_forward_yaw2",
+    "ego_yaw4",
+    "fast2",
+    "fast4",
+    "fixed_right10",
+    "left05",
+    "log",
+    "restore_a9",
+    "right025",
+    "right05",
+    "slow2",
+    "slow4",
+    "steer060",
+    "stop_back05",
+    "stop_back10",
+    "stop_forward05",
+    "stop_forward10"
+   ],
+   "front": [
+    "a9_fast",
+    "a9_hard_stop",
+    "delete_a9",
+    "ego_forward_yaw2",
+    "ego_yaw4",
+    "fast2",
+    "fast4",
+    "fixed_right10",
+    "left05",
+    "log",
+    "restore_a9",
+    "right025",
+    "right05",
+    "slow2",
+    "slow4",
+    "steer060",
+    "stop_back05",
+    "stop_back10",
+    "stop_forward05",
+    "stop_forward10"
+   ],
+   "front_right": [
+    "a9_fast",
+    "a9_hard_stop",
+    "a9_slow",
+    "creep05",
+    "creep10",
+    "delete_a9",
+    "ego_forward_yaw2",
+    "ego_yaw4",
+    "fast2",
+    "fast4",
+    "fixed_right10",
+    "left05",
+    "log",
+    "restore_a9",
+    "right025",
+    "right05",
+    "slow2",
+    "slow4",
+    "steer060",
+    "stop_back05",
+    "stop_back10",
+    "stop_forward05",
+    "stop_forward10"
+   ]
+  },
+  "expected": 51,
+  "summary": null
+ },
  "state": {
   "status": "waiting_for_earlier_jobs",
-  "updated": 1797341568.754839,
-  "controller": 236969,
+  "updated": 1797343153.5389338,
+  "controller": 256122,
   "remaining": [
    "right025",
    "right10"
@@ -54,9 +136,10 @@
   ],
   "stages": 12,
   "errors": {},
+  "reviews": {},
   "keep_on": true,
   "pids": [
-   153924
+   243399
   ],
   "prepared": [
    "right025",
@@ -66,7 +149,7 @@
  },
  "groups": {
   "right10": {
-   "prepared": "de62e7916cf139b40315c972f110e702d9ce303e388eec96b6e5772016d21aa2",
+   "prepared": "ba1f9a50a4cb983a127c882d016a2f56ea3184fb18f0775455c8f737267e62ab",
    "cameras": {
     "front_left": {
      "predictions": 0,
@@ -104,12 +187,13 @@
    },
    "native": "070aa51a12e097f0b5ba4bfd993636ba5a2c1c800922cea363f61553eff453b4",
    "gate": null,
+   "appearance": null,
    "raw": null,
    "aligned": null,
    "readback": {}
   },
   "right025": {
-   "prepared": "2741c450e8e6aa0e9994f0769b11545f7225e779c6c21cf27aca776d41708709",
+   "prepared": "24ea8ce2b0e0562e63cc12c4e898ceb4a768725c3458f0a97a51890c4f64cdb1",
    "cameras": {
     "front_left": {
      "predictions": 0,
@@ -147,6 +231,7 @@
    },
    "native": "ca92cfcb3898461dcf253ea01e155648e545637c13dd4b1eca7fe40e5f38a417",
    "gate": null,
+   "appearance": null,
    "raw": null,
    "aligned": null,
    "readback": {}
@@ -174,10 +259,10 @@
     "cam": "front_right",
     "progress": [
      {
-      "window": "0",
+      "window": "78",
       "phase": "formal",
       "status": "DENOISING",
-      "step": 28,
+      "step": 37,
       "total": 50
      }
     ]

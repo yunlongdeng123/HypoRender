@@ -27,6 +27,8 @@ def collect(job):
     data=json.loads(raw)
     require(data["protocol"]["checkpoint"]==MODEL and data["queue"]==job,"Different checkpoint")
     record("tri_full_status",data)
+    if data.get("grid",{}).get("summary"):
+        receipt("full_state02/grid01/summary.json","tri_full_grid",data["grid"]["summary"])
     for c in CASES:
         root="full_"+c+"_01"
         state=data["groups"].get(c,{})
@@ -38,6 +40,8 @@ def collect(job):
             require(v["file"]=="r04_"+c+"_"+cam+"_35k.mp4" and v["frames"]==199 and v["fps"]==10,"Native clip")
             if not (MEDIA/v["file"]).exists():fetch_clip(root+"/display",dict(v,method="native",camera=cam))
         if not state:continue
+        if state.get("appearance"):
+            receipt(root+"/display/appearance_release.json","tri_full_appearance_"+c+"_release",state["appearance"])
         for cam,m in state["cameras"].items():
             if not m["video"]:continue
             require(cam in CAM,"Invalid camera")
@@ -129,6 +133,27 @@ def make():
     }.items():
         if local("full_rig_physics").get(k):proofs[k]=dict(done=done,gap=gap,src="full_rig_physics")
     proofs["R04"]=dict(done="新增平滑右移 1 米、0.25 米对照和固定右移 1 米，原生各 597 张。",gap="新外观链路按上方进度单列。",src="full_rig_right10")
+    if local("tri_full_merge_render").get("verified"):
+        proofs["R15"]=dict(done="让行与受阻各 597 张原生图。让行组 raw023 跨线，车体左移 26 像素，投影预计 26.05 像素。受阻组 raw020 放弃。",
+            gap="两组自车都提前 1.30 米停车，a20 均前移 2.20 米。让行组 a9 多前移 3.65 米。原车位仍有暗痕，待做静态层修复。",src="tri_full_merge_render")
+    vision=[]
+    first=local("tri_full_vision")
+    guarded=local("tri_full_vision_guard")
+    if first.get("verified"):
+        proofs["R11"]=dict(done="0、3、6 帧延迟各跑原轨与 a9 制动两支。首版策略六组均与前车接触。新策略见下方对照。",
+            gap="只使用原生三目 RGB 做视觉决策。制动与接触按真实时钟后验核对。",src="tri_full_vision")
+        for delay in ("0","3","6"):
+            for branch in ("base","brake"):
+                key=branch+"_d"+delay
+                old=first["streams"][key]
+                row=dict(delay=delay,branch=branch,contact=old["safety"]["first_contact_raw"])
+                if guarded.get("verified"):
+                    new=guarded["streams"][key]
+                    geom=new["geometry"]
+                    row.update(certified=new["safety"]["certified"],front=geom["front_a9"]["min_m"],
+                        rear=geom["rear_a0"]["min_m"],screen=geom["gap_screen_2m"],
+                        stop=new["series"]["speed_mps"][-1])
+                vision.append(row)
     controls=local("tri_full_controls")
     if controls:
         proofs["R20"]=dict(done="raw160 按毫米取整，两档前距分别相同，为 4.193 米、4.693 米。",gap="右前视仅自车移动支发生变化。",src="tri_full_controls")
@@ -142,29 +167,53 @@ def make():
         if r.get("count")==199 and r.get("audit_pass") and a.get("accepted"):
             require(r["audit_sha256"]==sha(META/("tri_aligned_"+key+".json")),"Prior receipt")
             support[key]="align04"
+    if "delete_a3" in support:
+        for task in tasks:
+            if task["key"]=="R13":
+                task["gap"]="修订版三目同步、跨视角和 199 步读回通过。车道线、阴影和交接帧另做画质复核。"
     grid=local("tri_full_grid")
-    state=dict(status=status,groups=groups,tasks=tasks,existing=support,
+    grid_now=status.get("grid",{}).get("cameras",{})
+    done=set.intersection(*(set(grid_now.get(k,[])) for k in CAM))
+    cases=local("tri_full_state_cases").get("cases",{})
+    if isinstance(cases,dict):
+        for t in tasks:
+            keys=[k for k,x in cases.items() if x.get("id")==t["key"]]
+            if keys:t["native"]=dict(done=len(done.intersection(keys)),total=len(keys))
+    appearances={}
+    for c in CASES[:2]:
+        r=local("tri_full_appearance_"+c+"_release") or local("tri_full_appearance_"+c+"_native")
+        if r:
+            appearances[c]=dict(phase=r["phase"],pole=r["anchors"]["58"],vehicle=r["raw145"]["a10"])
+    state=dict(status=status,groups=groups,tasks=tasks,existing=support,appearance=appearances,vision=vision,
         grid={k:grid.get(k) for k in ["verified","branches","query_count","distinct_camera_calls"]})
     write(BASE/"full_data.js",("window.R04="+json.dumps(state,ensure_ascii=False,separators=(",",":"),allow_nan=False)+";\n").encode())
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--job",default="full_series01")
+    p.add_argument("--job",default="full_series02")
     p.add_argument("--offline",action="store_true")
     p.add_argument("--watch",action="store_true")
     args=p.parse_args()
+    def previous_release(result):
+        return json.dumps([(k,o["video"],o["raw"],o["aligned"]) for k,o in result.get("earlier",{}).items()])
     last=None
     while True:
         try:
             result=local("tri_full_status") if args.offline else collect(args.job)
             make()
             print(time.ctime(),result["state"]["status"],flush=True)
-            old=json.dumps([(k,o["video"],o["raw"],o["aligned"]) for k,o in result["earlier"].items()])
+            old=previous_release(result)
             if args.watch and old!=last:
-                subprocess.run([os.sys.executable,"-Bu",str(Path(__file__).with_name("tri_refresh.py"))],check=True)
+                pending=False
+                for k,o in result["earlier"].items():
+                    if any(h and not local("tri_stream_"+k+"_"+c) for c,h in o["video"].items()):pending=True
+                    if o["raw"] and not local("tri_audit_"+k):pending=True
+                    if o["aligned"] and not local("tri_readout_"+k):pending=True
+                if pending:
+                    subprocess.run([os.sys.executable,"-Bu",str(Path(__file__).with_name("tri_refresh.py"))],check=True)
                 last=old
                 make()
-            if result["state"]["status"] in ("finished","incomplete") or not result["state"]["alive"]:break
+            if result["state"]["status"] in ("finished","incomplete","review_only") or not result["state"]["alive"]:break
         except Exception:
             traceback.print_exc()
             if not args.watch:raise

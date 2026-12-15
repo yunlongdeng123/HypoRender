@@ -1,5 +1,6 @@
 """Run R04 source/condition comparisons after existing jobs. No power operations."""
-import argparse,fcntl,os,shutil,subprocess,sys,time,traceback
+import argparse,os,shutil,subprocess,sys,time,traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from full_recam import HERE,MODEL,CAM,LEASE,CASES,directory,base,q,sha,read,require,save,runtime
 
@@ -21,14 +22,15 @@ class Series:
         self.args=args
         self.ledger=[]
         self.errors={}
+        self.reviews={}
         self.blockers={p:worker(p) for p in args.after}
         self.waiting=set(args.cases)
         save(self.log/"protocol.json",dict(code=sha(__file__),pid=os.getpid(),checkpoint=MODEL,
-              cases=args.cases,device=self.ident,wait_for=self.blockers,training=0,keep_on=True,
+              cases=args.cases,device=self.ident,wait_for=self.blockers,prepared_from=args.prepared_from,training=0,keep_on=True,
               windows=[0,78],seed=0,steps=50,qwen_steps=8,cameras=list(CAM),input_resolution=[832,480]))
     def state(self,status,**kw):
         item=dict(status=status,updated=time.time(),controller=os.getpid(),remaining=sorted(self.waiting),
-                 cases=self.args.cases,stages=len(self.ledger),errors=self.errors,keep_on=True,**kw)
+                 cases=self.args.cases,stages=len(self.ledger),errors=self.errors,reviews=self.reviews,keep_on=True,**kw)
         save(self.log/"status.json",item)
         print(time.strftime("%F %T"),status,kw,flush=True)
     def run(self,case,label,python,script,*args,gpu=False):
@@ -62,6 +64,21 @@ class Series:
         root=directory(case)
         done=read(root/"complete.json")
         require(done["checkpoint"]==MODEL and done["verified"] and done["images"]==597,"Rig incomplete")
+        if self.args.prepared_from:
+            src=HERE/"logs"/self.args.prepared_from
+            plan=read(src/"protocol.json")
+            prior=read(src/(case+"_prepared.json"))
+            require(plan["checkpoint"]==MODEL and plan["device"]==self.ident and prior["verified"] and
+                    sha(root/"complete.json")==prior["native"] and all(
+                     sha(base(case,k)/"conditions.json")==prior["conditions"][k] for k in CAM),"Preparation changed")
+            steps=[r for r in read(src/"steps.json") if r["case"]==case and not r["gpu"]]
+            require([r["label"] for r in steps]==["condition_"+k for k in CAM]+["prepare_"+k for k in ("four","clip","full")]
+                    and all(r["sha256"]==sha(HERE/r["script"]) and r["log_sha256"]==sha(r["log"]) for r in steps),
+                    "Missing or changed CPU preparation")
+            self.ledger.extend(steps)
+            save(self.log/"steps.json",self.ledger)
+            save(self.log/(case+"_prepared.json"),dict(prior,previous=sha(src/(case+"_prepared.json"))))
+            return
         for cam in CAM:
             self.run(case,"condition_"+cam,q.RECAM,"full_recam.py",case,"prepare",cam)
         for stage in ("four","clip","full"):
@@ -89,13 +106,34 @@ class Series:
             self.run(case,"recam_"+cam,q.RECAM,"full_recam.py",case,"sample",cam,fd,gpu=True)
             stream=read(base(case,cam)/"stream.json")
             require(stream["verified"] and stream["frames"]==199 and stream["formal_steps"]==100,"Camera incomplete")
-        self.run(case,"audit",q.S1,"full_audit.py",case)
-        result=read(root/"tri/audit.json")
-        require(result["verified"],"Unverified tri-camera delivery")
-        save(self.log/(case+"_summary.json"),dict(audit_sha256=sha(root/"tri/audit.json"),
-            engineering=result["accepted"],manual_review=None,checkpoint=MODEL))
+    def review(self,case):
+        root=directory(case)/"tri"
+        for attempt in range(3):
+            log=self.log/f"{case}_review_{attempt}.log"
+            with log.open("xb") as f:
+                done=subprocess.run([q.S1,"-Bu","full_audit.py",case],cwd=HERE,stdout=f,
+                    stderr=subprocess.STDOUT,env=dict(q.env(q.S1),CUDA_VISIBLE_DEVICES=""))
+            if not done.returncode:break
+            if attempt==2:raise RuntimeError("Review failed "+str(log))
+            time.sleep(20)
+        data=read(root/"readback.json")
+        ver=data["version"]
+        require(ver in ("raw","align04") and data["frames"]==199 and data["case"]==case,"Readback")
+        audit=root/"audit.json" if ver=="raw" else root/ver/"audit.json"
+        result=read(audit)
+        require(sha(audit)==data["audit_sha256"] and result["verified"] and result["case"]==case and
+            result["accepted"]==(not data["review_only"]) and
+            result["accepted"]==(result["sync_pass"] and result["cross_view_pass"]),"Mismatched review")
+        out=dict(audit_sha256=sha(audit),version=ver,raw_sha256=sha(root/"audit.json"),
+                 engineering=result["accepted"],readback=sha(root/"readback.json"),
+                 human_review=None,checkpoint=MODEL,log_sha256=sha(log))
+        save(self.log/(case+"_summary.json"),out)
+        return out
     def main(self):
+        with ThreadPoolExecutor(max_workers=1) as pool:return self.process(pool)
+    def process(self,pool):
         prepared=set()
+        reviews={}
         start=time.monotonic()
         while self.waiting:
             for case in self.args.cases:
@@ -109,6 +147,7 @@ class Series:
                     self.waiting.remove(case)
                     traceback.print_exc()
             live=[p for p,t in self.blockers.items() if t and worker(p)==t]
+            if not self.waiting:break
             if live:
                 self.state("waiting_for_earlier_jobs",pids=live,prepared=sorted(prepared))
                 time.sleep(30)
@@ -122,19 +161,29 @@ class Series:
             with LEASE.open("rb") as self.lease:
                 try:
                     q.lock(self.lease)
-                    require(runtime()==self.ident,"GPU mismatch")
-                except RuntimeError as e:
+                    device=runtime()
+                except (RuntimeError,ValueError) as e:
                     self.state("waiting_for_gpu",reason=str(e))
                     time.sleep(20)
                     continue
+                require(device==self.ident,"GPU mismatch")
                 case=choices[0]
-                try:self.execute(case)
+                try:
+                    self.execute(case)
+                    reviews[case]=pool.submit(self.review,case)
                 except Exception as e:
                     self.errors[case]=repr(e)
                     traceback.print_exc()
                 self.waiting.remove(case)
+        for case,review in reviews.items():
+            self.state("auditing",case=case)
+            try:self.reviews[case]=review.result()
+            except Exception as e:
+                self.errors[case]=repr(e)
+                traceback.print_exc()
         ok=not self.errors and not self.waiting
-        self.state("finished" if ok else "incomplete")
+        accepted=all(r["engineering"] for r in self.reviews.values())
+        self.state(("finished" if accepted else "review_only") if ok else "incomplete")
         return 0 if ok else 1
 
 if __name__=="__main__":
@@ -142,6 +191,8 @@ if __name__=="__main__":
     ap.add_argument("job")
     ap.add_argument("cases",choices=CASES,nargs="+")
     ap.add_argument("--after",type=int,nargs="*",default=[])
+    ap.add_argument("--prepared-from",type=str)
     args=ap.parse_args()
-    require(args.job.isidentifier() and len(set(args.cases))==len(args.cases),"Bad series")
+    require(args.job.isidentifier() and (not args.prepared_from or args.prepared_from.isidentifier())
+            and len(set(args.cases))==len(args.cases),"Bad series")
     raise SystemExit(Series(args).main())

@@ -43,6 +43,7 @@ def snapshot(queue):
         count[case]=dict(prepared=sha(top/(case+"_prepared.json")),cameras=cameras,
                  stages={s:sha(root/"turbo"/(s+".json")) for s in ("four","replay","clip","full")},
                  native=sha(root/"complete.json"),gate=sha(root/"recam_gate.json"),
+                 appearance=sha(root/"display/appearance_release.json"),
                  raw=sha(raw/"audit.json"),aligned=sha(raw/"align04/audit.json"),readback=get(raw/"readback.json"))
     old={}
     for name,folder in (("left05","left05_full01"),("delete_a3","delete_a3_full02")):
@@ -55,7 +56,11 @@ def snapshot(queue):
                 old[name]["video"][cam]=sha(BASE/"gpu_runs/delete_a3_full01/tri"/cam/"video.json")
             for job in path.glob("boot_*"):
                 if status(job):old[name]["current"]=dict(cam=cam,progress=status(job))
-    return dict(asof=int(time.time()),queue=queue,protocol=get(top/"protocol.json"),
+    grid=BASE/"full_state02/grid01"
+    setup=get(grid/"binding.json")
+    coverage={c:sorted(f.stem for f in (grid/c).glob("*.json") if f.stem in setup.get("keys",[])) for c in CAM}
+    return dict(asof=int(time.time()),queue=queue,protocol=get(top/"protocol.json"),early=get(top/"overlap.json"),
+              grid=dict(cameras=coverage,expected=len(setup.get("keys",[])),summary=sha(grid/"summary.json")),
               state=snap,groups=count,earlier=old,a3_revision=get(logs/"a3_revision01/status.json").get("stage"))
 if __name__=="__main__":
     q=sys.argv[1]
