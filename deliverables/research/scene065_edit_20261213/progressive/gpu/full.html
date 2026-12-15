@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Scene 065 · 199 帧横移与闭环测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1017;color:#e9f0f7;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{font-size:clamp(21px,2vw,32px);font-weight:660}h2{font-size:20px;margin:28px 0 10px}a{color:#90caff;text-decoration:none}a:hover{text-decoration:underline}input{accent-color:#72e1ca;flex:1;min-width:96px}button,summary{font:inherit;color:#c8d8eb;cursor:pointer}button{border:1px solid #2e4254;background:#131e2a;padding:6px 13px;border-radius:7px}button[aria-pressed=true]{color:#8ff6de;background:#163734;border-color:#438779}button:disabled{opacity:.5;cursor:default}button:hover:enabled{border-color:#79c7c5}header,nav,.bar,.segment,.title,.legend,.flow,.center,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.title,.legend{justify-content:space-between}nav{gap:18px;font-size:14px}.tag,.selected,output{color:#79e7ce}.tag{font:600 13px/1.6 Consolas,monospace;letter-spacing:.06em}.muted,small,.legend,.flow{color:#9fb5cc}small{font-size:13px}
+.bar{margin:14px 0 10px;gap:16px}.segment{gap:5px}.bar input{margin:0 8px}.bar output{font:600 17px Consolas,monospace}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.panel{margin:0;min-width:0;background:#111d29;border-radius:10px;overflow:hidden;border:1px solid #2b4053}.panel:first-child,.panel:nth-child(-n+4){border-color:#275550}.title{font-size:14px;padding:6px 10px}.panel:nth-child(-n+4) .title b{color:#80eed4}.panel canvas{width:100%;display:block;cursor:zoom-in;aspect-ratio:832/480}.panel:fullscreen{display:grid;align-content:center;background:#060c12}.panel:fullscreen canvas{max-height:94vh;object-fit:contain;cursor:zoom-out}.legend{font-size:14px}.warn{color:#ffc68b}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #253747}th{background:#172330;color:#b4c6d9;font-weight:500;white-space:nowrap}td:first-child{white-space:nowrap;font-weight:600}#cases td:nth-child(2){min-width:145px;color:#ccdaea;width:17%}#cases td:nth-child(3){width:40%}#cases td:nth-child(4){color:#abbfd4}#cases{min-width:800px}#runs{min-width:640px}.flow{gap:10px;background:#101b27;border:1px solid #263746;padding:12px 16px;margin:16px 0;border-radius:9px;justify-content:space-around}.flow b{font-weight:550;color:#dee9f5}.flow i{color:#78dbc7;font-style:normal}.center{justify-content:center}.stats{gap:18px;font-size:14px;color:#b7c9da}.stats b{color:#82e8d2}details{padding:10px 0;border-bottom:1px solid #2b3b4a}details[open] summary{margin-bottom:10px}.note{padding:13px 16px;background:#152330;border-left:3px solid #69c7b4;margin:12px 0;font-size:14px}footer{margin-top:24px;color:#9bb1c6;font-size:13px}a,.stats{overflow-wrap:anywhere}.hidden,[hidden]{display:none!important}svg{display:block;width:100%;max-height:112px}#keys button{font-size:13px;padding:4px 10px}.reveal{opacity:.45}#offline{padding:14px;background:#282119}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}.title{font-size:12px}.bar{gap:8px}.flow{font-size:13px}button{padding:5px 8px}main{width:94%}header{gap:12px}}
+@media(max-width:560px){nav{gap:10px}body{font-size:14px}.gallery{gap:5px}.title{padding:4px;font-size:11px;gap:2px}.bar output{font-size:14px}#keys{gap:3px}#keys button{padding:3px 6px}.flow{justify-content:flex-start}.segment{gap:4px}#stamp{font-size:12px}}
+</style>
+<script defer src="bev_data.js"></script><script defer src="bev.js"></script><script defer src="full_data.js"></script><script defer src="full.js"></script>
+</head>
+<body>
+<main>
+<header><div><div class="tag">SCENE 065　/　R04　·　10 Hz　·　199 帧</div><h1>自车横移与闭环验证</h1></div>
+<nav><a href="index.html">三目工作台</a><a href="../../../scene065_closed_loop_matrix_20261214/index.html">需求矩阵</a><a href="qwen_turbo_ab/index.html">Qwen 8 / 40 步</a></nav></header>
+<div class="bar"><div class="segment" id="choose"></div><div class="segment" id="modes"></div><small id="stamp"></small></div>
+<div class="stats" id="stats"></div>
+<div class="bar"><button id="play">播放</button><button id="prev" aria-label="上一帧">←</button><input type="range" min="0" max="198" value="58" id="slider" aria-label="原始时刻"><button id="next" aria-label="下一帧">→</button><output id="raw">raw058</output></div>
+<div class="legend"><div class="segment" id="keys"></div><span id="phase"></span></div>
+<p hidden id="offline" class="warn">此处需要本机 D 盘回放媒体。各路摘要与实验记录见下方。</p>
+<div id="views" class="gallery" aria-live="off"></div>
+<div class="legend"><span id="caption"></span><span>左前 · 正前 · 右前　点击画面可放大</span></div>
+<details id="native" hidden><summary>查看同帧 35K 原生对照</summary><div id="nativeViews" class="gallery"></div></details>
+<h2>三目生成进度</h2>
+<div class="legend" style="margin-bottom:10px"><span id="older"></span><a href="index.html">查看既有回放 ↗</a></div>
+<div class="table"><table id="runs"><thead><tr><th>轨迹</th><th>35K 原生</th><th>Qwen 8 步</th><th>左前 ReCam</th><th>正前 ReCam</th><th>右前 ReCam</th><th>同步与跨视角</th></tr></thead><tbody></tbody></table></div>
+<div class="flow" role="img" aria-label="相机和状态输入，经原生重渲染与外观修复，三路独立扩散后离线验收">
+<b>世界状态与三目标定</b><i>→</i><b>35K 分层重渲染</b><i>→</i><div><b>同机位外观源 + 35K 条件</b><br><small>偏移用 Qwen 静态层，原位用当帧实拍</small></div><i>→</i><b>逐摄双窗 ReCam</b><i>→</i><b>同步、跨视角与读回</b></div>
+<div class="legend"><span>raw021–095 每摄生成 75 张静态层。另 124 帧用实拍作源。双窗分别从 raw000、078 开始，逐摄独立采样。</span><a href="checks/tri_full_status.json">队列回执 ↗</a></div>
+<p class="note"><strong>闭环应使用当前和过去的观测。</strong> a9 两档缓起的正前原生图从 raw131 才产生差异。离线 ReCam 在 raw099 已出现差异，重叠区校正后依旧提前 32 帧。<a href="checks/tri_full_controls.json">配对记录 ↗</a></p>
+<div class="title" style="padding:0"><h2>闭环需求进度</h2><div class="segment" id="filters"></div></div>
+<p id="coverage" class="muted" style="margin:6px 0 12px"></p>
+<div class="table"><table id="cases"><thead><tr><th>编号</th><th>需求</th><th>已验证</th><th>后续验收与范围</th><th>证据</th></tr></thead><tbody></tbody></table></div>
+<details><summary>查看诊断与早期对照</summary><nav><a href="lateral.html">横移诊断</a><a href="lane.html">跨线轨迹</a><a href="qwen.html">四帧参考</a><a href="sequence.html">17 帧</a><a href="checks/tri_full_state.json">状态接口</a><a href="checks/full_rig_physics.json">物理重放</a></nav></details>
+<footer>免责声明　1 米横移用于新机位测试，未覆盖完整换道。Qwen 本轮只改静态层，a10 等独立车辆的外观仍需单独评估。三目同步和跨视角检查属于工程核验，画质需另行验收。离线生成视频仅供回放。</footer>
+</main></body></html>

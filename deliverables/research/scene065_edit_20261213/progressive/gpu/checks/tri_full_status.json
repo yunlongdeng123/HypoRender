@@ -1,0 +1,188 @@
+{
+ "asof": 1797341581,
+ "queue": "full_series01",
+ "protocol": {
+  "code": "bc295add4543d309d470692cf87a92d589b04b1d541d990b810acf5689bcf9e3",
+  "pid": 236969,
+  "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "cases": [
+   "right10",
+   "right025"
+  ],
+  "device": {
+   "container": "1321318585",
+   "hardware": {
+    "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+    "hostname": "autodl-container-396445a2a1-1984c713",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+   }
+  },
+  "wait_for": {
+   "15888": "1321651313",
+   "153924": "1329424177"
+  },
+  "training": 0,
+  "keep_on": true,
+  "windows": [
+   0,
+   78
+  ],
+  "seed": 0,
+  "steps": 50,
+  "qwen_steps": 8,
+  "cameras": [
+   "front_left",
+   "front",
+   "front_right"
+  ],
+  "input_resolution": [
+   832,
+   480
+  ]
+ },
+ "state": {
+  "status": "waiting_for_earlier_jobs",
+  "updated": 1797341568.754839,
+  "controller": 236969,
+  "remaining": [
+   "right025",
+   "right10"
+  ],
+  "cases": [
+   "right10",
+   "right025"
+  ],
+  "stages": 12,
+  "errors": {},
+  "keep_on": true,
+  "pids": [
+   153924
+  ],
+  "prepared": [
+   "right025",
+   "right10"
+  ],
+  "alive": true
+ },
+ "groups": {
+  "right10": {
+   "prepared": "de62e7916cf139b40315c972f110e702d9ce303e388eec96b6e5772016d21aa2",
+   "cameras": {
+    "front_left": {
+     "predictions": 0,
+     "seconds": 0,
+     "source": null,
+     "stream": null,
+     "video": null,
+     "windows": [],
+     "current": []
+    },
+    "front": {
+     "predictions": 0,
+     "seconds": 0,
+     "source": null,
+     "stream": null,
+     "video": null,
+     "windows": [],
+     "current": []
+    },
+    "front_right": {
+     "predictions": 0,
+     "seconds": 0,
+     "source": null,
+     "stream": null,
+     "video": null,
+     "windows": [],
+     "current": []
+    }
+   },
+   "stages": {
+    "four": null,
+    "replay": null,
+    "clip": null,
+    "full": null
+   },
+   "native": "070aa51a12e097f0b5ba4bfd993636ba5a2c1c800922cea363f61553eff453b4",
+   "gate": null,
+   "raw": null,
+   "aligned": null,
+   "readback": {}
+  },
+  "right025": {
+   "prepared": "2741c450e8e6aa0e9994f0769b11545f7225e779c6c21cf27aca776d41708709",
+   "cameras": {
+    "front_left": {
+     "predictions": 0,
+     "seconds": 0,
+     "source": null,
+     "stream": null,
+     "video": null,
+     "windows": [],
+     "current": []
+    },
+    "front": {
+     "predictions": 0,
+     "seconds": 0,
+     "source": null,
+     "stream": null,
+     "video": null,
+     "windows": [],
+     "current": []
+    },
+    "front_right": {
+     "predictions": 0,
+     "seconds": 0,
+     "source": null,
+     "stream": null,
+     "video": null,
+     "windows": [],
+     "current": []
+    }
+   },
+   "stages": {
+    "four": null,
+    "replay": null,
+    "clip": null,
+    "full": null
+   },
+   "native": "ca92cfcb3898461dcf253ea01e155648e545637c13dd4b1eca7fe40e5f38a417",
+   "gate": null,
+   "raw": null,
+   "aligned": null,
+   "readback": {}
+  }
+ },
+ "earlier": {
+  "left05": {
+   "aligned": "ae67bf0cdb10eacaff93fd8527e8cb8fe79616ef3f158353bc257394df2b8821",
+   "raw": "9a768861cf5a96aebcac2a9cd0e4de00d1167a2d468a0ad92f9657454f8c31aa",
+   "video": {
+    "front_left": "b248e68f0f17c93e02628e4a570ad1c75e0f2d41c51e65d49d3fd4ab86c64ca0",
+    "front": "0019fd78dbe77f07a29630667d47f97d9c5523e44ac927e32601b599d6c2c2de",
+    "front_right": "a63ff4d302d8f9c520349fc64ac523c2d8384522c6d0917ea57222083dd71c21"
+   }
+  },
+  "delete_a3": {
+   "aligned": null,
+   "raw": null,
+   "video": {
+    "front_left": "b20915f6f9106e42c4b3deb22d6296fbd3341caa06fef149579eedf5385813cf",
+    "front": "2ec128d9f4616638c6e54610db88cff5138d7e66681330b45b29e7c07435b261",
+    "front_right": null
+   },
+   "current": {
+    "cam": "front_right",
+    "progress": [
+     {
+      "window": "0",
+      "phase": "formal",
+      "status": "DENOISING",
+      "step": 28,
+      "total": 50
+     }
+    ]
+   }
+  }
+ },
+ "a3_revision": "sampling"
+}

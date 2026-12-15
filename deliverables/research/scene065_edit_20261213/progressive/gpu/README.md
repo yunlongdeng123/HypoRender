@@ -90,7 +90,7 @@ BEV 左侧显示全程轨迹，右侧显示局部。两排以未编辑 raw160 �
 <!-- tri-start -->
 ## 三目 ReCam 验收
 
-**8 / 10 组通过同步与跨视角检查**，8 组完成下游接口全段读回。已核验 27 / 30 路，合计 5,373 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
+**9 / 10 组通过同步与跨视角检查**，9 组完成下游接口全段读回。已核验 29 / 30 路，合计 5,771 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
 
 | 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 | 读回时刻 |
 |---|---:|---:|---:|---|---|---:|
@@ -102,14 +102,14 @@ BEV 左侧显示全程轨迹，右侧显示局部。两排以未编辑 raw160 �
 | [自车多走 1 米](index.html?case=stop_forward10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward10_front_left.json) | [199](checks/tri_stream_stop_forward10_front.json) | [199](checks/tri_stream_stop_forward10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_forward10.json) · [原始未过](checks/tri_audit_stop_forward10.json) | [199](checks/tri_readout_stop_forward10.json) |
 | [右移 0.25 米](index.html?case=right025&view=recam&camera=triple&raw=58) | [199](checks/tri_stream_right025_front_left.json) | [199](checks/tri_stream_right025_front.json) | [199](checks/tri_stream_right025_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_right025.json) · [原始未过](checks/tri_audit_right025.json) | [199](checks/tri_readout_right025.json) |
 | [右移 0.5 米](index.html?case=right05&view=recam&camera=triple&raw=58) | [199](checks/tri_stream_right05_front_left.json) | [199](checks/tri_stream_right05_front.json) | [199](checks/tri_stream_right05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_right05.json) · [原始未过](checks/tri_audit_right05.json) | [199](checks/tri_readout_right05.json) |
-| [左移 0.5 米](index.html?case=left05&view=recam&camera=front_left&raw=58) | [199](checks/tri_stream_left05_front_left.json) | — | — | 待验 | 待验 | 待验 |
+| [左移 0.5 米](index.html?case=left05&view=recam&camera=triple&raw=58) | [199](checks/tri_stream_left05_front_left.json) | [199](checks/tri_stream_left05_front.json) | [199](checks/tri_stream_left05_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_left05.json) · [原始未过](checks/tri_audit_left05.json) | [199](checks/tri_readout_left05.json) |
 | [a3 删除](index.html?case=delete_a3&view=recam&camera=front&raw=80) | [199 复用](checks/tri_stream_delete_a3_front_left.json) | [199](checks/tri_stream_delete_a3_front.json) | — | 待验 | 待验 | 待验 |
 
 各摄像头分别推理，使用两个 121 帧窗口，正式采样每窗 50 步、种子 0。原始版在 raw099 切换。对重叠区有时序告警的组，校正版在同帧双窗中选取三路共同的切换点，表中标注变更的位置。使用当帧已编辑图作为源图和条件图，额外横移为零。三路共享世界时刻与编辑状态，保留各自曝光时刻与标定。
 
-已复用 3 路同摄完整双窗，另有 17 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
+已复用 3 路同摄完整双窗，另有 19 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
 
-扣除重复项后，正式 CUDA 采样合计 19.20 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–10.34 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
+扣除重复项后，正式 CUDA 采样合计 20.61 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–10.34 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
 
 ### 重叠视野
 
@@ -133,6 +133,8 @@ BEV 左侧显示全程轨迹，右侧显示局部。两排以未编辑 raw160 �
 | 右移 0.25 米 · 正前与右前 | 199 | 12.66 | 12.66 | 24.67 | 16.49 | 6.40 |
 | 右移 0.5 米 · 正前与左前 | 199 | 8.56 | 8.56 | 11.47 | 10.60 | 5.05 |
 | 右移 0.5 米 · 正前与右前 | 199 | 12.68 | 12.68 | 25.33 | 16.72 | 6.75 |
+| 左移 0.5 米 · 正前与左前 | 199 | 8.59 | 8.59 | 11.38 | 10.49 | 4.35 |
+| 左移 0.5 米 · 正前与右前 | 199 | 12.54 | 12.54 | 24.96 | 16.29 | 6.42 |
 
 ### a3 右前边界复核
 
@@ -142,7 +144,7 @@ BEV 左侧显示全程轨迹，右侧显示局部。两排以未编辑 raw160 �
 
 ### 显存与推理耗时
 
-实测时间 2026-12-15 19:06:45 +0800。[执行记录](checks/tri_speed_receipt.json) · [逐窗对照](checks/tri_batch_bench01.json) · [时序上下文检查](checks/tri_tail_test.json)
+实测时间 2026-12-15 21:29:01 +0800。[执行记录](checks/tri_speed_receipt.json) · [逐窗对照](checks/tri_batch_bench01.json) · [时序上下文检查](checks/tri_tail_test.json)
 
 横移三档独立生成两窗。每次去噪仅在当前摄像头、当前窗口内缓存渲染条件自注意力。每层逐位比对输入和旋转位置编码，时间门控、交叉注意力、噪声更新逐步计算。源图和条件图都解码，张量完全相同时可省去第二次 VAE 编码。
 
@@ -164,9 +166,9 @@ BEV 左侧显示全程轨迹，右侧显示局部。两排以未编辑 raw160 �
 | 同卡正式 50 步 | 独立窗口 | 每窗去噪均时 | 预留显存峰值 |
 |---|---:|---:|---:|
 | 常规执行 | 24 | 1516.03 秒 | 13.82 GiB |
-| 窗内缓存 | 16 | 1271.58 秒 | 21.89 GiB |
+| 窗内缓存 | 20 | 1271.38 秒 | 21.89 GiB |
 
-按当前交付中同次开机的不同窗口统计，缓存组每窗少用 244.5 秒，平均耗时减少 16.12%。每个缓存窗均记录到 1,470 次逐层命中和一次重复编码省略。逐像素对照范围见上方短跑表。
+按当前交付中同次开机的不同窗口统计，缓存组每窗少用 244.7 秒，平均耗时减少 16.14%。每个缓存窗均记录到 1,470 次逐层命中和一次重复编码省略。逐像素对照范围见上方短跑表。
 
 a3 正前视通过 Qwen 去噪模型与 VAE 同时常驻测试。短跑常驻样本 2 张，每张平均 128.18 秒，预留显存峰值 25.04 GiB。仅复用相同的固定参考 VAE 编码。
 

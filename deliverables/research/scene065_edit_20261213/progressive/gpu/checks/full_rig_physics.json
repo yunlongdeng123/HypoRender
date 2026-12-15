@@ -1,0 +1,1022 @@
+{
+  "schema": "scene065.downstream.cpu.v1",
+  "scene": "waymo-val-065",
+  "source_sha256": {
+    "scene065_edit_20261213/metric/progressive/full_rig_physics.py": "537ae09b599fbe15b7fce155aff63540cce7aa01cd5f77be0c7a6446e393754a",
+    "streetworld_iteration_20261212/wosac/inputs/local065.json": "0f5487b1031bb603c20d97f546b04bb4a777538358aa7c2f1f1d7d3b3f188cf1",
+    "scene065_edit_20261213/metric/registry.json": "62c7b81823d65a8d85e6507fc5674c8af07661f44024eebcaa7906ee569b8ee2",
+    "scene065_edit_20261213/metric/candidates.json": "e6f26d43c74b1c50fa0b94be21f2fe8b97d015d942547ccd6d994002ce836e80",
+    "streetworld_iteration_20261212/visual/cross_ablate.py": "29ed7d7dcb0d507c3bb79a494c8629cf85e84a4674a300142ad7274867d4b2d8",
+    "streetworld_iteration_20261212/visual/crossing.py": "1ce1a044f76c5eb090ebd708bd6e4a84e72edcc7abf002149f184f78661d03f8",
+    "streetworld_iteration_20261212/visual/queue_test.py": "347a476b04f17e65e376919b9c5bb31eb9bb873115d85566c8bc26e5fefd95cf",
+    "streetworld_iteration_20261212/visual/cross_ablate.json": "8029198b1f260ba2001b24aaf90367d9cbc3f46aa08a621d00bafc1abf4d7af9",
+    "streetworld_iteration_20261212/wosac/cases/vision_summary.json": "80940e0eb430a603f0bd739c13478ecf450f5bb8e766ce38d3b06d2aca5c47d5",
+    "streetworld_iteration_20261212/wosac/recheck.py": "2a125ac4d38ffb5a76fc2b2855a2c0e466a5ea2f16f13249d08b994890dab8f1",
+    "streetworld_iteration_20261212/wosac/dynamics.py": "da9ca47327c477648631c0d5626a885e1e90ec81c461efc93da6d94ba1a55541",
+    "streetworld_iteration_20261212/wosac/adaptive.py": "2ba672bcb4ac45c74a16b2a7d42231699279ccf47e7230daffa0272442606d6b",
+    "streetworld_iteration_20261212/wosac/cases/forensics/local065.json": "9fed6886bdf8b58b38566a539271ef29b28c03eac3d597ad7498affc34e4ee7e",
+    "streetworld_iteration_20261212/wosac/idm.py": "c707b64c3ce2c9caf2af043a316a09855d85f0e377ac95353d43d8ff62526ed8",
+    "streetworld_iteration_20261212/wosac/cases/s17/local065/adaptive/sample.json": "5e2d09fc73d0b6710ee29a25a9e547c92986d2c70fc057590a4a62a18d0eef07",
+    "streetworld_iteration_20261212/wosac/cases/s17/local065/adaptive/score.json": "186f6f4c5e4fc306fe13547adc5bb5a8f2726d9386e33e4f2262431578ab4c2a",
+    "scene065_edit_20261213/metric/progressive/full_rig_physics01/sdk.json": "c91084153bbf020950a947b19d566d3231922f658cd3d3b49eb165e62f6cab75"
+  },
+  "observations": "physical states only; image outputs cannot change physical presence",
+  "sampling": "10 Hz, SAT at 10 ms linearly interpolated substeps; initial pairs excluded from new pair counts",
+  "joint_initial_raw": 70,
+  "joint_final_raw": 150,
+  "simulator_training_updates": 0,
+  "gpu_calls": 0,
+  "numpy": "1.23.5",
+  "cpu_features": "default",
+  "R17": {
+    "status": "paired_longitudinal_physics_only",
+    "valid_raw": [
+      50,
+      198
+    ],
+    "missing_raw": [
+      0,
+      49
+    ],
+    "log_sha256": "e211065e3cadec9fe153558391f30ac2641a534ad7fb8a9d255c8f57f0e8a04a",
+    "logged_ego_vs_logged_rear": {
+      "min_sat_clearance_m": 3.3902977244839434,
+      "raw_at_min": 196.0,
+      "first_contact_raw": null,
+      "contact": false,
+      "initial_gap_m": 75.72446718525005
+    },
+    "log_a0_sha256": "73594b6032225932abb53c4baec8e1d18cf84a432bb5ddf67abedec836aaa138",
+    "raw055_speeds_mps": {
+      "ego": 6.130297736721466,
+      "a0": 20.263282298254584
+    },
+    "intervention_raw": 55,
+    "same_history": true,
+    "log_a0_speed_delta": 0,
+    "matched_deceleration": {
+      "1.6": {
+        "hold": "hold_1s",
+        "immediate": "brake_now",
+        "first_ego_speed_delta_raw": 56,
+        "first_a0_speed_delta_raw": 57,
+        "peak_reactive_speed_delta_mps": 1.2806808279485278
+      },
+      "2.0": {
+        "hold": "hold_1s_strong",
+        "immediate": "brake_now_strong",
+        "first_ego_speed_delta_raw": 56,
+        "first_a0_speed_delta_raw": 57,
+        "peak_reactive_speed_delta_mps": 1.324878385788061
+      }
+    },
+    "arms": {
+      "hold_1s": {
+        "delay_s": 1.0,
+        "decel_mps2": 1.6,
+        "ego_vs_a9": {
+          "min_sat_clearance_m": 1.1432596702072795,
+          "raw_at_min": 194.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 22.061039119370534
+        },
+        "log_a0": {
+          "min_sat_clearance_m": 5.941965748123408,
+          "raw_at_min": 162.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 75.72446718525005
+        },
+        "idm_a0": {
+          "min_sat_clearance_m": 2.09777146038347,
+          "raw_at_min": 194.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 75.72446718525005
+        },
+        "ego_sha256": "f4e63cc932a26d93a4d8332f3bf85968e4cd1437a691bb1479dfa5117f1741f4",
+        "idm_sha256": "dd120fdb4a762052ef2323c54ced7617bf09e537726d08996b69518139147dc0",
+        "idm_end_speed_mps": 0.0
+      },
+      "brake_now": {
+        "delay_s": 0.0,
+        "decel_mps2": 1.6,
+        "ego_vs_a9": {
+          "min_sat_clearance_m": 7.272976765909362,
+          "raw_at_min": 194.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 22.061039119370534
+        },
+        "log_a0": {
+          "min_sat_clearance_m": -0.18551721150499656,
+          "raw_at_min": 162.0,
+          "first_contact_raw": 151.8,
+          "contact": true,
+          "initial_gap_m": 75.72446718525005
+        },
+        "idm_a0": {
+          "min_sat_clearance_m": 2.097244154866459,
+          "raw_at_min": 191.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 75.72446718525005
+        },
+        "ego_sha256": "08b64894ed8b7c439b5e9067e3df5bf49f5e16a19c1006a1f44ef3f33719d643",
+        "idm_sha256": "0cfe7ddc0b1252429687c5456f65e2ce4ae7abeddef0d0844659870bd72ebab0",
+        "idm_end_speed_mps": 0.0
+      },
+      "hold_1s_strong": {
+        "delay_s": 1.0,
+        "decel_mps2": 2.0,
+        "ego_vs_a9": {
+          "min_sat_clearance_m": 3.4912754424255814,
+          "raw_at_min": 194.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 22.061039119370534
+        },
+        "log_a0": {
+          "min_sat_clearance_m": 3.5937275587441633,
+          "raw_at_min": 162.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 75.72446718525005
+        },
+        "idm_a0": {
+          "min_sat_clearance_m": 2.0975699285450453,
+          "raw_at_min": 193.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 75.72446718525005
+        },
+        "ego_sha256": "74b7b908dd74106653dc1ce87ba7e054c8311455cceda26a3b41c70c54f5c5e6",
+        "idm_sha256": "bfcb67ccfa255251a818c720e34b67cde6afac1d3528a7616ce55bcfa5285279",
+        "idm_end_speed_mps": 0.0
+      },
+      "brake_now_strong": {
+        "delay_s": 0.0,
+        "decel_mps2": 2.0,
+        "ego_vs_a9": {
+          "min_sat_clearance_m": 9.620992538127663,
+          "raw_at_min": 194.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 22.061039119370534
+        },
+        "log_a0": {
+          "min_sat_clearance_m": -2.1765694341537762,
+          "raw_at_min": 194.0,
+          "first_contact_raw": 133.8,
+          "contact": true,
+          "initial_gap_m": 75.72446718525005
+        },
+        "idm_a0": {
+          "min_sat_clearance_m": 2.097041865748409,
+          "raw_at_min": 189.0,
+          "first_contact_raw": null,
+          "contact": false,
+          "initial_gap_m": 75.72446718525005
+        },
+        "ego_sha256": "e452a2ca20c75b743aaee1457f698409701bf50604210b32657fc43f5700a270",
+        "idm_sha256": "46a0e118d86dfcef7dae699c7a68c14990de2c6a8a5aaace2d5269e1a40ddc06",
+        "idm_end_speed_mps": 0.0
+      }
+    },
+    "parameters": {
+      "rear_policy": "isolated longitudinal IDM, prior state only",
+      "cruise_mps": 20.263282298254584,
+      "standstill_m": 2.1,
+      "headway_s": 1.38,
+      "max_accel": 1.8,
+      "comfortable_brake": 2.6,
+      "max_brake": 6.5,
+      "fixed_heading_from_raw": 55
+    },
+    "gaps": [
+      "No independent a0 appearance",
+      "Pair intervention only; no other response or camera updates",
+      "Hold is 1 s then stop; both branches include a9 as a logged forward guard"
+    ]
+  },
+  "R19": {
+    "status": "joint_physics_replayed_sdk_rechecked",
+    "seed": 17,
+    "agents": [
+      {
+        "name": "ego",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a2",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a3",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a7",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a9",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a14",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "pedestrian_15",
+        "independent_35k": false,
+        "source": "pedestrian kinematics",
+        "moving_at_start": false
+      },
+      {
+        "name": "pedestrian_16",
+        "independent_35k": false,
+        "source": "pedestrian kinematics",
+        "moving_at_start": true
+      },
+      {
+        "name": "a17",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a28",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a15",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a20",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a24",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a13",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a5",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "pedestrian_31",
+        "independent_35k": false,
+        "source": "pedestrian kinematics",
+        "moving_at_start": true
+      },
+      {
+        "name": "a8",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a10",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a1",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a12",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a11",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a21",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": false
+      },
+      {
+        "name": "a23",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a6",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "a0",
+        "independent_35k": false,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      },
+      {
+        "name": "pedestrian_41",
+        "independent_35k": false,
+        "source": "pedestrian kinematics",
+        "moving_at_start": false
+      },
+      {
+        "name": "a19",
+        "independent_35k": true,
+        "source": "adaptive IDM",
+        "moving_at_start": true
+      }
+    ],
+    "rollouts": 32,
+    "steps": 80,
+    "state_layout": "27 actors x 80 steps x (x,y,z,yaw), float64 C order per future",
+    "global_sha256": "94033cceea2824e163e0f9b073b938dc1b2f3b615ce4669948b9d440baeaa6b1",
+    "futures_sha256": [
+      "7c7ba1d53916761bacff6dc5c3ef0ba09e59a18f060aa156ca2db0f30380817f",
+      "7fbd7f07879e226aef40caccecc9649a3b250d1a16ad3492161b8f01677c4197",
+      "022abb77b998b71e358bf90580a2be3ae5277133cb126f4c8b69f1dbfaf08cea",
+      "0e8393a092ffeb9c1839d7c070812d00c156ff728c98cfffba8fe0c7fb00fb7c",
+      "6b1f6e6207b2b16f46181cb3322ba3697e88593d297f3c977d149af6b173f06a",
+      "d008a699bf0fe49ac0bdba4d4e66f52238378fc8868eb20507e431b5cb36307e",
+      "cc075308ed2e7ade95e907009d6fc72257c5836c69fa3a1108b2940a78012beb",
+      "9db66b4175695a1626541973e92c7005b6145eaf9b7cec42ec5cd69b5c7b1751",
+      "c2943b4443244d2ea543ea114079c482408b808be4f1a5594bd0240b77c45a05",
+      "580cbb81c9bc9f7af46a86eb9d5e7b58bf4ae55bfaf188be8325c699ebeac17e",
+      "7d3c8c28417289a26bcd1de3bacd677ec4c55eea586c9eee5056dd3a2e0739d4",
+      "12968e85e09efba82bdeaa1d7bff9ad14fae77b9ea54964fa9eba93756d58079",
+      "6da7878724b6605ae586f169a48be27e040ce33c2721931a233fb5f089f712e0",
+      "4b7ce79e74971e13b2b674407cf399a9566fcf15d9470cabb483cd056b85b914",
+      "450ec1d8808224242a5d49d76c3df7be32e0a575378060773ced6673f380fd6d",
+      "7cee4e4c0633118b66bb573e744a89efa09d47f5084e6395bc49a81b25596aa6",
+      "c31d1c11920aad2fac0dc547a19b2222b75879bab4ce5c780704214ae5efadb1",
+      "d220347a2d5073544b47b161ead6944c9a93f44280ff026aafb0d957aa7eb2c9",
+      "1c9d7d19198be1620013eef70770c3089f21050fa8f767a77bc30e129aadf0ee",
+      "cd43e4a93586a093228935f5cff5b487163ce9efa9219af046a3d73a56e88512",
+      "b119a9351ee4c46ec98fc9d8bcd6f2d18a34bbb67b48ad3b605e13a72a76ed3f",
+      "17a6335d8719b2e2857d2e51dd92041173f50933f3741ae951b4b49151f22fa0",
+      "b0421fd8693858f99038867266db3764905bcc18be937aa1d3220ed073d8328d",
+      "855e41e3a7ae6a512b475bb77c9c5deda4a9d68035df83b310bde63e62324000",
+      "b0060c625e95a2761e5cbeced1ac37fcc18671f95b5fc886cd94a5436bbffdbf",
+      "0e7ab6763580aca275887ed8719b4fcd50a78ec786c003616cccd93e7f354771",
+      "5be62945e824e0d03eeab77b8ea40e073f8117353b15b42ddf1c8b732668139e",
+      "4316eb2cc0148711f6e6e93e7f3279b2cafeda289a0064faec2012a8d96c047c",
+      "c6b48f7ace76112e26a1dbf179a936c63ef75981524634cbfefa32524aa3813c",
+      "151449587b63afb5724c7436c728473a9bf7260a499a4a3c64489b18dcba94c5",
+      "17f44607ca7e74517fd68d59bc3c6cff7ef36eb35bd21e622f75fe28061f5868",
+      "58e61182e46a7f4c416a9e6babf4e41058caf0e2fe22c47f06e26baed97b8c5c"
+    ],
+    "replay_float64_exact": true,
+    "archived_float64_sha256": "94033cceea2824e163e0f9b073b938dc1b2f3b615ce4669948b9d440baeaa6b1",
+    "replay_max_abs_error": 0.0,
+    "noise_sha256": "9cb4d866c60a0976129ff6ab787920df41f50480169d29fa7969cbb546d841d6",
+    "readonly_old_state_and_independent_step": true,
+    "exact_restart_step": 40,
+    "exact_float32_submission": true,
+    "sdk": {
+      "entry_point": "metrics.compute_scenario_metrics_for_bundle",
+      "case": "cases/s17/local065/adaptive",
+      "max_abs_error": 0.0,
+      "n_floats": 16,
+      "pb_exact": true,
+      "rollouts_sha": "f4abda15fdd5f0aa0d0e63bab3b7d4e051cabd05e50f68493c7489eb7e629455",
+      "reference_sha": "ba4d4184af0c3bd0248c833dad8d20e21743bd20f4d6baeb9ee8777eac6169f2",
+      "elapsed_s": 90.95611500740051,
+      "version": "1.6.7"
+    },
+    "SAT_all_actors": {
+      "initial": [
+        "pedestrian_16 / a15"
+      ],
+      "new_pair_rollouts": {},
+      "affected_rollouts": 0,
+      "ego_contact_rollouts": 0
+    },
+    "sdk_evaluation_actors": [
+      "ego",
+      "a3",
+      "a9",
+      "a0"
+    ],
+    "archived_sdk_all_actors": {
+      "initial_planar_pairs": [
+        {
+          "pair": [
+            "pedestrian_16",
+            "a15"
+          ],
+          "vertical_clearance_m": -1.8549026996264217,
+          "overlapping_vertically": true
+        },
+        {
+          "pair": [
+            "a23",
+            "a19"
+          ],
+          "vertical_clearance_m": 0.03500000715263951,
+          "overlapping_vertically": false
+        }
+      ],
+      "counts": {
+        "all_actors_hit": 128,
+        "all_actors_n": 864,
+        "actors_hit_new_pair": 0,
+        "rollouts_new_pair": 0,
+        "all_actors_rollouts_any": 32,
+        "eval_full_horizon": 0,
+        "targets": {}
+      },
+      "difference": "SAT additionally checks vertical interval overlap"
+    },
+    "sdk_counts": {
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128
+    },
+    "sdk_scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8629490733146667,
+      "average_displacement_error": 0.24395208060741425,
+      "min_average_displacement_error": 0.1540955752134323,
+      "linear_speed_likelihood": 0.5670017600059509,
+      "linear_acceleration_likelihood": 0.4646269679069519,
+      "angular_speed_likelihood": 0.9478172063827515,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.7978110909461975,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.42091548442840576,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "archived_separate_triview_comparisons": {
+      "rgb17": {
+        "ego_contacts": 32,
+        "ego_offroad": 0,
+        "npc_steps": 66560,
+        "raw_anchor": 70,
+        "SHA256": "6cfb561a0d1157022ece8864dee70bddb02c0693fc7594d5b55643d35e20af70"
+      },
+      "native17": {
+        "ego_contacts": 31,
+        "ego_offroad": 0,
+        "npc_steps": 66560,
+        "raw_anchor": 70,
+        "SHA256": "17a5daf5928b1e192bbbb597ecf300429ca30fb0511d161ad7a752716d050064"
+      },
+      "rgb_guard17": {
+        "ego_contacts": 0,
+        "ego_offroad": 0,
+        "npc_steps": 66560,
+        "raw_anchor": 70,
+        "SHA256": "88bc7e7cec104f01ef75440cce39771170b51c9ef29b54cb89df993d092683b0"
+      },
+      "native_guard17": {
+        "ego_contacts": 0,
+        "ego_offroad": 0,
+        "npc_steps": 66560,
+        "raw_anchor": 70,
+        "SHA256": "a4c7138a59542912c6674689f367e935316918e8f443b94569c03db8619ad399"
+      }
+    },
+    "gaps": [
+      "Local Perception scenario adapted to WOSAC, not an official benchmark result",
+      "Historical RGB uses a frozen raw070 anchor with separate policies",
+      "No new three-camera ReCam sequences for all joint rollouts"
+    ]
+  },
+  "R18": {
+    "status": "physics_replayed",
+    "crossing_only_factor": true,
+    "follow": true,
+    "acceleration_clip_mps2": [
+      -3.8,
+      2.0
+    ],
+    "nominal_accel_mps2": {
+      "go": 1.5,
+      "slow": 0.9
+    },
+    "lookahead_s": 3.0,
+    "lookahead_step_s": 0.2,
+    "corridor_extra_width_m": 0.55,
+    "arms": {
+      "17_go": {
+        "off": {
+          "state_sha256": "734c97d781db4022b58543da89cecb7c9d9c19da4ee38670b273c62c95b4c694",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {
+              "a20 / pedestrian_31": 32
+            },
+            "affected_rollouts": 32,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 7.68,
+              "median": 7.68,
+              "maximum": 7.68
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 6.239999999999998,
+              "median": 6.239999999999998,
+              "maximum": 6.239999999999998
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 10.776431161386169,
+              "median": 12.23212167277209,
+              "maximum": 13.713382025049333
+            }
+          }
+        },
+        "on": {
+          "state_sha256": "65f554c3de77106e2ac011b6eec018be674edfe97bb76a1ddc81ee4e08fa6cd0",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {},
+            "affected_rollouts": 0,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 4.007085829590021,
+              "median": 4.783684425032927,
+              "maximum": 5.309674901455548
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 4.32956058881076,
+              "median": 5.120923124720827,
+              "maximum": 5.66048978688815
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 10.580858038139286,
+              "median": 11.976796458343948,
+              "maximum": 13.391007226324966
+            }
+          }
+        },
+        "pedestrian_trajectories_identical": true,
+        "pedestrian_sha256": "85a4ed900fbca9ea37f69b9d92fa370d4d2221a2ff1ac662b89246b8dd095e1a",
+        "noise_sha256": "9cb4d866c60a0976129ff6ab787920df41f50480169d29fa7969cbb546d841d6",
+        "first_speed_difference_s": {
+          "a20": {
+            "n": 32,
+            "minimum": 4.6,
+            "median": 5.0,
+            "maximum": 5.2
+          },
+          "a9": {
+            "n": 32,
+            "minimum": 5.2,
+            "median": 5.7,
+            "maximum": 5.9
+          },
+          "ego": {
+            "n": 32,
+            "minimum": 5.3,
+            "median": 5.8,
+            "maximum": 6.0
+          }
+        },
+        "first_forecast_for_pedestrian31_s": {
+          "n": 32,
+          "minimum": 3.3,
+          "median": 3.4,
+          "maximum": 3.6
+        },
+        "a20_forecast_gap_before_first_effect_m": {
+          "n": 32,
+          "minimum": 3.647145630633775,
+          "median": 3.7845280498793192,
+          "maximum": 4.344830321907429
+        },
+        "a20_first_deceleration_command_after_effect_s": {
+          "n": 32,
+          "minimum": 4.7,
+          "median": 4.9,
+          "maximum": 5.1
+        },
+        "a20_distance_from_decel_to_zero_m": {
+          "n": 32,
+          "minimum": 1.853191644515248,
+          "median": 2.0811766670764,
+          "maximum": 2.268021597655891
+        },
+        "a20_still_in_predicted_corridor_gap_when_stopped_m": {
+          "n": 32,
+          "minimum": 1.335327538472709,
+          "median": 1.5951356194908923,
+          "maximum": 1.6993183498685074
+        },
+        "a20_no_speed_effect": 0,
+        "a20_effect_without_subsequent_stop": 0
+      },
+      "17_slow": {
+        "off": {
+          "state_sha256": "420d3cd1b8dc9e8aafa6d15bb172cd282c41a6c14d9443ed6fc834cc47caa3e3",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {},
+            "affected_rollouts": 0,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 4.608000000000001,
+              "median": 4.608000000000001,
+              "maximum": 4.608000000000001
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 3.7440000000000015,
+              "median": 3.7440000000000015,
+              "maximum": 3.7440000000000015
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 9.85796644117159,
+              "median": 10.8937929019725,
+              "maximum": 12.08756807246272
+            }
+          }
+        },
+        "on": {
+          "state_sha256": "80f4e6aad01249851db3bcbff87d13111ac4c458bc4a662b5fa9f2ddba775418",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {},
+            "affected_rollouts": 0,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 3.8507428151794008,
+              "median": 4.608000000000001,
+              "maximum": 4.608000000000001
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 3.7440000000000015,
+              "median": 3.7440000000000015,
+              "maximum": 3.7440000000000015
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 9.85796644117159,
+              "median": 10.8937929019725,
+              "maximum": 12.08756807246272
+            }
+          }
+        },
+        "pedestrian_trajectories_identical": true,
+        "pedestrian_sha256": "85a4ed900fbca9ea37f69b9d92fa370d4d2221a2ff1ac662b89246b8dd095e1a",
+        "noise_sha256": "9cb4d866c60a0976129ff6ab787920df41f50480169d29fa7969cbb546d841d6",
+        "first_speed_difference_s": {
+          "a20": {
+            "n": 13,
+            "minimum": 6.0,
+            "median": 6.7,
+            "maximum": 7.3
+          },
+          "a9": null,
+          "ego": null
+        },
+        "first_forecast_for_pedestrian31_s": {
+          "n": 32,
+          "minimum": 3.3,
+          "median": 3.4,
+          "maximum": 3.6
+        },
+        "a20_forecast_gap_before_first_effect_m": {
+          "n": 13,
+          "minimum": 1.784049905266074,
+          "median": 2.0771406406930333,
+          "maximum": 2.593447532707522
+        },
+        "a20_first_deceleration_command_after_effect_s": {
+          "n": 13,
+          "minimum": 5.9,
+          "median": 6.6,
+          "maximum": 7.2
+        },
+        "a20_distance_from_decel_to_zero_m": {
+          "n": 13,
+          "minimum": 0.12752639999999982,
+          "median": 0.4554489669176056,
+          "maximum": 0.9025235363874868
+        },
+        "a20_still_in_predicted_corridor_gap_when_stopped_m": {
+          "n": 13,
+          "minimum": 1.5808908816103346,
+          "median": 1.6311959857765,
+          "maximum": 1.6696914871668058
+        },
+        "a20_no_speed_effect": 19,
+        "a20_effect_without_subsequent_stop": 0
+      },
+      "113_go": {
+        "off": {
+          "state_sha256": "f608dd8b806a54945e177edbaf014beb7e65bc4e5a53c57e2f75665caa6fde48",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {
+              "a20 / pedestrian_31": 32
+            },
+            "affected_rollouts": 32,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 7.68,
+              "median": 7.68,
+              "maximum": 7.68
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 6.239999999999998,
+              "median": 6.239999999999998,
+              "maximum": 6.239999999999998
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 10.484782520087165,
+              "median": 12.174602867872805,
+              "maximum": 13.398244499427683
+            }
+          }
+        },
+        "on": {
+          "state_sha256": "5385363798d6140d084af9978d5c8bc298c1f07edd59e0e538c94c9271067f35",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {},
+            "affected_rollouts": 0,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 4.134323068511628,
+              "median": 4.876948398291778,
+              "maximum": 5.517060787452635
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 4.4744256860364455,
+              "median": 5.22292749525465,
+              "maximum": 5.85806896923582
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 10.25289933009684,
+              "median": 11.882217082143773,
+              "maximum": 13.162523294446942
+            }
+          }
+        },
+        "pedestrian_trajectories_identical": true,
+        "pedestrian_sha256": "ada186adb94279671d81b7604985176689d9e3aaa05ee06792562d119227411d",
+        "noise_sha256": "9a6901692e01f12797f47594afc965e355df74123c16074b5946d62f917c8862",
+        "first_speed_difference_s": {
+          "a20": {
+            "n": 32,
+            "minimum": 4.6,
+            "median": 5.05,
+            "maximum": 5.3
+          },
+          "a9": {
+            "n": 32,
+            "minimum": 5.2,
+            "median": 5.75,
+            "maximum": 6.0
+          },
+          "ego": {
+            "n": 32,
+            "minimum": 5.3,
+            "median": 5.85,
+            "maximum": 6.1
+          }
+        },
+        "first_forecast_for_pedestrian31_s": {
+          "n": 32,
+          "minimum": 3.3,
+          "median": 3.4,
+          "maximum": 3.6
+        },
+        "a20_forecast_gap_before_first_effect_m": {
+          "n": 32,
+          "minimum": 3.6454149614045237,
+          "median": 3.797343192118262,
+          "maximum": 4.386178771335816
+        },
+        "a20_first_deceleration_command_after_effect_s": {
+          "n": 32,
+          "minimum": 4.7,
+          "median": 4.95,
+          "maximum": 5.2
+        },
+        "a20_distance_from_decel_to_zero_m": {
+          "n": 32,
+          "minimum": 1.8885377139179251,
+          "median": 2.0858356100249305,
+          "maximum": 2.3372433095047853
+        },
+        "a20_still_in_predicted_corridor_gap_when_stopped_m": {
+          "n": 32,
+          "minimum": 1.4060615505471055,
+          "median": 1.5865107449733662,
+          "maximum": 1.6947954859428833
+        },
+        "a20_no_speed_effect": 0,
+        "a20_effect_without_subsequent_stop": 0
+      },
+      "113_slow": {
+        "off": {
+          "state_sha256": "0d40c66fb4e956d0ecea1233d71f4c05390a06167610e84ef06625a8e5214100",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {},
+            "affected_rollouts": 0,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 4.608000000000001,
+              "median": 4.608000000000001,
+              "maximum": 4.608000000000001
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 3.7440000000000015,
+              "median": 3.7440000000000015,
+              "maximum": 3.7440000000000015
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 9.533292241482206,
+              "median": 10.833796651693152,
+              "maximum": 11.863824808457533
+            }
+          }
+        },
+        "on": {
+          "state_sha256": "6862ba4a301893ed23a38f82207a8837a0882ed90727a79b40b97bda196a9a28",
+          "exact_archive_replay": true,
+          "contacts": {
+            "initial": [
+              "pedestrian_16 / a15"
+            ],
+            "new_pair_rollouts": {},
+            "affected_rollouts": 0,
+            "ego_contact_rollouts": 0
+          },
+          "final_travel_m": {
+            "a20": {
+              "n": 32,
+              "minimum": 3.961240158988775,
+              "median": 4.608000000000001,
+              "maximum": 4.608000000000001
+            },
+            "a9": {
+              "n": 32,
+              "minimum": 3.7440000000000015,
+              "median": 3.7440000000000015,
+              "maximum": 3.7440000000000015
+            },
+            "ego": {
+              "n": 32,
+              "minimum": 9.533292241482206,
+              "median": 10.833796651693152,
+              "maximum": 11.863824808457533
+            }
+          }
+        },
+        "pedestrian_trajectories_identical": true,
+        "pedestrian_sha256": "ada186adb94279671d81b7604985176689d9e3aaa05ee06792562d119227411d",
+        "noise_sha256": "9a6901692e01f12797f47594afc965e355df74123c16074b5946d62f917c8862",
+        "first_speed_difference_s": {
+          "a20": {
+            "n": 10,
+            "minimum": 6.1,
+            "median": 6.65,
+            "maximum": 7.4
+          },
+          "a9": null,
+          "ego": null
+        },
+        "first_forecast_for_pedestrian31_s": {
+          "n": 32,
+          "minimum": 3.3,
+          "median": 3.4,
+          "maximum": 3.6
+        },
+        "a20_forecast_gap_before_first_effect_m": {
+          "n": 10,
+          "minimum": 1.747072178273687,
+          "median": 2.0773352553929874,
+          "maximum": 2.5720499511849866
+        },
+        "a20_first_deceleration_command_after_effect_s": {
+          "n": 10,
+          "minimum": 6.0,
+          "median": 6.55,
+          "maximum": 7.3
+        },
+        "a20_distance_from_decel_to_zero_m": {
+          "n": 10,
+          "minimum": 0.09989999999999988,
+          "median": 0.44041821423234584,
+          "maximum": 0.9335577596757032
+        },
+        "a20_still_in_predicted_corridor_gap_when_stopped_m": {
+          "n": 10,
+          "minimum": 1.5121674894998094,
+          "median": 1.5991164172334478,
+          "maximum": 1.667826896979117
+        },
+        "a20_no_speed_effect": 22,
+        "a20_effect_without_subsequent_stop": 0
+      }
+    },
+    "gaps": [
+      "No independent pedestrian appearance, occlusion or detector verification",
+      "Stopping distance only recorded when speed reaches zero within this horizon"
+    ],
+    "numpy": "1.26.4",
+    "script_sha256": "537ae09b599fbe15b7fce155aff63540cce7aa01cd5f77be0c7a6446e393754a"
+  }
+}

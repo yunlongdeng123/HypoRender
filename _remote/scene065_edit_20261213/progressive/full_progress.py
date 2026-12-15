@@ -1,0 +1,172 @@
+"""Update the local R04 report. Retrieve only released playback clips and small receipts."""
+import argparse,csv,datetime,hashlib,json,math,os,subprocess,time,traceback
+from pathlib import Path
+from tri_receive import BASE,META,MEDIA,CAM,SSH,REMOTE,MODEL,require,sha,get_json,fetch_clip,write
+
+MATRIX=BASE.parents[2]/"scene065_closed_loop_matrix_20261214"
+CASES=["right10","right025","fixed10"]
+def local(name):
+    p=META/(name+".json")
+    return json.loads(p.read_bytes()) if p.is_file() else {}
+def record(name,data):
+    write(META/(name+".json"),(json.dumps(data,ensure_ascii=False,allow_nan=False,indent=1)+"\n").encode())
+def receipt(remote,name,digest=None):
+    file=META/(name+".json")
+    if file.exists():
+        require(not digest or sha(file)==digest,"Local receipt changed "+name)
+        return json.loads(file.read_bytes())
+    obj,raw,h=get_json(remote)
+    require(not digest or h==digest,"Remote receipt changed "+name)
+    write(file,raw)
+    return obj
+
+def collect(job):
+    require(job.isidentifier(),"Bad name")
+    raw=subprocess.check_output(SSH+["cd "+REMOTE+" && /root/autodl-tmp/envs/drivingeditor/bin/python -B full_snapshot.py "+job],timeout=60)
+    require(len(raw)<40000,"Unexpected snapshot")
+    data=json.loads(raw)
+    require(data["protocol"]["checkpoint"]==MODEL and data["queue"]==job,"Different checkpoint")
+    record("tri_full_status",data)
+    for c in CASES:
+        root="full_"+c+"_01"
+        state=data["groups"].get(c,{})
+        native=receipt(root+"/display/manifest.json","tri_full_view_"+c)
+        require(native["case"]==c and native["checkpoint"]==MODEL and
+                native["native"]==sha(META/("full_rig_"+c+".json")),"Original provenance")
+        for cam in CAM:
+            v=native["videos"][cam]
+            require(v["file"]=="r04_"+c+"_"+cam+"_35k.mp4" and v["frames"]==199 and v["fps"]==10,"Native clip")
+            if not (MEDIA/v["file"]).exists():fetch_clip(root+"/display",dict(v,method="native",camera=cam))
+        if not state:continue
+        for cam,m in state["cameras"].items():
+            if not m["video"]:continue
+            require(cam in CAM,"Invalid camera")
+            stem="tri_full_"+c+"_"+cam
+            dest=root+"/tri/"+cam
+            stream=receipt(dest+"/stream.json",stem+"_stream",m["stream"])
+            v=receipt(dest+"/video.json",stem+"_video",m["video"])
+            require(v["case"]==stream["case"]==c and v["camera"]==stream["camera"]==cam and
+                    stream["checkpoint"]==MODEL and stream["verified"] and
+                    v["stream_sha256"]==m["stream"] and v["source"]=="ReCam" and
+                    v["frames"]==stream["frames"]==199 and (v["width"],v["height"],v["fps"])==(832,480,10) and
+                    v["file"]==c+"_"+cam+"_recam.mp4" and [(r["start"],r["steps"]) for r in stream["windows"]]==[(0,50),(78,50)],
+                    "Partial or mismatched ReCam")
+            dst=MEDIA/("r04_"+v["file"])
+            if not dst.exists():
+                # Legacy unprefixed names are already in the main workbench.
+                from tri_receive import CLIPS
+                require(MEDIA.resolve().drive.upper()=="D:" and 0<v["bytes"]<=36000000,"Media size or drive")
+                tmp=dst.with_suffix(".part")
+                remote=dest+"/media/"+v["file"]
+                with tmp.open("wb") as sink:
+                    cmd="cd "+REMOTE+" && test ! -L "+remote+" && test $(stat -c %s "+remote+") -eq "+str(v["bytes"])+" && cat "+remote
+                    subprocess.run(SSH+[cmd],stdout=sink,timeout=300,check=True)
+                require(sha(tmp)==v["sha256"],"Clip hash")
+                codec=CLIPS["recam"]
+                require(all(v[k]==x for k,x in codec.decode(codec.ffmpeg_path(),tmp,832).items()),"Video verification")
+                tmp.replace(dst)
+        for k,folder in [("raw",""),("aligned","align04/")]:
+            if not state[k]:continue
+            p=root+"/tri/"+folder
+            report=receipt(p+"audit.json","tri_full_"+c+"_"+k,state[k])
+            require(report["verified"] and report["case"]==c and report["images"]==597,"ReCam audit")
+            if k=="aligned":
+                for cam in CAM:
+                    v=report["videos"][cam]
+                    require(v["file"]==c+"_"+cam+"_aligned.mp4" and v["frames"]==199,"Bad corrected video")
+                    # Download corrected clips to distinct paths to preserve older runs.
+                    name=MEDIA/("r04_"+v["file"])
+                    if not name.exists():
+                        import tri_receive as api
+                        old=api.MEDIA
+                        folder=MEDIA/"r04_aligned"
+                        folder.mkdir(exist_ok=True)
+                        try:
+                            api.MEDIA=folder
+                            fetch_clip(p.rstrip("/"),v)
+                            (folder/v["file"]).replace(name)
+                        finally:api.MEDIA=old
+    return data
+
+def make():
+    status=local("tri_full_status")
+    d=json.loads((BASE/"bev_data.js").read_text("utf8").split("=",1)[1].strip().rstrip(";"))
+    y=d["yaw"]
+    groups={}
+    for c in CASES:
+        z=local("tri_full_view_"+c)
+        if not z:continue
+        require(z["checkpoint"]==MODEL==d["checkpoint"] and [i["stamp"] for i in z["rows"]]==d["timestamp_us"],"Clock")
+        rows=[]
+        for i in z["rows"]:
+            a,b,_=i["d"]
+            rows.append([round(a*math.sin(y)-b*math.cos(y),5),round(a*math.cos(y)+b*math.sin(y),5),round(i["right"],5),round(i["gap"],5)])
+        if c=="right025":require(rows==d["cases"][c]["rows"],"BEV quarter mismatch")
+        videos={}
+        for variant in ("native","raw","aligned"):
+            paths={}
+            for cam in CAM:
+                if variant=="native":v=z["videos"][cam]
+                elif variant=="raw":v=local("tri_full_"+c+"_"+cam+"_video")
+                else:v=local("tri_full_"+c+"_aligned").get("videos",{}).get(cam,{})
+                if not v:continue
+                name=("" if variant=="native" else "r04_")+v["file"]
+                if (MEDIA/name).exists():
+                    require(sha(MEDIA/name)==v["sha256"],"Changed video")
+                    paths[cam]="media/"+name
+            if len(paths)==3:videos[variant]=paths
+        groups[c]=dict(videos=videos,rows=rows,receipt="checks/tri_full_view_"+c+".json")
+    proofs={}
+    for k in ("state","actors","counter","vision"):
+        doc=local("tri_full_"+k)
+        for key,r in doc.get("matrix",{}).items():
+            if isinstance(r,dict):
+                proofs[key]=dict(done=r["done"],gap=r["gap"],src="tri_full_"+k)
+    for k,(done,gap) in {
+        "R17":("raw050–198 两档制动。反应式后车最小净距约 2.10 米，两组日志后车均接触。","纵向双车物理验证，缺 a0 独立视觉。"),
+        "R18":("正常起步的 64 对试验中，行人预测开启后新增接触从 64 次降至 0 次。","缺独立行人图层与策略识别。"),
+        "R19":("32 条 × 80 步 × 27 个对象重放一致，WOSAC 16 项指标复算差为零。","原始重叠单列，未新增联合三目序列。")
+    }.items():
+        if local("full_rig_physics").get(k):proofs[k]=dict(done=done,gap=gap,src="full_rig_physics")
+    proofs["R04"]=dict(done="新增平滑右移 1 米、0.25 米对照和固定右移 1 米，原生各 597 张。",gap="新外观链路按上方进度单列。",src="full_rig_right10")
+    controls=local("tri_full_controls")
+    if controls:
+        proofs["R20"]=dict(done="raw160 按毫米取整，两档前距分别相同，为 4.193 米、4.693 米。",gap="右前视仅自车移动支发生变化。",src="tri_full_controls")
+        if "R22" not in proofs:proofs["R22"]=dict(done="正前原生从 raw131 分叉，ReCam 及校正结果从 raw099 分叉，提前 32 帧。",gap="离线扩散结果排除出因果评分。",src="tri_full_controls")
+    with (MATRIX/"operations.csv").open(encoding="utf-8-sig",newline="") as f:
+        tasks=[dict(key=r["需求编号"],level=r["优先级"],name=r["需求名称"],**proofs.get(r["需求编号"],{})) for r in csv.DictReader(f)]
+    support={}
+    for key in ("creep05","creep10","stop_back05","stop_back10","stop_forward05","stop_forward10","right025","right05","left05","delete_a3"):
+        r=local("tri_readout_"+key)
+        a=local("tri_aligned_"+key)
+        if r.get("count")==199 and r.get("audit_pass") and a.get("accepted"):
+            require(r["audit_sha256"]==sha(META/("tri_aligned_"+key+".json")),"Prior receipt")
+            support[key]="align04"
+    grid=local("tri_full_grid")
+    state=dict(status=status,groups=groups,tasks=tasks,existing=support,
+        grid={k:grid.get(k) for k in ["verified","branches","query_count","distinct_camera_calls"]})
+    write(BASE/"full_data.js",("window.R04="+json.dumps(state,ensure_ascii=False,separators=(",",":"),allow_nan=False)+";\n").encode())
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("--job",default="full_series01")
+    p.add_argument("--offline",action="store_true")
+    p.add_argument("--watch",action="store_true")
+    args=p.parse_args()
+    last=None
+    while True:
+        try:
+            result=local("tri_full_status") if args.offline else collect(args.job)
+            make()
+            print(time.ctime(),result["state"]["status"],flush=True)
+            old=json.dumps([(k,o["video"],o["raw"],o["aligned"]) for k,o in result["earlier"].items()])
+            if args.watch and old!=last:
+                subprocess.run([os.sys.executable,"-Bu",str(Path(__file__).with_name("tri_refresh.py"))],check=True)
+                last=old
+                make()
+            if result["state"]["status"] in ("finished","incomplete") or not result["state"]["alive"]:break
+        except Exception:
+            traceback.print_exc()
+            if not args.watch:raise
+        if not args.watch:break
+        time.sleep(180)

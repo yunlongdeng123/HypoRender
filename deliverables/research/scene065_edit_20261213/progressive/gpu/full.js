@@ -1,0 +1,141 @@
+"use strict";
+(() => {
+const $=id=>document.getElementById(id), {status:s,groups,tasks}=window.R04;
+const cams=["front_left","front","front_right"], names=["BEV 轨迹","左前视","正前视","右前视"];
+const cases={right10:"右移 1 米再回正",right025:"右移 0.25 米再回正",fixed10:"固定右移 1 米"};
+const modes={aligned:"ReCam · 校正",raw:"ReCam · 原版",native:"35K 原生"};
+const fmt=i=>"raw"+String(i).padStart(3,"0");
+const params=new URLSearchParams(location.search);
+let key=Object.hasOwn(groups,params.get("case"))?params.get("case"):"right10",mode,playing=false,timer;
+let wanted=params.has("raw")?Math.min(198,Math.max(0,Math.round(Number(params.get("raw"))||0))):58,rendered=-1;
+let stamp=0,slots=[],busy=false;
+function buttons(id,values,selected,select,active=()=>true) {
+ const target=$(id);target.replaceChildren();
+ Object.entries(values).forEach(([k,v])=>{
+  const b=document.createElement("button");b.textContent=v;
+  b.setAttribute("aria-pressed",String(k===selected)); b.disabled=!active(k);
+  b.onclick=()=>{if(!b.disabled)select(k)};target.append(b);
+ });
+}
+function panel(id,source,edited,j) {
+ const fig=document.createElement("figure"),title=document.createElement("div"),canvas=document.createElement("canvas");
+ fig.className="panel";title.className="title";title.innerHTML="<b>"+(edited?"编辑后":"编辑前")+"</b><span>"+names[j]+"</span>";
+ canvas.width=832;canvas.height=480;
+ canvas.onclick=()=>document.fullscreenElement?document.exitFullscreen():fig.requestFullscreen();
+ fig.append(title,canvas);$(id).append(fig);
+ const item={canvas,edited,source};
+ if(source){
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=source;
+  item.video=v;
+ }
+ slots.push(item);
+}
+function gallery(id,k){
+ for(const edit of [true,false]){
+  panel(id,null,edit,0);
+  cams.forEach((c,j)=>panel(id,edit?groups[key].videos[k][c]:"media/"+(k==="native"?"log_"+c+"_native":"unedited_"+c+"_recam")+".mp4",edit,j+1));
+ }
+}
+function seek(v,i){
+ return new Promise((resolve,reject)=>{
+  const t=(i+.25)/10;
+  function done(){
+   clearTimeout(wait);
+   for(const ev of ["seeked","error","abort"])v.removeEventListener(ev,done);
+   if(!v.error && !v.seeking && v.readyState>=2 && Math.abs(v.currentTime-t)<.004)resolve();
+   else reject(new Error("Media unavailable"));
+  }
+  const wait=setTimeout(done,12500);
+  if(v.error||(!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)<.004))return done();
+  for(const ev of ["seeked","error","abort"])v.addEventListener(ev,done);
+  v.currentTime=t;
+ });
+}
+function stop(){playing=false;clearTimeout(timer);$("play").textContent="播放"}
+async function paint(){
+ if(busy)return;
+ busy=true;
+ let rev=stamp,i=wanted;const t=performance.now();
+ try{
+  await Promise.all(slots.filter(p=>p.video).map(p=>seek(p.video,i)));
+  if(rev!==stamp||i!==wanted)return;
+  for(const {canvas,video,edited} of slots){
+   if(!video){window.drawSceneBev(canvas,key,i,edited); continue}
+   const g=canvas.getContext("2d");
+   if(video.videoWidth===480)g.drawImage(video,0,-38,832,555);
+   else g.drawImage(video,0,0,832,480);
+  }
+  rendered=i;
+  $("views").dataset.raw=String(i);$("views").classList.remove("reveal");
+  $("raw").textContent=fmt(i);$("slider").value=i;
+  $("phase").textContent=(i/10).toFixed(1)+" 秒　·　右移 "+groups[key].rows[i][2].toFixed(2)+" m";
+  $("offline").hidden=true;
+  for(const b of $("keys").children)b.setAttribute("aria-pressed",String(b.textContent.startsWith(fmt(i))));
+ }catch(e){if(rev===stamp){stop();$("offline").hidden=false}}
+ finally{
+  busy=false;
+  if(rev!==stamp||i!==wanted)paint();
+  else if(playing){if(i===198)stop();else timer=setTimeout(()=>{wanted=i+1;paint()},Math.max(0,100-(performance.now()-t)))}
+ }
+}
+function select(i){stop();wanted=Math.min(198,Math.max(0,+i));paint()}
+function init(c,prefer){
+ stop();stamp++;
+ for(const p of slots)if(p.video){p.video.removeAttribute("src");p.video.load()}
+ slots=[];key=c;const g=groups[c],state=s.groups[c];
+ mode=g.videos[prefer]?prefer:Object.keys(modes).find(k=>g.videos[k]);
+ $("views").replaceChildren();$("nativeViews").replaceChildren();
+ $("views").classList.add("reveal");
+ $("native").hidden=mode==="native";
+ $("caption").textContent=mode==="native"?"上下均为 35K 原生 · 同一裁剪范围":"上方为新链路 ReCam，下方为未编辑实拍参考 ReCam";
+ const count=state?Object.values(state.cameras).reduce((a,v)=>a+v.predictions,0):0;
+ $("stats").innerHTML="<b>35K　199 × 3</b><span>"+(state?"Qwen 8 步　"+count+" / 225":"固定偏移 · 原生对照")+"</span><span>"+(c==="fixed10"?"全程保留横移和原车姿态":"raw058 达峰 · raw096 回正")+"</span>"+(c==="right10"?"<span>与 a17 的扫掠间距下界 0.274 米</span>":"")+"<a href='"+g.receipt+"'>逐帧回执 ↗</a>";
+ buttons("choose",cases,c,x=>init(x,mode));
+ buttons("modes",modes,mode,m=>init(c,m),k=>Boolean(g.videos[k]));
+ buttons("keys",Object.fromEntries([0,20,39,58,77,96,99,145,198].map(i=>[i,fmt(i)])),String(wanted),select);
+ gallery("views",mode);
+ if(mode!=="native"&&$("native").open)gallery("nativeViews","native");
+ paint();
+}
+function filter(k){
+ buttons("filters",{all:"全部",P0:"P0",P1:"P1",对照:"对照"},k,filter);
+ const tbody=$("cases").tBodies[0];tbody.replaceChildren();
+ tasks.filter(t=>k==="all"||t.level===k).forEach(t=>{
+  const row=tbody.insertRow();
+  for(const x of [t.key+" · "+t.level,t.name,t.done||"待验证",t.gap||"见需求表"])row.insertCell().textContent=x;
+  const a=document.createElement("a");a.href=t.src?"checks/"+t.src+".json":"../../../scene065_closed_loop_matrix_20261214/index.html#"+t.key;
+  a.textContent=t.src?"回执 ↗":"需求 ↗";row.insertCell().append(a);
+ });
+}
+for(const [c,g] of Object.entries(groups)){
+ const t=s.groups[c],r=$("runs").tBodies[0].insertRow();
+ window.SCENE_BEV.cases[c]={target:"ego",kind:"lateral",rows:g.rows};
+ const served=t?.readback;
+ const x=served?.frames?(served.review_only?"告警 · 仅回放":(served.version==="raw"?"原版":"校正")+"通过 · 199 组"):(t?"待验":"原生对照");
+ const n=t?cams.reduce((a,k)=>a+t.cameras[k].predictions,0):0;
+ const progress=cam=>{
+  if(!t)return "—";
+  const a=t.cameras[cam],j=a.current[0];
+  if(a.video)return "199 / 199";
+  if(j)return (j.phase==="formal"?"第 "+(j.window==="0"?1:2)+" 窗":"试跑")+" · "+j.step+"/"+j.total;
+  return a.windows.length?"1 / 2 窗":"待生成";
+ };
+ for(const v of [cases[c],"597 / 597",t?n+" / 225":"—",...cams.map(progress),x])r.insertCell().textContent=v;
+}
+const current=s.state;
+const prev=Object.keys(window.R04.existing),prior=s.earlier.delete_a3.current?.progress[0];
+const revision=prev.includes("delete_a3")?"a3 删除已通过":prior?"a3 右前视第 "+(+prior.window===0?1:2)+" 窗 "+prior.step+" / "+prior.total+" 步":"a3 修订版待复核";
+$("older").textContent="既有十组中 "+prev.length+" 组通过三目工程检查　·　"+revision;
+const grid=window.R04.grid;
+$("coverage").textContent=grid.verified?"51 条分支的 199 个时刻已核对。共 "+grid.query_count+" 路原生查询，"+grid.distinct_camera_calls+" 次独立渲染。":"状态接口已覆盖 51 条分支，每条 199 个时刻。三目渲染和闭环测试按项列出。";
+const now=!current.alive&&current.status!=="finished"?"队列待复核":
+ current.status==="waiting_for_earlier_jobs"?(s.a3_revision==="sampling"?"a3 右前视采样中":"等待已有任务"):
+ current.status==="executing"?cases[current.case]+" · "+(current.stage.startsWith("turbo")?"Qwen 生成":current.stage.startsWith("recam")?"ReCam 采样":current.stage==="audit"?"三目核验":"输入预检"):
+ current.status==="finished"?"队列结束":current.status==="incomplete"?"部分任务需复核":"准备中";
+$("stamp").textContent=now+"　·　"+new Date(s.asof*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false})+" UTC+8";
+$("slider").oninput=e=>select(e.target.value);$("prev").onclick=()=>select(wanted-1);$("next").onclick=()=>select(wanted+1);
+$("play").onclick=()=>{if(playing)return stop();playing=true;$("play").textContent="暂停";if(wanted===198)wanted=0;paint()};
+$("native").ontoggle=()=>{if(mode!=="native")init(key,mode)};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();select(wanted+(e.key==="ArrowRight"?1:-1))}});
+filter("all");init(key,params.get("mode"));
+})();
