@@ -10,8 +10,15 @@ from tri_cut import valid
 from tri_register import profile
 
 
+def release_root(case):
+    base=folder(case)
+    if case=="delete_a3":
+        return base.with_name("delete_a3_full02")
+    return base
+
+
 def check(case):
-    root=folder(case)
+    root=release_root(case)
     tri=root/"tri"
     raw=read(tri/"audit.json")
     require(all(existing(root,case,cam) for cam in CAM) and raw["verified"] and
@@ -59,14 +66,14 @@ def run(name,watch=None):
         for case in ORDER:
             if case in report["cases"] or case in report["issues"]:
                 continue
-            tri=folder(case)/"tri"
+            tri=release_root(case)/"tri"
             if not (tri/"audit.json").exists():
                 continue
             try:
                 raw=read(tri/"audit.json")
                 if (not (tri/"align04/readout.json").is_file() and profile(raw)
                     and controller.get("issues",{}).get(case)=="Invalid timestamps"):
-                    post(case,logs)
+                    post(case,logs,root=tri.parent)
                 if not ((tri/"align04/readout.json").exists() or (LOG/("tri_observation_"+case+".json")).exists()):
                     continue
                 report["cases"][case]=check(case)

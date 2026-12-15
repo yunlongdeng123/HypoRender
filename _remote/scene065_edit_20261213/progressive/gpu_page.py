@@ -40,6 +40,55 @@ def verify_video(path, v):
             f"Wrong timeline {path}")
 
 
+def add_readout(checks, entry, audit, evidence, corrected=False):
+    """An image audit is separate from a verified read of all 199 observations."""
+    prefix = "tri_readout_" if corrected else "tri_observation_"
+    path = checks / (prefix + audit["case"] + ".json")
+    if not path.exists():
+        return
+    require(path.is_file() and not path.is_symlink(), "Unsafe observation receipt")
+    target = entry["aligned"] if corrected else entry
+    raw = path.read_bytes()
+    obs = json.loads(raw)
+    passed = audit["sync_pass"] and audit["cross_view_pass"]
+    require(obs["case"] == audit["case"] and obs["count"] == N and obs["offline_only"] is True
+            and obs["audit_sha256"] == evidence[target["audit"]["file"]]
+            and obs["audit_pass"] is audit["accepted"] is passed
+            and re.fullmatch("[0-9a-f]{64}", obs["frames_sha256"]), "Stale observation receipt " + path.name)
+    evidence[path.name] = hashlib.sha256(raw).hexdigest()
+    entry["proofs"].append(path.name)
+    if passed:
+        target["readout"] = dict(file=path.name, count=N)
+
+
+def add_a3_inputs(checks, entry, evidence):
+    """Track the final camera-specific input routes separately from old Qwen sample images."""
+    path = checks / "tri_a3_summary.json"
+    paired = checks / "tri_a3_paired.json"
+    if not path.exists() or not paired.exists():
+        return
+    summary, doc = (json.loads(p.read_bytes()) for p in (path, paired))
+    require(all(d["case"] == "delete_a3" and d["checkpoint"] == MODEL and d["verified"] is True
+                and d["paired_frames"] == N for d in (summary, doc))
+            and summary["paired_sha256"] == digest(paired)
+            and [r["raw"] for r in doc["pairs"]] == list(range(N))
+            and all(r["a3_active"] is False for r in doc["pairs"]), "Unbound a3 pair")
+    entry["qwenFrames"] = {}
+    for cam in ("front", "front_right"):
+        routes = [r[cam]["route"] for r in doc["pairs"]]
+        count = summary["streams"][cam]["predictions"]
+        if entry.get("inputMethods", {}).get(cam) == "qwen":
+            pin = json.loads((checks/f"tri_stream_delete_a3_{cam}.json").read_bytes())
+            require(pin["source_sha256"] == summary["streams"][cam]["complete_sha256"],
+                    "ReCam input does not match a3 pairs " + cam)
+        require(routes.count("static_c_visible_road") == count and
+                routes.count("native_no_dominant_a3") == N-count, "Unknown a3 input route")
+        entry["qwenFrames"][cam] = [r == "static_c_visible_road" for r in routes]
+    for p in (path, paired):
+        evidence[p.name] = digest(p)
+        entry["proofs"].append(p.name)
+
+
 def add_aligned(checks, entry, audit, raw_sha, evidence, file):
     """Publish only a separately accepted correction of this exact triplet."""
     case = audit["case"]
@@ -72,6 +121,7 @@ def add_aligned(checks, entry, audit, raw_sha, evidence, file):
     entry["proofs"].append(path.name)
     entry["aligned"] = dict(outputs=outputs, cut=aligned.get("first_of_second",99),audit=dict(file=path.name,
                             sync_pass=aligned["sync_pass"], cross_view_pass=aligned["cross_view_pass"]))
+    add_readout(checks, entry, aligned, evidence, corrected=True)
 
 
 def add_tricam(checks, cases, evidence, file):
@@ -148,6 +198,7 @@ def add_tricam(checks, cases, evidence, file):
         entry["audit"] = {k:summary[k] for k in ("file","sync_pass","cross_view_pass")}
         evidence[path.name] = summary["sha256"]
         entry["proofs"].append(path.name)
+        add_readout(checks, entry, audit, evidence)
         add_aligned(checks, entry, audit, summary["sha256"], evidence, file)
 
 
@@ -256,6 +307,8 @@ def build(page=PAGE, check=False):
                     and bool(doc["recam"]) == ((case,"front","recam") in seen), "Video set")
     require(cases, "No verified reviews")
     add_tricam(checks, cases, evidence, file)
+    if "delete_a3" in cases:
+        add_a3_inputs(checks, cases["delete_a3"], evidence)
     for case,item in cases.items():
         require("probe" in item or "video" in item, f"No native {case}")
         if "video" in item:
@@ -314,6 +367,10 @@ def browser_check(folder, every_frame=False):
                 data.cases[k]?.outputs || (data.cases[k]?.recam ? {front:data.cases[k].recam} : {});
               const cams=['front_left','front','front_right'];
               const selected=c=>c==='triple'?cams:c==='pair'?cams.slice(1):[c];
+              const delivered=item=>item?.audit?.sync_pass===true && item.audit.cross_view_pass===true &&
+                item.readout?.count===199 && cams.every(c=>item.outputs?.[c]);
+              const preferredVersion=item=>delivered(item?.aligned)?'aligned':'raw';
+              const available=k=>delivered(data.cases[k]) || delivered(data.cases[k]?.aligned);
               const paired=(data.keys.delete_a3 || []).filter(i=>
                 ['front','front_right'].every(c=>deletion?.qwen?.[c]?.[i]));
               let shots=0, draws=0, movie=false;
@@ -339,12 +396,16 @@ def browser_check(folder, every_frame=False):
                 test(one('#framing').hidden===(v!=='recam'||waiting),'framing controls');
                 if(v==='recam'){
                   const item=data.cases[chosen], fixed=version==='aligned';
-                  const a=(fixed ? item.aligned : item)?.audit;
+                  const current=fixed ? item.aligned : item, a=current?.audit;
                   const status=one('#stream-status');
                   test(one('#versions').hidden===!item.aligned,'version switch');
                   if(item.aligned) test(one('#versions [aria-pressed=true]').dataset.version===version,'version');
-                  test(status.dataset.state===(a?(a.sync_pass&&a.cross_view_pass?'pass':'failed'):'partial'),
-                    'current verdict');
+                  const expected=delivered(current)?'pass':a && !(a.sync_pass && a.cross_view_pass)?'failed':'partial';
+                  test(status.dataset.state===expected,'current verdict');
+                  test(status.querySelector('.readout')?.getAttribute('href')===(delivered(current)?
+                    'checks/'+current.readout.file:undefined),'current downstream receipt');
+                  const cut=current?.cut ?? 99;
+                  test([cut-1,cut].every(i=>keys('frames','raw').includes(String(i))),'cut navigation');
                   if(a) test(status.querySelector('a').getAttribute('href')==='checks/'+a.file,'current audit');
                   if(fixed && !(item.audit.sync_pass && item.audit.cross_view_pass))
                     test(status.querySelector('.warning').getAttribute('href')==='checks/'+item.audit.file,
@@ -449,7 +510,14 @@ def browser_check(folder, every_frame=False):
                     const expected=audit?(audit[f]?'通过':'未过'):Object.keys(seen).length===3?'待验':'—';
                     test(row.cells[4+j].textContent===expected,'audit status '+k);
                   }
-                  if(audit?.sync_pass && audit?.cross_view_pass) passed=true;
+                  const read=delivered(item);
+                  test(row.cells[6].textContent===(read?'199':audit?.sync_pass&&audit?.cross_view_pass?'待验':'—'),
+                    'downstream count '+k);
+                  if(read){
+                    test(row.cells[6].querySelector('a').getAttribute('href')==='checks/'+item.readout.file,
+                      'downstream receipt '+k);
+                    passed=true;
+                  }
                 }
                 if(passed) accepted++;
               }
@@ -457,9 +525,18 @@ def browser_check(folder, every_frame=False):
               if(one('#matrix button')) await hit('#matrix button');
               else one('#coverage summary').click();
               for(const group of keys('groups','group')){
+                const changed=gallery.dataset.group!==group;
                 await hit('#groups [data-group="'+group+'"]');
+                if(changed){
+                  const preferred=data.groups[group]?.find(available);
+                  if(preferred) test(gallery.dataset.view==='recam' && gallery.dataset.triple==='true' &&
+                    gallery.dataset.variant===preferred && gallery.dataset.version===preferredVersion(data.cases[preferred]),
+                    'group defaults to delivered triplet');
+                  else test(gallery.dataset.view!=='recam','no default before readout');
+                }
                 if(group==='delete' && deletion.video){
-                  test(gallery.dataset.view==='video' && gallery.dataset.pair==='true','default delete video');
+                  await hit('#views [data-view=video]');
+                  test(gallery.dataset.view==='video' && gallery.dataset.pair==='true','explicit native delete video');
                   if(paired.length){
                     const raw=paired[Math.floor(paired.length/2)];
                     await scrub('scrub',raw);
@@ -477,7 +554,7 @@ def browser_check(folder, every_frame=False):
                       await hit('#variants [data-case="'+k+'"]');
                       test(gallery.dataset.variant===k,'variant');
                       const corrected=Boolean(data.cases[k].aligned);
-                      test(gallery.dataset.version===(corrected?'aligned':'raw'),'preferred ReCam version');
+                      test(gallery.dataset.version===preferredVersion(data.cases[k]),'preferred ReCam version');
                       if(!Object.keys(streams(k)).length) continue;
                       for(const cam of keys('cameras','camera')){
                         const button='#cameras [data-camera="'+cam+'"]';
@@ -573,6 +650,7 @@ def browser_check(folder, every_frame=False):
               const triVideoFrames=Object.fromEntries(Object.entries(triFrames).map(([k,v])=>[k,v.size]));
               const alignedVideoFrames=Object.fromEntries(Object.entries(alignedFrames).map(([k,v])=>[k,v.size]));
               return {width:innerWidth,draws,shots,movie,pairVideoFrames:pairVideo.size,paired,accepted,triVideoFrames,
+                deleteDefault:available('delete_a3')?'recam':'video',
                 alignedVideoFrames,links:Array.from(links)};
             }""",every_frame)
             links=stats.pop("links")
@@ -580,7 +658,7 @@ def browser_check(folder, every_frame=False):
             stats["links"]=len(links)
             routes=[]
             if stats["pairVideoFrames"]:
-                routes.extend([("?group=delete","video",80,199),
+                routes.extend([("?group=delete",stats["deleteDefault"],80,199),
                                ("?group=delete&view=video&camera=pair&raw=66","video",66,199)])
             if stats["paired"]:
                 raw=stats["paired"][-1]
@@ -590,8 +668,9 @@ def browser_check(folder, every_frame=False):
                 page.wait_for_selector("#gallery[aria-busy=false]",timeout=15000)
                 require(page.evaluate("""([stage,raw,count])=>{
                   const one=s=>document.querySelector(s), gallery=one('#gallery');
+                  const layout=stage==='recam'?'triple':'pair';
                   return one('#error').hidden && gallery.dataset.group==='delete' &&
-                    gallery.dataset.view===stage && gallery.dataset.pair==='true' && +gallery.dataset.raw===raw &&
+                    gallery.dataset.view===stage && gallery.dataset[layout]==='true' && +gallery.dataset.raw===raw &&
                     +one('#scrub').max===count-1 && gallery.children.length===(stage==='video'?4:6) &&
                     [...gallery.children].every(card=>+card.dataset.raw===raw && card.querySelector('canvas').drawn) &&
                     document.body.scrollWidth<=innerWidth;
@@ -626,7 +705,7 @@ def browser_check(folder, every_frame=False):
                   const gallery=document.querySelector('#gallery');
                   const selected=document.querySelector('#cameras [aria-pressed=true]');
                   const item=window.GPU.cases[k];
-                  const v=version || (item.aligned?'aligned':'raw');
+                  const v=version || (item.aligned?.readout?.count===199?'aligned':'raw');
                   if(gallery.dataset.variant!==k || gallery.dataset.view!=='recam' ||
                     gallery.dataset.version!==v || selected.dataset.camera!==c ||
                     !document.querySelector('#error').hidden) return false;

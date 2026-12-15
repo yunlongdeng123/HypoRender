@@ -3,14 +3,10 @@ import argparse
 import json
 import subprocess
 from tri_receive import (CAM, CASES, TARGET, META, MEDIA, SSH, REMOTE, BASE, get_json, receive,
-                         require, sha, write, fetch_clip)
+                         require, sha, write, fetch_clip, folder)
 from tri_report import make
 from gpu_page import build, browser_check
 from check_download import verify
-
-
-def folder(case):
-    return "gpu_runs/"+case+("_full02" if case=="stop_back10" else "_full01")
 
 
 def transfer(remote,name):
@@ -29,13 +25,14 @@ def refresh():
     for case in CASES:
         root=folder(case)+"/tri/"
         for c in CAM:
-            paths[case,c]=root+c+"/video.json"
+            paths[case,c]=folder(case,c)+"/tri/"+c+"/video.json"
         paths[case,"audit"]=root+"audit.json"
         paths[case,"read"]="logs/tri_observation_"+case+".json"
         paths[case,"post"]=root+"align04/readout.json"
-    qwen=folder("delete_a3")+"/tri_a3_01/"
-    for name in ("summary","gate","handoff"):
-        paths["qwen",name]=qwen+name+".json"
+    qwen=folder("delete_a3","front")+"/tri_a3_01/"
+    paths["qwen","gate"]=qwen+"gate.json"
+    for name in ("summary","paired","handoff","review"):
+        paths["qwen",name]=folder("delete_a3")+"/tri_a3_02/"+name+".json"
     cmd="cd "+REMOTE+" && for f in "+" ".join(paths.values())+'; do if test -s "$f"; then echo "$f"; fi; done'
     ready=set(subprocess.check_output(SSH+[cmd],timeout=60).decode().splitlines())
     require(ready<=set(paths.values()),"Unexpected file list")
@@ -72,9 +69,29 @@ def refresh():
             write(META/("tri_readout_"+case+".json"),data)
             write(aligned,body)
             print(case,"aligned",h,flush=True)
-    for name in ("gate","summary","handoff"):
-        if paths["qwen",name] in ready and not (META/("tri_a3_"+name+".json")).exists():
-            transfer(paths["qwen",name],"tri_a3_"+name)
+    require(all(paths["qwen",x] in ready for x in ("gate","paired","handoff","review","summary")),
+            "Missing a3 source evidence")
+    transfer(paths["qwen","gate"],"tri_a3_gate")
+    revised={k:get_json(paths["qwen",k]) for k in ("paired","summary","handoff","review")}
+    summary=revised["summary"][0]
+    review=revised["review"][0]
+    require(summary["verified"] and summary["paired_sha256"]==revised["paired"][2] and
+            summary["handoff_sha256"]==revised["handoff"][2] and summary["refinement_sha256"]==revised["review"][2]
+            and summary["original_front_paired_sha256"]==revised["paired"][0]["parent_sha256"]
+            and review["reused_predictions"]==135 and review["after_rms"]<review["before_rms"],"Wrong a3 revision")
+    for k in ("summary","paired","handoff"):
+        original=transfer(qwen+k+".json","tri_a3_first_"+k)
+        target=META/("tri_a3_"+k+".json")
+        require(not target.exists() or json.loads(target.read_bytes()) in (original,revised[k][0]),"Conflicting a3 source")
+    require(sha(META/"tri_a3_first_summary.json")==review["parent"],"Changed prior summary")
+    for k,(_,body,_) in revised.items():
+        write(META/("tri_a3_"+k+".json"),body)
+    subprocess.run(SSH+["cd "+REMOTE+" && CUDA_VISIBLE_DEVICES='' "
+                   "/root/autodl-tmp/envs/drivingeditor/bin/python -B tri_speed_receipt.py >/dev/null"],
+                   check=True,timeout=180)
+    speed,body,_=get_json("logs/tri_speed_receipt.json")
+    require(speed["native_checkpoint"]==release["checkpoint"] and not speed["shared_partial_windows"],"Timing identity")
+    write(META/"tri_speed_receipt.json",body)
     verify(BASE)
     build(BASE)
     make()

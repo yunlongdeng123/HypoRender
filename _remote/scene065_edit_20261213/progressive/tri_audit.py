@@ -147,8 +147,50 @@ def reuse_record(root, scene, cam, native, donor):
                 new_formal_steps=0,new_smoke_seconds=0,training=0)
 
 
+def camera_origin(root,case,cam):
+    """The second a3 composite replaces only the right camera. Check both generations."""
+    if (root.name,case)!=("delete_a3_full02","delete_a3"):
+        return root
+    old=root.with_name("delete_a3_full01")
+    work=root/"tri_a3_02"
+    summary=read(work/"summary.json")
+    review=read(work/"review.json",summary["refinement_sha256"])
+    pairs=read(work/"paired.json",summary["paired_sha256"])
+    previous=read(old/"tri_a3_01/summary.json",review["parent"])
+    prior=read(old/"tri_a3_01/paired.json",previous["paired_sha256"])
+    require(pairs["verified"] and pairs["checkpoint"]==summary["checkpoint"]==MODEL
+            and summary["verified"] and summary["case"]==pairs["case"]==case
+            and pairs["parent_sha256"]==previous["paired_sha256"]==summary["original_front_paired_sha256"]
+            and review["source"]==previous["streams"]["front_right"]["complete_sha256"]
+            and len(pairs["pairs"])==len(prior["pairs"])==COUNT
+            and all(sha(root/k)==sha(old/k) for k in ("binding.json","complete.json","status.json")),
+            "Unknown a3 revision")
+    if cam!="front_left":
+        source=read(root/"outputs"/case/"qwen"/cam/"complete.json",summary["streams"][cam]["complete_sha256"])
+        require(source["paired_sha256"]==(summary["paired_sha256"] if cam=="front_right" else previous["paired_sha256"])
+                and len(source["rows"])==COUNT,"Qwen pairing")
+        for i,(p,b,r) in enumerate(zip(pairs["pairs"],prior["pairs"],source["rows"])):
+            require(p["a3_active"] is False and p["raw"]==r["raw"]==b["raw"]==i
+                and p["timestamp_us"]==b["timestamp_us"]==r["timestamp_us"] and p["front"]==b["front"]
+                and p[cam]["route"]==b[cam]["route"]==r["route"] and p[cam]["sha256"]==r["sha256"]
+                and p[cam]["offset_ms"]==b[cam]["offset_ms"]
+                and (cam=="front" or r["parent_sha256"]==b[cam]["sha256"]),"Mismatched paired input")
+    if cam=="front_right":
+        return root
+    paths=[f"tri/{cam}/{f}" for f in ("stream.json","video.json",f"media/{case}_{cam}_recam.mp4")]
+    paths += [f"outputs/{case}/{cam}.json",f"native/{case}/{cam}/complete.json"]
+    if cam=="front":
+        paths.append(f"outputs/{case}/qwen/front/complete.json")
+    require(all(sha(root/p)==sha(old/p) for p in paths)
+            and all((root/"native"/case/cam/f"raw{i:03d}"/f).samefile(old/"native"/case/cam/f"raw{i:03d}"/f)
+                    for i in range(COUNT) for f in ("owner.png","native.png","receipt.json")),
+            "Different mirrored pixels or stream")
+    return old
+
+
 class Camera:
     def __init__(self, root, scene, cam, done):
+        root=camera_origin(root,scene.case,cam)
         self.root,self.scene,self.cam=root,scene,cam
         case=scene.case
         dest=root/"tri"/cam

@@ -159,6 +159,10 @@ def collect():
         profile["stages"][key]=section
     for path in sorted((HERE/"gpu_runs").glob("*_full*/tri/*/stream.json")):
         s=read(path)
+        if path.parents[2]!=Path(s["root"]):
+            require(path.parents[2].name=="delete_a3_full02" and s["camera"] in ("front","front_left")
+                    and path.samefile(WORK.parent/"tri"/s["camera"]/"stream.json"),"Unexpected mirrored run")
+            continue
         for w in s["windows"]:
             if w.get("execution"):
                 profile["recam_windows"].append(dict(case=s["case"],camera=s["camera"],start=w["start"],

@@ -32,6 +32,11 @@ def write(path,data):
     part.replace(path)
 
 
+def folder(case,cam=None):
+    revision=(case=="stop_back10" or (case=="delete_a3" and cam in (None,"front_right")))
+    return "gpu_runs/"+case+("_full02" if revision else "_full01")
+
+
 def fetch_clip(path,video):
     require(MEDIA.resolve().drive.upper()=="D:" and 0<video["bytes"]<=36_000_000,"Media destination or size")
     dest=MEDIA/video["file"]
@@ -61,12 +66,12 @@ def receive(case,cameras,audit):
     release=json.loads(TARGET.read_bytes()) if TARGET.exists() else dict(checkpoint=MODEL,cases={})
     require(release["checkpoint"]==MODEL and case in CASES,"Case or model")
     doc=release["cases"].setdefault(case,dict(streams={},audit=None))
-    root="gpu_runs/"+case+("_full02" if case=="stop_back10" else "_full01")
     for cam in cameras:
         require(cam in CAM,"Camera")
-        folder=f"{root}/tri/{cam}"
-        stream,content,digest=get_json(folder+"/stream.json",60000)
-        v,_,_=get_json(folder+"/video.json",30000)
+        root=folder(case,cam)
+        source=f"{root}/tri/{cam}"
+        stream,content,digest=get_json(source+"/stream.json",60000)
+        v,_,_=get_json(source+"/video.json",30000)
         kind="qwen" if case=="delete_a3" and cam!="front_left" else "native"
         require(stream["checkpoint"]==MODEL and stream["verified"] and stream["case"]==v["case"]==case
                 and stream["camera"]==v["camera"]==cam and v["file"]==f"{case}_{cam}_recam.mp4"
@@ -78,15 +83,16 @@ def receive(case,cameras,audit):
                 and [(w["start"],w["mode"],w["steps"]) for w in stream["windows"]]==[(0,"formal",50),(78,"formal",50)],
                 "Unverified stream")
         require(cam not in doc["streams"] or doc["streams"][cam]["stream_sha256"]==digest,"Different existing stream")
-        decoded=fetch_clip(folder,v)
+        decoded=fetch_clip(source,v)
         proof=f"tri_stream_{case}_{cam}.json"
         write(META/proof,content)
         doc["streams"][cam]=dict(v,receipt=proof,local_decoded=decoded)
         print(case,cam,kind,v["frames"],v["file"],digest,flush=True)
     if audit:
+        root=folder(case)
         require(set(doc["streams"])==set(CAM),"Need the three locally decoded streams first")
         result,content,digest=get_json(f"{root}/tri/audit.json")
-        require(result["case"]==case and result["checkpoint"]==MODEL and result["verified"] and
+        require(result["case"]==case and result["run"]==Path(root).name and result["checkpoint"]==MODEL and result["verified"] and
                 result["frames"]==199 and tuple(result["cameras"])==CAM and
                 result["streams"]=={c:doc["streams"][c]["stream_sha256"] for c in CAM} and
                 all(type(result[k]) is bool for k in ("sync_pass","cross_view_pass")),"Mismatched cross-view audit")

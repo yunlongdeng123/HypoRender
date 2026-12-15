@@ -59,8 +59,9 @@
     const a=release(k,v)?.audit;
     return covered(k,v)===3 && a?.sync_pass===true && a?.cross_view_pass===true;
   }
-  const accepted = k => passes(k,"raw") || passes(k,"aligned");
-  const preferredVersion = k => passes(k,"aligned") ? "aligned" : "raw";
+  const delivered = (k,v) => passes(k,v) && release(k,v)?.readout?.count===199;
+  const accepted = k => delivered(k,"raw") || delivered(k,"aligned");
+  const preferredVersion = k => delivered(k,"aligned") ? "aligned" : "raw";
   const preferred = list => list.find(accepted) || list.find(k=>covered(k)===3) ||
     list.find(k=>covered(k)) || list[0];
   const members = c => c==="triple" ? cams : c==="pair" ? pair : [c];
@@ -85,13 +86,14 @@
   }
   const views = g => Object.keys(stages).filter(v=>available(g,v).length);
   const present = Object.keys(titles).filter(g=>views(g).length);
+  const defaultView = (g,k) => g!=="matched" && accepted(k) ? "recam" :
+    g==="delete" ? deleteView : views(g)[0];
   let variant = params.get("case") || (!params.has("group") && !params.has("view") ?
     preferred(caseKeys.filter(k=>covered(k))) : "") || "";
   const inferred = present.find(g=>groups[g]?.includes(variant));
   let group = choose(present,params.get("group") || inferred);
   if (inferred!==group && group!=="matched") variant=preferred(available(group,"recam")) || "";
-  let view = params.get("view") || (inferred===group && covered(variant) ? "recam" :
-    group==="delete" ? deleteView : null);
+  let view = params.get("view") || defaultView(group,variant);
   let version = choose([preferredVersion(variant),"raw","aligned"],params.get("version"));
   let framing = params.get("framing")==="full" ? "full" : "match";
   let size = params.has("size") ? (["0.5","05"].includes(params.get("size")) ? "05" : "10")
@@ -119,14 +121,12 @@
     $("viewer").scrollIntoView({block:"nearest"});
   }
   $("coverage").hidden=false;
-  $("progress").textContent="三目验收通过 "+caseKeys.filter(accepted).length+"/"+caseKeys.length+
+  $("progress").textContent="三目交付 "+caseKeys.filter(accepted).length+"/"+caseKeys.length+
     " 组 · 已接入 "+count(streamCount*199)+" 帧";
   const corrections=caseKeys.filter(k=>passes(k,"aligned")).length;
-  if (corrections) {
-    $("version-counts").hidden=false;
-    $("version-counts").textContent="原版通过 "+caseKeys.filter(k=>passes(k,"raw")).length+
-      " 组 · 重叠区校正版通过 "+corrections+" 组 · 总进度按场景去重";
-  }
+  $("version-counts").hidden=false;
+  $("version-counts").textContent="同步与跨视角检查通过 "+caseKeys.filter(k=>passes(k,"raw")||passes(k,"aligned")).length+
+    " 组"+(corrections?"，其中校正版 "+corrections+" 组":"")+"。下游读回 199 帧后计入交付，每组计一次。";
   function addRow(k,v) {
     const row=$("matrix").insertRow();
     row.dataset.edit=k;
@@ -155,6 +155,14 @@
       td.textContent=verdict(k,field,v);
       td.dataset.state=td.textContent;
     }
+    const td=row.insertCell();
+    if (delivered(k,v)) {
+      const link=document.createElement("a");
+      link.href="checks/"+release(k,v).readout.file;
+      link.textContent="199";
+      link.setAttribute("aria-label",labels[k]+" · "+versions[v]+" · 下游读回 199 帧");
+      td.append(link);
+    } else td.textContent=passes(k,v) ? "待验" : "—";
   }
   for (const k of caseKeys) {
     addRow(k,"raw");
@@ -179,9 +187,9 @@
     if (v==="video") return "原生视频 · "+Object.keys(item.video.front).length+" 帧";
     if (v==="probe") return "原生关键帧 · "+data.keys.delete_a3.length;
     if (v==="qwen") {
-      if (shared.length && !item.qwen[cam]) return "Qwen · "+shared.length+" 对关键帧";
+      if (shared.length && !item.qwen[cam]) return "早期 Qwen · "+shared.length+" 对关键帧";
       const frames=item.qwen[cam] || Object.values(item.qwen)[0];
-      return "Qwen · "+Object.keys(frames).length+" 张关键帧";
+      return "早期 Qwen · "+Object.keys(frames).length+" 张关键帧";
     }
     return stages[v];
   }
@@ -208,7 +216,8 @@
     const unavailable=selectOne && !playable(variant,cam,version);
     const keys=view==="qwen" ? (cam==="pair" ? shared : Object.keys(qwen[cam]).map(Number))
       : group==="matched" ? [160,198] : data.keys[items[0]];
-    const jumps=view==="recam" ? [...new Set([98,99,...keys])].sort((a,b)=>a-b) : keys;
+    const cut=release(variant,version)?.cut ?? 99;
+    const jumps=view==="recam" ? [...new Set([cut-1,cut,...keys])].sort((a,b)=>a-b) : keys;
     ticks=isMovie(view) ? Array.from({length:199},(_,i)=>i) : keys;
     if (!ticks.includes(raw)) {
       if (oldView!==view && ticks.includes(defaults[group])) raw=defaults[group];
@@ -221,8 +230,7 @@
       version=preferredVersion(variant);
       cam=g==="delete" ? "pair" : cam==="triple" ? cam : "front";
       raw=defaults[g];
-      if (g==="delete") view=deleteView;
-      if (!available(g,view).length) view=null;
+      view=defaultView(g,variant);
       if (view==="recam") cam=recamCamera(variant);
       configure();
     });
@@ -271,7 +279,7 @@
       const report=n===3 ? "同步 "+verdict(variant,"sync_pass",version)+
         " · 跨视角 "+verdict(variant,"cross_view_pass",version) : "待验收";
       const status=$("stream-status");
-      status.dataset.state=passes(variant,version)?"pass":audit?"failed":"partial";
+      status.dataset.state=delivered(variant,version)?"pass":audit && !passes(variant,version)?"failed":"partial";
       status.textContent=labels[variant]+" · "+versions[version]+" · "+label+(n>1?"各 199 帧":n?" 199 帧":"");
       const result=document.createElement("span");
       result.textContent=report;
@@ -282,6 +290,13 @@
         a.textContent="验收记录 ↗";
         status.append(a);
       }
+      if (delivered(variant,version)) {
+        const link=document.createElement("a");
+        link.href="checks/"+release(variant,version).readout.file;
+        link.className="readout";
+        link.textContent="下游读回 199 帧 ↗";
+        status.append(link);
+      } else if (passes(variant,version)) status.append("待下游读回");
       if (version==="aligned" && hasCorrection && !passes(variant,"raw")) {
         const a=document.createElement("a");
         const raw=cases[variant].audit;
@@ -302,7 +317,7 @@
       const cut=version==="aligned" ? (cases[variant]?.aligned?.cut??99) : 99;
       return notes[group]+(view==="recam"?" ReCam 上下裁剪，raw"+String(cut).padStart(3,"0")+" 切至第二窗。":"");
     }
-    if (warning) return "右前 raw090 · 车影减轻，右下方新增两条斜白线。该帧未通过道路标线检查。";
+    if (warning) return "早期探针 · 右前 raw090 新增两条斜白线，未通过道路标线检查。";
     if (i===70 && ["front","pair"].includes(cam))
       return "正前 raw070 · 车影减轻。请对照白车和皮卡的车底阴影、路面纹理。";
     return cam==="pair" ? "正前与右前同步 · "+shared.length+" 个共同扩散时刻" : "a3 删除 · 固定外观参考";
@@ -392,8 +407,12 @@
   }
   function metrics(p,i) {
     const {k,c}=p;
-    if (k==="recam") return [cases[items[0]].reused?.[c] ? "同摄双窗复用" : cases[items[0]].inputMethods?.[c]==="qwen" ? "含 Qwen 修复" : "35K 原生输入",
-      "832 × 480 · "+(i<(version==="aligned" ? (cases[items[0]].aligned?.cut??99) : 99)?"第一窗":"第二窗")];
+    if (k==="recam") {
+      const item=cases[items[0]];
+      const qwen=item.inputMethods?.[c]==="qwen" && (item.qwenFrames?.[c]?.[i] ?? true);
+      const label=item.reused?.[c] ? "同摄双窗复用" : qwen ? "含 Qwen 修复" : "35K 原生输入";
+      return [label,"832 × 480 · "+(i<(release(items[0],version)?.cut??99)?"第一窗":"第二窗")];
+    }
     if (k==="qwen") return ["固定外观参考",c==="front_right" && i===90 ? "新增斜白线" : "静态层修复"];
     const log=k==="log";
     const row=cases[log ? items[0] : k][isMovie(view)?"video":"probe"][c][i];

@@ -13,8 +13,8 @@ from tri_run import HERE
 from tri_register import profile
 
 
-def post(case,logs):
-    root=folder(case)
+def post(case,logs,*,root=None):
+    root=folder(case) if root is None else root
     tri=root/"tri"
     first=tri/"audit.json"
     raw=read(first)

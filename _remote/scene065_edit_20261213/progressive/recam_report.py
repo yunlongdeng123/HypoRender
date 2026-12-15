@@ -2,7 +2,6 @@
 import json
 from pathlib import Path
 from schedule import CHECKS, GROUPS, MODEL, require, sha
-from replay_check import current
 
 BASE=CHECKS.parent/"gpu"
 NAMES={"creep05":"a9 前进 0.5 米","creep10":"a9 前进 1 米","stop_back05":"自车少走 0.5 米",
@@ -11,6 +10,7 @@ NAMES={"creep05":"a9 前进 0.5 米","creep10":"a9 前进 1 米","stop_back05":"
 def read(p):
     return json.loads(p.read_bytes())
 def make():
+    from replay_check import current
     folder=BASE/"checks"
     decoder=read(folder/"decoded.json")
     require(decoder["verified"] and decoder["checkpoint"]==MODEL,"Decode first")

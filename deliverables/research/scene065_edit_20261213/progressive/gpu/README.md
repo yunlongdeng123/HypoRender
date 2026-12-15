@@ -1,6 +1,6 @@
 # Scene-065 单变量编辑 · GPU 回放
 
-[三目回放](index.html) · [同车距对照](index.html?group=matched&size=10&raw=160) · [a3 原生双路删除 · 199 帧](index.html?group=delete&view=video&camera=pair&raw=80) · [a3 固定参考 Qwen · 3 对关键帧](index.html?group=delete&view=qwen&camera=pair&raw=80) · [轨迹与间距](../README.md)
+[三目回放](index.html) · [自车横移](index.html?group=side&raw=58) · [a3 同步删除](index.html?group=delete&raw=80) · [同车距对照](index.html?group=matched&size=10&raw=160) · [轨迹与间距](../README.md)
 
 ```mermaid
 flowchart LR
@@ -19,33 +19,33 @@ flowchart LR
     G -->|通过| H[离线观测接口]
 ```
 
-2026-12-14，S1 35K 模型 SHA-256 为 `1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33`。车辆名称按候选页映射。每个方案仅改变一个对象，其余车辆沿原始时间运动。原生视频每路 199 帧，480 × 320，10 Hz。三路共享 raw000–198 索引。
+S1 35K 模型 SHA-256 为 `1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33`。车辆名称按候选页映射。每个方案仅改变一个对象，其余车辆沿原始时间运动。原生视频每路 199 帧，480 × 320，10 Hz。三路共享 raw000–198 索引。
 
 9 组运动编辑完成 5,373 张原生图，a3 删除另有三路 597 张。工作台包含 30 路编辑原生视频与 3 路原轨迹视频。本机解码后的 6,567 帧原生 RGB 与 YUV 摘要均和远端一致。
 
 <!-- tri-start -->
 ## 三目 ReCam 验收
 
-**6 / 10 组通过同步与跨视角检查**，6 组完成下游接口全段读回。已核验 19 / 30 路，合计 3,781 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
+**6 / 10 组通过同步与跨视角检查**，6 组完成下游接口全段读回。已核验 20 / 30 路，合计 3,980 / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。
 
-| 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 |
-|---|---:|---:|---:|---|---|
-| [a9 前进 0.5 米](index.html?case=creep05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_creep05_front_left.json) | [199](checks/tri_stream_creep05_front.json) | [199](checks/tri_stream_creep05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep05.json) · [原始未过](checks/tri_audit_creep05.json) |
-| [a9 前进 1 米](index.html?case=creep10&view=recam&camera=triple&raw=160) | [199 复用](checks/tri_stream_creep10_front_left.json) | [199](checks/tri_stream_creep10_front.json) | [199 复用](checks/tri_stream_creep10_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep10.json) · [原始未过](checks/tri_audit_creep10.json) |
-| [自车少走 0.5 米](index.html?case=stop_back05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back05_front_left.json) | [199](checks/tri_stream_stop_back05_front.json) | [199](checks/tri_stream_stop_back05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_stop_back05.json) · [原始未过](checks/tri_audit_stop_back05.json) |
-| [自车少走 1 米](index.html?case=stop_back10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back10_front_left.json) | [199](checks/tri_stream_stop_back10_front.json) | [199](checks/tri_stream_stop_back10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_back10.json) · [原始未过](checks/tri_audit_stop_back10.json) |
-| [自车多走 0.5 米](index.html?case=stop_forward05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward05_front_left.json) | [199](checks/tri_stream_stop_forward05_front.json) | [199](checks/tri_stream_stop_forward05_front_right.json) | 校正通过 · raw111 切窗 | [校正通过](checks/tri_aligned_stop_forward05.json) · [原始未过](checks/tri_audit_stop_forward05.json) |
-| [自车多走 1 米](index.html?case=stop_forward10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward10_front_left.json) | [199](checks/tri_stream_stop_forward10_front.json) | [199](checks/tri_stream_stop_forward10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_forward10.json) · [原始未过](checks/tri_audit_stop_forward10.json) |
-| [右移 0.25 米](index.html?case=right025&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
-| [右移 0.5 米](index.html?case=right05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
-| [左移 0.5 米](index.html?case=left05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 |
-| [a3 删除](index.html?case=delete_a3&view=recam&camera=front_left&raw=80) | [199 复用](checks/tri_stream_delete_a3_front_left.json) | — | — | 待验 | 待验 |
+| 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 | 读回时刻 |
+|---|---:|---:|---:|---|---|---:|
+| [a9 前进 0.5 米](index.html?case=creep05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_creep05_front_left.json) | [199](checks/tri_stream_creep05_front.json) | [199](checks/tri_stream_creep05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep05.json) · [原始未过](checks/tri_audit_creep05.json) | [199](checks/tri_readout_creep05.json) |
+| [a9 前进 1 米](index.html?case=creep10&view=recam&camera=triple&raw=160) | [199 复用](checks/tri_stream_creep10_front_left.json) | [199](checks/tri_stream_creep10_front.json) | [199 复用](checks/tri_stream_creep10_front_right.json) | 通过 | [校正通过](checks/tri_aligned_creep10.json) · [原始未过](checks/tri_audit_creep10.json) | [199](checks/tri_readout_creep10.json) |
+| [自车少走 0.5 米](index.html?case=stop_back05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back05_front_left.json) | [199](checks/tri_stream_stop_back05_front.json) | [199](checks/tri_stream_stop_back05_front_right.json) | 通过 | [校正通过](checks/tri_aligned_stop_back05.json) · [原始未过](checks/tri_audit_stop_back05.json) | [199](checks/tri_readout_stop_back05.json) |
+| [自车少走 1 米](index.html?case=stop_back10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_back10_front_left.json) | [199](checks/tri_stream_stop_back10_front.json) | [199](checks/tri_stream_stop_back10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_back10.json) · [原始未过](checks/tri_audit_stop_back10.json) | [199](checks/tri_readout_stop_back10.json) |
+| [自车多走 0.5 米](index.html?case=stop_forward05&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward05_front_left.json) | [199](checks/tri_stream_stop_forward05_front.json) | [199](checks/tri_stream_stop_forward05_front_right.json) | 校正通过 · raw111 切窗 | [校正通过](checks/tri_aligned_stop_forward05.json) · [原始未过](checks/tri_audit_stop_forward05.json) | [199](checks/tri_readout_stop_forward05.json) |
+| [自车多走 1 米](index.html?case=stop_forward10&view=recam&camera=triple&raw=160) | [199](checks/tri_stream_stop_forward10_front_left.json) | [199](checks/tri_stream_stop_forward10_front.json) | [199](checks/tri_stream_stop_forward10_front_right.json) | 同帧配准通过 | [校正通过](checks/tri_aligned_stop_forward10.json) · [原始未过](checks/tri_audit_stop_forward10.json) | [199](checks/tri_readout_stop_forward10.json) |
+| [右移 0.25 米](index.html?case=right025&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 | 待验 |
+| [右移 0.5 米](index.html?case=right05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 | 待验 |
+| [左移 0.5 米](index.html?case=left05&view=video&camera=triple&raw=58) | — | — | — | 待验 | 待验 | 待验 |
+| [a3 删除](index.html?case=delete_a3&view=recam&camera=front&raw=80) | [199 复用](checks/tri_stream_delete_a3_front_left.json) | [199](checks/tri_stream_delete_a3_front.json) | — | 待验 | 待验 | 待验 |
 
 各摄像头分别推理，使用两个 121 帧窗口，正式采样每窗 50 步、种子 0。原始版在 raw099 切换。对重叠区有时序告警的组，校正版在同帧双窗中选取三路共同的切换点，表中标注变更的位置。使用当帧已编辑图作为源图和条件图，额外横移为零。三路共享世界时刻与编辑状态，保留各自曝光时刻与标定。
 
-已复用 3 路同摄完整双窗，另有 9 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
+已复用 3 路同摄完整双窗，另有 10 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。
 
-扣除重复项后，正式 CUDA 采样合计 13.55 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–10.34 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
+扣除重复项后，正式 CUDA 采样合计 14.25 小时，短跑及冷重放合计 1.43 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 3.79–10.34 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)
 
 ### 重叠视野
 
@@ -66,9 +66,15 @@ flowchart LR
 | 自车多走 1 米 · 正前与左前 | 199 | 7.94 | 7.94 | 12.61 | 11.05 | 5.69 |
 | 自车多走 1 米 · 正前与右前 | 199 | 12.79 | 12.79 | 26.57 | 17.98 | 6.61 |
 
+### a3 右前边界复核
+
+首版 ReCam 右前有 25 处时间告警，同帧配准后仍有 23 处。停车后，固定参考合成范围延伸至墙边植被。收紧后，每帧在原车和删除引起变化的像素上保留原合成，其余位置仅允许在核心区外 12 像素内渐退。原始 135 张 Qwen 预测、正前及左前两路输入保持不变。
+
+在 raw124–198 的 208 × 120 输入上，帧间 RGB 差的均方根从 2.26 降至 1.08，对应原生值为 0.90。首版右前两窗另计 50.42 分钟，原短跑与重放另计 12.10 分钟。[修复与归属记录](checks/tri_a3_review.json) · [首版合成](checks/tri_a3_first_summary.json)
+
 ### 显存与推理耗时
 
-实测时间 2026-12-15 02:46:58 +0800。[执行记录](checks/tri_speed_receipt.json) · [逐窗对照](checks/tri_batch_bench01.json) · [时序上下文检查](checks/tri_tail_test.json)
+实测时间 2026-12-15 12:02:09 +0800。[执行记录](checks/tri_speed_receipt.json) · [逐窗对照](checks/tri_batch_bench01.json) · [时序上下文检查](checks/tri_tail_test.json)
 
 横移三档独立生成两窗。每次去噪仅在当前摄像头、当前窗口内缓存渲染条件自注意力。每层逐位比对输入和旋转位置编码，时间门控、交叉注意力、噪声更新逐步计算。源图和条件图都解码，张量完全相同时可省去第二次 VAE 编码。
 
@@ -87,6 +93,13 @@ flowchart LR
 
 两次 12 步去噪合计用时减少 15.05%。首窗冷重放使用已保存的两路编码。第二窗重新读取并独立编码。正式 50 步结果按窗口单独计时。
 
+| 同卡正式 50 步 | 独立窗口 | 每窗去噪均时 | 预留显存峰值 |
+|---|---:|---:|---:|
+| 常规执行 | 24 | 1516.03 秒 | 13.82 GiB |
+| 窗内缓存 | 2 | 1272.12 秒 | 21.89 GiB |
+
+按当前交付中同次开机的不同窗口统计，缓存组每窗少用 243.9 秒，平均耗时减少 16.09%。每个缓存窗均记录到 1,470 次逐层命中和一次重复编码省略。逐像素对照范围见上方短跑表。
+
 a3 正前视通过 Qwen 去噪模型与 VAE 同时常驻测试。短跑常驻样本 2 张，每张平均 128.18 秒，预留显存峰值 25.04 GiB。仅复用相同的固定参考 VAE 编码。
 
 a3 右前视通过 Qwen 去噪模型与 VAE 同时常驻测试。短跑常驻样本 2 张，每张平均 127.08 秒，预留显存峰值 25.04 GiB。仅复用相同的固定参考 VAE 编码。
@@ -101,9 +114,11 @@ a3 右前视通过 Qwen 去噪模型与 VAE 同时常驻测试。短跑常驻样
 |---|---:|---:|---:|---:|---:|
 | 短跑 | 2 | 4 | 127.78 秒 | 98.19 秒 | 25.08 GiB |
 | 冷重放 | 2 | 2 | 128.52 秒 | 98.07 秒 | 25.08 GiB |
-| 正式 | 1 | 2 | 128.16 秒 | 98.17 秒 | 25.08 GiB |
+| 正式 | 2 | 249 | 128.34 秒 | 98.82 秒 | 25.08 GiB |
 
 表内采用每张图的原始预测记录计时。每次重新启动均先完整处理首张，再决定是否命中。
+
+Qwen 正式 251 张中有 249 次参考投影命中。含两路首张，预测均时 99.06 秒。与[先前 6 张探针](checks/tri_cost01.json)的 136.78 秒相比，均时减少 27.58%。
 
 ReCam 独立测速与重放墙钟合计 16.8 分钟，单列于正式采样以外。Qwen 短跑与冷重放另计。
 
@@ -130,7 +145,7 @@ flowchart LR
 
 1. 在 ReCam 环境运行 `python -B tri_batch_bench.py --check` 核对原始双窗。用 `python -B tri_cache_probe.py verify logs/tri_cache01` 复核缓存短跑、重放、第二窗入口与原版逐帧摘要。首次测速使用 `run` 和新的输出目录。生产入口 `tri_fast.py` 分别绑定基础采样器和显存执行记录，历史回执由 `tri_fast_v1.py` 核对。
 2. 在 S1 环境运行 `python -B tri_speed_receipt.py` 汇总时间。a3 的 `tri_a3_01/gate.json` 对应双路常驻测试，`encoder_test/pass.json` 对应固定参考投影测试。逐图计时和首张算子对照保存在各路 `encoder_sessions` 之下。每个进程用自身的第一张图重新建立缓存。推理时保留原有条件顺序、种子、40 步和独立图层。
-3. 正式 a3 结果以 `tri_a3_01/summary.json` 和双路 `paired.json` 为准。每路 ReCam 的两窗由各自的 `stream.json` 引用，`execution` 字段标明实际运行方式。只有三路到齐且通过读回的场景计入验收。
+3. 首版 a3 位于 `gpu_runs/delete_a3_full01/tri_a3_01`。执行 [同帧边界修复](../../../../../_remote/scene065_edit_20261213/progressive/tri_a3_replay.py) 生成 `gpu_runs/delete_a3_full02/tri_a3_02`。查看 `summary.json` 和双路 `paired.json`。使用 [右前重跑入口](../../../../../_remote/scene065_edit_20261213/progressive/tri_a3_queue.py) 重新采样并按原阈值复验。各路 `stream.json` 绑定两个窗口，`execution` 字段标明缓存。只有三路到齐且通过读回的场景计入验收。
 
 </details>
 
@@ -163,7 +178,7 @@ flowchart LR
 
 两档 a9 的正前视也显示了时序上下文的影响。原生图到 raw130 仍相同，ReCam 在切到后窗的 raw099 已产生差异。因此，只复用输入完全相同的整路双窗。每个目标场景单独核对世界状态、时间、标定、图像与可见实例，保留来源和目标的两份回执。
 
-Qwen 的 6 次静态层探针与 ReCam 正式窗实测峰值预留显存分别为 20,214 MiB 和 14,148 MiB，合计比单卡 32,760 MiB 多 1,602 MiB。GPU 串行采样，同时由 CPU 预处理输入、验证同摄复用、检查重叠视野并读回离线观测。
+优化前，Qwen 的 6 次静态层探针与 ReCam 正式窗实测峰值预留显存分别为 20,214 MiB 和 14,148 MiB，合计比单卡 32,760 MiB 多 1,602 MiB。优化后分别在单进程中缓存固定参考投影和当前窗口的注意力结果。GPU 串行采样，同时由 CPU 预处理输入、验证同摄复用、检查重叠视野并读回离线观测。
 
 <details>
 <summary>12 月 14 日 08:00 中断记录与恢复方法</summary>
@@ -229,9 +244,19 @@ python -B replay_check.py stop_back10 stop_back10_full02
 
 ## a3 删除与固定参考
 
-正前 raw000–115 计划修复 116 帧，右前 raw064–198 计划修复 135 帧。235 帧具有明确的实例归属，另 16 帧处理进出画面时的边界。两路采用同一物理删除名单和各自的独立静态层，保护邻车和原有路面标线。左前沿用删除状态下的 35K 图像。[六次历史采样的分层重放](checks/tri_a3_audit02.json) · [跨视角切换区域](checks/tri_a3_handoff01.json)
+[raw059 右前下缘](index.html?case=delete_a3&camera=triple&raw=59) 保留的是 a17。按 35K 原生归属图统计，a17 在该机位删除前后均占 29,619 个像素。a3 在右前 raw070 和 raw090 分别从 1,485 和 20,819 个归属像素降至 0。[原生归属核对](checks/tri_a3_review.json)
 
-同一个世界状态同时移除正前、右前的 a3，左前保留同帧原生输入。新候选在固定外观参考组 C 的可见贡献合成后，用车体投影、可见归属和路面范围约束修复区域。按原始可见归属统计，正前 102 帧、右前 133 帧需要固定参考修复。相机独立处理，所有机位均需完成 ReCam。
+正前、右前均已完成 199 帧同步合成。两路共享物理删除名单，各自按曝光时间和标定读取 35K 独立静态层。235 张原图中有明确的 a3 实例归属，另有 16 张处于进出画面的边界。固定参考 Qwen 共生成 251 张，40 步、种子 42，平均每张 99.06 秒。两路处理时长合计 6 小时 55 分钟，包含模型加载和预处理。左前使用同摄像头的完整双窗等价结果。
+
+| 进入 ReCam 前 | Qwen 修复区间 | 修复帧 | 原生帧 | 原车位暗像素累计 | 受保护区域改动 |
+|---|---|---:|---:|---:|---:|
+| 正前 | raw000–115 | 116 | 83 | 81,009 → 9,057 | 0 |
+| 右前 | raw064–198 | 135 | 64 | 256,580 → 0 | 0 |
+
+在 raw064–115 的 52 个重叠时刻，正前、右前均使用独立修复结果。可见贡献合成后，以车体投影、实例归属和路面范围约束生成区域。正前残留的暗像素集中于 raw055–062，人工复核时可优先查看 raw059。[全量合成](checks/tri_a3_summary.json) · [逐时刻配对](checks/tri_a3_paired.json) · [交接区域](checks/tri_a3_handoff.json) · [双路冷重放](checks/tri_a3_gate.json)
+
+<details>
+<summary>早期三对样例与标线问题</summary>
 
 [实际图层的六图复核](checks/tri_a3_audit01.json) 中，正前 raw070 暗像素从 1,627 减至 162。右前 raw090 的 1,569 个错误白带像素全部恢复至原生值。六图的已保护邻车和可见动态区域中，发生额外改动的像素均为零。下方三对图记录第一版固定参考结果，供定位问题。
 
@@ -248,6 +273,8 @@ python -B replay_check.py stop_back10 stop_back10_full02
 | [raw090](index.html?group=delete&view=qwen&camera=pair&raw=90) | 3,320 | 20,819 | 0 / 0 | 右前双斜线误生成，标线检查未通过 |
 
 6 次 Qwen 首跑累计 820.664 秒，6 次独立冷重放累计 816.617 秒。每次都核对原始静态层、模型输入、预测和合成 RGB。每一对的正前和右前都使用自己的图层，6 组重放分别与首次预测和合成逐像素一致。[同步记录](checks/a3_pair.json) · [非编辑区域变化](checks/paired_quality.json)
+
+</details>
 
 <details>
 <summary>第一版固定参考的暗斑与道路标线诊断</summary>

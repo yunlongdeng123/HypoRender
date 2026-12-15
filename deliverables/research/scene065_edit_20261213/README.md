@@ -1,6 +1,6 @@
 # 场景 065 三目编辑接口
 
-[近距起停与邻车编辑 · CPU 关键帧](progressive/index.html) · [分组与开卡前检查](progressive/README.md)
+[三目 ReCam 同步回放](progressive/gpu/index.html) · [逐组验收与耗时](progressive/gpu/README.md) · [近距起停与邻车编辑 · CPU 关键帧](progressive/index.html) · [分组与开卡前检查](progressive/README.md)
 
 [原始时间单变量实验](gpu/index.html) · [调用与验证](gpu/single/README.md) · [固定 raw070 历史工作台](index.html) · [接口源码](../../../_remote/scene065_edit_20261213/renderer.py) · [候选车辆轨迹表](../../../_remote/scene065_edit_20261213/candidates.json)
 

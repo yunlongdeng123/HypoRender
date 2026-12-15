@@ -1,5 +1,6 @@
 """Generate the three-camera delivery matrix from decoded local review files."""
 import json
+from statistics import mean
 from pathlib import Path
 from schedule import CHECKS, CAM, require, MODEL, sha
 from recam_report import NAMES
@@ -14,7 +15,38 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def timing():
+def verified_costs(speed,release):
+    rows={}
+    for r in speed["recam_windows"]:
+        key=(r["case"],r["camera"],r["start"])
+        require(key not in rows,"Repeated timing")
+        rows[key]=r
+    active=[]
+    regular=[]
+    for case,item in release["cases"].items():
+        for cam,video in item["streams"].items():
+            path=META/video["receipt"]
+            stream=read(path)
+            if stream.get("reuse") or not all(stream[k]==v for k,v in speed["hardware"].items()):
+                continue
+            require(stream["verified"] and stream["formal_steps"]==100 and
+                    sha(path)==video["stream_sha256"],"Invalid formal receipt")
+            for w in stream["windows"]:
+                require(w["steps"]==50 and w["mode"]=="formal" and w["cuda_s"]>0,"Different sampler")
+                key=(case,cam,w["start"])
+                if w.get("execution",{}).get("mode")=="window_local_attention":
+                    r=rows.get(key)
+                    require(r and r["stream_sha256"]==video["stream_sha256"] and
+                            all(w[k]==r[k] for k in ("execution","cuda_s","peak_bytes")) and
+                            r["execution"]["hits"]==1470 and r["execution"]["vae_hits"]==1,
+                            "Missing or stale GPU timing")
+                    active.append(r)
+                elif not w.get("execution"):
+                    regular.append(w)
+    return regular,active
+
+
+def timing(release):
     path=META/"tri_speed_receipt.json"
     if not path.exists():
         return []
@@ -49,10 +81,17 @@ def timing():
         text += ["",f'两次 12 步去噪合计用时减少 {(1-a["relative_time"])*100:.2f}%。'
                  '首窗冷重放使用已保存的两路编码。第二窗重新读取并独立编码。'
                  '正式 50 步结果按窗口单独计时。',""]
-    active=[w for w in speed["recam_windows"] if w["execution"]["mode"]=="window_local_attention"]
-    if active:
-        text += [f'正式缓存窗口已核验 {len(active)} 个，50 步去噪平均用时 '
-                 f'{sum(w["cuda_s"] for w in active)/len(active):.1f} 秒。',""]
+    regular,active=verified_costs(speed,release)
+    if active and regular:
+        a,b=[mean(w["cuda_s"] for w in group) for group in (regular,active)]
+        p,q=[max(w["peak_bytes"] for w in group)/2**30 for group in (regular,active)]
+        text += ["| 同卡正式 50 步 | 独立窗口 | 每窗去噪均时 | 预留显存峰值 |",
+                 "|---|---:|---:|---:|",
+                 f"| 常规执行 | {len(regular)} | {a:.2f} 秒 | {p:.2f} GiB |",
+                 f"| 窗内缓存 | {len(active)} | {b:.2f} 秒 | {q:.2f} GiB |","",
+                 f"按当前交付中同次开机的不同窗口统计，缓存组每窗少用 {a-b:.1f} 秒，"
+                 f"平均耗时减少 {100*(1-b/a):.2f}%。每个缓存窗均记录到 1,470 次逐层命中和一次重复编码省略。"
+                 "逐像素对照范围见上方短跑表。",""]
     for cam,label in (("front","正前"),("front_right","右前")):
         d=speed["qwen"][cam]
         if d.get("cold_matches")==2 and d["smoke"]:
@@ -87,6 +126,17 @@ def timing():
                                 f'{sum(r["first_s"] for r in runs)/len(runs):.2f} 秒 | '
                                 f'{sum(times)/len(times):.2f} 秒 | {max(r["peak_gib"] for r in runs):.2f} GiB |')
             text+=["","表内采用每张图的原始预测记录计时。每次重新启动均先完整处理首张，再决定是否命中。",""]
+            prod=[r for r in logs if r["stage"]=="formal"]
+            if len(prod)==2 and sum(r["count"] for r in prod)==251:
+                baseline=read(META/"tri_cost01.json")
+                b=baseline["qwen_mean_s"]
+                total=sum(r["first_s"]+sum(r["warm_s"]) for r in prod)
+                require(all(r["count"]==speed["qwen"][r["camera"]]["formal_predictions"]==1+len(r["warm_s"])
+                    and abs(speed["qwen"][r["camera"]]["recorded_prediction_s"]-
+                        r["first_s"]-sum(r["warm_s"]))<.01 for r in prod),"Qwen timing mismatch")
+                text+=[f"Qwen 正式 251 张中有 249 次参考投影命中。含两路首张，预测均时 {total/251:.2f} 秒。"
+                       f"与[先前 {baseline['qwen_samples']} 张探针](checks/tri_cost01.json)的 {b:.2f} 秒相比，"
+                       f"均时减少 {100*(1-total/(251*b)):.2f}%。",""]
     text += [f'ReCam 独立测速与重放墙钟合计 {sum(i["seconds"] for i in speed["probes"].values())/60:.1f} 分钟，'
              '单列于正式采样以外。Qwen 短跑与冷重放另计。',""]
     return text
@@ -176,22 +226,23 @@ def make():
                     stats=p["stats"]
                     prior=orig["pairs"][other]["stats"]["output"]["mean"]
                     pairs.append(f'| {title} · 正前与{label}前 | {p["supported"]} | {stats["native"]["mean"]:.2f} | {stats["source"]["mean"]:.2f} | {prior:.2f} | {stats["output"]["mean"]:.2f} | {stats["excess"]["p95"]:.2f} |')
-            if a["sync_pass"] and a["cross_view_pass"]:
-                accepted.append(case)
-            else:
+            if not a["accepted"]:
                 issues.append([case,len(a["sync_failures"]),len(a["cross_view_failures"])])
             sample=META/(("tri_readout_" if case in corrected else "tri_observation_")+case+".json")
             if sample.is_file():
                 obs=read(sample)
-                require(obs["count"]==199 and obs["audit_sha256"]==sha(path) and obs["case"]==case
+                require(obs["count"]==199 and obs["audit_sha256"]==sha(path) and obs["case"]==case and obs["offline_only"]
+                       and len(bytes.fromhex(obs["frames_sha256"]))==32
                        and obs["audit_pass"]==a["accepted"],"Stale readout")
-                if obs["audit_pass"]:
+                if obs["audit_pass"] and a["sync_pass"] and a["cross_view_pass"]:
                     inspected.append(case)
+                    accepted.append(case)
+        status=f"[199](checks/{sample.name})" if case in inspected else "待验"
         t=80 if case=="delete_a3" else 58 if case.startswith(("left","right")) else 160
         view="triple" if len(streams)==3 or not streams else ("front" if "front" in streams else next(iter(streams)))
         stage="recam" if streams else "video"
         label=f"[{title}](index.html?case={case}&view={stage}&camera={view}&raw={t})"
-        lines.append("| "+" | ".join([label,*cols,sync,vision])+" |")
+        lines.append("| "+" | ".join([label,*cols,sync,vision,status])+" |")
     summary=dict(verified_review_files=True,checkpoint=MODEL,scenarios=len(CASES),accepted=accepted,
                  downstream_checked=inspected,issues=issues,camera_sequences=total,images=199*total,
                  exact_reuse=reused,matrix_gate=shared,unique_windows=2*(total-len(reused)),
@@ -201,7 +252,7 @@ def make():
     (META/"tri_summary.json").write_bytes((json.dumps(summary,indent=1)+"\n").encode())
     content=["<!-- tri-start -->","## 三目 ReCam 验收","",
        f"**{len(accepted)} / 10 组通过同步与跨视角检查**，{len(inspected)} 组完成下游接口全段读回。已核验 {total} / 30 路，合计 {total*199:,} / 5,970 帧。每路为 832 × 480、10 Hz。表中数字链接至各路采样记录，横线表示尚无已核验的 199 帧结果。","",
-       "| 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 |","|---|---:|---:|---:|---|---|",*lines,"",
+       "| 方案 | 左前 | 正前 | 右前 | 同步 | 跨视角 | 读回时刻 |","|---|---:|---:|---:|---|---|---:|",*lines,"",
        "各摄像头分别推理，使用两个 121 帧窗口，正式采样每窗 50 步、种子 0。原始版在 raw099 切换。对重叠区有时序告警的组，校正版在同帧双窗中选取三路共同的切换点，表中标注变更的位置。使用当帧已编辑图作为源图和条件图，额外横移为零。三路共享世界时刻与编辑状态，保留各自曝光时刻与标定。","",
        f"已复用 {len(reused)} 路同摄完整双窗，另有 {len(shared)} 路共用同卡、同模型、同输入方法的冷重放检查。复用要求 199 帧原生 RGB、实例归属、相机与曝光一致，逐项核对两个窗口共 242 对模型输入。按各自的世界状态重新验收。","",
        f"扣除重复项后，正式 CUDA 采样合计 {formal/3600:.2f} 小时，短跑及冷重放合计 {smoke/3600:.2f} 小时。另有第二窗入口验证、中断和重放开销。表中数字基于未压缩结果逐帧核验及 H.264 双端解码，接缝帧间平均绝对差范围为 {min(seams):.2f}–{max(seams):.2f} 灰阶。[清单](checks/tri_delivery.json) · [汇总](checks/tri_summary.json)",""]
@@ -209,7 +260,17 @@ def make():
         content+=["### 重叠视野","",
            "先在原生相机的重叠区域寻找投影和实例归属一致的局部匹配，再固定对应点计算输入及输出 RGB 平均通道绝对差。表中各项按时刻汇总，单位为 8 位灰阶。详细记录保留逐帧检查、报警位置、相机互换和时间错位对照。","",
            "| 相机对 | 有匹配时刻 | 35K | ReCam 输入 | ReCam 原始 | 交付版 | 交付版额外差异 P95 |","|---|---:|---:|---:|---:|---:|---:|",*pairs,""]
-    content+=timing()
+    if (META/"tri_a3_review.json").is_file():
+        rev=read(META/"tri_a3_review.json")
+        content+=["### a3 右前边界复核","",
+            f"首版 ReCam 右前有 {rev['sync_alerts']} 处时间告警，同帧配准后仍有 {rev['post_alerts']} 处。"
+            "停车后，固定参考合成范围延伸至墙边植被。收紧后，每帧在原车和删除引起变化的像素上保留原合成，"
+            "其余位置仅允许在核心区外 12 像素内渐退。原始 135 张 Qwen 预测、正前及左前两路输入保持不变。","",
+            f"在 raw124–198 的 208 × 120 输入上，帧间 RGB 差的均方根从 {rev['before_rms']:.2f} 降至 "
+            f"{rev['after_rms']:.2f}，对应原生值为 {rev['native_rms']:.2f}。"
+            f"首版右前两窗另计 {sum(rev['discarded_cuda_s'])/60:.2f} 分钟，原短跑与重放另计 {rev['smoke_s']/60:.2f} 分钟。"
+            "[修复与归属记录](checks/tri_a3_review.json) · [首版合成](checks/tri_a3_first_summary.json)",""]
+    content+=timing(release)
     content.append("<!-- tri-end -->")
     path=BASE/"README.md"
     md=path.read_text(encoding="utf8")
