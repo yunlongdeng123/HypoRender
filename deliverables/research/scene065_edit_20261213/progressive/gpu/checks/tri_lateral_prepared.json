@@ -1,0 +1,105 @@
+{
+ "verified": true,
+ "case": "right025",
+ "camera": "front_left",
+ "surface_sha256": "7a5441f15b09ba3e3efa7d31056cd80f11301cb15bc1016fb10866d41468dcc9",
+ "code": "6ae8f545142ac535caae6899dc59deb73a59e84eaac6c0325aabb8fae331fbe6",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "route": "scene065_lateral_surface_v2",
+ "method": "actual_to_surface_35k",
+ "items": [
+  {
+   "raw": 58,
+   "role": "repaired",
+   "file": "repaired_058.png",
+   "bytes": 373323,
+   "input_sha256": "e4ce178c16b715d8771cca8f1039549f1fc71987501b54879cea1c4e8a2f17b2",
+   "source_sha256": "7da7837dc4a931d80efe470530d2be697f696c6b3d8728a6d59c40249d35ffd5",
+   "native_condition_sha256": "ad563737be98e549f97df4f775f90229645b9eefdeaddc2b37ce20aee6612f92",
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/lateral_surface02/right025/front_left/0/conditions/raw058.png",
+   "sha256": "eaf906c77e9a4da09d9feac07500083e69dcc89e13042473cb078082e876650c",
+   "rgb_sha256": "297abd58906f30f186ca43acbabe4cb3bb0e005cb5a7c2f9d04fbf29a11543aa",
+   "width": 832,
+   "height": 480
+  },
+  {
+   "raw": 145,
+   "role": "repaired",
+   "file": "repaired_145.png",
+   "bytes": 417784,
+   "input_sha256": "0c069960d14a1b1bfa1cb3d02fe8394a174decef87c3e42d2f6b063fff28bc91",
+   "source_sha256": "4dea448e1d6e15e24a01e7a3cf4b8ffa7d5d9d3bce77835ed2996ad4593aa5f1",
+   "native_condition_sha256": "53f4cd8dce700ad88a78e51548c690aef3070a3fa8af32a49761f1cff2fb882f",
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/lateral_surface02/right025/front_left/78/conditions/raw145.png",
+   "sha256": "53ce4977af6ca61de43f419582f3ce8048d815ff14ebf5873867636f34e53148",
+   "rgb_sha256": "dec3bd1e0cb3f07da1b116351cb847ad4687ebd0dd75b98cb4936d1b4c05601e",
+   "width": 832,
+   "height": 480
+  }
+ ],
+ "windows": [
+  {
+   "start": 0,
+   "frame_count": 121,
+   "different": 17,
+   "dict_sha256": "efaf7f14410b11a4b0886b1c30b63e88cfb8298ad29b631eef8c02b4814399ce",
+   "sorted_sha256": "1b89e0df5d42ca024dbc9cf583f65a84653e93ac679355a81dbdd0e2cbc6a4ef",
+   "original_pair_sha256": "1c9cb1f88a8eb764b5cd65626cf3df0321154ae88eddc0f2f55a08c621d1cb08"
+  },
+  {
+   "start": 78,
+   "frame_count": 121,
+   "different": 44,
+   "dict_sha256": "f429de4d55c7e2835e170c21668de24650cdec7f19040f9801132e365f7ea317",
+   "sorted_sha256": "cb872a51dd5632366074fae402807ee51e25fe5fc37c353577656475373c6ecc",
+   "original_pair_sha256": "41091d6588fbbc547c7d527730774cf3a518b87f315d198c32f0cc000c2cbacb"
+  }
+ ],
+ "prepared_rgb_sequence_sha256": "f569fcbb0755030d6594dbd8f6e67e32e5da8810826b21b8942a17f0444bb6de",
+ "changed": 50,
+ "frames": 199,
+ "overlap_same": 43,
+ "signatures": "Before caller code replacement. dict_sha256 is compact JSON in insertion order, sorted_sha256 is compact sorted-key JSON.",
+ "sampler_inputs_only": true,
+ "recam_outputs": false,
+ "source_unchanged": true,
+ "prepared_route": "right025/front_left",
+ "kept": 149,
+ "validation": {
+  "s1_prepare": {
+   "exe": "/root/autodl-tmp/envs/drivingeditor/bin/python",
+   "flags": {
+    "files": true,
+    "prepare": true
+   },
+   "hashes": [
+    "efaf7f14410b11a4b0886b1c30b63e88cfb8298ad29b631eef8c02b4814399ce",
+    "f429de4d55c7e2835e170c21668de24650cdec7f19040f9801132e365f7ea317"
+   ]
+  },
+  "recam_verify": {
+   "exe": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/env/bin/python",
+   "flags": {
+    "files": true,
+    "prepare": false
+   },
+   "hashes": [
+    "efaf7f14410b11a4b0886b1c30b63e88cfb8298ad29b631eef8c02b4814399ce",
+    "f429de4d55c7e2835e170c21668de24650cdec7f19040f9801132e365f7ea317"
+   ]
+  },
+  "recam_default": {
+   "verified": 199,
+   "default_dict_sha256": [
+    "efaf7f14410b11a4b0886b1c30b63e88cfb8298ad29b631eef8c02b4814399ce",
+    "f429de4d55c7e2835e170c21668de24650cdec7f19040f9801132e365f7ea317"
+   ],
+   "native_tensor_max_abs": 0,
+   "gpu_queries": 0
+  },
+  "official_preprocessing": "recamdriving.video.preprocess_frame via prepare_inputs.verify_native, all 199 unique frames",
+  "gpu_queries": 0,
+  "caller_pair_writes": 0
+ },
+ "surface_review_sha256": "1254defad4463af464ff969a3eb6f4f73043c18fcca5ecb412ec1ce9af003efc"
+}

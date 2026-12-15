@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>横移画质诊断 · Scene 065</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{color-scheme:dark}
+main{max-width:1700px;margin:auto}
+header,nav,.bar,.tabs,.path,figcaption,.row,.proofs{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+header,.bar,figcaption{justify-content:space-between}
+nav a,.proofs a{font-size:14px}
+h1{font-size:clamp(23px,2.2vw,34px);line-height:1.25;margin:5px 0}
+h2{font-size:19px;margin:0}
+header{margin-bottom:22px}
+small,footer,summary,p{color:var(--muted)}
+h1 small{font-weight:400;font-size:15px;white-space:nowrap}
+code{color:var(--accent);font-size:13px;letter-spacing:.09em}
+button{padding:7px 12px;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#173936;border-color:#458c7d;color:var(--accent)}
+#desc{margin:10px 0 16px;color:#c5d5e5}
+#grid,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure,article,details,.box{margin:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;overflow:hidden}
+figcaption{padding:9px 12px;gap:4px 10px;font-size:15px}
+figcaption small{font:13px var(--mono)}
+figure b{font-weight:550}
+figure.new{border-color:#42867e}
+.new b,strong{color:var(--accent)}
+.win{display:block;position:relative;overflow:hidden;background:#080d12;aspect-ratio:832/480}
+.win img{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none}
+#grid[data-focus=car] .win img{width:240%;left:-38%;top:-144%}
+#grid[data-focus=truck] .win img{width:310%;left:-210%;top:-174%}
+#grid[data-focus=pole] .win img{width:190%;left:-2%;top:-51%}
+#grid[data-focus=car] .win,#grid[data-focus=truck] .win{aspect-ratio:2.12}
+.win:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+#hint{color:#ffc49a}
+.cards{margin:16px 0;grid-template-columns:1fr 1fr}
+article,.box,details{padding:16px 18px}
+article h2{font-size:16px}
+article p{margin:6px 0 0;font-size:14px}
+details,.box{margin:14px 0}
+details[open] summary{margin-bottom:12px}
+summary{cursor:pointer;color:var(--text);font-weight:600}
+.path{gap:8px;justify-content:flex-start;margin:16px 0}
+.path span{display:inline-block;padding:8px 13px;color:#c8ede8;background:#173134;border-radius:5px}
+.path i{color:var(--muted);font-style:normal}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:14px}
+.scroll{overflow-x:auto}
+td,th{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);font-weight:400}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+.preview{max-width:100%;display:block;margin:10px auto}
+.proofs{margin-top:20px}
+footer{margin-top:18px;font-size:13px}
+@media(max-width:1060px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#grid,.cards{grid-template-columns:1fr}.tabs{gap:6px}button{padding:6px 9px;font-size:14px}.path{font-size:13px}article,details,.box{padding:12px}nav{gap:8px 16px}}
+.scrub{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}.scrub input{flex:1;min-width:80px;accent-color:var(--accent)}
+#film{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:12px}
+#film video{display:block;width:100%;aspect-ratio:832/480;background:#060b10;pointer-events:none}
+#scene{font-family:var(--mono);color:var(--accent)}
+#movie-note{font-size:13px;margin:7px 0 0}
+#playing{padding:6px 15px}
+</style>
+<script src="lateral_data.js"></script>
+</head>
+<body>
+<main>
+<header>
+<div><code>SCENE 065　/　S1 35K　/　左前视</code><h1>横移画质诊断 <small>右移 0.25 米 · 车道内</small></h1></div>
+<nav><a href="index.html?case=right025&view=recam&camera=triple&raw=145&version=aligned" id="back">三目回放 ↗</a><a href="lane.html?case=right_merge_soft&raw=100">换道三目 · 199 帧 ↗</a></nav>
+</header>
+<div class="bar">
+<div class="tabs" id="cases">
+<button data-raw="58">raw058　近处灯杆</button><button data-raw="145">raw145　交叉车流</button>
+</div>
+<div class="tabs" id="focus"></div>
+</div>
+<p id="desc"></p>
+<div id="grid" aria-live="polite"></div>
+<p id="hint" hidden>回放素材保留在实验服务器与本机 D 盘。当前可查看下方实测指标与核验记录。</p>
+<details id="sequence">
+<summary>左前视同步视频 · 199 帧</summary>
+<div class="scrub"><button id="playing">播放</button><button id="previous" aria-label="上一帧">←</button><input id="range" aria-label="同步对照帧" type="range" min="0" max="198" value="145"><button id="following" aria-label="下一帧">→</button><span id="scene">raw145</span></div>
+<div id="film"></div>
+<p id="movie-note">同一时刻 · 每秒 10 帧 · 原始采样于 raw099 切换至第二窗，未使用跨视角校正。</p>
+</details>
+<section class="cards">
+<article><h2>raw058 · 35K 杆身变窄</h2>
+<p>554 个激光点给出的深度中位数为 6.01 米。杆身中段横移预测 −10.54 像素，实测 −10.83 像素。亮宽从实拍 10.87、原位 35K 的 7.60 降到横移后的 6.87 像素。用多帧拟合的杆面修复后回到 <strong>8.92 像素</strong>。</p></article>
+<article><h2>raw145 · 35K 车体偏青</h2>
+<p>三档横移在 raw096–198 的 927 张原生图与原轨迹逐像素一致，实例归属相同。a10 原生车区有 29.27% 的像素偏青。用其他曝光时刻的同一辆车修复后，a10 的平均绝对误差从 24.40 降到 <strong>10.29</strong>，a1 从 19.30 降到 <strong>11.79</strong>。</p></article>
+</section>
+<section class="box">
+<h2>左前视 · ReCam 输入对照</h2>
+<div class="path" aria-label="处理流程"><span>轨迹与曝光位姿</span><i>→</i><span>35K 重渲染</span><i>→</i><span>可选三维表面修复</span><i>＋</i><span>同摄参考</span><i>→</i><span>ReCam 双窗</span><i>→</i><span>位移与外观检查</span></div>
+<div class="scroll"><table>
+<thead><tr><th>参考图 + 渲染条件</th><th>帧数</th><th>a10 偏青</th><th>a10 误差</th><th>a1 误差</th><th>回正段误差</th><th>视频</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p><small>上方重建诊断采用 480 × 320 原生图。表内为 832 × 480 的 50 步 ReCam 直接输出，统计 raw145 同一实例区域及 raw096–198 全图。误差为相对同帧实拍的 RGB 平均绝对误差，回正段取帧中位数。偏青指 G 和 B 均高于 R 超过 40 灰阶。</small></p>
+</section>
+<section class="box">
+<h2>raw054–059 · 灯杆位置与形状</h2>
+<p>相对原位实拍，横移目标应向左约 19 像素。编辑 ReCam 原版却向右偏了 8.26 像素。只换实拍参考时，杆身与未编辑 ReCam 相差不到 0.02 像素。首窗的 21 个可靠采样时刻中，位移保留率中位数接近 0。</p>
+<div class="scroll"><table>
+<thead><tr><th>处理阶段</th><th>raw058 横坐标</th><th>相对目标偏差</th><th>最大局部弯折</th><th>帧间偏差变化</th></tr></thead>
+<tbody id="pole-table"></tbody></table></div>
+<p><small>单位为像素。杆心横坐标按亮杆两侧边缘估计，偏差取共同行的中位数。最大局部弯折反映杆身偏离上下轮廓连线的距离。帧间变化是相对目标的中心偏差在相邻帧间变化的绝对值均值。</small></p>
+</section>
+<p><small>杆轴校正为独立的 6 帧局部实验。用三维投影约束杆身位置，保留该帧的 ReCam 纹理。原杆位后方仍有模糊带，raw055 的电箱附近局部弯折增加。</small></p>
+<details><summary>相机位移 · 各视角的参考系</summary>
+<p>raw058 自车向右 0.25 米。正前光心在自身坐标系向右 0.250 米，左前为向右 0.178 米、向后 0.176 米，右前为向右 0.177 米、向前 0.177 米。</p>
+<p>现有 ReCam 入口按整窗固定偏移生成相机条件，模型的训练偏移量为左右各 1、2、3、4 米。参考图对照保持原实验的辅助位移 0，位移变化由 35K 条件图表示。已为每窗 31 个潜空间时刻核对三摄坐标，动态相机条件尚未用于采样。</p>
+<a href="checks/tri_lateral_camera.json">三目坐标核对 ↗</a>
+</details>
+<details><summary>三维表面修复 · 查看输入与局部残差</summary>
+<p>只使用其他时刻观测。灯杆按深度与可见性融合，车体按刚体坐标、遮挡和实例归属筛选纹理。共修复灯杆 6 帧和车辆 44 帧，149 帧保持原生。</p>
+<p>raw141 / 145 / 149　从左到右为实拍、35K、修复后。</p>
+<img class="preview" src="media/lateral/cars.png" alt="三帧交叉车流原生对照">
+<p>raw056–059　首列为原位实拍，随后依次为原位、右移 0.25 米、右移 0.5 米、左移 0.5 米各自的修复前后。各列以灯杆为中心裁切。</p>
+<img class="preview" src="media/lateral/pole.png" alt="四帧灯杆原生对照">
+</details>
+<div class="proofs"><a href="checks/tri_lateral_identity.json">机位与车辆归属 ↗</a><a href="checks/tri_lateral_surface.json">表面修复 ↗</a><a href="checks/tri_lateral_stills_control.json">关键帧摘要 ↗</a><a href="checks/tri_lane_anchor.json">换道站位校正 ↗</a></div>
+<footer>免责声明　实拍来自原轨迹。横移时没有同机位实拍真值。实拍参考参与生成，回正段误差只用于诊断。a10 轮廓仍有青边，修复后运动补偿的帧间色差增大。单摄结果不计入三目验收。</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search), {shots,trials}=window.LATERAL;
+let raw=Number(q.get("raw"))===58?58:145, focus="all";
+const labels={source:"原位实拍",render0:"35K · 原位",keep:"未编辑 ReCam",render:"35K · 编辑轨迹",original:"编辑 ReCam · 原版",aligned:"编辑 ReCam · 当前校正版",repaired:"35K · 表面修复",actual:"ReCam · 实拍参考",surface:"ReCam · 实拍参考 + 表面修复",pole_control:"杆轴校正 · 原版",pole_actual:"杆轴校正 · 实拍参考",pole_surface:"杆轴校正 · 表面修复"};
+function render(){
+  const car=raw===145;
+  const g=shots[raw];
+  $("desc").textContent=car?"已回到原机位。对照深色轿车 a10 的车窗、前轮和白色工程车 a1 的车头。":"右移达到 0.25 米。对照灯杆中段的收窄、弯折与水平位置。";
+  $("back").href="index.html?case=right025&view=recam&camera=triple&raw="+raw+"&version=aligned";
+  document.querySelectorAll("[data-raw]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.raw)===raw));
+  $("focus").replaceChildren();
+  for (const [id,label] of Object.entries(car?{all:"全画面",car:"a10 局部",truck:"a1 局部"}:{all:"全画面",pole:"灯杆局部"})){
+    let b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",focus===id);
+    b.onclick=()=>{focus=id;render()};$("focus").append(b);
+  }
+  if ($("sequence").open){stop();seek(raw)}
+  $("grid").dataset.focus=focus;$("grid").replaceChildren();
+  for(const [k,label] of Object.entries(labels)){
+    if(!g[k])continue;
+    const fig=document.createElement("figure"),r=g[k],img=new Image(),a=document.createElement("a");
+    if(["actual","surface","repaired"].includes(k))fig.className="new";
+    const info=r.pole?"x "+r.pole.x_px.toFixed(1)+" px":r.mae_photo!=null?"全图 MAE "+r.mae_photo.toFixed(2):"输入";
+    fig.innerHTML="<figcaption><b>"+label+"</b><small>"+info+"</small></figcaption>";
+    img.alt=label;img.onerror=()=>{$("hint").hidden=false};
+    a.href=img.src="media/lateral/"+r.file;a.className="win";a.target="_blank";a.append(img);
+    fig.append(a);$("grid").append(fig);
+  }
+  try{history.replaceState(null,"","?raw="+raw+(focus==="all"?"":"&focus="+focus))}catch{}
+}
+$("cases").onclick=e=>{if(e.target.dataset.raw){raw=Number(e.target.dataset.raw);focus="all";render()}};
+if((raw===58?["pole"]:["car","truck"]).includes(q.get("focus")))focus=q.get("focus");
+render();
+const num=x=>Number.isFinite(x)?x.toFixed(2):"—";
+const names={target:"35K 横移目标",control:"编辑 ReCam 原版",actual:"实拍参考",surface:"实拍参考 + 表面修复",pole_control:"原版 + 杆轴校正",pole_actual:"实拍参考 + 杆轴校正",pole_surface:"表面修复 + 杆轴校正"};
+for(const [k,row] of Object.entries(window.LATERAL.poles)){
+ const tr=document.createElement("tr");
+ tr.innerHTML="<td><a href='"+row.evidence+"'>"+names[k]+"</a></td><td>"+num(row.position)+"</td><td>"+(row.reliable?num(row.error):"支撑不足")+"</td><td>"+num(row.max_bend)+"</td><td>"+num(row.motion)+"</td>";
+ $("pole-table").append(tr);
+}
+for(const [k,name] of Object.entries({keep:"实拍 + 原位 35K",original:"编辑 35K + 编辑 35K",actual:"实拍 + 编辑 35K",surface:"实拍 + 修复 35K"})){
+ const ref=k==="keep",r=trials[ref?"original":k],tr=document.createElement("tr");
+ if(!r){tr.innerHTML="<td>"+name+"</td><td colspan='6'>待验证</td>";$("results").append(tr);continue}
+ const key=ref?"keep":"edited",u=r.car.a10[key],v=r.car.a1[key];
+ const last=r.video?"<a href='media/"+r.video+"'>左前视 ↗</a>":"<a href='index.html?case=right025&view=recam&camera=triple&raw=145&version=raw'>三目 ↗</a>";
+ tr.innerHTML="<td><a href='"+r.file+"'>"+name+"</a></td><td>199</td><td>"+num(u.cyan)+"%</td><td>"+num(u.mae)+"</td><td>"+num(v.mae)+"</td><td>"+num(ref?r.stats.reference_mae_actual:r.stats.returned_mae_actual)+"</td><td>"+last+"</td>";
+ $("results").append(tr);
+}
+const players=[], slider=$("range");
+let active=false, token=0, timer=0;
+function stop(){
+  active=false;clearTimeout(timer);$("playing").textContent="播放";
+}
+function position(video,n){
+ return new Promise((resolve,reject)=>{
+  const t=(n+.4)/10;
+  const ready=()=>!video.seeking&&video.readyState>=2&&Math.abs(video.currentTime-t)<.01;
+  if(ready())return resolve();
+  const done=()=>{if(ready()){clearTimeout(timeout);video.removeEventListener("seeked",done);resolve()}};
+  const timeout=setTimeout(()=>{video.removeEventListener("seeked",done);reject(new Error("seek"))},4000);
+  video.addEventListener("seeked",done);
+  video.currentTime=t;
+ });
+}
+async function seek(n){
+ const epoch=++token;
+ const start=performance.now();
+ n=Math.max(0,Math.min(198,n));
+ slider.value=n;
+ try{
+  await Promise.all(players.map(v=>position(v,n)));
+  if(epoch!==token)return;
+  $("scene").textContent="raw"+String(n).padStart(3,"0");
+  $("film").dataset.raw=n;
+  if(active&&n<198)timer=setTimeout(()=>seek(n+1),Math.max(0,100-(performance.now()-start)));
+  else if(n===198)stop();
+ }catch{
+  if(epoch!==token)return;
+  stop();$("movie-note").textContent="未能同步解码该帧。请检查本地视频文件。";
+ }
+}
+$("sequence").ontoggle=()=>{
+ stop();
+ if(!$("sequence").open){token++;return}
+ if(!players.length)for(const [key,file] of Object.entries(window.LATERAL.clips)){
+  const fig=document.createElement("figure"),v=document.createElement("video");
+  fig.innerHTML="<figcaption><b>"+labels[key]+"</b><small>832 × 480</small></figcaption>";
+  v.muted=true;v.playsInline=true;v.preload="auto";v.src="media/"+file;
+  fig.append(v);$("film").append(fig);players.push(v);
+ }
+ seek(raw);
+};
+$("playing").onclick=()=>{if(active){stop();return}active=true;$("playing").textContent="暂停";seek(+slider.value>=198?0:+slider.value+1)};
+slider.oninput=()=>{stop();seek(+slider.value)};
+$("previous").onclick=()=>{stop();seek(+slider.value-1)};
+$("following").onclick=()=>{stop();seek(+slider.value+1)};
+</script>
+</body></html>

@@ -37,7 +37,7 @@
     creep:"raw130–160 · 白色 Mazda a9 从静止缓起，再停车。观察车尾、阴影和新露出的路面。",
     park:"raw010–080 · 调整自车停车位置，之后保留位置差。对比 a9 的投影大小和道路标线。",
     matched:"对比 a9 前进与自车少走相同距离。两组最终车距接近，注意路面与旁车位置。",
-    side:"raw020–096 · 三目机位同步横移，raw058 达到最大偏移。观察车道线和近处车身。",
+    side:"车道内横移 · raw058 偏移最大，raw096 回到原位。raw145 检查左前 a10 和 a1 的外观。",
     delete:"移除右侧黑色轿车 a3 及其投影阴影。观察正前视和右前视的路面与车道线。"
   };
   const defaults = {creep:160,park:160,matched:160,side:58,delete:80};
@@ -228,7 +228,7 @@
     const keys=view==="qwen" ? (cam==="pair" ? shared : Object.keys(qwen[cam]).map(Number))
       : group==="matched" ? [160,198] : data.keys[items[0]];
     const cut=release(variant,version)?.cut ?? 99;
-    const jumps=view==="recam" ? [...new Set([cut-1,cut,...keys])].sort((a,b)=>a-b) : keys;
+    const jumps=view==="recam" ? [...new Set([cut-1,cut,...keys,...(group==="side"?[145]:[])])].sort((a,b)=>a-b) : keys;
     ticks=isMovie(view) ? Array.from({length:199},(_,i)=>i) : keys;
     if (!ticks.includes(raw)) {
       if (oldView!==view && ticks.includes(defaults[group])) raw=defaults[group];
@@ -317,6 +317,13 @@
         a.className="warning";
         a.textContent="原版"+[!raw.sync_pass && "同步", !raw.cross_view_pass && "跨视角"].filter(Boolean).join("、")+"未过 ↗";
         status.append(a);
+      }
+      if (group==="side") {
+        const quality=document.createElement("a");
+        quality.href="lateral.html";
+        quality.className="quality-link";
+        quality.textContent="车道内扰动 · 画质待修复 ↗";
+        status.append(quality);
       }
     }
     rebuild();
@@ -439,7 +446,8 @@
       const stamp=group==="delete" ? (edited?"a3 已删除":"a3 在场")
         : group==="side" ? (delta>0?"右移 ":delta<0?"左移 ":"横移 ")+Math.abs(delta).toFixed(2)+" m"
         : "车距 "+gap.toFixed(2)+" m";
-      return [stamp,edited ? labels[variant] : "原轨迹"];
+      const role=group==="delete" ? "同帧在场名单" : group==="side" ? "自车轨迹" : labels[variant];
+      return [stamp,edited ? role : "原轨迹"];
     }
     if (k==="baseline")
       return ["未编辑 ReCam","实拍 + 35K"];
