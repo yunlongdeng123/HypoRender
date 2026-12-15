@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; img-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Qwen Image 2.1 · 40 步与 Turbo 8 步对照</title>
+<style>
+:root{--bg:#0a111a;--card:#101d2a;--line:#2a3c4e;--fg:#eef5fc;--sub:#a6bace;--native:#b9c9d8;--base:#a6c1ff;--turbo:#77e5ce;--tint:#173a39;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body:has(dialog[open]){overflow:hidden}
+main{margin:auto;max-width:1800px;padding:21px clamp(14px,2.9vw,52px) 27px}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:transparent;border-radius:7px;padding:7px 12px;white-space:nowrap;touch-action:manipulation}
+button:hover{background:#243749;color:#fff}
+button[aria-pressed=true]{color:var(--turbo);background:var(--tint)}
+a{color:var(--turbo);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--turbo);outline-offset:3px}
+svg{width:18px;height:18px;vertical-align:middle;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,p,figure,ul{margin:0}
+h1{font-weight:650;font-size:clamp(25px,2.2vw,36px);line-height:1.25;letter-spacing:-.02em}
+h1 span{color:var(--sub);font-weight:400}
+h2{font-size:18px;font-weight:600}
+small,footer{color:var(--sub);font-size:13px}
+.sub{color:var(--sub)}
+.row,.group,.top,.headline,.actions,.stamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.top,.headline,.actions{justify-content:space-between}
+.top{padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px}
+.top nav{gap:22px}
+.stamp{font:600 13px var(--mono);color:var(--turbo);letter-spacing:.07em}
+.stamp svg{width:23px}
+.stamp b{color:#50687a;font-weight:400}
+.headline{padding:18px 0;gap:12px}
+.subtitle{color:var(--sub);font-size:14px;margin-top:7px}
+#summary{padding-left:18px;color:#d4e0ee;font-size:14px;line-height:1.7}
+#summary li::marker{color:var(--turbo)}
+.kpi{display:flex;gap:18px;align-items:center}
+.kpi strong{font:600 clamp(34px,3.3vw,52px)/1 var(--mono);letter-spacing:-.06em;color:var(--turbo)}
+.kpi div{border-left:1px solid #344958;padding-left:17px}
+.kpi small{display:block;margin-bottom:1px}
+.kpi em{font:16px var(--mono);font-style:normal}
+[data-model=native]{--color:var(--native)}
+[data-model=base]{--color:var(--base)}
+[data-model=turbo]{--color:var(--turbo)}
+.panel,.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.actions{gap:8px 18px}
+#frames{gap:6px}
+#frames button{border:1px solid var(--line);background:#122130;display:inline-flex;align-items:center;gap:9px;font-size:14px}
+#frames button:hover{border-color:#8099ac}
+#frames button[aria-pressed=true]{border-color:#47968a;background:var(--tint)}
+#frames b{font:600 14px var(--mono)}
+#frames button span{color:var(--sub);font-size:13px}
+#frames button[aria-pressed=true] span{color:inherit}
+.segment{display:flex;align-items:stretch;background:#101c29;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;font-size:14px}
+.segment button{padding:5px 12px}
+.line{margin:12px 0 9px;gap:4px 10px;min-height:32px}
+#context{font:600 14px var(--mono);color:var(--turbo)}
+#info{color:var(--sub);font-size:13px}
+.tools{font-size:13px;color:#ccdaea;gap:4px 8px}
+.tools button{display:inline-flex;align-items:center;gap:6px;padding:5px 8px}
+.tools svg{width:16px;height:16px}
+#split{color:var(--turbo)}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{overflow:hidden}
+.tile header{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 13px}
+.tile header strong,.key{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--color);line-height:1.5}
+.tile header strong::before,.key::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--color);flex-shrink:0}
+.tile header small{font:14px var(--mono)}
+.tile button{display:block;position:relative;aspect-ratio:var(--aspect);overflow:hidden;width:100%;background:#080f17;padding:0;cursor:zoom-in;border-radius:0}
+.tile button img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;user-select:none}
+.tile button svg{position:absolute;bottom:9px;right:9px;background:#07101ebd;border:1px solid #ffffff3b;color:#fff;padding:6px;width:30px;height:30px;border-radius:7px;opacity:.78}
+.tile button:hover svg{opacity:1}
+.tile button:focus-visible{outline-offset:-3px}
+.tile button:disabled{cursor:default;white-space:normal;color:var(--sub)}
+#note{font-size:14px;color:#d2e0ef;border-left:2px solid #5f9c96;padding-left:12px;margin:14px 0 0}
+#summary,#note,#method,footer,td,th{overflow-wrap:anywhere}
+#analysis{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.27fr);gap:14px;margin-top:22px;align-items:start}
+.panel{padding:16px 19px}
+.panel h2{margin-bottom:11px}
+.panel .row{margin-bottom:13px}
+.panel .row h2{margin:0}
+.legend{font-size:13px;gap:16px}
+.legend .key{font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+th,td{border-bottom:1px solid #253747;vertical-align:middle;padding:9px 8px;line-height:1.5}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{font-weight:500;color:var(--sub);font-size:13px;white-space:nowrap;background:#152432}
+thead th:first-child{padding-left:8px;border-radius:5px 0 0 5px}
+thead th:last-child{padding-right:8px;border-radius:0 5px 5px 0}
+td[data-model],th[data-model]{color:var(--color)}
+tr:last-child td{border-bottom:0}
+#times :is(th,td):not(:first-child){text-align:right}
+#times td:not(:first-child){font:14px var(--mono);white-space:nowrap}
+#times td:last-child{color:var(--turbo);font-weight:600}
+#times tbody tr:first-child{background:linear-gradient(90deg,#152d3380,transparent)}
+#times tbody tr:first-child td:first-child{padding-left:8px}
+#quality td:last-child{color:var(--sub);font-size:13px;width:33%}
+#quality tbody td:first-child{width:21%}
+#quality td:not(:first-child,:last-child){font-variant-numeric:tabular-nums}
+#stageTitle{border-top:1px solid var(--line);padding-top:15px;margin-top:13px;font-size:15px}
+#stages{display:grid;gap:12px;margin:10px 0 2px}
+.stage{display:grid;align-items:center;grid-template-columns:minmax(98px,24%) 1fr;gap:10px;font-size:13px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 61px;gap:8px;align-items:center;color:var(--color);text-align:right;font:13px/1.5 var(--mono)}
+.bar i{display:block;position:relative;background:#223344;border-radius:3px;height:6px}
+.bar i::after{display:block;content:"";width:var(--len);height:100%;background:var(--color);border-radius:3px}
+#summary:not(:empty){border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+#protocol{margin-top:24px}
+.flow{display:grid;grid-template-columns:1.12fr 64px 1fr 42px 1fr 64px 1.12fr;gap:8px;align-items:center;margin:12px 0}
+.flow .box{text-align:center;border:1px solid var(--line);background:#122130;border-radius:8px;padding:9px 7px;font-size:14px}
+.flow small{display:block;margin-top:2px}
+.flow .stack{display:grid;gap:10px}
+.flow .stack .box{color:var(--color);padding:7px 5px}
+.flow .stack [data-model=base]{background:#15273e;border-color:#344c6c}
+.flow .stack [data-model=turbo]{background:#12312f;border-color:#2d5b55}
+.flow svg{width:100%;height:90px;stroke:#63938f;stroke-width:1.45}
+.flow svg path{vector-effect:non-scaling-stroke}
+#method,footer{font-size:13px;color:var(--sub);white-space:pre-line;line-height:1.7}
+footer{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+dialog{position:fixed;width:min(96vw,2100px);height:min(95dvh,1440px);padding:0;background:#0c1723;border:1px solid #3a5266;color:var(--fg);border-radius:13px;max-width:none;max-height:none;overflow:hidden}
+dialog::backdrop{background:#02070de8}
+dialog[open]{display:flex;flex-direction:column}
+#toolbar,#scaleTools{padding:10px 13px;gap:7px}
+#toolbar{border-bottom:1px solid var(--line)}
+#toolbar button,#scaleTools button{font-size:14px}
+#toolbar b{font-size:14px}
+#close{padding:6px}
+#close svg{width:22px;height:22px}
+#stage{position:relative;flex:1;min-height:100px;overflow:hidden;background:#05090d;touch-action:none;user-select:none}
+#surface{position:absolute;transform-origin:0 0}
+#surface img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#divider{position:absolute;top:0;bottom:0;border-left:2px solid white;filter:drop-shadow(0 1px 3px #0008);cursor:ew-resize}
+#divider:before{content:"‹  ›";display:grid;place-items:center;position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:35px;height:35px;border-radius:50%;background:#07111ccd;color:white;white-space:pre;font-size:19px}
+#leftTag,#rightTag{position:absolute;top:9px;background:#07111cda;border-radius:6px;padding:4px 9px;color:var(--color);font-size:13px;pointer-events:none}
+#leftTag{left:10px}
+#rightTag{right:10px}
+#scaleTools{border-top:1px solid var(--line);justify-content:center;gap:6px}
+#scaleTools input{accent-color:var(--turbo);cursor:pointer;width:min(26vw,220px)}
+#scale{min-width:53px;font:14px var(--mono);color:var(--turbo);text-align:center}
+#alert{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--sub);text-align:center}
+@media(max-width:1160px){
+  #analysis{grid-template-columns:1fr}
+  #stages{grid-template-columns:1fr 1fr;gap:14px 28px}
+  .flow{grid-template-columns:1.12fr 46px 1fr 36px 1fr 46px 1.12fr}
+  #gallery{gap:8px}
+  .tile header{padding:8px 10px;font-size:14px}
+}
+@media(max-width:935px){
+  #frames{flex:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+  #frames button{justify-content:center;gap:6px;padding:7px}
+  .segment{width:100%}.segment button{flex:auto}
+  .flow{grid-template-columns:1.14fr 28px 1fr 22px .96fr 28px 1.14fr;gap:3px}
+  .flow .box{font-size:13px;padding:8px 4px}.flow small{font-size:12px}
+  .kpi{gap:12px}.kpi div{padding-left:12px}
+  .headline{padding:15px 0}
+  .tile header small{font-size:12px}
+  .tile header strong{font-size:13px;gap:5px}
+  .tools{gap:3px}
+  .tools button{padding:6px}
+  .line{margin:8px 0}
+  #toolbar{flex-wrap:nowrap}
+  #tabs{order:3;width:100%;justify-content:center;gap:4px}
+  #toolbar{flex-wrap:wrap}
+}
+@media(max-width:690px){
+  main{padding:15px 12px 20px}
+  .top{gap:8px;padding-bottom:10px}.top nav{gap:15px;font-size:13px}
+  .stamp{font-size:12px;gap:7px}
+  h1{font-size:clamp(18px,5.45vw,24px)}.subtitle{font-size:clamp(11px,3.35vw,13px);margin-top:4px}
+  .kpi{flex-direction:row-reverse;justify-content:space-between;width:100%}
+  .kpi div{border:0;padding:0}
+  .kpi strong{font-size:35px}
+  #frames button{flex-direction:column;gap:2px;line-height:1.4;padding:8px 2px}
+  #frames button span{font-size:12px}
+  #frames b{font-size:13px}
+  #layers button{font-size:13px;padding:5px 7px}
+  .line{gap:4px}
+  .tools{width:100%;justify-content:space-between;gap:2px}
+  .tools button{font-size:12px;gap:4px;padding:6px 3px}
+  .tools svg{height:14px;width:14px}
+  #gallery{grid-template-columns:1fr;gap:9px}
+  .tile header{padding:7px 10px}
+  .tile header strong{font-size:14px}
+  #analysis{margin-top:15px;gap:10px}
+  .panel{padding:13px 11px}
+  .panel h2,h2{font-size:16px}
+  #stages{grid-template-columns:1fr;gap:9px}
+  .stage{gap:6px}
+  #note{font-size:13px;margin-top:11px}
+  td,th{padding:8px 5px;font-size:12px}
+  #times td:not(:first-child){font-size:13px}
+  #summary{font-size:13px}
+  #quality{display:block}
+  #quality :is(thead,tbody){display:block}
+  #quality tr{display:grid;align-items:center;grid-template-columns:1.36fr 1fr 1fr 1fr;gap:1px 5px}
+  #quality :is(td,th){border:0;width:auto!important;padding:5px 1px}
+  #quality thead tr{padding:2px 0 2px 4px;background:#152432}
+  #quality tbody tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  #quality th:last-child{display:none}
+  #quality td:last-child{grid-column:1/-1;font-size:12px;padding:0 0 4px}
+  #quality td:last-child:empty{display:none}
+  .flow{grid-template-columns:1fr 25px 1fr;gap:8px 5px}
+  .flow .box{font-size:13px}
+  .flow>.box{grid-column:1/-1}
+  .flow>.fork{grid-column:1/-1;width:100%;height:23px;transform:rotate(90deg);max-width:23px;justify-self:center}
+  .flow>.fork path{display:none}
+  .flow>.fork .down{display:block}
+  .flow .stack{gap:7px}
+  .flow .stack .box{padding:7px 3px}
+  #tabs button,#scaleTools button{font-size:13px;padding:6px}
+  #toolbar,#scaleTools{padding:7px 8px}
+  dialog{width:98vw;height:94dvh}
+}
+@media(min-width:691px){.flow>.fork .down{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="stamp"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16 8 2m14 14L16 2M12 2v3m0 4v6"/></svg>SCENE 065 <b>/</b> S1 35K <b>/</b> 左前视</div>
+    <nav class="group"><a href="../index.html">← 三目工作台</a><a href="evidence.json">实验记录 ↗</a></nav>
+  </header>
+  <div class="headline">
+    <div><h1>Qwen Image 2.1 <span>·</span> 40 步与 Turbo 8 步</h1><p class="subtitle">自车右移 0.25 米　/　4 个独立时刻　/　固定参考修复</p></div>
+    <div class="kpi" id="kpi" hidden><strong id="ratio"></strong><div><small id="headline"></small><em id="pair"></em></div></div>
+  </div>
+  <div id="missing" hidden>当前目录缺少实验数据。<a href="evidence.json">查看实验记录 ↗</a></div>
+  <noscript>请启用 JavaScript 查看对照图。</noscript>
+  <section aria-label="同帧对照" id="viewer">
+    <div class="actions">
+      <div class="group" id="frames" role="group" aria-label="选择时刻"></div>
+      <div class="segment" id="layers" role="group" aria-label="选择图层">
+        <button data-layer="full">合成全图</button>
+        <button data-layer="static">静态层原图</button>
+        <button data-layer="car">a10 车身 · 145</button>
+      </div>
+    </div>
+    <div class="row line">
+      <div class="group"><span id="context"></span><span id="info"></span></div>
+      <div class="group tools">
+        <button id="ref"><svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m3 14 4-4 3 3 3-4 5 6"/><circle cx="7" cy="7" r="1"/></svg><span id="refText">固定参考</span></button>
+        <button id="photo" hidden>同帧实拍</button>
+        <button id="crop" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/><rect x="7" y="7" width="6" height="6"/></svg><span id="cropText">局部放大</span></button>
+        <button id="split"><svg viewBox="0 0 20 20"><path d="M10 2v16M7 5H2v10h5m6-10h5v10h-5"/></svg>滑动对比</button>
+      </div>
+    </div>
+    <div id="gallery"></div>
+    <p id="note" aria-live="polite"></p>
+  </section>
+  <div id="analysis">
+    <section class="panel">
+      <div class="row"><h2>推理耗时</h2><div class="group legend"><span data-model="base" class="key">40 步</span><span data-model="turbo" class="key">8 步</span></div></div>
+      <table id="times" aria-label="推理耗时及加速比">
+        <thead><tr><th>计时项</th><th data-model="base">40 步 / 秒</th><th data-model="turbo">8 步 / 秒</th><th>加速比</th></tr></thead><tbody></tbody>
+      </table>
+      <div class="row" id="stageTitle"><strong>静态层分阶段均值</strong><small>秒 / 帧</small></div>
+      <div id="stages"></div>
+    </section>
+    <section class="panel">
+      <h2>图像质量</h2>
+      <table id="quality" aria-label="图像质量指标"><thead><tr><th>指标</th><th>输入</th><th data-model="base">40 步</th><th data-model="turbo">8 步</th><th>说明</th></tr></thead><tbody></tbody></table>
+      <ul id="summary"></ul>
+    </section>
+  </div>
+  <section id="protocol">
+    <h2>对照流程</h2>
+    <div class="flow" role="img" aria-label="同一编辑后渲染层与固定参考分别输入 40 步和 Turbo 8 步模型，比较两种原始输出，再以相同的原生可见域合成和评分">
+      <div class="box">编辑后 35K 渲染层<small>同一输入与固定参考</small></div>
+      <svg class="fork" viewBox="0 0 64 90" preserveAspectRatio="none"><path d="M1 45h19q7 0 7-7v-9q0-7 7-7h27m-6-5 6 5-6 5M20 45q7 0 7 7v9q0 7 7 7h27m-6-5 6 5-6 5"/><path class="down" d="M5 45H58m-15-15 15 15-15 15"/></svg>
+      <div class="stack"><div class="box" data-model="base">原版 40 步</div><div class="box" data-model="turbo">Turbo 8 步</div></div>
+      <svg viewBox="0 0 42 90" preserveAspectRatio="none"><path d="M2 22h38m-6-5 6 5-6 5M2 68h38m-6-5 6 5-6 5"/></svg>
+      <div class="stack"><div class="box">原始输出</div><div class="box">原始输出</div></div>
+      <svg class="fork" viewBox="0 0 64 90" preserveAspectRatio="none"><path d="M2 22h20q7 0 7 7v9q0 7 7 7h25m-6-5 6 5-6 5M2 68h20q7 0 7-7v-9q0-7 7-7"/><path class="down" d="M5 45H58m-15-15 15 15-15 15"/></svg>
+      <div class="box">原生合成与评分<small>保留 35K 可见域</small></div>
+    </div>
+    <p id="method"></p>
+  </section>
+  <footer id="disclaimer" hidden></footer>
+</main>
+<dialog id="zoom" aria-labelledby="zoomTitle">
+  <div class="row" id="toolbar">
+    <b id="zoomTitle"></b>
+    <div id="tabs" class="group" role="group" aria-label="放大视图">
+      <button data-variant="native">输入</button>
+      <button data-variant="base">40 步</button>
+      <button data-variant="turbo">8 步</button>
+      <button data-variant="split">滑动对比</button>
+    </div>
+    <button id="close" aria-label="关闭"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+  </div>
+  <div id="stage">
+    <div id="surface"><img id="under" draggable="false" alt=""><img id="over" draggable="false" alt=""><div id="divider" hidden></div></div>
+    <span id="leftTag" data-model="base" hidden>40 步</span><span id="rightTag" data-model="turbo" hidden>Turbo 8 步</span>
+    <div id="alert" hidden>本地图片未找到</div>
+  </div>
+  <div class="group" id="scaleTools">
+    <button id="fit">适应窗口</button>
+    <button id="smaller" aria-label="缩小">−</button>
+    <input type="range" id="magnification" aria-label="图片缩放" min="1" max="8" value="1" step="0.05">
+    <button id="larger" aria-label="放大">＋</button>
+    <output for="magnification" id="scale"></output>
+    <button id="actual">1∶1</button>
+  </div>
+</dialog>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function el(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e}
+const present=v=>v!=null && v!=='' && Number.isFinite(Number(v));
+const seconds=v=>present(v)?Number(v).toFixed(2):'—';
+const speed=row=>present(row.base)&&row.turbo>0?(row.base/row.turbo).toFixed(2)+'×':'—';
+const set=(button,val)=>button.setAttribute('aria-pressed',String(!!val));
+const frames={'039':'横移起段','058':'近处灯杆','077':'横移回程','145':'回正车流'};
+const order=['039','058','077','145'];
+const crops={'039':[464,144,224,160],'058':[32,112,224,160],'077':[432,96,224,160],'145':[160,240,288,160]};
+const models={native:'35K 输入',base:'原版 40 步',turbo:'Turbo 8 步'};
+const layers={full:['合成全图',832,480],static:['静态层原图',1536,1024],car:['a10 车身',768,384]};
+const a=window.AB||{};
+const query=new URLSearchParams(location.search);
+const requested=String(Number(query.get('raw'))).padStart(3,'0');
+let id=order.includes(requested)?requested:'058';
+let layer=['full','static','car'].includes(query.get('layer'))?query.get('layer'):'full';
+if(layer==='car')id='145';
+let cropped=query.get('focus')==='roi';
+const path=variant=>'media/'+id+'/'+(layer==='full'||variant==='photo'?'':layer+'_')+variant+'.png';
+const text=(key,value)=>$(key).textContent=value??'';
+function render(){
+  const f=a.frames?.[id]||{};
+  const [title,w,h]=layers[layer];
+  const crop=cropped&&layer==='full';
+  const [x,y,cw,ch]=crop?crops[id]:[0,0,w,h];
+  for(const b of $('frames').children)set(b,b.dataset.raw===id);
+  for(const b of $('layers').children)set(b,b.dataset.layer===layer);
+  text('context','raw'+id);
+  text('info',title+' · '+cw+' × '+ch+' px');
+  $('photo').hidden=id!=='145';
+  $('crop').hidden=layer!=='full';
+  text('refText',layer==='car'?'参考 raw146':'参考 raw070');
+  set($('crop'),crop);
+  text('cropText',crop?'恢复全图':'局部放大');
+  $('gallery').replaceChildren();
+  $('gallery').style.setProperty('--aspect',cw+'/'+ch);
+  for(const [variant,label] of Object.entries(models)){
+    const tile=el('figure'),header=el('header'),b=el('button'),im=el('img');
+    tile.dataset.model=variant;tile.className='tile';
+    const carKey=variant==='base'?'carBase':'carTurbo';
+    const both=layer==='full'&&id==='145';
+    const elapsed=layer==='car'?f[carKey]:both?f[variant]+f[carKey]:f[variant];
+    const timing=variant!=='native'&&present(elapsed)?(both?'两层合计 ':'')+seconds(elapsed)+' s':'';
+    header.append(el('strong',label),el('small',timing));
+    b.setAttribute('aria-label','放大 '+label+' '+title+' raw'+id);
+    im.alt='raw'+id+' · '+title+' · '+label;
+    im.draggable=false;
+    if(crop){
+      Object.assign(im.style,{width:(w/cw*100)+'%',height:(h/ch*100)+'%',left:(-x/cw*100)+'%',top:(-y/ch*100)+'%'});
+    }
+    im.onerror=()=>{
+      b.disabled=true;b.replaceChildren(el('span','缺少本地图片'));
+      if($('gallery').querySelectorAll('button:disabled').length===3){
+        $('gallery').hidden=true;
+        for(const k of ['ref','photo','split','crop'])$(k).hidden=true;
+        text('info','仓库版仅含指标，原图见本机工作台');
+      }
+    };
+    im.src=path(variant);
+    b.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>';
+    b.prepend(im);
+    b.onclick=()=>openZoom(variant);
+    tile.append(header,b);
+    $('gallery').append(tile);
+  }
+  text('note',f.note);
+  $('note').hidden=!f.note;
+}
+function selectRaw(raw){
+  id=raw;
+  if(id!=='145'&&layer==='car')layer='full';
+  render();
+}
+function tables(){
+  const times=a.timing||[], stages=a.stages||[];
+  if(times.length){
+    const t=times[0];
+    $('kpi').hidden=false;
+    text('ratio',speed(t));
+    text('headline',t.label+' · 40 步 → 8 步');
+    text('pair',seconds(t.base)+' s → '+seconds(t.turbo)+' s');
+  }
+  function row(table,cells,names){
+    const tr=el('tr');
+    cells.forEach((v,i)=>{
+      const td=el('td',v);
+      if(names[i])td.dataset.model=names[i];
+      tr.append(td);
+    });
+    $(table).tBodies[0].append(tr);
+  }
+  for(const t of times)row('times',[t.label,seconds(t.base),seconds(t.turbo),speed(t)],['','base','turbo','']);
+  for(const m of a.metrics||[])row('quality',[m.label,m.native??'—',m.base??'—',m.turbo??'—',m.note],['','native','base','turbo','']);
+  const max=Math.max(.01,...stages.flatMap(s=>[Number(s.base)||0,Number(s.turbo)||0]));
+  $('stageTitle').hidden=!stages.length;
+  for(const s of stages){
+    const item=el('div'),bars=el('div');
+    item.className='stage';
+    for(const variant of ['base','turbo']){
+      const bar=el('div'),track=el('i'),v=s[variant];
+      bar.className='bar';bar.dataset.model=variant;
+      bar.setAttribute('aria-label',models[variant]+' '+seconds(v)+' 秒');
+      track.style.setProperty('--len',Math.max(0,(Number(v)||0)*100/max)+'%');
+      bar.append(track,el('span',seconds(v)));bars.append(bar);
+    }
+    item.append(el('span',s.label),bars);$('stages').append(item);
+  }
+  for(const point of a.summary||[])$('summary').append(el('li',point));
+  text('method',a.method);
+  if(a.disclaimer){
+    $('disclaimer').hidden=false;
+    $('disclaimer').append(el('b','免责声明　'),document.createTextNode(String(a.disclaimer).replace(/^免责声明[\s：:·—]*/u,'')));
+  }
+}
+const dialog=$('zoom'),stage=$('stage'),surface=$('surface');
+let current,scale=1,dx=0,dy=0,split=.5,iw=0,ih=0,fit=1,drag=null,version=0;
+const clamp=(n,low,high)=>Math.min(Math.max(n,low),high);
+function draw(){
+  if(!iw||!ih)return;
+  const vw=stage.clientWidth,vh=stage.clientHeight;
+  fit=Math.min(vw/iw,vh/ih);
+  $('magnification').min=Math.min(1,1/fit);
+  const w=iw*fit*scale,h=ih*fit*scale;
+  const mx=Math.max(0,(w-vw)/2),my=Math.max(0,(h-vh)/2);
+  dx=clamp(dx,-mx,mx);dy=clamp(dy,-my,my);
+  const left=(vw-w)/2+dx,top=(vh-h)/2+dy;
+  Object.assign(surface.style,{width:w+'px',height:h+'px',left:left+'px',top:top+'px'});
+  stage.style.cursor=scale>1?'grab':current==='split'?'ew-resize':'default';
+  const seam=clamp(vw*split-left,0,w);
+  $('over').style.clipPath='inset(0 '+(w-seam)+'px 0 0)';
+  $('divider').style.left=seam+'px';
+  $('divider').style.top=clamp(-top,0,h)+'px';
+  $('divider').style.bottom=clamp(h+top-vh,0,h)+'px';
+  $('magnification').value=scale;
+  text('scale',Math.round(fit*scale*100)+'%');
+}
+function magnify(target,x=0,y=0){
+  const old=scale;
+  scale=clamp(target,Math.min(1,1/fit),8);
+  dx=x-(x-dx)*scale/old;dy=y-(y-dy)*scale/old;
+  draw();
+}
+function variantView(name,reset=false){
+  const aux=name==='photo'||name==='ref',mix=name==='split',serial=++version;
+  current=name;
+  $('tabs').hidden=aux;
+  for(const b of $('tabs').children)set(b,b.dataset.variant===name);
+  text('zoomTitle',aux?(name==='photo'?'raw145 · 同帧实拍':(layer==='car'?'a10 固定参考 · raw146':'静态层固定参考 · raw070')):'raw'+id+' · '+layers[layer][0]);
+  const url=aux?(name==='photo'?path('photo'):'media/'+layerRef()+'_ref.png'):path(mix?'turbo':name);
+  const under=$('under'),over=$('over');
+  for(const k of ['over','divider','leftTag','rightTag'])$(k).hidden=!mix;
+  $('alert').hidden=true;
+  surface.hidden=true;
+  under.alt=aux?$('zoomTitle').textContent:models[mix?'turbo':name];over.alt='原版 40 步';
+  under.src=url;
+  if(mix)over.src=path('base');
+  Promise.all((mix?[under,over]:[under]).map(im=>im.decode())).then(()=>{
+    if(serial!==version||!dialog.open)return;
+    iw=under.naturalWidth;ih=under.naturalHeight;
+    surface.hidden=false;
+    if(reset){
+      scale=1;dx=dy=0;split=.5;
+      if(!aux&&cropped&&layer==='full'){
+        const [x,y,w,h]=crops[id],vw=stage.clientWidth,vh=stage.clientHeight;
+        const zoom=Math.min(vw/w,vh/h);
+        scale=clamp(zoom/Math.min(vw/iw,vh/ih),1,8);
+        dx=(iw/2-x-w/2)*zoom;dy=(ih/2-y-h/2)*zoom;
+      }
+    }
+    draw();
+  }).catch(()=>{if(serial===version)$('alert').hidden=false});
+}
+function layerRef(){return layer==='car'?'car':'static'}
+function openZoom(name){dialog.showModal();variantView(name,true)}
+$('close').onclick=()=>dialog.close();
+dialog.onclose=()=>{if(!dialog.open){version++;drag=null}};
+$('split').onclick=()=>openZoom('split');
+$('ref').onclick=()=>openZoom('ref');
+$('photo').onclick=()=>openZoom('photo');
+for(const b of $('tabs').children)b.onclick=()=>variantView(b.dataset.variant);
+$('fit').onclick=()=>{scale=1;dx=dy=0;draw()};
+$('actual').onclick=()=>magnify(1/fit);
+$('larger').onclick=()=>magnify(scale*1.3);
+$('smaller').onclick=()=>magnify(scale/1.3);
+$('magnification').oninput=e=>magnify(Number(e.target.value));
+stage.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=stage.getBoundingClientRect();
+  magnify(scale*(e.deltaY>0?.85:1.18),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+},{passive:false});
+function move(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const r=stage.getBoundingClientRect();
+  if(drag.wipe)split=clamp((e.clientX-r.left)/r.width,.01,.99);
+  else {dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y}
+  draw();
+}
+stage.onpointerdown=e=>{
+  if(e.button!==0||drag)return;
+  const r=stage.getBoundingClientRect();
+  const wipe=current==='split'&&(scale<=1||Math.abs(e.clientX-r.left-r.width*split)<26);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy,wipe};
+  stage.setPointerCapture(e.pointerId);move(e);
+};
+stage.onpointermove=move;
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=()=>{drag=null};
+stage.ondblclick=()=>magnify(scale>1?1:2);
+window.addEventListener('resize',()=>{if(dialog.open)draw()});
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='INPUT')return;
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const step=e.key==='ArrowRight'?1:-1;
+  if(dialog.open){
+    if(current==='split'){split=clamp(split+step*.04,.01,.99);draw()}
+    else if(models[current]){
+      const list=Object.keys(models);variantView(list[(list.indexOf(current)+step+list.length)%list.length]);
+    }
+  }else if(window.AB)selectRaw(order[(order.indexOf(id)+step+4)%4]);
+  e.preventDefault();
+});
+if(window.AB){
+  for(const raw of order){
+    const b=el('button');
+    b.dataset.raw=raw;b.append(el('b','raw'+raw),el('span',frames[raw]));
+    b.onclick=()=>selectRaw(raw);
+    $('frames').append(b);
+  }
+  for(const b of $('layers').children)b.onclick=()=>{
+    layer=b.dataset.layer;
+    if(layer==='car')id='145';
+    render();
+  };
+  $('crop').onclick=()=>{cropped=!cropped;render()};
+  tables();render();
+}else{
+  $('missing').hidden=false;
+  for(const k of ['viewer','analysis','protocol'])$(k).hidden=true;
+}
+</script>
+</body>
+</html>
