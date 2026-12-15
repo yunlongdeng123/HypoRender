@@ -1,0 +1,2423 @@
+{
+  "passed": true,
+  "run": "formal01",
+  "summary_sha256": "ef06222825662c7d8c48185027136724449f6a5a382be0d8eb9ecc595d05d70d",
+  "network_sha256": "cc02616299a67e2b10da47a29acb415f9a8d127766a41489b51bd8d3256c88c0",
+  "frames": 2819,
+  "lane_events": 21,
+  "counts": {
+    "vehicles": 12043,
+    "leaders": 8224,
+    "lateral_speeds": 12043,
+    "projections": 3226,
+    "sublane_exceptions": 0
+  },
+  "max_abs_error": {
+    "acceleration_mps2": 4.99899704964335e-10,
+    "center_m": 7.137175088403402e-10,
+    "euler_step_m": 1.0000005545851565e-09,
+    "grid_s": 3.552713678800501e-15,
+    "lane_position_m": 4.998383928978001e-10,
+    "lateral_position_m": 4.899600725138953e-10,
+    "lateral_speed_mps": 3.2330626370535853e-10,
+    "lateral_step_m": 6.000005908779471e-10,
+    "leader_from_positions_m": 9.939924439095194e-10,
+    "leader_gap_m": 4.99649210894404e-10,
+    "leader_speed_mps": 0.0,
+    "longitudinal_step_m": 1.000017846308765e-09,
+    "odometer_m": 4.995136179686277e-10,
+    "speed_mps": 4.999387570592262e-10,
+    "speed_step_mps": 1.0000002492738247e-09,
+    "time_s": 0.0,
+    "x_projection_m": 9.612795004443342e-10,
+    "yaw_rad": 8.726397751103454e-12
+  },
+  "cases": {
+    "yield": {
+      "fcd_sha256": "31046124dcbbd7dc56ec07c110c8d54154d9c2180acc43cbe05093f722a8abf8",
+      "state_sha256": "b6cd497ad1dd0ca0fad7441dcaf308b8edcca7e1c9ad615492f71c315f5197b8",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "f33bb5183098a3040090e6b2ff9a875947fdafc182b205804458b670f116aa50",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 479,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 7.137175088403402e-10,
+        "yaw_rad": 8.716855741993518e-12,
+        "speed_mps": 4.995941438323825e-10,
+        "acceleration_mps2": 4.997690612046357e-10,
+        "lateral_speed_mps": 3.2330626370535853e-10,
+        "odometer_m": 4.991882462945796e-10,
+        "lane_position_m": 4.992131152903312e-10,
+        "lateral_position_m": 4.899600725138953e-10,
+        "leader_gap_m": 4.992068980413933e-10,
+        "leader_from_positions_m": 6.735376700817142e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 9.569447456669877e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 9.000002409997876e-10,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 9.999995675274986e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.4512630160000004,
+        "front_dy_m": 0.17921883900000002,
+        "center_dy_m": 0.16554108590872252,
+        "yaw_rad": 0.017430697679433158
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 3.2268497463879604,
+        "ego": -0.007830484704212548,
+        "a0": 0.005353101883687206
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            4.5,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            4.5,
+            "a3"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            4.5,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 5.981153811,
+        "a3->a9": 9.0,
+        "ego->a3": 6.102
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 2.8
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 4.5
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 5.9
+        }
+      ]
+    },
+    "hold": {
+      "fcd_sha256": "b35c039cf031122eb03ae1d3a202e3a6e84ecff4341e26810b2180e5cb1c70d8",
+      "state_sha256": "cf31d8f30406540c9be681aef6cde77e0c858b556747078849bf21815c05e9a4",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "b5d6f3be1d029887fa105c9f0d9015b35428b17e79b692bc9a37952cdb8c0d04",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 393,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.917770214802183e-10,
+        "yaw_rad": 8.725330896165728e-12,
+        "speed_mps": 0.0,
+        "acceleration_mps2": 0.0,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 3.694822225952521e-13,
+        "lane_position_m": 1.7487877812527586e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 3.490523425853098e-10,
+        "leader_from_positions_m": 1.695497076070751e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.849219135242947e-10,
+        "longitudinal_step_m": 1.4210854715202004e-14,
+        "euler_step_m": 4.274358644806853e-15,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 0.0
+      },
+      "max_step": {
+        "front_dx_m": 0.4500017370000009,
+        "front_dy_m": 0.0012396230000000091,
+        "center_dy_m": 0.0010773675690899306,
+        "yaw_rad": 0.00015153749671936723
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 0.05054439106052741,
+        "ego": -0.009470679441119234,
+        "a0": 0.004831188523851004
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 9.0
+      },
+      "lane_events": []
+    },
+    "native": {
+      "fcd_sha256": "0efb364e2afe2ebe62e4c390f6a2e33345f608a2d25b02fba79be55c2c5db72d",
+      "state_sha256": "2a2be89395c174bdeaffb8c75a823134cbdf9172ca529f39d4072005984b3084",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "6f0f36c9d90b2779dfe155d14f5fbd3daec5a764cda1f24a690817eb6be450c9",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 495,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.688621001368809e-10,
+        "yaw_rad": 8.716855741993518e-12,
+        "speed_mps": 4.975690970354663e-10,
+        "acceleration_mps2": 4.993990915247437e-10,
+        "lateral_speed_mps": 3.2330626370535853e-10,
+        "odometer_m": 4.979536782911964e-10,
+        "lane_position_m": 4.979199275112478e-10,
+        "lateral_position_m": 4.899600725138953e-10,
+        "leader_gap_m": 4.980522660957831e-10,
+        "leader_from_positions_m": 9.788294619283988e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 9.43289890642518e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 9.999998051846148e-10,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 9.000007128445731e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.45020243599999965,
+        "front_dy_m": 0.18765420099999996,
+        "center_dy_m": 0.1722765219599265,
+        "yaw_rad": 0.017418369598621655
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 3.227151377408317,
+        "ego": -0.00786296329873748,
+        "a0": 0.005324456651353504
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            2.9,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            2.9,
+            "a3"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            2.9,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 6.198257218,
+        "a3->a9": 9.0,
+        "ego->a3": 4.683258751
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 1.2
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 2.9
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 4.3
+        }
+      ]
+    },
+    "mask": {
+      "fcd_sha256": "f07f8c9ee8d872450738a2e97fff2d25e5f918f58ad7ae08bb8f1f9cf29436f8",
+      "state_sha256": "c7ef0e6fcb1e67e48ae4a70643690334eeb17a173cd509f6e1846a9e8286c2ca",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "a49a5b6decb1aec669357e435e516b741ad6ca79fd1b774c0fed59cc7685412a",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 393,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.917770214802183e-10,
+        "yaw_rad": 8.725330896165728e-12,
+        "speed_mps": 0.0,
+        "acceleration_mps2": 0.0,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 3.694822225952521e-13,
+        "lane_position_m": 1.7487877812527586e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 3.490523425853098e-10,
+        "leader_from_positions_m": 1.695497076070751e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.849219135242947e-10,
+        "longitudinal_step_m": 1.4210854715202004e-14,
+        "euler_step_m": 4.274358644806853e-15,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 0.0
+      },
+      "max_step": {
+        "front_dx_m": 0.4500017370000009,
+        "front_dy_m": 0.0012396230000000091,
+        "center_dy_m": 0.0010773675690899306,
+        "yaw_rad": 0.00015153749671936723
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 0.05054439106052741,
+        "ego": -0.009470679441119234,
+        "a0": 0.004831188523851004
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 9.0
+      },
+      "lane_events": []
+    },
+    "silent": {
+      "fcd_sha256": "56c6da07d9078a4971d0145f3f648c648c54dbc60838e726c3a8ced931f0d7f8",
+      "state_sha256": "f1265e94be884a0e0178938eea5d0774f41e973ffda4d457cd3abeaeab126c91",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "da11f9feb96242e6b06daffc12defec3473ef8819a10bd7c9ecde2b119f185f1",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 393,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.917770214802183e-10,
+        "yaw_rad": 8.725330896165728e-12,
+        "speed_mps": 0.0,
+        "acceleration_mps2": 0.0,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 3.694822225952521e-13,
+        "lane_position_m": 1.7487877812527586e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 3.490523425853098e-10,
+        "leader_from_positions_m": 1.695497076070751e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.849219135242947e-10,
+        "longitudinal_step_m": 1.4210854715202004e-14,
+        "euler_step_m": 4.274358644806853e-15,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 0.0
+      },
+      "max_step": {
+        "front_dx_m": 0.4500017370000009,
+        "front_dy_m": 0.0012396230000000091,
+        "center_dy_m": 0.0010773675690899306,
+        "yaw_rad": 0.00015153749671936723
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 0.05054439106052741,
+        "ego": -0.009470679441119234,
+        "a0": 0.004831188523851004
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 9.0
+      },
+      "lane_events": []
+    },
+    "wide": {
+      "fcd_sha256": "e3738f5beeed94075563d38500b241be391f1de7379503e2691ac41775f53a9b",
+      "state_sha256": "8129612c0c00c649982dd5f07766350add735a3c9eb7b87736709223014a6f96",
+      "route_sha256": "eac3ac2cb37c81d87dfbe0fec0ee9cef7c46770aa83c9cd343e914991aaf7b05",
+      "changes_sha256": "728aedab699d439b2fb85cabc84815ced22de9421d36bc14e52b00115d50465a",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 496,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 7.076644291281112e-10,
+        "yaw_rad": 8.722947711370388e-12,
+        "speed_mps": 0.0,
+        "acceleration_mps2": 0.0,
+        "lateral_speed_mps": 3.2330626370535853e-10,
+        "odometer_m": 3.694822225952521e-13,
+        "lane_position_m": 1.7487877812527586e-10,
+        "lateral_position_m": 4.899600725138953e-10,
+        "leader_gap_m": 3.49093198792616e-10,
+        "leader_from_positions_m": 3.491038569336524e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 9.026415170865221e-10,
+        "longitudinal_step_m": 1.4210854715202004e-14,
+        "euler_step_m": 4.274358644806853e-15,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 0.0
+      },
+      "max_step": {
+        "front_dx_m": 0.450143121,
+        "front_dy_m": 0.18797858,
+        "center_dy_m": 0.17250269173208066,
+        "yaw_rad": 0.01741756592686096
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 3.2271575993902544,
+        "ego": -0.002597373187769314,
+        "a0": 0.009771584198321914
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            2.8,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            2.8,
+            "a3"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            2.8,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 22.160389202,
+        "a0->ego": 9.0,
+        "a3->a9": 9.0,
+        "ego->a3": 9.0
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 1.1
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 2.8
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 4.2
+        }
+      ]
+    },
+    "early": {
+      "fcd_sha256": "addc2f7344dd1c3f255747698279321ede466778a436356b40158785ed2ebe93",
+      "state_sha256": "7bb10ae23814f8d18cb0a39d9fb1185089633c3768c6ffab483cf0fd705ae670",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "366e121d0afcbcde9438fdfc44d60c8c6cc51ccb53e4d485672240fda13b611c",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 482,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.851151450288257e-10,
+        "yaw_rad": 8.716855741993518e-12,
+        "speed_mps": 4.984803680940786e-10,
+        "acceleration_mps2": 4.910901060806161e-10,
+        "lateral_speed_mps": 3.2330626370535853e-10,
+        "odometer_m": 4.967724009929952e-10,
+        "lane_position_m": 4.988613966361299e-10,
+        "lateral_position_m": 4.899600725138953e-10,
+        "leader_gap_m": 4.981401957593334e-10,
+        "leader_from_positions_m": 9.270166856367723e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.849099231156288e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 9.000017398008708e-10,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 9.000000120162888e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.4509983580000001,
+        "front_dy_m": 0.181281609,
+        "center_dy_m": 0.1672673897277841,
+        "yaw_rad": 0.01742886227373862
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 3.2269541372180637,
+        "ego": -0.007863863541681226,
+        "a0": 0.00532203292792266
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            4.2,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            4.2,
+            "a3"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            4.2,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 6.193463777,
+        "a3->a9": 9.0,
+        "ego->a3": 5.259633422
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 2.5
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 4.2
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 5.6
+        }
+      ]
+    },
+    "late": {
+      "fcd_sha256": "dd08096134896f624eb44575870bbfe2371e7441bec2c35cff7457d41c40f9c2",
+      "state_sha256": "66155a3ce730c7695413f930bd3bc95ad744af2a4854b5e9f2416e4212fdc488",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "80d14262355581d1a38c8e913fe11448a94e600b6d1b8162e8ef036be6e51880",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 476,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.69005623384449e-10,
+        "yaw_rad": 8.726397751103454e-12,
+        "speed_mps": 4.993747637627166e-10,
+        "acceleration_mps2": 4.987260049382769e-10,
+        "lateral_speed_mps": 3.2330626370535853e-10,
+        "odometer_m": 4.917097840007045e-10,
+        "lane_position_m": 4.971241196471965e-10,
+        "lateral_position_m": 4.899600725138953e-10,
+        "leader_gap_m": 4.916635987228801e-10,
+        "leader_from_positions_m": 6.666169838354108e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.879226243152516e-10,
+        "longitudinal_step_m": 1.000017846308765e-09,
+        "euler_step_m": 9.999996386511611e-10,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 9.000004691159247e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.45154779499999975,
+        "front_dy_m": 0.17692654900000004,
+        "center_dy_m": 0.16359173975947616,
+        "yaw_rad": 0.017433729403610237
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.04578565084774233,
+        "a9": -0.028332938263317065,
+        "a3": 3.2267025809560783,
+        "ego": -0.007552612865336705,
+        "a0": 0.005570813962930021
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            4.8,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            4.8,
+            "a3"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            4.8,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 9.0,
+        "ego->a9": 15.410389202,
+        "a0->ego": 5.759342579,
+        "a3->a9": 9.0,
+        "ego->a3": 6.498
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 3.1
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 4.8
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 6.2
+        }
+      ]
+    },
+    "cut_brake": {
+      "fcd_sha256": "f1fe8f1e6d9280fbb0b84ee14cfaff0a1920b50702a362c04a18122ae0711164",
+      "state_sha256": "5f43531b2a646b34cc8177dbc7d4c4e6fb8a42b4454f7fc021eab39d976ef320",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "b6c88a2e234ff625ba74c99b86d38734657747b2a953c8e9fa1348f0cbc2d053",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 479,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.796757684856057e-10,
+        "yaw_rad": 8.716855741993518e-12,
+        "speed_mps": 4.995586166955945e-10,
+        "acceleration_mps2": 4.992271041004415e-10,
+        "lateral_speed_mps": 3.2330626370535853e-10,
+        "odometer_m": 4.991882462945796e-10,
+        "lane_position_m": 4.979767709301086e-10,
+        "lateral_position_m": 4.899600725138953e-10,
+        "leader_gap_m": 4.992068980413933e-10,
+        "leader_from_positions_m": 9.354863550470327e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 9.569447456669877e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 1.0000005268295808e-09,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 9.999995675274986e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.4512630160000004,
+        "front_dy_m": 0.17921883900000002,
+        "center_dy_m": 0.16554108590872252,
+        "yaw_rad": 0.017430697679433158
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.016005544756030332,
+        "a9": -0.014478497407754087,
+        "a3": 3.2280829107388835,
+        "ego": -0.006111088028900813,
+        "a0": 0.006229805823008139
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            4.5,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            4.5,
+            "a3"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            4.5,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 2.092623714,
+        "ego->a9": 15.410389202,
+        "a0->ego": 4.549203304,
+        "a3->a9": 2.667897088,
+        "ego->a3": 4.451588657
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 2.8
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 4.5
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 5.9
+        }
+      ]
+    },
+    "hold_brake": {
+      "fcd_sha256": "e8985d9301ddeba6d923987bd794ee1f990a55ad7f358e52809fa63e29e943b5",
+      "state_sha256": "c66dc90552d10f57f6c2622009336ea75c803ad5abf62f27ede1f334386a4138",
+      "route_sha256": "a5d5d29e695c13f967b57c1a2c9e24d78c26c16626b0055283f8ebb4deee1bc0",
+      "changes_sha256": "a8d7cb672dac38fbbeb0dba3fa59045c15a4e98ef65a20a5a25fcafa9fcf7684",
+      "frames": 131,
+      "counts": {
+        "vehicles": 655,
+        "leaders": 393,
+        "lateral_speeds": 655,
+        "projections": 262,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.917770214802183e-10,
+        "yaw_rad": 8.725330896165728e-12,
+        "speed_mps": 4.851030688257651e-10,
+        "acceleration_mps2": 4.901750116914627e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.960156729794107e-10,
+        "lane_position_m": 4.923208507534582e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.954898713549483e-10,
+        "leader_from_positions_m": 8.088250069704372e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.849219135242947e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 1.0000005268295808e-09,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 9.000000328329705e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.4500017370000009,
+        "front_dy_m": 0.0012396230000000091,
+        "center_dy_m": 0.0010773675690899306,
+        "yaw_rad": 0.00015153749671936723
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.016005544756030332,
+        "a9": -0.014478497407754087,
+        "a3": 0.05054439106052741,
+        "ego": -0.008040392671662122,
+        "a0": 0.005009946485125649
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 2.092623714,
+        "ego->a9": 5.597813047,
+        "a0->ego": 5.866880659
+      },
+      "lane_events": []
+    },
+    "r15_yield": {
+      "fcd_sha256": "434b53895f70c01fefab1943c6709b9a6a4a0dd6f387da0d41a74a686fbda3da",
+      "state_sha256": "57a8804901776a1ca51f53e8ea6e4d4e4310e4d605129237f4206fb1e42db0fc",
+      "route_sha256": "6c4b9db2afa81f3fb23d5058d52d1a1f17141b74d472c0ef7d215ea23a268623",
+      "changes_sha256": "59f71b2024571620b50563304af8270e8c5fa1d715887ae7b9319c71b48c33f8",
+      "frames": 111,
+      "counts": {
+        "vehicles": 333,
+        "leaders": 175,
+        "lateral_speeds": 333,
+        "projections": 222,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 6.750180959314307e-10,
+        "yaw_rad": 8.688230690445664e-12,
+        "speed_mps": 4.988542912087723e-10,
+        "acceleration_mps2": 4.98574792562323e-10,
+        "lateral_speed_mps": 3.131899115049741e-10,
+        "odometer_m": 4.926192787024775e-10,
+        "lane_position_m": 4.95404606226657e-10,
+        "lateral_position_m": 4.897220406974157e-10,
+        "leader_gap_m": 4.979385792580615e-10,
+        "leader_from_positions_m": 9.646186072131968e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 9.272564938100913e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 9.000021283789295e-10,
+        "lateral_step_m": 6.000005908779471e-10,
+        "speed_step_mps": 9.000004179415821e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.4500014550000002,
+        "front_dy_m": 0.13569636500000004,
+        "center_dy_m": 0.12426673614405925,
+        "yaw_rad": 0.018208345551207455
+      },
+      "net_lateral_m": {
+        "a9": 0.0,
+        "a3": 3.1800000000000006,
+        "ego": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a9": -0.032694473278304326,
+        "a3": 3.215019968965759,
+        "ego": -0.01337393629161987
+      },
+      "leader_sequence": {
+        "a9": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ],
+          [
+            4.7,
+            "a9"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ],
+          [
+            4.7,
+            "a3"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ],
+          [
+            4.7,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "ego->a9": 11.709364026,
+        "a3->a9": 6.143511427,
+        "ego->a3": 5.761463397
+      },
+      "lane_events": [
+        {
+          "actor": "a3",
+          "event": "changeStarted",
+          "t": 3.0
+        },
+        {
+          "actor": "a3",
+          "event": "change",
+          "t": 4.7
+        },
+        {
+          "actor": "a3",
+          "event": "changeEnded",
+          "t": 6.1
+        }
+      ]
+    },
+    "r15_keep": {
+      "fcd_sha256": "ebf02cea988498cd32db2ad17f90ec2333108002182e2cf3399a65df1e674dfd",
+      "state_sha256": "2f389fc91c72444454ea68cff953bfa4c2af9a44b2639933237d55b6f93bb650",
+      "route_sha256": "6c4b9db2afa81f3fb23d5058d52d1a1f17141b74d472c0ef7d215ea23a268623",
+      "changes_sha256": "54b9037424514a0e7fa287f8cb4e12719a1615c8ca9def6b8082d6941ebb4bda",
+      "frames": 111,
+      "counts": {
+        "vehicles": 333,
+        "leaders": 111,
+        "lateral_speeds": 333,
+        "projections": 222,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 1.7763568394002505e-15,
+        "center_m": 7.002025421565915e-10,
+        "yaw_rad": 8.705638640527091e-12,
+        "speed_mps": 4.4444892211004117e-10,
+        "acceleration_mps2": 4.44446479619387e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.4442494129270926e-10,
+        "lane_position_m": 4.921929530610214e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 1.5436540934388177e-11,
+        "leader_from_positions_m": 1.6407852854172233e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 8.955378660857605e-10,
+        "longitudinal_step_m": 1.0000107408814074e-09,
+        "euler_step_m": 7.000026114312163e-10,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 6.000002439332519e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.45000173500000074,
+        "front_dy_m": 0.0021093599999999976,
+        "center_dy_m": 0.0019147839388436241,
+        "yaw_rad": 0.00015156851122033466
+      },
+      "net_lateral_m": {
+        "a9": 0.0,
+        "a3": 0.0,
+        "ego": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a9": -0.032694473278304326,
+        "a3": 0.022179956172106594,
+        "ego": -0.01630983570134603
+      },
+      "leader_sequence": {
+        "a9": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "ego->a9": 11.709364026
+      },
+      "lane_events": []
+    },
+    "five_raw": {
+      "fcd_sha256": "b3c581ac2e75a058f7150031c12606dd9d294851cf3df28f6805d09f3adb02c1",
+      "state_sha256": "494aa562c84dce40a49ae555a3495c99c37967e85b3f1a954b09ce92038fd0bd",
+      "route_sha256": "865656dcef46832806d8728065c1ef952b7eacdd354a0400d92a8d8475d5e0e9",
+      "changes_sha256": "2971d090b43456ec7e8810912fd271dd508c961098fff6f8bb5ba20c082b774e",
+      "frames": 81,
+      "counts": {
+        "vehicles": 405,
+        "leaders": 243,
+        "lateral_speeds": 405,
+        "projections": 162,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 8.881784197001252e-16,
+        "center_m": 6.814058581300669e-10,
+        "yaw_rad": 8.701364769773262e-12,
+        "speed_mps": 4.999387570592262e-10,
+        "acceleration_mps2": 4.976877798767987e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.993370161798794e-10,
+        "lane_position_m": 4.972520173396333e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.99649210894404e-10,
+        "leader_from_positions_m": 9.588916327629704e-10,
+        "leader_speed_mps": 0.0,
+        "x_projection_m": 9.612795004443342e-10,
+        "longitudinal_step_m": 1.000011629059827e-09,
+        "euler_step_m": 8.999999911996071e-10,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 1.0000002492738247e-09
+      },
+      "max_step": {
+        "front_dx_m": 0.45000173600000437,
+        "front_dy_m": 0.0006005220000000061,
+        "center_dy_m": 0.0007249592484822459,
+        "yaw_rad": 0.00011893158724607386
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "a3": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.011203488335888245,
+        "a9": -0.005576121756993846,
+        "a3": 0.022297584428223216,
+        "ego": -0.0036642517130083263,
+        "a0": -0.002718183135503871
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a3": [
+          [
+            0.0,
+            "waymo_0"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355,
+        "a0->ego": 3.488750751
+      },
+      "lane_events": []
+    },
+    "still": {
+      "fcd_sha256": "582cfc29a4d6c5f7b0dbbea277ce0ba3bcaccc1f1b90a261957b0a5778246335",
+      "state_sha256": "77f1c4e25998a4a5dc485abd5d8edfe35dc04ae76d88028503c9c277aeeebb8d",
+      "route_sha256": "8684a24245b49bed82804778c61ce6f8482b59f8be21f59d7adca747b6f153fb",
+      "changes_sha256": "dde9834391eb44282ff3e4dc0d00387819a6aa2c60c9c53e4edd16184b46f163",
+      "frames": 201,
+      "counts": {
+        "vehicles": 804,
+        "leaders": 603,
+        "lateral_speeds": 804,
+        "projections": 0,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 3.552713678800501e-15,
+        "center_m": 5.698822472433409e-10,
+        "yaw_rad": 7.711390608098473e-12,
+        "speed_mps": 0.0,
+        "acceleration_mps2": 0.0,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 0.0,
+        "lane_position_m": 4.559836952466867e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 2.5447155493907303e-10,
+        "leader_from_positions_m": 7.916725053291884e-10,
+        "leader_speed_mps": 0.0,
+        "longitudinal_step_m": 0.0,
+        "euler_step_m": 0.0,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 0.0
+      },
+      "max_step": {
+        "front_dx_m": 0.0,
+        "front_dy_m": 0.0,
+        "center_dy_m": 0.0,
+        "yaw_rad": 0.0
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355,
+        "a0->ego": 3.488750751
+      },
+      "lane_events": []
+    },
+    "slow": {
+      "fcd_sha256": "aae62941fe0c2bfb86740143573bc71f81a4a5c1a3d40212d24d7ff183428a1a",
+      "state_sha256": "974bf53dae2587619c2c11ea14a9d89e8bbdf1fb7235540f3eec2058033b3e52",
+      "route_sha256": "8684a24245b49bed82804778c61ce6f8482b59f8be21f59d7adca747b6f153fb",
+      "changes_sha256": "a9632c8402cf8a82d11aa2b5511e65a17c6d254544c26392a04cb1a9543c3c68",
+      "frames": 201,
+      "counts": {
+        "vehicles": 804,
+        "leaders": 603,
+        "lateral_speeds": 804,
+        "projections": 0,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 3.552713678800501e-15,
+        "center_m": 6.730572323001328e-10,
+        "yaw_rad": 8.717925741117544e-12,
+        "speed_mps": 4.994569011845806e-10,
+        "acceleration_mps2": 4.993837843247917e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.994558100435142e-10,
+        "lane_position_m": 4.992273261450464e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.995071023472519e-10,
+        "leader_from_positions_m": 9.52667278397712e-10,
+        "leader_speed_mps": 0.0,
+        "longitudinal_step_m": 1.0000134054166665e-09,
+        "euler_step_m": 9.000006744638162e-10,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 9.999999994736442e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.1500000310000047,
+        "front_dy_m": 8.914400000037404e-05,
+        "center_dy_m": 7.646863504895407e-05,
+        "yaw_rad": 5.330165722350344e-06
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.00401473557494425,
+        "a9": -0.003124435237737533,
+        "ego": -0.002609839393568958,
+        "a0": -0.002533000383250883
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355,
+        "a0->ego": 3.488750751
+      },
+      "lane_events": []
+    },
+    "normal": {
+      "fcd_sha256": "32e06d342835bdb60dea2576c2728f50fbaaec65448b3cb4a754dd9121c57f70",
+      "state_sha256": "e80a38ce9997837aebab58c6b0b44adaa039604d029f373bb38eefc98e2b1a19",
+      "route_sha256": "8684a24245b49bed82804778c61ce6f8482b59f8be21f59d7adca747b6f153fb",
+      "changes_sha256": "10eb293e6b15ffcf0586ac08a1e81ec4afdef2595eaf5f3beb56529cdd34bc96",
+      "frames": 201,
+      "counts": {
+        "vehicles": 804,
+        "leaders": 603,
+        "lateral_speeds": 804,
+        "projections": 0,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 3.552713678800501e-15,
+        "center_m": 6.964778909175177e-10,
+        "yaw_rad": 8.665855359690777e-12,
+        "speed_mps": 4.999387570592262e-10,
+        "acceleration_mps2": 4.99899704964335e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.995136179686277e-10,
+        "lane_position_m": 4.996536517865025e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.99649210894404e-10,
+        "leader_from_positions_m": 9.791705224415637e-10,
+        "leader_speed_mps": 0.0,
+        "longitudinal_step_m": 1.0000142935950862e-09,
+        "euler_step_m": 1.0000005545851565e-09,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 9.000000120162888e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.3000000600000021,
+        "front_dy_m": 0.00036603700000004125,
+        "center_dy_m": 0.00030158891740228455,
+        "yaw_rad": 2.5857332121015483e-05
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.012022638745713632,
+        "a9": -0.007215462952659735,
+        "ego": -0.00576474005776717,
+        "a0": -0.005160677456702345
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355,
+        "a0->ego": 3.488750751
+      },
+      "lane_events": []
+    },
+    "hard": {
+      "fcd_sha256": "d20e706ffa293e9ffc04617ff61d9c65b7b768ecfe28e8324bc825d4fd1d1472",
+      "state_sha256": "06554ead0b2946c8be5b1cb978ed0b4b51078a676b5c7c1d144bb55fb5aa77d2",
+      "route_sha256": "8684a24245b49bed82804778c61ce6f8482b59f8be21f59d7adca747b6f153fb",
+      "changes_sha256": "f700711cfa6da67746a58759d7cb5aafb927eb5950127ebeb1a92fe42869c734",
+      "frames": 201,
+      "counts": {
+        "vehicles": 804,
+        "leaders": 603,
+        "lateral_speeds": 804,
+        "projections": 0,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 3.552713678800501e-15,
+        "center_m": 6.915771196859222e-10,
+        "yaw_rad": 8.725311217896298e-12,
+        "speed_mps": 4.999387570592262e-10,
+        "acceleration_mps2": 4.99899704964335e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.995136179686277e-10,
+        "lane_position_m": 4.998383928978001e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.959521682224022e-10,
+        "leader_from_positions_m": 9.939924439095194e-10,
+        "leader_speed_mps": 0.0,
+        "longitudinal_step_m": 1.0000142935950862e-09,
+        "euler_step_m": 9.999999994736442e-10,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 9.000000258940766e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.3000000600000021,
+        "front_dy_m": 0.00036603700000004125,
+        "center_dy_m": 0.00030158891740228455,
+        "yaw_rad": 2.5857332121015483e-05
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0,
+        "a0": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.009586640607370356,
+        "a9": -0.0060715415310483856,
+        "ego": -0.004965232955082222,
+        "a0": -0.004510002807860847
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "ego"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a0": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355,
+        "a0->ego": 3.488750751
+      },
+      "lane_events": []
+    },
+    "three_c": {
+      "fcd_sha256": "c87444c13cf9ea7efe5506062c7926804818f4fac617aa796ce3acd95df7633d",
+      "state_sha256": "59c0e1878780637b0cefb5838ce7cb1b66b59600ca55ba7a8aee6e4436bab311",
+      "route_sha256": "0bd1d432f2f6cc16e82b7ff2e8bf30fa831eef02274d2e4da9dd6fdccfa23b99",
+      "changes_sha256": "63f43d68bb5f0676a700cb1f97b49af94f6af07985daf18c1de5a7aa44cd1309",
+      "frames": 201,
+      "counts": {
+        "vehicles": 603,
+        "leaders": 402,
+        "lateral_speeds": 603,
+        "projections": 0,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 3.552713678800501e-15,
+        "center_m": 6.964778909175177e-10,
+        "yaw_rad": 8.665855359690777e-12,
+        "speed_mps": 4.999387570592262e-10,
+        "acceleration_mps2": 4.99899704964335e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.995136179686277e-10,
+        "lane_position_m": 4.996536517865025e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.99649210894404e-10,
+        "leader_from_positions_m": 9.791705224415637e-10,
+        "leader_speed_mps": 0.0,
+        "longitudinal_step_m": 1.0000142935950862e-09,
+        "euler_step_m": 9.999999994736442e-10,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 9.000000085468418e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.3000000600000021,
+        "front_dy_m": 0.00036603700000004125,
+        "center_dy_m": 0.00030158891740228455,
+        "yaw_rad": 2.5857332121015483e-05
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.012022638745713632,
+        "a9": -0.007215462952659735,
+        "ego": -0.00576474005776717
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355
+      },
+      "lane_events": []
+    },
+    "three_d": {
+      "fcd_sha256": "41cd1a9fbcd5fd2fe5b9fa5895d05f865f12217fc1b0e748be0e00d2e84bfe93",
+      "state_sha256": "2f07ac15ea877188f9ada1ae541feb6375ee277691e82aac9803290c7219e6b0",
+      "route_sha256": "0bd1d432f2f6cc16e82b7ff2e8bf30fa831eef02274d2e4da9dd6fdccfa23b99",
+      "changes_sha256": "0bf6012583e9037b3a9111caf323388fd4376d66b162cbeb205643286af4d617",
+      "frames": 201,
+      "counts": {
+        "vehicles": 603,
+        "leaders": 402,
+        "lateral_speeds": 603,
+        "projections": 0,
+        "sublane_exceptions": 0
+      },
+      "max_abs_error": {
+        "time_s": 0.0,
+        "grid_s": 3.552713678800501e-15,
+        "center_m": 6.915771196859222e-10,
+        "yaw_rad": 8.710623639485854e-12,
+        "speed_mps": 4.999387570592262e-10,
+        "acceleration_mps2": 4.99899704964335e-10,
+        "lateral_speed_mps": 0.0,
+        "odometer_m": 4.995136179686277e-10,
+        "lane_position_m": 4.996962843506481e-10,
+        "lateral_position_m": 0.0,
+        "leader_gap_m": 4.948366161272588e-10,
+        "leader_from_positions_m": 9.41483335736848e-10,
+        "leader_speed_mps": 0.0,
+        "longitudinal_step_m": 1.0000142935950862e-09,
+        "euler_step_m": 9.999999994736442e-10,
+        "lateral_step_m": 0.0,
+        "speed_step_mps": 9.000000042100331e-10
+      },
+      "max_step": {
+        "front_dx_m": 0.3000000600000021,
+        "front_dy_m": 0.00036603700000004125,
+        "center_dy_m": 0.00030158891740228455,
+        "yaw_rad": 2.5857332121015483e-05
+      },
+      "net_lateral_m": {
+        "a20": 0.0,
+        "a9": 0.0,
+        "ego": 0.0
+      },
+      "projected_lateral_displacement_m": {
+        "a20": -0.009586640607370356,
+        "a9": -0.0060715415310483856,
+        "ego": -0.004965232955082222
+      },
+      "leader_sequence": {
+        "a20": [
+          [
+            0.0,
+            null
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "a20"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "a9"
+          ]
+        ]
+      },
+      "lane_sequence": {
+        "a20": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "a9": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ],
+        "ego": [
+          [
+            0.0,
+            "waymo_1"
+          ]
+        ]
+      },
+      "min_leader_gap_m": {
+        "a9->a20": 3.700616275,
+        "ego->a9": 3.696337355
+      },
+      "lane_events": []
+    }
+  }
+}

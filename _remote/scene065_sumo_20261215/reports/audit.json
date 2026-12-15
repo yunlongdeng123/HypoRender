@@ -1,0 +1,67 @@
+{
+  "run": "formal01",
+  "passed": true,
+  "backend": "SUMO 1.29.0",
+  "cases": 19,
+  "states": 2819,
+  "intervals": 2800,
+  "swept_pairs": 20460,
+  "contacts": 0,
+  "max_snap_x_m": 0.00023424206793620783,
+  "max_snap_y_m": 0.24742651546681405,
+  "first_velocity_difference_s": {
+    "cut_brake__yield": {
+      "a20": 8.1,
+      "a9": 8.7,
+      "a3": 9.8,
+      "ego": 10.0,
+      "a0": 10.1
+    },
+    "hold_brake__hold": {
+      "a20": 8.1,
+      "a9": 8.7,
+      "ego": 10.9,
+      "a0": 12.1
+    },
+    "hard__normal": {
+      "a20": 7.1,
+      "a9": 7.2,
+      "ego": 7.3,
+      "a0": 7.4
+    }
+  },
+  "replays": [
+    {
+      "case": "yield",
+      "prefix": 10,
+      "steps": 120
+    },
+    {
+      "case": "yield",
+      "prefix": 25,
+      "steps": 105
+    },
+    {
+      "case": "yield",
+      "prefix": 39,
+      "steps": 91
+    },
+    {
+      "case": "yield",
+      "prefix": 53,
+      "steps": 77
+    },
+    {
+      "case": "yield",
+      "prefix": 80,
+      "steps": 50
+    },
+    {
+      "case": "cut_brake",
+      "prefix": 80,
+      "steps": 50
+    }
+  ],
+  "summary_sha256": "ef06222825662c7d8c48185027136724449f6a5a382be0d8eb9ecc595d05d70d",
+  "native_sha256": "d47dfb082cb21c7cc83348e2df221d9bb1c19eeba73aba409a93d3587973572d"
+}

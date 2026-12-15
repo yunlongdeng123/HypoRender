@@ -1,0 +1,343 @@
+{
+  "scene": "waymo-val-065",
+  "seed": 17,
+  "dt": 0.1,
+  "merge": {
+    "raw": 175,
+    "layout": "merge",
+    "actors": [
+      "a20",
+      "a9",
+      "a3",
+      "ego",
+      "a0"
+    ],
+    "v": 4.5,
+    "maxSpeed": 4.5,
+    "tau": 1.0,
+    "minGap": 2.0,
+    "center": -18.0,
+    "front": 9.0,
+    "rear": 2.25,
+    "upstream": 9.0,
+    "downstream": 9.0,
+    "request": 1.0,
+    "window": 3.0,
+    "delay": 3,
+    "ego": "yield",
+    "duration": 13.0
+  },
+  "queue": {
+    "raw": 175,
+    "layout": "observed",
+    "actors": [
+      "a20",
+      "a9",
+      "ego",
+      "a0"
+    ],
+    "v": 0.0,
+    "maxSpeed": 10.0,
+    "tau": 1.0,
+    "minGap": 2.0,
+    "ego": "native",
+    "profile": "C",
+    "duration": 20.0
+  },
+  "profiles": {
+    "A": [],
+    "B": [
+      [
+        1.0,
+        0.75
+      ],
+      [
+        3.0,
+        0.0
+      ],
+      [
+        7.0,
+        -0.75
+      ]
+    ],
+    "C": [
+      [
+        1.0,
+        1.5
+      ],
+      [
+        3.0,
+        0.0
+      ],
+      [
+        7.0,
+        -1.5
+      ]
+    ],
+    "D": [
+      [
+        1.0,
+        1.5
+      ],
+      [
+        3.0,
+        0.0
+      ],
+      [
+        7.0,
+        -5.0
+      ]
+    ],
+    "brake": [
+      [
+        8.0,
+        -4.5
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "yield",
+      "group": "五车并线",
+      "label": "外部自车 · 让行",
+      "base": "merge"
+    },
+    {
+      "id": "hold",
+      "group": "五车并线",
+      "label": "外部自车 · 保持车速",
+      "base": "merge",
+      "ego": "hold"
+    },
+    {
+      "id": "native",
+      "group": "五车并线",
+      "label": "SUMO 原生自车",
+      "base": "merge",
+      "ego": "native"
+    },
+    {
+      "id": "mask",
+      "group": "五车并线",
+      "label": "自车屏蔽转向灯",
+      "base": "merge",
+      "ego": "mask"
+    },
+    {
+      "id": "silent",
+      "group": "五车并线",
+      "label": "a3 无并线请求",
+      "base": "merge",
+      "request": null
+    },
+    {
+      "id": "wide",
+      "group": "五车并线",
+      "label": "后距充足 · 保持车速",
+      "base": "merge",
+      "rear": 9.0,
+      "ego": "hold"
+    },
+    {
+      "id": "early",
+      "group": "五车并线",
+      "label": "让行 · 无观测延迟",
+      "base": "merge",
+      "delay": 0
+    },
+    {
+      "id": "late",
+      "group": "五车并线",
+      "label": "让行 · 延迟 0.6 秒",
+      "base": "merge",
+      "delay": 6
+    },
+    {
+      "id": "cut_brake",
+      "label": "并线后 · 皮卡制动",
+      "group": "五车联动",
+      "base": "merge",
+      "profile": "brake"
+    },
+    {
+      "id": "hold_brake",
+      "label": "保持后 · 皮卡制动",
+      "group": "五车联动",
+      "base": "merge",
+      "ego": "hold",
+      "profile": "brake"
+    },
+    {
+      "id": "r15_yield",
+      "label": "三车 · 外部让行",
+      "group": "三车并线",
+      "base": "merge",
+      "raw": 5,
+      "actors": [
+        "a9",
+        "a3",
+        "ego"
+      ],
+      "center": 0.0,
+      "front": 5.298974823666414,
+      "duration": 11.0
+    },
+    {
+      "id": "r15_keep",
+      "label": "三车 · 外部保持",
+      "group": "三车并线",
+      "base": "merge",
+      "raw": 5,
+      "actors": [
+        "a9",
+        "a3",
+        "ego"
+      ],
+      "center": 0.0,
+      "front": 5.298974823666414,
+      "ego": "hold",
+      "duration": 11.0
+    },
+    {
+      "id": "five_raw",
+      "group": "原始车位",
+      "label": "五车 · 原始车位",
+      "base": "queue",
+      "actors": [
+        "a20",
+        "a9",
+        "a3",
+        "ego",
+        "a0"
+      ],
+      "request": 1.0,
+      "window": 3.0,
+      "duration": 8.0,
+      "maxSpeed": 4.5
+    },
+    {
+      "id": "still",
+      "group": "车队跟驰",
+      "label": "四车 · 保持静止",
+      "base": "queue",
+      "profile": "A"
+    },
+    {
+      "id": "slow",
+      "group": "车队跟驰",
+      "label": "四车 · 缓慢起步",
+      "base": "queue",
+      "profile": "B"
+    },
+    {
+      "id": "normal",
+      "group": "车队跟驰",
+      "label": "四车 · 正常制动",
+      "base": "queue",
+      "profile": "C"
+    },
+    {
+      "id": "hard",
+      "group": "车队跟驰",
+      "label": "四车 · 突然制动",
+      "base": "queue",
+      "profile": "D"
+    },
+    {
+      "id": "three_c",
+      "group": "车队跟驰",
+      "label": "三车 · 正常制动",
+      "base": "queue",
+      "actors": [
+        "a20",
+        "a9",
+        "ego"
+      ],
+      "profile": "C"
+    },
+    {
+      "id": "three_d",
+      "group": "车队跟驰",
+      "label": "三车 · 突然制动",
+      "base": "queue",
+      "actors": [
+        "a20",
+        "a9",
+        "ego"
+      ],
+      "profile": "D"
+    }
+  ],
+  "presets": [
+    {
+      "label": "让行与保持",
+      "left": "yield",
+      "right": "hold",
+      "actor": "ego",
+      "t": 5.0
+    },
+    {
+      "label": "原生与外部",
+      "left": "native",
+      "right": "yield",
+      "actor": "ego",
+      "t": 3.4
+    },
+    {
+      "label": "并线后制动",
+      "left": "cut_brake",
+      "right": "yield",
+      "actor": "ego",
+      "t": 11.0
+    },
+    {
+      "label": "后车响应",
+      "left": "yield",
+      "right": "silent",
+      "actor": "a0",
+      "t": 4.5
+    },
+    {
+      "label": "信号阻断",
+      "left": "yield",
+      "right": "mask",
+      "actor": "ego",
+      "t": 3.0
+    },
+    {
+      "label": "后方间隙",
+      "left": "wide",
+      "right": "hold",
+      "actor": "a3",
+      "t": 3.4
+    },
+    {
+      "label": "观测延迟",
+      "left": "early",
+      "right": "late",
+      "actor": "ego",
+      "t": 3.6
+    },
+    {
+      "label": "制动传播",
+      "left": "normal",
+      "right": "hard",
+      "actor": "a0",
+      "t": 9.4
+    },
+    {
+      "label": "起步对照",
+      "left": "still",
+      "right": "slow",
+      "actor": "a9",
+      "t": 6.5
+    },
+    {
+      "label": "加入后车",
+      "left": "three_d",
+      "right": "hard",
+      "actor": "ego",
+      "t": 9.2
+    }
+  ]
+}

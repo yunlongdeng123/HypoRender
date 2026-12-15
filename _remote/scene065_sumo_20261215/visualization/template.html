@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="source-sha256" content="__SHA__">
+<title>SUMO 交通仿真 · WorldSim 065</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+<rect width="38" height="38" rx="10" fill="#123839"/>
+<g stroke-linecap="round" fill="none" stroke-width="2.4">
+ <path d="M7 11H31M7 27H31" stroke="#7ce6cd"/>
+ <path d="M7 19H12M17 19H20M25 19H31" stroke="#419f91" stroke-width="1.5"/>
+ <path d="M8 27H11C19 27 19 11 26 11H30" stroke="#d6fff4"/>
+</g><circle cx="10" cy="27" r="3.1" fill="#fff"/><circle cx="28" cy="11" r="3.1" fill="#fff"/>
+</svg>
+<div><div class="eyebrow">WORLDSIM &nbsp;/&nbsp; SCENE 065</div><h1>SUMO 交通仿真</h1></div>
+</div>
+<div class="facts"><span id="sceneInfo">Waymo 065</span><span id="version"></span><span id="freq">10 Hz</span><span>BEV 离线回放</span></div>
+</header>
+<div class="heading">
+<nav aria-label="快捷对照" id="presets"></nav>
+<div class="tools">
+<label><input id="follow" type="checkbox" checked>跟随视角</label>
+<label><input id="trace" type="checkbox" checked>历史轨迹</label>
+<label><input id="gaps" type="checkbox" checked>间隙标注</label>
+<button id="swap" title="交换左右两组" aria-label="交换两组"><span aria-hidden="true">⇄</span> 交换</button>
+</div>
+</div>
+<div class="pair">
+<section id="sideA" class="panel side A"></section>
+<section id="sideB" class="panel side B"></section>
+</div>
+<section class="panel controls" aria-label="同步回放">
+<div class="keys">
+<button id="reset" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6l-8 6 8 6Z"/></svg></button>
+<button id="prev" title="上一帧（左方向键）" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<button id="play" title="播放或暂停（空格键）" aria-label="播放"><svg viewBox="0 0 24 24" class="p"><path d="M7 4l12 8-12 8Z"/></svg><svg viewBox="0 0 24 24" class="s"><path d="M8 5v14m8-14v14"/></svg></button>
+<button id="next" title="下一帧（右方向键）" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="clock"><strong id="time">0.0 s</strong><span id="duration"></span></div>
+<div class="scrubber">
+<input type="range" min="0" max="80" step="1" id="seek" value="0" aria-label="同步时间轴">
+<div id="ticks"></div>
+</div>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</section>
+<section class="panel curves">
+<div class="plot-head">
+<div class="legend"><h2>车辆响应</h2><select id="pick" aria-label="选择车辆"></select></div>
+<div class="legend relation"><span class="relation-label">当前前车</span><span class="sample A" id="leaderA"></span><span class="sample B" id="leaderB"></span><span class="hint">点击曲线定位时间</span></div>
+</div>
+<div class="plots">
+<div data-key="v"><div class="plot-label">纵向速度 <small>m/s</small><span class="A"></span><span class="B"></span></div><canvas id="plotV" aria-label="速度曲线"></canvas></div>
+<div data-key="a"><div class="plot-label">纵向加速度 <small>m/s²</small><span class="A"></span><span class="B"></span></div><canvas id="plotA" aria-label="加速度曲线"></canvas></div>
+<div data-key="gap"><div class="plot-label">直接前车净距 <small>m</small><span class="A"></span><span class="B"></span></div><canvas id="plotF" aria-label="当前车辆与直接前车的净距"></canvas></div>
+<div data-key="vLat"><div class="plot-label">横向速度 <small>m/s</small><span class="A"></span><span class="B"></span></div><canvas id="plotR" aria-label="SUMO 横向速度"></canvas></div>
+</div>
+</section>
+<details id="roster" class="panel">
+<summary><strong>车辆状态</strong><span>控制来源 · 车道 · 跟车关系</span><time id="rosterTime"></time></summary>
+<div class="pair">
+<article class="A" id="rosterA"></article>
+<article class="B" id="rosterB"></article>
+</div>
+</details>
+<section class="panel history">
+<div class="plot-head"><h2>事件时间线</h2><span class="hint">点击事件定位到相应时刻</span></div>
+<div class="pair">
+<article class="A"><h3 id="nameA"></h3><div class="log" id="eventsA"></div></article>
+<article class="B"><h3 id="nameB"></h3><div class="log" id="eventsB"></div></article>
+</div>
+</section>
+<footer><span>轨迹按记录回放 · 虚线车框为起始位置</span><span>a3 前后距沿道路投影，前车净距按当前跟车关系计算</span></footer>
+</main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>__APP__</script>
+</body></html>
