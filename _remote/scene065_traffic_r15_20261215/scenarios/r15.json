@@ -1,0 +1,23 @@
+{
+  "scene":"waymo-val-065", "raw":5, "seed":17, "dt":0.1, "duration":8.0,
+  "cruise":4.5, "rear_gap":2.25, "request_at":1.0, "wait":3.0,
+  "lateral_duration":3.5, "base_clearance":2.0, "headway":0.5,
+  "observation_steps":3, "preview":2.0, "cooperation":4.0,
+  "decelerations":[0.0,0.6,1.2,1.8], "recover":1.0,
+  "cases":[
+    {"id":"yield","label":"自车让行","group":"策略"},
+    {"id":"keep","label":"自车保持速度","group":"策略","cooperation":0.0},
+    {"id":"open","label":"后距充足 · 让行","group":"间隙","rear_gap":6.5},
+    {"id":"open_keep","label":"后距充足 · 保持","group":"间隙","rear_gap":6.5,"cooperation":0.0},
+    {"id":"tight","label":"前方受阻 · 让行","group":"间隙","front_gap":1.5},
+    {"id":"tight_keep","label":"前方受阻 · 保持","group":"间隙","front_gap":1.5,"cooperation":0.0},
+    {"id":"anchor","label":"原始车位 · 等速","group":"间隙","rear_gap":null},
+    {"id":"silent","label":"a3 未请求","group":"因果对照","request":false},
+    {"id":"mask","label":"屏蔽转向灯观测","group":"因果对照","mask":true},
+    {"id":"veto","label":"同灯光 · 锁定横移","group":"因果对照","lock":"a3"},
+    {"id":"freeze","label":"锁定自车纵向","group":"因果对照","lock":"ego"},
+    {"id":"rolling","label":"每步重置预见期","group":"策略","rolling":true},
+    {"id":"d0","label":"观测延迟 0 秒","group":"延迟","observation_steps":0},
+    {"id":"d6","label":"观测延迟 0.6 秒","group":"延迟","observation_steps":6}
+  ]
+}
