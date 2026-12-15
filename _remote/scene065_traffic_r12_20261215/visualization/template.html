@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="source-sha256" content="__SHA__">
+<title>车队反事实推演 · WorldSim 065</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#183d47"/><path d="M9 26v-6q0-3 4-6l9-6M16 26v-5q0-2 3-4l8-5" fill="none" stroke="#78e7cf" stroke-width="2.2" stroke-linecap="round"/><circle fill="#defcf5" cx="9" cy="26" r="2.6"/><circle fill="#defcf5" cx="22" cy="8" r="2.6"/></svg>
+<div><div class="eyebrow">WORLDSIM &nbsp;/&nbsp; SCENE 065</div><h1>车队反事实推演</h1></div>
+</div>
+<div class="facts"><span>Waymo · raw175</span><span>10 Hz</span><span>车道 182 → 135</span></div>
+</header>
+<div class="heading">
+<nav aria-label="快捷对照" id="presets"></nav>
+<div class="tools">
+<label><input id="trace" type="checkbox" checked>历史轨迹</label>
+<label><input id="gaps" type="checkbox" checked>前向净距</label>
+<button id="swap" title="交换左右两组" aria-label="交换两组"><span aria-hidden="true">⇄</span> 交换</button>
+</div>
+</div>
+<div class="pair">
+<section id="sideA" class="panel side A"></section>
+<section id="sideB" class="panel side B"></section>
+</div>
+<section class="panel controls" aria-label="同步回放">
+<div class="keys">
+<button id="reset" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6l-8 6 8 6Z"/></svg></button>
+<button id="prev" title="上一帧（左方向键）" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<button id="play" title="播放或暂停（空格键）" aria-label="播放"><svg viewBox="0 0 24 24" class="p"><path d="M7 4l12 8-12 8Z"/></svg><svg viewBox="0 0 24 24" class="s"><path d="M8 5v14m8-14v14"/></svg></button>
+<button id="next" title="下一帧（右方向键）" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="clock"><strong id="time">0.0 s</strong><span id="duration"></span></div>
+<div class="scrubber">
+<input type="range" min="0" max="200" step="1" id="seek" value="0" aria-label="同步时间轴">
+<div id="ticks"></div>
+</div>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</section>
+<section class="panel curves">
+<div class="plot-head">
+<div class="legend"><h2>车辆响应</h2><select id="pick" aria-label="选择车辆"></select></div>
+<div class="legend"><span class="sample A">A 组</span><span class="sample B">B 组</span><span class="hint">点击曲线定位时间</span></div>
+</div>
+<div class="plots">
+<div data-key="v"><div class="plot-label">速度 <small>m/s</small><span class="A"></span><span class="B"></span></div><canvas id="plotV" aria-label="速度曲线"></canvas></div>
+<div data-key="a"><div class="plot-label">加速度 <small>m/s²</small><span class="A"></span><span class="B"></span></div><canvas id="plotA" aria-label="加速度曲线"></canvas></div>
+<div data-key="gap"><div class="plot-label">前向净距 <small>m</small><span class="A"></span><span class="B"></span></div><canvas id="plotG" aria-label="前向净距曲线"></canvas></div>
+</div>
+</section>
+<section class="panel history">
+<div class="plot-head"><h2>事件时间线</h2><span class="hint">选择事件跳转到对应时刻</span></div>
+<div class="pair">
+<article class="A"><h3 id="nameA"></h3><div class="log" id="eventsA"></div></article>
+<article class="B"><h3 id="nameB"></h3><div class="log" id="eventsB"></div></article>
+</div>
+</section>
+<footer><span>世界状态推演 · 初始车位和道路来自实测，后续为仿真轨迹</span><span>延迟指自车观测延迟 · 时间以秒计，距离以米计</span></footer>
+</main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>__APP__</script>
+</body></html>

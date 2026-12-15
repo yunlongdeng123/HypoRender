@@ -1,0 +1,20 @@
+{
+  "scene": "scene065",
+  "raw": 175,
+  "seed": 17,
+  "dt": 0.1,
+  "duration": 20,
+  "policy": {
+    "desired": 10.0, "headway": 1.55, "standstill": 3.25,
+    "amax": 1.8, "comfort": 2.6, "max_brake": 4.5,
+    "delay_steps": 3, "release_distance": 0.15, "growth_steps": 2,
+    "park_speed": 0.06, "park_gap_margin": 0.12
+  },
+  "ego_delays": [0,3,6],
+  "profiles": {
+    "A": {"label":"保持静止", "commands":[]},
+    "B": {"label":"缓慢起步", "commands":[[1.0,0.75],[3.0,0.0],[7.0,-0.75]]},
+    "C": {"label":"正常起步", "commands":[[1.0,1.5],[3.0,0.0],[7.0,-1.5]]},
+    "D": {"label":"突然制动", "commands":[[1.0,1.5],[3.0,0.0],[7.0,-5.0]]}
+  }
+}
