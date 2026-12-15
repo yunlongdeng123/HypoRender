@@ -27,7 +27,7 @@ def build():
         a["native"]["mae"],a["qwen"]["mae"],a["native"]["cyan"],a["qwen"]["cyan"]))]
     record=dict(roi=roi,summary=summary,recam=True,recam_raw=sorted(roi),
         status="右移 0.25 m · 4 个独立时刻 · 同一 35K 条件 · 12 步 ReCam 局部对照",
-        verdict="选择 Qwen 进入 17 帧短测",note="灯杆按同一裁块逐行定位。车辆用 35K 可见归属取样。raw145 只检验回正后的外观。",
+        verdict="17 帧对照异常 · 暂停全量" if (base/"tri_quick_sequence.json").exists() else "选择 Qwen 进入 17 帧短测",note="灯杆按同一裁块逐行定位。车辆用 35K 可见归属取样。raw145 只检验回正后的外观。",
         qwen=dict(camera="front_left",steps=40,seed=42,static_reference=70,a10_reference=146,
           protected_vehicle_pixels=sum(r["static"]["vehicle_pixels"] for r in comp["rows"]),
           protected_changed=sum(r["static"]["protected_changed"] for r in comp["rows"])),

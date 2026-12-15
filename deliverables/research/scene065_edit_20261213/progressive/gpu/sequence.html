@@ -36,7 +36,7 @@ figcaption small{color:var(--blue);font:13px var(--mono)}#down figcaption small{
 .pixels button{margin:0;padding:0;cursor:zoom-in;position:absolute;inset:0;border:0;border-radius:0}
 #player[data-single=true] .pixels button{cursor:zoom-out}.pixels button:focus-visible{outline-offset:-3px}
 .risk,#verdict{color:var(--warn)}.ok{color:var(--teal)}
-details{margin-top:14px}summary{font-size:14px}#control{max-width:720px;margin:11px auto 0}
+details{margin-top:14px}summary{font-size:14px}#control{margin:11px auto 0}#reference p{margin:8px 0}
 #ref-title{color:var(--sub);font:13px var(--mono)}
 article{padding:12px 13px;min-width:0;overflow-wrap:anywhere;font-size:14px}
 article strong{font-size:15px}article small{display:block;margin-top:7px}article p{margin-top:6px}
@@ -79,8 +79,10 @@ figcaption{font-size:13px;padding:6px}.tabs button,.actions button{padding:5px 8
 <div class="grid images" id="up"></div>
 <div class="line"><h2>ReCam 局部输出</h2><small id="coverage"></small></div>
 <div class="grid images" id="down"></div>
-<details id="reference"><summary>未编辑原位 ReCam 对照　<span id="ref-title"></span></summary>
-<div id="control"></div></details>
+<details id="reference"><summary>未编辑对照 · 灯杆在哪一步消失　<span id="ref-title"></span></summary>
+<div id="control" class="grid"></div>
+<p id="diagnosis"></p><p id="cadence" class="muted"></p>
+<a href="checks/tri_quick_controls.json">原位检测记录 ↗</a>　<a href="checks/tri_quick_seq01_effect.json">处理前后测量 ↗</a></details>
 </div>
 <div class="line"><h2>连续帧检查</h2><span id="verdict"></span></div>
 <div class="grid" id="metrics"></div>
@@ -90,8 +92,8 @@ figcaption{font-size:13px;padding:6px}.tabs button,.actions button{padding:5px 8
 </main>
 <script>
 "use strict";
-const d={"verified":false,"frames":[48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64],"roles":["actual","native","warp","qwen"]}, $=id=>document.getElementById(id), raw=i=>"raw"+String(i).padStart(3,"0");
-const labels={actual:"实拍直注",native:"目标原生 35K",warp:"几何重投影",qwen:"Qwen 分层",reference:"原位 ReCam"};
+const d={"verified":true,"frames":[48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64],"roles":["actual","native","warp","qwen"],"roundtrip":{"edge":{"photo":{"visible":6,"centre_mae":0.0,"mean_mae":0.0},"codec":{"visible":6,"centre_mae":0.0709,"mean_mae":3.7725},"recam":{"visible":0,"centre_mae":null,"mean_mae":13.8723},"formal":{"visible":6,"centre_mae":12.5881,"mean_mae":11.1631}},"reflect":{"photo":{"visible":6,"centre_mae":0.0,"mean_mae":0.0},"codec":{"visible":6,"centre_mae":0.0791,"mean_mae":3.8187},"recam":{"visible":1,"centre_mae":27.2723,"mean_mae":19.1433},"formal":{"visible":6,"centre_mae":12.5881,"mean_mae":11.1631}},"four":{"photo":{"visible":6,"centre_mae":0.0,"mean_mae":0.0},"codec":{"visible":6,"centre_mae":0.0486,"mean_mae":2.2779},"recam":{"visible":2,"centre_mae":8.6317,"mean_mae":13.5178},"formal":{"visible":6,"centre_mae":12.5881,"mean_mae":11.1631}},"seven":{"photo":{"visible":6,"centre_mae":0.0,"mean_mae":0.0},"codec":{"visible":6,"centre_mae":0.0225,"mean_mae":2.2228},"recam":{"visible":1,"centre_mae":7.5497,"mean_mae":14.712},"formal":{"visible":6,"centre_mae":12.5881,"mean_mae":11.1631}}},"summary":{"inputs":{"actual":{"detail_error":0.0,"aligned_mae":6.1746,"supported_motion":11,"motion":0.0009,"tracked_poles":6,"pole_error":19.9896,"pole_shape":1.0111,"raw058_pole_error":19.0224},"native":{"detail_error":1.1672,"aligned_mae":2.3438,"supported_motion":6,"motion":0.9952,"tracked_poles":6,"pole_error":0.0,"pole_shape":0.8522,"raw058_pole_error":0.0},"warp":{"detail_error":0.0754,"aligned_mae":4.7966,"supported_motion":9,"motion":1.0244,"tracked_poles":6,"pole_error":0.0822,"pole_shape":0.6713,"raw058_pole_error":0.2603},"qwen":{"detail_error":0.1711,"aligned_mae":5.4093,"supported_motion":1,"motion":1.423,"tracked_poles":6,"pole_error":0.5065,"pole_shape":0.4962,"raw058_pole_error":0.7906}},"outputs":{"actual":{"detail_error":0.6863,"aligned_mae":7.006,"supported_motion":8,"motion":-0.0044,"tracked_poles":0,"pole_error":null,"pole_shape":null,"raw058_pole_error":1.4384},"native":{"detail_error":0.3488,"aligned_mae":5.6749,"supported_motion":0,"motion":null,"tracked_poles":0,"pole_error":null,"pole_shape":null,"raw058_pole_error":null},"warp":{"detail_error":0.4138,"aligned_mae":6.7051,"supported_motion":3,"motion":0.111,"tracked_poles":0,"pole_error":null,"pole_shape":null,"raw058_pole_error":18.8165},"qwen":{"detail_error":1.0577,"aligned_mae":7.1201,"supported_motion":0,"motion":null,"tracked_poles":0,"pole_error":null,"pole_shape":null,"raw058_pole_error":1.0116}}},"proof":"checks/tri_quick_sequence.json","stats":{"actual":{"candidate":false,"reasons":["displacement_outside_0.55_1.45","raw058_axis_error_or_missing","raw058_shape","shaft_jump_or_missing"],"supported":8,"displacement_ratio":-0.0044,"median_epe":3.6389,"pole58_error_px":1.4384,"pole58_retained":1.0551,"pole_jump_px":null,"pole_pairs":0,"flicker_mae":7.006,"sharpness_ratio":1.2411,"detail_vs_native_pct":-96.7603,"flicker_vs_native_pct":-23.4559},"native":{"candidate":false,"reasons":["insufficient_motion_support","displacement_outside_0.55_1.45","raw058_axis_error_or_missing","raw058_retention","raw058_shape","shaft_jump_or_missing"],"supported":0,"displacement_ratio":null,"median_epe":null,"pole58_error_px":null,"pole58_retained":null,"pole_jump_px":null,"pole_pairs":0,"flicker_mae":5.6749,"sharpness_ratio":0.878,"detail_vs_native_pct":0.0,"flicker_vs_native_pct":0.0},"warp":{"candidate":false,"reasons":["insufficient_motion_support","displacement_outside_0.55_1.45","raw058_axis_error_or_missing","raw058_retention","raw058_shape","shaft_jump_or_missing"],"supported":3,"displacement_ratio":0.111,"median_epe":3.1549,"pole58_error_px":18.8165,"pole58_retained":2.0482,"pole_jump_px":null,"pole_pairs":0,"flicker_mae":6.7051,"sharpness_ratio":1.1479,"detail_vs_native_pct":-18.6353,"flicker_vs_native_pct":-18.1536},"qwen":{"candidate":false,"reasons":["insufficient_motion_support","displacement_outside_0.55_1.45","raw058_axis_error_or_missing","raw058_shape","shaft_jump_or_missing"],"supported":0,"displacement_ratio":null,"median_epe":null,"pole58_error_px":1.0116,"pole58_retained":1.0564,"pole_jump_px":null,"pole_pairs":0,"flicker_mae":7.1201,"sharpness_ratio":1.3837,"detail_vs_native_pct":-203.2397,"flicker_vs_native_pct":-25.4665}},"rows":[{"raw":48,"actual":{"flicker":null,"detail":0.7322,"pole":null,"retention":null,"motion":null},"native":{"flicker":null,"detail":0.4284,"pole":null,"retention":null,"motion":null},"warp":{"flicker":null,"detail":0.3037,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":null,"detail":1.2797,"pole":null,"retention":null,"motion":null}},{"raw":49,"actual":{"flicker":8.8531,"detail":0.1934,"pole":null,"retention":null,"motion":null},"native":{"flicker":8.3001,"detail":0.9253,"pole":null,"retention":null,"motion":null},"warp":{"flicker":8.3668,"detail":0.3021,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":8.075,"detail":0.2669,"pole":null,"retention":null,"motion":null}},{"raw":50,"actual":{"flicker":7.4177,"detail":0.454,"pole":null,"retention":null,"motion":null},"native":{"flicker":6.4577,"detail":0.6779,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.8044,"detail":0.0797,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":7.612,"detail":0.8713,"pole":null,"retention":null,"motion":null}},{"raw":51,"actual":{"flicker":7.317,"detail":0.5793,"pole":null,"retention":null,"motion":null},"native":{"flicker":5.58,"detail":0.4774,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.4937,"detail":0.0952,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":6.8703,"detail":1.0175,"pole":null,"retention":null,"motion":null}},{"raw":52,"actual":{"flicker":6.7134,"detail":0.3864,"pole":null,"retention":null,"motion":null},"native":{"flicker":5.1693,"detail":0.5718,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.1722,"detail":0.0546,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":7.0246,"detail":0.724,"pole":null,"retention":null,"motion":null}},{"raw":53,"actual":{"flicker":6.501,"detail":0.3923,"pole":null,"retention":null,"motion":null},"native":{"flicker":5.3606,"detail":0.5218,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.8843,"detail":0.1575,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":7.2156,"detail":0.8816,"pole":null,"retention":null,"motion":null}},{"raw":54,"actual":{"flicker":6.0187,"detail":0.6863,"pole":null,"retention":null,"motion":null},"native":{"flicker":5.0612,"detail":0.2935,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.4727,"detail":0.4892,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":6.9333,"detail":1.1802,"pole":null,"retention":null,"motion":null}},{"raw":55,"actual":{"flicker":6.0501,"detail":0.6925,"pole":null,"retention":null,"motion":null},"native":{"flicker":5.4862,"detail":0.2799,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.6059,"detail":0.4822,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":5.7019,"detail":1.0577,"pole":null,"retention":null,"motion":null}},{"raw":56,"actual":{"flicker":5.7605,"detail":0.5293,"pole":null,"retention":null,"motion":null},"native":{"flicker":5.4363,"detail":0.3626,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.591,"detail":0.4138,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":5.7645,"detail":0.8101,"pole":null,"retention":null,"motion":null}},{"raw":57,"actual":{"flicker":9.394,"detail":0.4996,"pole":null,"retention":null,"motion":-0.0055},"native":{"flicker":7.2547,"detail":0.4501,"pole":null,"retention":null,"motion":null},"warp":{"flicker":10.6618,"detail":0.3196,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":11.6674,"detail":0.8771,"pole":null,"retention":null,"motion":null}},{"raw":58,"actual":{"flicker":9.4824,"detail":0.7229,"pole":null,"retention":null,"motion":-0.0017},"native":{"flicker":8.2592,"detail":0.3488,"pole":null,"retention":null,"motion":null},"warp":{"flicker":12.9893,"detail":0.458,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":13.2963,"detail":1.184,"pole":null,"retention":null,"motion":null}},{"raw":59,"actual":{"flicker":9.2726,"detail":0.8087,"pole":null,"retention":null,"motion":-0.0174},"native":{"flicker":13.3453,"detail":0.312,"pole":null,"retention":null,"motion":null},"warp":{"flicker":17.2874,"detail":0.4952,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":14.7878,"detail":1.1934,"pole":null,"retention":null,"motion":null}},{"raw":60,"actual":{"flicker":7.088,"detail":0.6778,"pole":null,"retention":null,"motion":-0.0033},"native":{"flicker":11.0012,"detail":0.3435,"pole":null,"retention":null,"motion":null},"warp":{"flicker":11.545,"detail":0.3583,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":10.4392,"detail":0.9828,"pole":null,"retention":null,"motion":null}},{"raw":61,"actual":{"flicker":6.9537,"detail":0.8034,"pole":null,"retention":null,"motion":0.0008},"native":{"flicker":6.134,"detail":0.2734,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.943,"detail":0.5655,"pole":null,"retention":null,"motion":0.3094},"qwen":{"flicker":6.99,"detail":1.095,"pole":null,"retention":null,"motion":null}},{"raw":62,"actual":{"flicker":6.7218,"detail":0.8129,"pole":null,"retention":null,"motion":-0.0099},"native":{"flicker":5.4226,"detail":0.1645,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.2904,"detail":0.6676,"pole":null,"retention":null,"motion":null},"qwen":{"flicker":6.4538,"detail":1.2367,"pole":null,"retention":null,"motion":null}},{"raw":63,"actual":{"flicker":6.6068,"detail":0.7857,"pole":null,"retention":null,"motion":0.001},"native":{"flicker":5.369,"detail":0.2018,"pole":null,"retention":null,"motion":null},"warp":{"flicker":5.712,"detail":0.6368,"pole":null,"retention":null,"motion":0.111},"qwen":{"flicker":6.585,"detail":1.2166,"pole":null,"retention":null,"motion":null}},{"raw":64,"actual":{"flicker":7.0582,"detail":0.6917,"pole":null,"retention":null,"motion":-0.0112},"native":{"flicker":5.7698,"detail":0.2075,"pole":null,"retention":null,"motion":null},"warp":{"flicker":6.5838,"detail":0.5142,"pole":null,"retention":null,"motion":0.0095},"qwen":{"flicker":8.1382,"detail":1.1243,"pole":null,"retention":null,"motion":null}}],"status":"raw048–064 · 左前视 · 右移 0.25 m · 每路 17 帧","verdict":"未编辑对照丢失灯杆 · 暂停全量","note":"此段没有可见的 a10。raw145 的单帧结果单独查看。"}, $=id=>document.getElementById(id), raw=i=>"raw"+String(i).padStart(3,"0");
+const labels={actual:"实拍直注",native:"目标原生 35K",warp:"几何重投影",qwen:"Qwen 分层",reference:"局部 ReCam · 12 步",official:"正式全幅 · 50 步",edge:"仅视频编解码",photo:"实拍"};
 const short={all:"四列",actual:"实拍",native:"原生",warp:"重投影",qwen:"Qwen"};
 const q=new URLSearchParams(location.search), dir="media/quick/seq/";
 let i=d.frames.includes(+q.get("raw"))?+q.get("raw"):58,desired=i;
@@ -99,7 +101,7 @@ let view=d.roles.includes(q.get("view"))?q.get("view"):"all";
 let playing=false,timer=0,serial=0,epoch=0;
 const cache=new Map();
 function note(){
-  $("note").textContent="免责声明　"+(d.note?d.note.replace(/^免责声明[　 ]*/,"")+" ":"")+"仅评估左前视 17 个连续时刻的同一区域。首尾补帧不计入观测数量，结果不能替代 199 帧三目验收。";
+  $("note").textContent="免责声明　"+(d.note?d.note.replace(/^免责声明[　 ]*/,"")+" ":"")+"仅评估左前视 17 个连续时刻。局部与正式全幅还存在视场、时间上下文和步数差异，无法单独归因。首尾补帧不计入观测数量。";
 }
 function share(){
   if(!playing)try{
@@ -121,7 +123,7 @@ function image(path){
 }
 function path(row,key,k){return dir+row+"/"+key+"/"+raw(k)+".png"}
 async function parts(k){
-  return Promise.all([...["inputs","outputs"].flatMap(row=>d.roles.map(key=>image(path(row,key,k)))),image(path("outputs","reference",k))]);
+  return Promise.all([...["inputs","outputs"].flatMap(row=>d.roles.map(key=>image(path(row,key,k)))),image(path("outputs","reference",k)),image(path("outputs","edge",k)),image(path("outputs","official",k))]);
 }
 function card(img,key,row){
   const fig=document.createElement("figure"),title=document.createElement("figcaption"),extra=document.createElement("small");
@@ -132,7 +134,7 @@ function card(img,key,row){
   const link=document.createElement("a");link.href=path(row,key,i);link.target="_blank";link.rel="noopener";link.textContent=" ↗";
   link.setAttribute("aria-label","查看"+labels[key]+raw(i)+"原图");extra.append(link);
   img.alt=labels[key]+" · "+raw(i)+(row==="outputs"?" 输出":" 参考");
-  if(key==="reference")body.append(img);
+  if(!d.roles.includes(key))body.append(img);
   else{
     const b=document.createElement("button");b.setAttribute("aria-label","切换"+img.alt+"对齐放大");
     b.onclick=()=>choose(view==="all"?key:"all");b.append(img);body.append(b);
@@ -153,7 +155,10 @@ async function render(k){
   i=k;
   $("up").replaceChildren(...d.roles.map((key,j)=>card(imgs[j],key,"inputs")));
   $("down").replaceChildren(...d.roles.map((key,j)=>card(imgs[j+4],key,"outputs")));
-  $("control").replaceChildren(card(imgs[8],"reference","outputs"));
+  const photo=imgs[0]?imgs[0].cloneNode():null;
+  const source=card(photo,"photo","inputs"),link=source.querySelector("a");
+  if(link)link.href=path("inputs","actual",i);
+  $("control").replaceChildren(source,card(imgs[9],"edge","outputs"),card(imgs[8],"reference","outputs"),card(imgs[10],"official","outputs"));
   $("ref-title").textContent=raw(i);$("seek").value=i;$("raw").textContent=raw(i);
   $("time").textContent=(i/10).toFixed(1)+" s";$("prev").disabled=i===48;$("next").disabled=i===64;
   const count=d.roles.filter((_,k)=>imgs[k]&&imgs[k+4]).length;
@@ -200,8 +205,10 @@ function scores(){
     subhead("全段 · 17 帧");
     metric("有效位移时刻",stats.supported,"",0);
     metric("整体位移比",stats.displacement_ratio);
-    metric("灯杆偏差 · 058",stats.pole58_error_px," px");
-    metric("灯杆位移比 · 058",stats.pole58_retained);
+    const count=d.summary.outputs[key].tracked_poles;
+    metric("灯杆可靠定位",count," / 6",0);
+    metric("灯杆偏差 · 058",d.rows[10][key].pole," px");
+    metric("灯杆位移比 · 058",d.rows[10][key].retention);
     metric("灯杆最大跳变",stats.pole_jump_px," px");
     metric("对齐后闪烁",stats.flicker_mae);
     metric("闪烁改善",stats.flicker_vs_native_pct,"%",1);
@@ -215,7 +222,10 @@ function scores(){
 function init(){
   note();if(!d.verified)return;
   $("pending").hidden=true;$("player").hidden=false;$("reference").open=q.get("ref")==="1";
-  $("proof").href=d.proof;$("status").textContent=d.status;$("verdict").textContent=d.verdict;
+  $("proof").href=d.proof;$("status").textContent=d.status+" · 对照异常，仅供排查";$("verdict").textContent=d.verdict;
+  const m=d.roundtrip, e=m.edge, v=k=>m[k].recam.visible;
+  $("diagnosis").textContent="raw054–059 灯杆可定位帧数　编解码 "+e.codec.visible+"/6　局部 ReCam "+e.recam.visible+"/6　正式全幅 "+e.formal.visible+"/6。全幅灯杆中心与实拍平均相差 "+e.formal.centre_mae.toFixed(2)+" px。";
+  $("cadence").textContent="局部原位复测　重复端点 "+v("edge")+"/6　镜像延拓 "+v("reflect")+"/6　每帧重复 4 次 "+v("four")+"/6　重复 7 次 "+v("seven")+"/6。以下指标仅用于排查，不能据此比较外观方法优劣。";
   for(const k of [48,54,56,58,59,64])button("marks",raw(k),"frame",k,()=>jump(k));
   for(const key of ["all",...d.roles])button("tabs",short[key],"view",key,()=>choose(key));
   $("play").onclick=toggle;$("prev").onclick=()=>jump(desired-1);$("next").onclick=()=>jump(desired+1);

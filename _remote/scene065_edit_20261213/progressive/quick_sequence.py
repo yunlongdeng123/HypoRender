@@ -1,4 +1,4 @@
-"""Seventeen consecutive captures. Keep the released time grid by symmetric endpoint hold.
+"""Seventeen consecutive captures. Keep the released time grid by seven identical frames per exposure and one extra at each end.
 
 Only the 17 unique centre exposures are evaluated. No splicing into a full-width
 video, and no forwarding a failing score to a long run.
@@ -8,7 +8,7 @@ import argparse,json,os,subprocess,sys,time
 from PIL import Image
 import numpy as np
 import quick_calibration as cal
-import quick_patch as patch
+import quick_seven as patch
 from quick_calibration import q,HERE,sha,read,save,require
 from tri_run import LEASE,runtime
 
@@ -68,8 +68,8 @@ def run(name):
     root.mkdir(exist_ok=False)
     rows=load_inputs()
     active=dict(verified=False,region=REGION,driver=metadata,composition=sha(PLAN),checkpoint=q.MODEL,
-                indices=IDS,camera="front_left",case="right025",steps=12,seed=0,endpoint_padding=[52,52],
-                temporal_grid=121,source_camera_offset_m=0,official_full_run=False,training=0,calls=[],files=[])
+                indices=IDS,camera="front_left",case="right025",steps=12,seed=0,endpoint_padding=[1,1],cadence=7,readout=list(range(4,117,7)),
+                temporal_grid=121,padding_mode="repeat_seven",source_camera_offset_m=0,official_full_run=False,training=0,calls=[],files=[])
     torch.set_num_threads(3)
     x,y,w,h=REGION
     for i,row in zip(IDS,rows):
@@ -115,6 +115,15 @@ def run(name):
             active["calls"].append(receipt)
             save(root/"progress.json",active)
             print("sequence",key,receipt,flush=True)
+            if checks and receipt["control_valid"]:
+                # Avoid running variants if the original-view control loses the lamp.
+                gate="import quick_seq_score as s,sys,json;from pathlib import Path;from PIL import Image;import numpy as np;r=Path(sys.argv[1]);valid=[s.shape(s.detect(np.pad(np.asarray(Image.open(r/f'outputs/reference/raw{i:03d}.png')),((112,0),(0,0),(0,0))),x))['reliable'] for i,x in s.shaft.ROI.items()];print(json.dumps([bool(v) for v in valid]))"
+                env=q.q.env(q.q.S1)
+                env["CUDA_VISIBLE_DEVICES"]=""
+                visible=json.loads(subprocess.check_output([q.q.S1,"-B","-c",gate,root],cwd=HERE,env=env).splitlines()[-1])
+                receipt["reference_lamp"]=visible
+                receipt["control_valid"]=bool(sum(visible)>=5 and visible[4])
+                print("reference lamp",visible,flush=True)
             if checks and not receipt["control_valid"]:
                 save(root/"invalid.json",active)
                 return
@@ -129,7 +138,10 @@ def run(name):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name",choices=("check","quick_seq01","quick_seq02","quick_seq03"))
+    parser.add_argument("name",choices=("check","codec","quick_seq04"))
     name=parser.parse_args().name
     if name=="check":print(evidence())
+    elif name=="codec":
+        import quick_codec
+        quick_codec.run()
     else:run(name)

@@ -64,7 +64,7 @@ figcaption{font-size:12px;line-height:1.4;flex-wrap:wrap}figcaption small{font-s
 <body><main>
 <header>
 <div><div class="tag">SCENE 065　 /　S1 35K　 /　左前视</div><h1>横移对照 · Qwen 分层与 ReCam</h1></div>
-<nav><a href="sequence.html?raw=58">17 帧时序 ↗</a><a href="lateral.html?raw=58">横移画质 ↗</a><a href="index.html">三目回放 ↗</a></nav>
+<nav><a href="sequence.html?raw=58&amp;ref=1">17 帧时序 ↗</a><a href="lateral.html?raw=58">横移画质 ↗</a><a href="index.html">三目回放 ↗</a></nav>
 </header>
 <section class="flow" aria-label="分层修复与对照流程">
 <div>四路单帧参考<small>实拍 · 原生 · 重投影 · Qwen</small></div><b>→</b>
@@ -95,7 +95,7 @@ figcaption{font-size:12px;line-height:1.4;flex-wrap:wrap}figcaption small{font-s
 </main>
 <script>
 "use strict";
-const data={"raw":[39,58,77,145],"proof":"checks/tri_quick_qwen.json","status":"右移 0.25 m · 4 个独立时刻 · 同一 35K 条件 · 12 步 ReCam 局部对照","note":"灯杆按同一裁块逐行定位。车辆用 35K 可见归属取样。raw145 只检验回正后的外观。","verdict":"选择 Qwen 进入 17 帧短测","recam":true,"recam_raw":[39,58,77,145],"summary":[{"raw":58,"title":"灯杆 · 目标向左 19.04 px","body":"实拍直注只移动 0.07 px。相对目标轴线的中位误差，原生 5.06 px、重投影 5.56 px、Qwen 3.75 px。Qwen 偏左。"},{"raw":145,"title":"a10 · 车身颜色与细节","body":"对同帧实拍的车身平均绝对误差，原生 24.83 → Qwen 18.58。青色占比 8.04% → 0.31%。已回到原机位，实拍与重投影共用同一输入。"}],"roi":{"39":[464,144,224,160],"58":[32,112,224,160],"77":[432,96,224,160],"145":[160,240,288,160]}}, $=id=>document.getElementById(id),raw=i=>"raw"+String(i).padStart(3,"0");
+const data={"raw":[39,58,77,145],"proof":"checks/tri_quick_qwen.json","status":"右移 0.25 m · 4 个独立时刻 · 同一 35K 条件 · 12 步 ReCam 局部对照","note":"灯杆按同一裁块逐行定位。车辆用 35K 可见归属取样。raw145 只检验回正后的外观。","verdict":"17 帧对照异常 · 暂停全量","recam":true,"recam_raw":[39,58,77,145],"summary":[{"raw":58,"title":"灯杆 · 目标向左 19.04 px","body":"实拍直注只移动 0.07 px。相对目标轴线的中位误差，原生 5.06 px、重投影 5.56 px、Qwen 3.75 px。Qwen 偏左。"},{"raw":145,"title":"a10 · 车身颜色与细节","body":"对同帧实拍的车身平均绝对误差，原生 24.83 → Qwen 18.58。青色占比 8.04% → 0.31%。已回到原机位，实拍与重投影共用同一输入。"}],"roi":{"39":[464,144,224,160],"58":[32,112,224,160],"77":[432,96,224,160],"145":[160,240,288,160]}}, $=id=>document.getElementById(id),raw=i=>"raw"+String(i).padStart(3,"0");
 const query=new URLSearchParams(location.search),root="media/quick/qwen/";
 const inputs=[["photo","原位实拍"],["native","目标 35K"],["warp","目标几何重投影"],["qwen","Qwen 可见贡献合成"]];
 const outputs=[["real","实拍直注"],["native","目标 35K"],["warp","目标几何重投影"],["qwen","Qwen 分层合成"]];

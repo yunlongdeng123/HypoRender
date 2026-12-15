@@ -229,7 +229,12 @@ def load(root):
     manifest = read(root/"complete.json")
     require(manifest["verified"] and manifest["checkpoint"]==MODEL and manifest["case"]=="right025"
             and manifest["camera"]=="front_left" and manifest["region"]==list(BOX)
-            and manifest["indices"]==list(IDS) and manifest["endpoint_padding"]==[52,52]
+            and manifest["indices"]==list(IDS)
+            and ((manifest.get("cadence",1)==1 and manifest["endpoint_padding"]==[52,52]) or
+                 (manifest.get("cadence")==4 and manifest["endpoint_padding"]==[25,28]
+                  and manifest["padding_mode"]=="reflect_four" and manifest.get("readout")==list(range(27,92,4))) or
+                 (manifest.get("cadence")==7 and manifest["endpoint_padding"]==[1,1]
+                  and manifest["padding_mode"]=="repeat_seven" and manifest.get("readout")==list(range(4,117,7))))
             and manifest["temporal_grid"]==121 and manifest["steps"]==12 and manifest["seed"]==0
             and not manifest["official_full_run"] and len(manifest["files"])==170
             and sorted(r["role"] for r in manifest["calls"])==sorted(ALL)

@@ -33,9 +33,15 @@ def payload(base):
             pole = r.get("pole") or {}
             movement = r.get("motion") or {}
             item[role] = dict(flicker=r.get("flicker_mae"),detail=r.get("detail_error"),
-                              pole=pole.get("target_error_px"),retention=pole.get("retained"),
+                              pole=pole.get("target_error_px") if pole.get("reliable") else None,retention=pole.get("retained") if pole.get("reliable") else None,
                               motion=movement.get("retention") if movement.get("reliable") else None)
         compact.append(item)
+    control=json.loads((base/"checks/tri_quick_controls.json").read_bytes())
+    layers=json.loads((base/"checks/tri_quick_seq01_effect.json").read_bytes())
+    if report.get("run")!="quick_seq01" or not control["verified"] or not layers["verified"]:
+        raise ValueError("Check temporal and spatial support before changing the report")
+    result["roundtrip"]={k:r["stats"] for k,r in control["results"].items()}
+    result["summary"]=layers["summary"]
     result.update(verified=True,proof=CHECK,stats={k:{f:stats[k].get(f) for f in fields} for k in ROLES},
                   rows=compact)
     for key in ("status","verdict","note"):
@@ -81,7 +87,7 @@ figcaption small{color:var(--blue);font:13px var(--mono)}#down figcaption small{
 .pixels button{margin:0;padding:0;cursor:zoom-in;position:absolute;inset:0;border:0;border-radius:0}
 #player[data-single=true] .pixels button{cursor:zoom-out}.pixels button:focus-visible{outline-offset:-3px}
 .risk,#verdict{color:var(--warn)}.ok{color:var(--teal)}
-details{margin-top:14px}summary{font-size:14px}#control{max-width:720px;margin:11px auto 0}
+details{margin-top:14px}summary{font-size:14px}#control{margin:11px auto 0}#reference p{margin:8px 0}
 #ref-title{color:var(--sub);font:13px var(--mono)}
 article{padding:12px 13px;min-width:0;overflow-wrap:anywhere;font-size:14px}
 article strong{font-size:15px}article small{display:block;margin-top:7px}article p{margin-top:6px}
@@ -124,8 +130,10 @@ figcaption{font-size:13px;padding:6px}.tabs button,.actions button{padding:5px 8
 <div class="grid images" id="up"></div>
 <div class="line"><h2>ReCam 局部输出</h2><small id="coverage"></small></div>
 <div class="grid images" id="down"></div>
-<details id="reference"><summary>未编辑原位 ReCam 对照　<span id="ref-title"></span></summary>
-<div id="control"></div></details>
+<details id="reference"><summary>未编辑对照 · 灯杆在哪一步消失　<span id="ref-title"></span></summary>
+<div id="control" class="grid"></div>
+<p id="diagnosis"></p><p id="cadence" class="muted"></p>
+<a href="checks/tri_quick_controls.json">原位检测记录 ↗</a>　<a href="checks/tri_quick_seq01_effect.json">处理前后测量 ↗</a></details>
 </div>
 <div class="line"><h2>连续帧检查</h2><span id="verdict"></span></div>
 <div class="grid" id="metrics"></div>
@@ -136,7 +144,7 @@ figcaption{font-size:13px;padding:6px}.tabs button,.actions button{padding:5px 8
 <script>
 "use strict";
 const d=__DATA__, $=id=>document.getElementById(id), raw=i=>"raw"+String(i).padStart(3,"0");
-const labels={actual:"实拍直注",native:"目标原生 35K",warp:"几何重投影",qwen:"Qwen 分层",reference:"原位 ReCam"};
+const labels={actual:"实拍直注",native:"目标原生 35K",warp:"几何重投影",qwen:"Qwen 分层",reference:"局部 ReCam · 12 步",official:"正式全幅 · 50 步",edge:"仅视频编解码",photo:"实拍"};
 const short={all:"四列",actual:"实拍",native:"原生",warp:"重投影",qwen:"Qwen"};
 const q=new URLSearchParams(location.search), dir="media/quick/seq/";
 let i=d.frames.includes(+q.get("raw"))?+q.get("raw"):58,desired=i;
@@ -144,7 +152,7 @@ let view=d.roles.includes(q.get("view"))?q.get("view"):"all";
 let playing=false,timer=0,serial=0,epoch=0;
 const cache=new Map();
 function note(){
-  $("note").textContent="免责声明　"+(d.note?d.note.replace(/^免责声明[　 ]*/,"")+" ":"")+"仅评估左前视 17 个连续时刻的同一区域。首尾补帧不计入观测数量，结果不能替代 199 帧三目验收。";
+  $("note").textContent="免责声明　"+(d.note?d.note.replace(/^免责声明[　 ]*/,"")+" ":"")+"仅评估左前视 17 个连续时刻。局部与正式全幅还存在视场、时间上下文和步数差异，无法单独归因。首尾补帧不计入观测数量。";
 }
 function share(){
   if(!playing)try{
@@ -166,7 +174,7 @@ function image(path){
 }
 function path(row,key,k){return dir+row+"/"+key+"/"+raw(k)+".png"}
 async function parts(k){
-  return Promise.all([...["inputs","outputs"].flatMap(row=>d.roles.map(key=>image(path(row,key,k)))),image(path("outputs","reference",k))]);
+  return Promise.all([...["inputs","outputs"].flatMap(row=>d.roles.map(key=>image(path(row,key,k)))),image(path("outputs","reference",k)),image(path("outputs","edge",k)),image(path("outputs","official",k))]);
 }
 function card(img,key,row){
   const fig=document.createElement("figure"),title=document.createElement("figcaption"),extra=document.createElement("small");
@@ -177,7 +185,7 @@ function card(img,key,row){
   const link=document.createElement("a");link.href=path(row,key,i);link.target="_blank";link.rel="noopener";link.textContent=" ↗";
   link.setAttribute("aria-label","查看"+labels[key]+raw(i)+"原图");extra.append(link);
   img.alt=labels[key]+" · "+raw(i)+(row==="outputs"?" 输出":" 参考");
-  if(key==="reference")body.append(img);
+  if(!d.roles.includes(key))body.append(img);
   else{
     const b=document.createElement("button");b.setAttribute("aria-label","切换"+img.alt+"对齐放大");
     b.onclick=()=>choose(view==="all"?key:"all");b.append(img);body.append(b);
@@ -198,7 +206,10 @@ async function render(k){
   i=k;
   $("up").replaceChildren(...d.roles.map((key,j)=>card(imgs[j],key,"inputs")));
   $("down").replaceChildren(...d.roles.map((key,j)=>card(imgs[j+4],key,"outputs")));
-  $("control").replaceChildren(card(imgs[8],"reference","outputs"));
+  const photo=imgs[0]?imgs[0].cloneNode():null;
+  const source=card(photo,"photo","inputs"),link=source.querySelector("a");
+  if(link)link.href=path("inputs","actual",i);
+  $("control").replaceChildren(source,card(imgs[9],"edge","outputs"),card(imgs[8],"reference","outputs"),card(imgs[10],"official","outputs"));
   $("ref-title").textContent=raw(i);$("seek").value=i;$("raw").textContent=raw(i);
   $("time").textContent=(i/10).toFixed(1)+" s";$("prev").disabled=i===48;$("next").disabled=i===64;
   const count=d.roles.filter((_,k)=>imgs[k]&&imgs[k+4]).length;
@@ -245,8 +256,10 @@ function scores(){
     subhead("全段 · 17 帧");
     metric("有效位移时刻",stats.supported,"",0);
     metric("整体位移比",stats.displacement_ratio);
-    metric("灯杆偏差 · 058",stats.pole58_error_px," px");
-    metric("灯杆位移比 · 058",stats.pole58_retained);
+    const count=d.summary.outputs[key].tracked_poles;
+    metric("灯杆可靠定位",count," / 6",0);
+    metric("灯杆偏差 · 058",d.rows[10][key].pole," px");
+    metric("灯杆位移比 · 058",d.rows[10][key].retention);
     metric("灯杆最大跳变",stats.pole_jump_px," px");
     metric("对齐后闪烁",stats.flicker_mae);
     metric("闪烁改善",stats.flicker_vs_native_pct,"%",1);
@@ -260,7 +273,10 @@ function scores(){
 function init(){
   note();if(!d.verified)return;
   $("pending").hidden=true;$("player").hidden=false;$("reference").open=q.get("ref")==="1";
-  $("proof").href=d.proof;$("status").textContent=d.status;$("verdict").textContent=d.verdict;
+  $("proof").href=d.proof;$("status").textContent=d.status+" · 对照异常，仅供排查";$("verdict").textContent=d.verdict;
+  const m=d.roundtrip, e=m.edge, v=k=>m[k].recam.visible;
+  $("diagnosis").textContent="raw054–059 灯杆可定位帧数　编解码 "+e.codec.visible+"/6　局部 ReCam "+e.recam.visible+"/6　正式全幅 "+e.formal.visible+"/6。全幅灯杆中心与实拍平均相差 "+e.formal.centre_mae.toFixed(2)+" px。";
+  $("cadence").textContent="局部原位复测　重复端点 "+v("edge")+"/6　镜像延拓 "+v("reflect")+"/6　每帧重复 4 次 "+v("four")+"/6　重复 7 次 "+v("seven")+"/6。以下指标仅用于排查，不能据此比较外观方法优劣。";
   for(const k of [48,54,56,58,59,64])button("marks",raw(k),"frame",k,()=>jump(k));
   for(const key of ["all",...d.roles])button("tabs",short[key],"view",key,()=>choose(key));
   $("play").onclick=toggle;$("prev").onclick=()=>jump(desired-1);$("next").onclick=()=>jump(desired+1);

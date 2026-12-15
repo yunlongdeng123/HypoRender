@@ -8,7 +8,7 @@ from quick_sequence_page import build
 IDS=list(range(48,65))
 ROLES=("reference","actual","native","warp","qwen")
 def receive(name):
-    require(re.fullmatch("quick_seq0[1-3]",name),"Run")
+    require(name=="quick_seq01","Requires the matched 17-frame run with repeated endpoints")
     base=(MEDIA/"quick/seq").resolve()
     require(base.drive.upper()=="D:","D: preview media only")
     plan,plan_bytes,binding=get_json("quick_qwen_clip01/composite/complete.json")
@@ -25,7 +25,7 @@ def receive(name):
         and meta["calls"][0]["control_valid"] and all(c["finite_steps"]==12 for c in meta["calls"]),"Run settings")
     require(score["verified"] and score["count"]==17 and score["complete_sha256"]==digest
         and score["control_valid"] and not score["formal"] and not score["cross_view_checked"]
-        and score["code"]==sha(Path(__file__).with_name("quick_seq_score.py")),"Wrong evaluation")
+        and score["code"] in {sha(Path(__file__).with_name(n)) for n in ("quick_seq_score_hold.py","quick_seq_score.py")},"Wrong evaluation")
     require([row["raw"] for row in score["rows"]]==IDS and all(k in score["stats"] for k in ROLES[1:]),"Score records")
     records={r["file"]:r for r in meta["files"]}
     require(len(records)==len(meta["files"])==170,"Repeated or missing crops")
@@ -64,9 +64,11 @@ def receive(name):
     for key,data in [("manifest",meta_bytes),("composite",plan_bytes),("metrics",score_bytes)]:
         write(META/f"tri_{name}_{key}.json",data)
     status="raw048–064 · 左前视 · 右移 0.25 m · 每路 17 帧"
-    verdict="Qwen 分层合成通过短测筛选" if score["stats"]["qwen"]["candidate"] else "Qwen 分层合成未通过短测筛选"
+    tests=json.loads((META/"tri_quick_controls.json").read_bytes())
+    require(tests["verified"] and tests["results"]["edge"]["sha256"]==digest and tests["results"]["edge"]["stats"]["recam"]["visible"]==0,"Wrong negative control")
+    verdict="未编辑对照丢失灯杆 · 暂停全量"
     record=dict(score,run=name,verified=True,manifest_sha256=digest,source_sha256=binding,score_sha256=metrics,
-        status=status,verdict=verdict,note="此段没有可见的 a10。raw145 的单帧结果单独查看。",full_run=False,
+        status=status,verdict=verdict,appearance_ranking_valid=False,critical_feature_control=False,note="此段没有可见的 a10。raw145 的单帧结果单独查看。",full_run=False,
         sample_images=len(wanted),remote=name,method="S1-35K / Qwen C / ReCam 12 steps")
     write(META/"tri_quick_sequence.json",json.dumps(record,ensure_ascii=False,indent=1,allow_nan=False).encode())
     build()

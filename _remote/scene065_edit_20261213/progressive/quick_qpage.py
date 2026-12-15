@@ -103,7 +103,7 @@ figcaption{font-size:12px;line-height:1.4;flex-wrap:wrap}figcaption small{font-s
 <body><main>
 <header>
 <div><div class="tag">SCENE 065　 /　S1 35K　 /　左前视</div><h1>横移对照 · Qwen 分层与 ReCam</h1></div>
-<nav><a href="sequence.html?raw=58">17 帧时序 ↗</a><a href="lateral.html?raw=58">横移画质 ↗</a><a href="index.html">三目回放 ↗</a></nav>
+<nav><a href="sequence.html?raw=58&amp;ref=1">17 帧时序 ↗</a><a href="lateral.html?raw=58">横移画质 ↗</a><a href="index.html">三目回放 ↗</a></nav>
 </header>
 <section class="flow" aria-label="分层修复与对照流程">
 <div>四路单帧参考<small>实拍 · 原生 · 重投影 · Qwen</small></div><b>→</b>
