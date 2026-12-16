@@ -1,0 +1,90 @@
+{
+ "verified": true,
+ "source_sha256": "c808330a5571ef5e2af0b467e73021da39df412beae0e0f3bb937c5c83cbdac3",
+ "driver": "2659fa7cddb58175f4313787f04e07a153b43ec20aca3ececcfb3fa15b75598d",
+ "case": "right025",
+ "stage": "clip",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "cameras": {
+  "front_left": {
+   "metrics_sha256": "df2258b989afa39a3ff6777dfbd388518a1be35514011414fd35d0183f683999",
+   "rejected": [],
+   "after": [],
+   "metrics": {
+    "source": {
+     "median_mae": 3.685965,
+     "peak_mae": 5.78062,
+     "peak_raw": 55
+    },
+    "candidate": {
+     "median_mae": 3.685965,
+     "peak_mae": 5.78062,
+     "peak_raw": 55
+    },
+    "condition": {
+     "median_mae": 1.255405,
+     "peak_mae": 2.55804,
+     "peak_raw": 50
+    }
+   },
+   "no_anchor": []
+  },
+  "front": {
+   "metrics_sha256": "040755cf00c1f413b814f7ac4fbda62a5ab8911c8d2e220e94df7ad07fa9db31",
+   "rejected": [],
+   "after": [],
+   "metrics": {
+    "source": {
+     "median_mae": 3.3603,
+     "peak_mae": 4.64551,
+     "peak_raw": 50
+    },
+    "candidate": {
+     "median_mae": 3.3603,
+     "peak_mae": 4.64551,
+     "peak_raw": 50
+    },
+    "condition": {
+     "median_mae": 1.345555,
+     "peak_mae": 1.78433,
+     "peak_raw": 49
+    }
+   },
+   "no_anchor": []
+  },
+  "front_right": {
+   "metrics_sha256": "ab889819bcecdad181f877a110ea5b8ed02bcf1555926a9803b83ee3aa184c2e",
+   "rejected": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    54
+   ],
+   "after": [],
+   "metrics": {
+    "source": {
+     "median_mae": 5.950405,
+     "peak_mae": 34.36496,
+     "peak_raw": 55
+    },
+    "candidate": {
+     "median_mae": 5.24718,
+     "peak_mae": 5.97678,
+     "peak_raw": 57
+    },
+    "condition": {
+     "median_mae": 1.764485,
+     "peak_mae": 4.21166,
+     "peak_raw": 50
+    }
+   },
+   "no_anchor": []
+  }
+ },
+ "recam": false,
+ "production": false,
+ "visual_acceptance": null,
+ "report": "Identical source outside marked frames. Rejected frames use the native condition and only supported motion-compensated corrections from accepted neighbours. Offline only."
+}

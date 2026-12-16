@@ -1,0 +1,422 @@
+{
+ "verified": true,
+ "case": "right025",
+ "camera": "front_right",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "code": "97b74631def844fe5e1d0dc273370ae1419de85d8ab6e3ad6ee6372b4e531561",
+ "motion_code": "ec43f4a58ab31c2d3c935160d35e5663db53349f82a7418885bb5c21e66b51f7",
+ "native": "3dd9e158e0f5e4ce194fc5f52cfe41aaab389738550317aa2cfc0f772d4abe67",
+ "clip": "e84237501216507b1d6ea36223215bb8c83eb0d3f28a1303d5c6674b28563619",
+ "exposure_reference": "b6ad13e6d501c0fc3a9a1193b2591e5ce10380eb1c7caceeb4e86f2e8480aaf8",
+ "method": "Five-frame median of mean RGB offset to logged exposure. Change only residuals above max(4, 4 robust sigma). Scalar static-only correction, with 3 to 8 px object guard.",
+ "phase": "CPU probe only, not applied to the official ReCam inputs",
+ "visual_acceptance": null,
+ "seconds_lookahead": 0.2,
+ "segment_for_MAD": [
+  48,
+  64
+ ],
+ "limit": 4.0,
+ "changed_raw": [
+  53,
+  54
+ ],
+ "means": {
+  "48": {
+   "source": 104.1949,
+   "photo": 115.7781,
+   "condition": 116.9742,
+   "delta": 0.0,
+   "candidate": 104.1949,
+   "changed": 0
+  },
+  "49": {
+   "source": 100.7248,
+   "photo": 114.8514,
+   "condition": 117.0218,
+   "delta": 0.0,
+   "candidate": 100.7248,
+   "changed": 0
+  },
+  "50": {
+   "source": 100.2906,
+   "photo": 113.7384,
+   "condition": 108.9336,
+   "delta": 0.0,
+   "candidate": 100.2906,
+   "changed": 0
+  },
+  "51": {
+   "source": 99.1314,
+   "photo": 112.6409,
+   "condition": 113.2386,
+   "delta": 0.0,
+   "candidate": 99.1314,
+   "changed": 0
+  },
+  "52": {
+   "source": 98.2352,
+   "photo": 111.3842,
+   "condition": 112.009,
+   "delta": 0.0,
+   "candidate": 98.2352,
+   "changed": 0
+  },
+  "53": {
+   "source": 114.749,
+   "photo": 110.5886,
+   "condition": 111.5266,
+   "delta": 17.3094,
+   "candidate": 100.7701,
+   "changed": 330722
+  },
+  "54": {
+   "source": 96.7676,
+   "photo": 110.2878,
+   "condition": 111.4968,
+   "delta": -15.5906,
+   "candidate": 109.7017,
+   "changed": 324957
+  },
+  "55": {
+   "source": 115.6926,
+   "photo": 111.8278,
+   "condition": 109.8672,
+   "delta": 0.0,
+   "candidate": 115.6926,
+   "changed": 0
+  },
+  "56": {
+   "source": 115.7798,
+   "photo": 113.7094,
+   "condition": 111.2927,
+   "delta": 0.0,
+   "candidate": 115.7798,
+   "changed": 0
+  },
+  "57": {
+   "source": 114.4829,
+   "photo": 114.3356,
+   "condition": 112.1548,
+   "delta": 0.0,
+   "candidate": 114.4829,
+   "changed": 0
+  },
+  "58": {
+   "source": 114.5223,
+   "photo": 115.4795,
+   "condition": 112.8805,
+   "delta": 0.0,
+   "candidate": 114.5223,
+   "changed": 0
+  },
+  "59": {
+   "source": 114.6692,
+   "photo": 116.9943,
+   "condition": 113.1934,
+   "delta": 0.0,
+   "candidate": 114.6692,
+   "changed": 0
+  },
+  "60": {
+   "source": 115.5245,
+   "photo": 118.7696,
+   "condition": 113.9459,
+   "delta": 0.0,
+   "candidate": 115.5245,
+   "changed": 0
+  },
+  "61": {
+   "source": 118.5748,
+   "photo": 120.6447,
+   "condition": 114.8757,
+   "delta": 0.0,
+   "candidate": 118.5748,
+   "changed": 0
+  },
+  "62": {
+   "source": 119.1037,
+   "photo": 120.5839,
+   "condition": 115.4017,
+   "delta": 0.0,
+   "candidate": 119.1037,
+   "changed": 0
+  },
+  "63": {
+   "source": 119.0805,
+   "photo": 121.164,
+   "condition": 115.845,
+   "delta": 0.0,
+   "candidate": 119.0805,
+   "changed": 0
+  },
+  "64": {
+   "source": 120.1165,
+   "photo": 119.6209,
+   "condition": 115.9926,
+   "delta": 0.0,
+   "candidate": 120.1165,
+   "changed": 0
+  }
+ },
+ "pairs": {
+  "49": {
+   "valid": 238099,
+   "source": {
+    "mean": 16.62642,
+    "p95": 71.9877
+   },
+   "condition": {
+    "mean": 2.30495,
+    "p95": 7.45833
+   },
+   "candidate": {
+    "mean": 16.62642,
+    "p95": 71.9877
+   }
+  },
+  "50": {
+   "valid": 179812,
+   "source": {
+    "mean": 11.1281,
+    "p95": 49.37761
+   },
+   "condition": {
+    "mean": 4.19017,
+    "p95": 12.37269
+   },
+   "candidate": {
+    "mean": 11.1281,
+    "p95": 49.37761
+   }
+  },
+  "51": {
+   "valid": 202342,
+   "source": {
+    "mean": 11.10547,
+    "p95": 51.02604
+   },
+   "condition": {
+    "mean": 3.04663,
+    "p95": 10.56377
+   },
+   "candidate": {
+    "mean": 11.10547,
+    "p95": 51.02604
+   }
+  },
+  "52": {
+   "valid": 230963,
+   "source": {
+    "mean": 9.39024,
+    "p95": 42.43737
+   },
+   "condition": {
+    "mean": 1.83778,
+    "p95": 6.625
+   },
+   "candidate": {
+    "mean": 9.39024,
+    "p95": 42.43737
+   }
+  },
+  "53": {
+   "valid": 221518,
+   "source": {
+    "mean": 32.3092,
+    "p95": 118.32852
+   },
+   "condition": {
+    "mean": 1.81238,
+    "p95": 6.35389
+   },
+   "candidate": {
+    "mean": 35.48701,
+    "p95": 103.52441
+   }
+  },
+  "54": {
+   "valid": 175484,
+   "source": {
+    "mean": 33.76025,
+    "p95": 113.64515
+   },
+   "condition": {
+    "mean": 2.17245,
+    "p95": 7.70833
+   },
+   "candidate": {
+    "mean": 41.59653,
+    "p95": 102.50111
+   }
+  },
+  "55": {
+   "valid": 172149,
+   "source": {
+    "mean": 34.45427,
+    "p95": 111.63861
+   },
+   "condition": {
+    "mean": 2.1918,
+    "p95": 7.26387
+   },
+   "candidate": {
+    "mean": 34.32412,
+    "p95": 101.2776
+   }
+  },
+  "56": {
+   "valid": 219896,
+   "source": {
+    "mean": 5.49007,
+    "p95": 22.20833
+   },
+   "condition": {
+    "mean": 1.86939,
+    "p95": 6.2762
+   },
+   "candidate": {
+    "mean": 5.49007,
+    "p95": 22.20833
+   }
+  },
+  "57": {
+   "valid": 239732,
+   "source": {
+    "mean": 6.04683,
+    "p95": 20.10431
+   },
+   "condition": {
+    "mean": 1.73664,
+    "p95": 6.12544
+   },
+   "candidate": {
+    "mean": 6.04683,
+    "p95": 20.10431
+   }
+  },
+  "58": {
+   "valid": 264265,
+   "source": {
+    "mean": 6.00772,
+    "p95": 25.4375
+   },
+   "condition": {
+    "mean": 1.32309,
+    "p95": 3.84479
+   },
+   "candidate": {
+    "mean": 6.00772,
+    "p95": 25.4375
+   }
+  },
+  "59": {
+   "valid": 278086,
+   "source": {
+    "mean": 5.81401,
+    "p95": 25.7277
+   },
+   "condition": {
+    "mean": 1.32654,
+    "p95": 3.81641
+   },
+   "candidate": {
+    "mean": 5.81401,
+    "p95": 25.7277
+   }
+  },
+  "60": {
+   "valid": 274130,
+   "source": {
+    "mean": 5.61685,
+    "p95": 24.17694
+   },
+   "condition": {
+    "mean": 1.37294,
+    "p95": 3.93229
+   },
+   "candidate": {
+    "mean": 5.61685,
+    "p95": 24.17694
+   }
+  },
+  "61": {
+   "valid": 286063,
+   "source": {
+    "mean": 5.45213,
+    "p95": 22.55208
+   },
+   "condition": {
+    "mean": 1.35471,
+    "p95": 3.84896
+   },
+   "candidate": {
+    "mean": 5.45213,
+    "p95": 22.55208
+   }
+  },
+  "62": {
+   "valid": 300466,
+   "source": {
+    "mean": 4.57156,
+    "p95": 18.95182
+   },
+   "condition": {
+    "mean": 1.41095,
+    "p95": 4.02604
+   },
+   "candidate": {
+    "mean": 4.57156,
+    "p95": 18.95182
+   }
+  },
+  "63": {
+   "valid": 308420,
+   "source": {
+    "mean": 5.81354,
+    "p95": 22.53796
+   },
+   "condition": {
+    "mean": 1.36819,
+    "p95": 3.75391
+   },
+   "candidate": {
+    "mean": 5.81354,
+    "p95": 22.53796
+   }
+  },
+  "64": {
+   "valid": 320104,
+   "source": {
+    "mean": 5.62816,
+    "p95": 22.35216
+   },
+   "condition": {
+    "mean": 1.38757,
+    "p95": 3.83008
+   },
+   "candidate": {
+    "mean": 5.62816,
+    "p95": 22.35216
+   }
+  }
+ },
+ "summary": {
+  "condition": {
+   "median_mae": 1.7745,
+   "peak_mae": 4.19017,
+   "peak_raw": 50
+  },
+  "source": {
+   "median_mae": 6.0273,
+   "peak_mae": 34.45427,
+   "peak_raw": 55
+  },
+  "candidate": {
+   "median_mae": 6.0273,
+   "peak_mae": 41.59653,
+   "peak_raw": 54
+  }
+ },
+ "poles": {}
+}

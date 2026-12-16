@@ -146,6 +146,18 @@ def report(task, data, grid, stage, progress):
         status = stage
         refs.extend([("0.25 米", "full_rig_right025"), ("固定 1 米", "full_rig_fixed10"),
                      ("灯杆", "tri_full_preview"), ("队列", "tri_full_status")])
+        if all("raw" in data["groups"][c]["videos"] for c in ("right10","right025")):
+            done += " 1 米与 0.25 米各完成 225 次 8 步 Qwen、三路 ReCam 各 199 帧。"
+            gap = task["gap"]+" 视觉复核重点为左前灯杆和右前墙沿。"
+            for c,label in (("right10","1 米"),("right025","0.25 米")):
+                group=data["groups"][c]
+                if group.get("selected") in group.get("reviews",{}):
+                    r=group["reviews"][group["selected"]]
+                    source=Path(r["file"]).stem
+                    measured=receipt(source)
+                    check(measured["images"]==597 and measured["verified"] and
+                          measured["accepted"]==group["passed"], "Unbound R04 summary")
+                    refs.append((label+" 核验",source))
     if k == "R05":
         done = "4° 偏航和前移 1 米加 2° 偏航从 raw105、0.6 米连续转向从 raw091 起恢复原生基准。两种投影算法最大差 3.3×10⁻¹¹ 像素。"
         gap = "已核对标志中心的投影计算。实拍地标、贴地效果和转向画质待验。"
@@ -199,7 +211,7 @@ def report(task, data, grid, stage, progress):
         status = "ReCam 仅正前"
         if a7:
             result = a7["audit"]
-            status = ("三目工程通过" if result["accepted"] else "三目工程告警") if result["verified"] else "右前 ReCam 待验"
+            status = ("三目工程通过" if a7.get("passed",result["accepted"]) else "三目工程告警") if result["verified"] else "右前 ReCam 待验"
     if k in ("R17", "R18", "R19"):
         status = "物理层已测"
     if k == "R20":
@@ -238,6 +250,9 @@ def render(raw_page, raw_csv, raw_data):
     grid = evidence(data)
     stamp = datetime.fromtimestamp(data["status"]["asof"], timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     stage, progress = queue(data["status"])
+    shifts=[data["groups"][c] for c in ("right10","right025")]
+    if all("raw" in r["videos"] and "selected" in r for r in shifts):
+        stage=f"{sum(r['passed'] for r in shifts)}/2 组三目工程通过"
     check(len(rows) == len(data["tasks"]) == len(SCOPE), "Row count")
     page = insert(page, "@media(max-width:1100px){", CSS, style=True)
     info = (f'<div class="snap"><strong>实测快照</strong>　<time>{stamp} UTC+8</time>　'

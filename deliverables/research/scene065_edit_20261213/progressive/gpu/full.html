@@ -14,7 +14,7 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 </head>
 <body>
 <main>
-<header><div><div class="tag">SCENE 065　/　R04　·　10 Hz　·　199 帧</div><h1>自车横移与闭环验证</h1></div>
+<header><div><div class="tag">SCENE 065　/　R04 · R16　·　10 Hz　·　199 帧</div><h1>自车横移与闭环验证</h1></div>
 <nav><a href="index.html">三目工作台</a><a href="../../../scene065_closed_loop_matrix_20261214/index.html">需求矩阵</a><a href="qwen_turbo_ab/index.html">Qwen 8 / 40 步</a></nav></header>
 <div class="bar"><div class="segment" id="choose"></div><div class="segment" id="modes"></div><small id="stamp"></small></div>
 <div class="stats" id="stats"></div>
@@ -23,14 +23,23 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <p hidden id="offline" class="warn">此处需要本机 D 盘回放媒体。各路摘要与实验记录见下方。</p>
 <div id="views" class="gallery" aria-live="off"></div>
 <div class="legend"><span id="caption"></span><span>左前 · 正前 · 右前　点击画面可放大</span></div>
+<div class="legend" id="auditLine" hidden><span id="auditText"></span><nav><button id="nextIssue">下一处告警</button>　<a id="auditDoc">逐帧核验 ↗</a></nav></div>
 <details id="native" hidden><summary>查看同帧 35K 原生对照</summary><div id="nativeViews" class="gallery"></div></details>
-<details id="probe" open>
-<summary>右移 1 米 · raw058 左前视 · ReCam 前两路输入</summary>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px">
+<details id="poleTest">
+<summary>左前视 · raw058 灯杆位置与残影修复</summary>
+<div class="legend"><span id="poleScore"></span><nav><a href="checks/tri_full_pole02_full.json">全段复测 ↗</a>　<a href="checks/tri_full_pole02_edges.json">边缘与暗线 ↗</a></nav></div>
+<div id="poleGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;text-align:center"></div>
+<p>同帧 35K 与静态层提供位置，杆身纹理取自该帧 ReCam。按杆轴与目标机位的距离评估。树丛与矮墙处仍有软化。</p>
+</details>
+<details id="probe">
+<summary>右移 1 米 · 原始输入与回正后的车辆外观</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px">
 <figure class="panel"><figcaption class="title">35K 几何条件 <small>灯杆中心 93.70 px</small></figcaption><a href="media/r04_preview/tri.png"><img style="display:block;width:100%" src="media/r04_preview/tri.png" alt="右移 1 米的 35K 条件"></a></figure>
 <figure class="panel"><figcaption class="title">8 步 Qwen 合成源 <small>灯杆中心 93.64 px</small></figcaption><a href="media/r04_preview/source.png"><img style="display:block;width:100%" src="media/r04_preview/source.png" alt="同机位静态修复结果"></a></figure>
+<figure class="panel"><figcaption class="title">ReCam 原版 <small>灯杆中心 105.41 px</small></figcaption><a href="media/r04_preview/full_right10_01_front_left_58_raw.png"><img style="display:block;width:100%" src="media/r04_preview/full_right10_01_front_left_58_raw.png" alt="右移 1 米的 ReCam 输出"></a></figure>
 </div>
-<div class="legend"><span>灯杆中心差 0.06 像素，局部折点由 3.34 增至 4.11 像素。336 个受保护像素均未改动。</span><a href="checks/tri_full_preview.json">测量回执 ↗</a></div>
+<div class="legend"><span>灯杆中心与目标的偏差从合成源的 0.06 像素增至 11.71 像素。局部折点从 4.11 降至 1.13 像素。</span><a href="checks/tri_full_preview.json">输入测量 ↗</a></div>
+<div class="legend"><span>raw145 已回正，a10 车身青色像素占 2.27%，未编辑 ReCam 为 2.35%。</span><nav><a href="?case=right10&amp;raw=145&amp;mode=raw">定位同帧 ↗</a>　<a href="media/r04_preview/full_right10_01_front_left_145_raw.png">原图 ↗</a>　<a href="checks/tri_full_appearance_right10_release.json">测量回执 ↗</a></nav></div>
 </details>
 <details id="zoom">
 <summary>右前视 · raw055 到 raw056 的构图跳变</summary>
@@ -42,7 +51,8 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <div class="table"><table id="walls"><thead><tr><th>右前视</th><th>参考锁定</th><th>墙边额外跳动</th><th>屋顶额外跳动</th></tr></thead>
 <tbody><tr><td>8 步合成源</td><td>8 帧</td><td>23 px</td><td>31 px</td></tr>
 <tr><td>平滑修复试验 · 17 帧</td><td>0 帧</td><td>1 px</td><td>1 px</td></tr></tbody></table></div>
-<p>按 35K 同时刻的位移扣除正常运动。原合成源按计划进入正式 ReCam，平滑修复单独评估。下方近车仍有拖影。</p>
+<p>表中跳动已扣除 35K 同时刻的正常运动。参考锁定按 raw048–064 统计。下方对照取自第一窗的同一时刻。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;text-align:center" id="outputWall"></div>
 <nav><a href="checks/tri_full_right10_zoom_soft.json">地标与特征 ↗</a><a href="checks/tri_full_right10_soft.json">平滑修复 ↗</a><a href="checks/tri_full_right10_zoom.json">第一版 ↗</a><a id="fullZoom" hidden href="checks/tri_full_right10_read_full.json">整段对照 ↗</a></nav>
 </details>
 <h2>三目生成进度</h2>
@@ -50,8 +60,9 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <div class="table"><table id="runs"><thead><tr><th>轨迹</th><th>35K 原生</th><th>Qwen 8 步</th><th>左前 ReCam</th><th>正前 ReCam</th><th>右前 ReCam</th><th>同步与跨视角</th></tr></thead><tbody></tbody></table></div>
 <div class="flow" role="img" aria-label="相机和状态输入，经原生重渲染与外观修复，三路独立扩散后离线验收">
 <b>世界状态与三目标定</b><i>→</i><b>35K 分层重渲染</b><i>→</i><div><b>同机位外观源 + 35K 条件</b><br><small>偏移用 Qwen 静态层，原位用当帧实拍</small></div><i>→</i><b>逐摄双窗 ReCam</b><i>→</i><b>同步、跨视角与读回</b></div>
-<div class="legend"><span>raw021–095 每摄生成 75 张静态层。另 124 帧用实拍作源。双窗分别从 raw000、078 开始，逐摄独立采样。</span><a href="checks/tri_full_status.json">队列回执 ↗</a></div>
-<details open><summary>左前视画质检查 · 灯杆位移与 a10 车身偏色</summary>
+<div class="legend"><span>两档横移各用 225 张 Qwen 静态层。右前视分别修正 35、32 张构图，再重跑双窗。每摄另 124 个原位时刻用当帧实拍作源。</span><nav><a href="checks/tri_full_delivery.json">三组最终读回 ↗</a><a href="checks/tri_full_status.json">首版记录 ↗</a></nav></div>
+<details open><summary>画质复核 · 左前灯杆、a10 车身与右前墙沿</summary>
+<div id="releaseCheck" class="legend" hidden></div>
 <div class="table"><table id="quality"><thead><tr><th>输入或结果</th><th>raw058 灯杆中心</th><th>距目标中心</th><th>raw145 青色像素</th><th>车身实拍误差</th></tr></thead><tbody></tbody></table></div>
 <div class="legend"><span>灯杆以 832 × 480 画面中的 35K 目标机位为参照。回正后按 a10 原生归属计算，误差为 RGB 平均绝对差。</span><a id="appearance">测量记录 ↗</a></div>
 </details>
@@ -86,6 +97,8 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 </details>
 <details><summary>查看诊断与早期对照</summary><nav><a href="lateral.html">横移诊断</a><a href="lane.html">跨线轨迹</a><a href="qwen.html">四帧参考</a><a href="sequence.html">17 帧</a><a href="checks/tri_full_state.json">状态接口</a><a href="checks/full_rig_physics.json">物理重放</a></nav></details>
 <details id="r16"><summary>R16 · a7 删除与遮挡恢复</summary>
+<p>三路各 199 帧，校正前有 80 个时刻出现跨视角告警。校正后同步和 398 对相邻视角检查均通过。保留各路原接点，左前和右前从 raw099 起取第二窗，正前从 raw100 起切换。</p>
+<nav><a href="?case=a7_delete&amp;raw=93">查看 raw093 ↗</a><a href="checks/tri_full_a7_audit.json">首版 ↗</a><a href="checks/tri_full_a7_overlap.json">重叠区核验 ↗</a><a href="checks/tri_full_a7_overlap_readback.json">读回 ↗</a></nav>
 <p>左前视全段没有可见变化，复用与删车后输入逐像素一致的两窗 ReCam。正前视沿用此前整图结果。右前视从删车后的 35K 静态层取得 5 个 Qwen 锚点，沿用原道路外观参考，把修复投回右前视的 106 帧，其余 93 帧用当帧删后原生图。三路均按原始时刻对齐。</p>
 <p>右前视修复区仍有 241 个核心像素未覆盖，边界平均色差从 5.18 增至 7.28。复核重点为 raw088–093 首次显露、raw099–100 接窗和行人边缘。</p>
 <nav><a href="checks/tri_full_a7_inputs.json">三目输入 ↗</a><a href="../../gpu/single/README.md">最初补全过程 ↗</a></nav></details>

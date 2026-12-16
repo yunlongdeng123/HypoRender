@@ -1,0 +1,100 @@
+{
+ "verified": true,
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "case": "right10",
+ "device": {
+  "container": "1321318585",
+  "hardware": {
+   "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+   "hostname": "autodl-container-396445a2a1-1984c713",
+   "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10, 32760 MiB"
+  }
+ },
+ "code": {
+  "parent": {
+   "sampler": {
+    "parent": {
+     "base": {
+      "parent": {
+       "helpers": {
+        "common.py": "321c165a9956caf257a714fd565c6529e251358f3cd5429b748d57a003386662",
+        "run_window.py": "7981e3ecddb34fdb622a1e05025b0bcb9ab92b440965a09f62f7ae62f208b027",
+        "prepare_inputs.py": "9b688d37350e4cdb634e029f09a49010ecf4055ca3740d45f7239bd01ce74f65"
+       },
+       "vendor": {
+        "video.py": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a",
+        "camera.py": "de43e4562230a19fee869698788964ffa338f2aa5c6132932344ec34b2a6d526",
+        "pipeline.py": "a567933f05326127ea180ec01c43111e967b0abbe135979f9177e0f5a6e45d9f"
+       },
+       "bridge": "6c8d0c34c0af5ec7a08adcdb7b77d1517ea2b4585307da0cfb850a8616c7724b"
+      },
+      "single": "672e29bac4cc234af40d7adbc1fe2563d178e196d02f82d98925f2f2d12561d5",
+      "controller": "98a673a0c2b8c75f4964b6ae462847bacee446d95d1bcb8d29666b260d8675fa",
+      "driver": "a27483ac7065cfce585c7835d2474c108892c695fbe0e7026e778909b0fd5bd9",
+      "progressive": "b3d8b6ffdb4482ac2c75276dff7859eb0e1eeac0f3f70cf5dbc0c388ecc58fe3",
+      "schedule": "4006da76a41808697beb2fccf67c4035a06646822d0a80642f4f43137b0de53c",
+      "native": "125315de61431cb1107088e05cd870440f29b54ef3db80a64ab4a7d04e06bb6d"
+     },
+     "tri": "1c700f0c8cea0d320dfa6433eb90a6117a5b9686ec3064b60e68a3bb85f28125"
+    },
+    "version": "4d387472e2fabd88038738a626b66ee0820b6c6bb894ace90540116e66ff5f4f",
+    "engine": {
+     "cache": "902292d760aff1a9957cc8022d1e0c65940ed39a4db950c537c2479e5395a89c",
+     "driver": "c218bd2d541a0824cc6aba1fafa7d75954d2f13d3effab16e83e95cbd36727e4",
+     "blocks": {
+      "recamdriving_dit.py": "0032feadc908066a7e5b8ac28edda0bb42053e6bb19d3bb1959c841ba8c89992",
+      "attention.py": "ad3c6ab7c9279137fe61e9a748bcdf4fc1449bb09e5917711314f00269e6233b"
+     }
+    }
+   },
+   "runner": "28cb500f185b04e78676baf6a1938fe060502f104ad79b08dd234aa05dce66f2",
+   "turbo": "38f8df92b707c81d778f61d95eecf97bd23fee2a69ce2e2e04be3d3e4e0d7887"
+  },
+  "wrapper": "3770e4c920b9cec6f5076d8575d0b215bf52660d741cae3c6c00ae2b02d8f605",
+  "selection": "8433879a975e5d6a458c21d7cbce47c9d82f67a278f207e04d6a0ac71d521f8f",
+  "transfer": "03a68beea0de0f50b9df25c28080819e0590d381230e31c9ea8d74dca1868e3c",
+  "screen": "866056fa85a18d5cc896b187c6ac6607f7ece6da63779cb10e0a5cf1b92828bb"
+ },
+ "geometry": "75d7339e8779009f8ce3191f975b91634e533a6d9a2b5d28d3c8c18fcdcc7e63",
+ "plan": "4fe212270d3182f232217f7e0c7c95ebf56f56f7de57b7811f4a2c5765959ae7",
+ "cold_frames": 121,
+ "cuda_seconds": 699.914228515625,
+ "calls": [
+  {
+   "start": 0,
+   "camera": "front_right",
+   "job": "smoke",
+   "steps": 12,
+   "pair": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/full_guard01/tri/front_right/0/pair.json",
+   "pair_sha256": "2ba3dfb0f45a27dd0b07cd5131f54067bb8be2a85afc7454baebe517ec7b8488",
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/full_guard01/tri/front_right/0/smoke/complete.json",
+   "receipt_sha256": "53c70b249f0f4526418e88acb042e40797edcd50903ebf17a969a60ae75c5d4d",
+   "cuda_s": 361.76261132812493,
+   "peak": 14835253248
+  },
+  {
+   "start": 0,
+   "camera": "front_right",
+   "job": "restore",
+   "steps": 12,
+   "pair": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/full_guard01/tri/front_right/0/pair.json",
+   "pair_sha256": "2ba3dfb0f45a27dd0b07cd5131f54067bb8be2a85afc7454baebe517ec7b8488",
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/full_guard01/tri/front_right/0/restore/complete.json",
+   "receipt_sha256": "8cf938e2fbc0f638a9fd3a0f32a649851a3fd57498874037560c03738074d011",
+   "cuda_s": 307.98158789062506,
+   "peak": 22766682112
+  },
+  {
+   "start": 78,
+   "camera": "front_right",
+   "job": "entry",
+   "steps": 1,
+   "pair": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/full_guard01/tri/front_right/78/pair.json",
+   "pair_sha256": "a4c2ad22ac606dfeb94512a8537c6d8520217775e8e5130549c3d1043f122d75",
+   "path": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/progressive/full_guard01/tri/front_right/78/entry/complete.json",
+   "receipt_sha256": "cdcdef945601a4c0ffed0e285717996fc502a2839dcd61e624e39a0cb8ca6921",
+   "cuda_s": 30.170029296875,
+   "peak": 22961717248
+  }
+ ]
+}

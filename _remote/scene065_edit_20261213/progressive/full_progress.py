@@ -134,17 +134,23 @@ def collect(job):
     return data
 
 
-def fetch_guard(doc):
-    base="full_guard01/tri/"
-    stream=receipt(base+"front_right/stream.json","tri_full_guard_stream",doc["stream"])
-    gate=receipt("full_guard01/recam_gate.json","tri_full_guard_gate",doc["gate"])
+def fetch_guard(doc,case="right10"):
+    require(case in CASES[:2], "Unknown guarded case")
+    run="guard025" if case=="right025" else "guard"
+    root="full_guard025_01/" if run=="guard025" else "full_guard01/"
+    stem="tri_full_"+run+"_"
+    geometry="tri_full_guard025_full.json" if run=="guard025" else "tri_full_right10_color_full.json"
+    base=root+"tri/"
+    stream=receipt(base+"front_right/stream.json",stem+"stream",doc["stream"])
+    gate=receipt(root+"recam_gate.json",stem+"gate",doc["gate"])
+    require(stream["case"]==case and gate["cold_frames"]==121,"Guard case and replay")
     require(stream["gate_sha256"]==doc["gate"] and stream["method"]=="geometry04" and stream["frames"]==199
         and stream["verified"] and stream["checkpoint"]==MODEL and gate["cuda_seconds"]>=600 and
-        gate["verified"] and gate["geometry"]==sha(META/"tri_full_right10_color_full.json") and
+        gate["verified"] and gate["geometry"]==sha(META/geometry) and
         [(r["start"],r["steps"]) for r in stream["windows"]]==[(0,50),(78,50)],"Guard stream")
-    raw=receipt(base+"audit.json","tri_full_guard_raw",doc["raw"])
+    raw=receipt(base+"audit.json",stem+"raw",doc["raw"])
     require(raw["verified"] and raw["images"]==597 and raw["streams"]["front_right"]==doc["stream"] and
-        all(raw["streams"][c]==sha(META/("tri_full_right10_"+c+"_stream.json")) for c in CAM[:2]),"Original streams")
+        all(raw["streams"][c]==sha(META/("tri_full_"+case+"_"+c+"_stream.json")) for c in CAM[:2]),"Original streams")
     def collect_clip(path,v,expected):
         import tri_receive as api
         require(v["file"]==expected and v["frames"]==199 and v["fps"]==10,"Guard playback")
@@ -160,15 +166,15 @@ def fetch_guard(doc):
             fetch_clip(path,v)
             (isolated/expected).replace(dst)
         finally:api.MEDIA=prev
-    video=receipt(base+"front_right/video.json","tri_full_guard_video",doc["video"])
+    video=receipt(base+"front_right/video.json",stem+"video",doc["video"])
     require(video["stream_sha256"]==doc["stream"],"Right receipt")
-    collect_clip(base+"front_right",video,"right10_front_right_recam.mp4")
+    collect_clip(base+"front_right",video,case+"_front_right_recam.mp4")
     if doc["aligned"]:
-        aligned=receipt(base+"align04/audit.json","tri_full_guard_aligned",doc["aligned"])
+        aligned=receipt(base+"align04/audit.json",stem+"aligned",doc["aligned"])
         require(aligned["verified"] and aligned["raw_audit_sha256"]==doc["raw"] and aligned["images"]==597,"Correction")
         for cam in CAM:
-            collect_clip(base+"align04",aligned["videos"][cam],"right10_"+cam+"_aligned.mp4")
-    result=receipt(base+"readback.json","tri_full_guard_readback",doc["readback"])
+            collect_clip(base+"align04",aligned["videos"][cam],case+"_"+cam+"_aligned.mp4")
+    result=receipt(base+"readback.json",stem+"readback",doc["readback"])
     require(result["frames"]==199 and result["audit_sha256"]==doc["raw" if result["version"]=="raw" else "aligned"],
             "Unbound guard readback")
 
@@ -233,14 +239,17 @@ def make():
                     paths[cam]="media/"+name
             if len(paths)==3:videos[variant]=paths
         groups[c]=dict(videos=videos,rows=rows,receipt="checks/tri_full_view_"+c+".json")
-    if local("tri_full_guard_readback").get("frames")==199:
-        videos=groups["right10"]["videos"]
+    for c,run in [("right10","guard"),("right025","guard025")]:
+        stem="tri_full_"+run+"_"
+        item=local(stem+"readback")
+        if item.get("frames")!=199:continue
+        videos=groups[c]["videos"]
         g=dict(videos["raw"])
-        g[CAM[2]]="media/guard_right10_front_right_recam.mp4"
+        g[CAM[2]]="media/guard_"+c+"_front_right_recam.mp4"
         videos["guard"]=g
-        if local("tri_full_guard_aligned").get("verified"):
-            videos["guardAligned"]={cam:"media/guard_right10_"+cam+"_aligned.mp4" for cam in CAM}
-        groups["right10"]["guard"]=local("tri_full_guard_readback")
+        if local(stem+"aligned").get("verified"):
+            videos["guardAligned"]={cam:"media/guard_"+c+"_"+cam+"_aligned.mp4" for cam in CAM}
+        groups[c]["guard"]=item
     a7=local("tri_full_a7_inputs")
     a7_audit=local("tri_full_a7_audit")
     if a7.get("verified"):
@@ -402,6 +411,21 @@ def make():
         r=local("tri_full_appearance_"+c+"_release") or local("tri_full_appearance_"+c+"_native")
         if r:
             appearances[c]=dict(phase=r["phase"],pole=r["anchors"]["58"],vehicle=r["raw145"]["a10"])
+            prefix="tri_full_guard_" if c=="right10" else "tri_full_guard025_"
+            left=local(prefix+"left")
+            right=local(prefix+"review")
+            if left and right:
+                proof=sha(META/(prefix+"joint_readback.json"))
+                require(left["case"]==right["case"]==c and left["checkpoint"]==right["checkpoint"]==MODEL
+                        and left["verified"] and right["verified"] and left["final_readback"]==right["final_readback"]==proof
+                        and left["audit_sha256"]==right["audit_sha256"]==sha(META/(prefix+"joint.json")),
+                        "Final view evaluation mismatch")
+                appearances[c]["pole"]["joint"]=left["anchors"]["58"]
+                appearances[c]["vehicle"]["joint"]=left["raw145"]["a10"]
+                appearances[c]["prefix"]=prefix
+                appearances[c]["wall"]={k:dict(locked=len(m["reference_locked"]),matched=m["registered"],
+                    wall=m["motion"]["wall_y"]["peak_abs_px"],roof=m["motion"]["roof_top_y"]["peak_abs_px"])
+                    for k,m in right["results"].items()}
     clips={}
     for c in CASES[:2]:
         for cam in CAM:
@@ -419,7 +443,71 @@ def make():
     state=dict(status=status,groups=groups,tasks=tasks,existing=support,appearance=appearances,vision=vision,clips=clips,
         grid={k:grid.get(k) for k in ["verified","branches","query_count","distinct_camera_calls"]})
     state["geometry"]={c:local("tri_full_"+c+"_geom_full").get("cameras",{}) for c in CASES[:2]}
+    for run in ("right10","right025","guard","guard025","a7"):
+        group={"guard":"right10","guard025":"right025","a7":"a7_delete"}.get(run,run)
+        for tag in ("overlap","join","joint"):
+            audit=local("tri_full_"+run+"_"+tag)
+            if not audit:continue
+            names={cam:"media/"+tag+"_"+run+"/"+audit["videos"][cam]["file"] for cam in CAM}
+            if not all((BASE/f).is_file() for f in names.values()):continue
+            require(all(sha(BASE/names[cam])==audit["videos"][cam]["sha256"] for cam in CAM),
+                    "Changed overlap video")
+            groups[group]["videos"]["guard"+tag.title() if run.startswith("guard") else tag]=names
+    for case,g in groups.items():
+        g["reviews"]={}
+        for mode in g["videos"]:
+            if mode in ("base","native"):continue
+            prefix="tri_full_guard025_" if case=="right025" else "tri_full_guard_"
+            if mode.startswith("guard"):
+                name=prefix+({"guard":"raw","guardAligned":"aligned"}.get(mode,mode[5:].lower()))
+            elif case=="a7_delete":name="tri_full_a7_"+("audit" if mode=="raw" else mode)
+            else:name="tri_full_"+case+"_"+mode
+            a=local(name)
+            if not a:continue
+            require(a["verified"] and a["images"]==597 and a["checkpoint"]==MODEL and
+                    a["accepted"]==(a["sync_pass"] and a["cross_view_pass"]), "Review mismatch")
+            overlap=a.get("cross_view_failures",[])
+            g["reviews"][mode]=dict(sync=a["sync_pass"],cross=a["cross_view_pass"],
+                issues=len(overlap),times=sorted(set(v["raw"] for v in overlap)),
+                sync_times=sorted(set(v["raw"] for v in a.get("sync_failures",[]))),
+                cut=a.get("first_of_second"),file="checks/"+name+".json")
+        order=["guardJoint","guardJoin","guardOverlap","guardAligned","guard","overlap","aligned","raw"]
+        passing=[m for m in order if m in g["reviews"] and
+                 g["reviews"][m]["sync"] and g["reviews"][m]["cross"]]
+        g["selected"]=next(iter(passing or [m for m in order if m in g["videos"]]),"native")
+        g["passed"]=bool(passing)
+        if case=="a7_delete" and passing:
+            r=next(t for t in tasks if t["key"]=="R16")
+            r.update(gap="三目各 199 帧，同步、跨视角与读回通过。右侧显露区和车体细节另验。",
+                     src=Path(g["reviews"][passing[0]]["file"]).stem)
+    row=next(t for t in tasks if t["key"]=="R04")
+    def headline(key,label):
+        g=groups[key]
+        if g["selected"]=="native":return label+" 生成中"
+        return label+(" 三目工程通过" if g["passed"] else " 三目有告警")
+    row["gap"]="，".join([headline("right10","1 米"),headline("right025","0.25 米")])+"。固定偏移仅供检查原生画质。"
+    released=local("tri_full_delivery")
+    if released:
+        require(released["verified"] and released["checkpoint"]==MODEL and released["images"]==1791
+                and released["offline_only"] and set(released["groups"])=={"right10","right025","a7_delete"},
+                "Wrong offline release")
+        for c,doc in released["groups"].items():
+            g=groups[c]
+            mode=g["selected"]
+            audit=BASE/g["reviews"][mode]["file"]
+            proof=audit.with_name(audit.stem+"_readback.json")
+            require(g["passed"] and sha(audit)==doc["audit"] and sha(proof)==doc["readback"]
+                    and doc["frames"]==199 and all(sha(BASE/g["videos"][mode][k])==doc["cameras"][k]["sha256"]
+                    for k in CAM), "Playback differs from the verified release "+c)
+        row.update(done="1 米和 0.25 米平滑右移均完成三路各 199 帧 ReCam。两组在 raw058 达峰，raw096 回正。",
+                   gap="三目同步、跨视角与读回通过。固定右移 1 米只做原生对照。",src="tri_full_delivery")
     measures=local("tri_full_right10_read_full")
+    reread=local("tri_full_guard_zoom")
+    if reread:
+        require(reread["verified"] and reread["checkpoint"]==MODEL and
+                reread["readback"]==sha(META/"tri_full_guard_readback.json")
+                and reread["raws"]==measures["raws"], "Unbound final measurement")
+        measures["results"].update(reread["results"])
     state["zoom"]={k:dict(wall=v["summary"]["transition"]["excess_step_px"]["wall_y"],
                               roof=v["summary"]["transition"]["excess_step_px"]["roof_top_y"],
                               locked=sum(len(v["summary"][p]["reference_locked"]) for p in ("early","late")),

@@ -14,8 +14,34 @@ flowchart LR
     Q --> S
     S --> R[每摄独立双窗 ReCam]
     N -->|几何条件| R
-    R --> T[离线同步检查与回放]
+    R --> H[同帧灯杆修复与重叠区校正]
+    H --> T[离线同步检查与回放]
 ```
+
+## 本轮选用结果
+
+[三组最终回执](checks/tri_full_delivery.json) 绑定 9 路视频、1,791 张 ReCam 输出及其三维状态。每组均完成 199 次三目读回和 398 对相邻视角检查。下表首版指本轮 8 步链路生成的首版横移结果，跨视角按规则触发次数计数，同一时刻可能触发多项。
+
+| 场景与入口 | 同步告警涉及的时刻数 | 跨视角告警项数 | 第二窗起点 | 离线读回 |
+| --- | ---: | ---: | --- | --- |
+| [R04 右移 1 米再回正](full.html?case=right10&raw=58) | 5 → 0 | 129 → 0 | 三摄 raw109 | [199 组](checks/tri_full_guard_joint_readback.json) |
+| [R04 右移 0.25 米再回正](full.html?case=right025&raw=58) | 7 → 0 | 103 → 0 | 三摄 raw109 | [199 组](checks/tri_full_guard025_joint_readback.json) |
+| [R16 删除 a7](full.html?case=a7_delete&raw=93) | 0 → 0 | 154 → 0 | 左右 raw099，正前 raw100 | [199 组](checks/tri_full_a7_overlap_readback.json) |
+
+1 米组与右侧 a17 的扫掠间距下界为 0.274 米。两组均采用同一 35K 权重，摘要为 `1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33`。每组 225 次正式生成，加 3 次冷重放。Qwen 首批与重放的同步推理用时分别为 838.65 和 775.88 秒。五组 ReCam 真实预检分别为 702.2、701.3、699.9、700.1 和 754.4 秒，对应两档首版、两档右前修复和 a7 右前。每组均核对冷重放的 121 帧。场景与扩散模型训练更新为零。
+
+| 横移 | 左前 raw058 杆轴误差 | 右前 raw048–064 参考构图锁定 | 墙沿最大额外跳动 | 屋顶最大额外跳动 | 回正后 raw145 的 a10 青色像素 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 米 | [11.71 → 0.08 px](checks/tri_full_guard_left.json) | [8 → 0 帧](checks/tri_full_guard_review.json) | 19 → 2 px | 17 → 2 px | 2.27% |
+| 0.25 米 | [29.10 → 0.22 px](checks/tri_full_guard025_left.json) | [5 → 0 帧](checks/tri_full_guard025_review.json) | 24 → 2 px | 20 → 2 px | 2.33% |
+
+位置以同帧目标 35K 为参照。墙沿、屋顶以相邻两帧的位移差扣除目标本身的运动，两个版本均有 16 对可测。原始 0.25 米旧链路在回正后仍把渲染作为源，a10 青色像素占 22.35%，未编辑版占 2.35%。新链路回正后使用同曝光实拍，Qwen 本轮只处理静态层。该例支持原位实拍作为外观源的选择。
+
+右前构图错误在 8 步合成源中已经出现。两组分别有 35 和 32 帧需要修正。先按原生静态区的光流传递同机位细节，邻帧过远时迁移同曝光实拍相对原位 35K 的外观差异。两档的 75 个偏移时刻各自全部通过配准。新右前源独立重跑两个 121 帧窗口，保留同组左前和正前完整双窗。右前原 raw099 接点的运动检查均出现一帧偏差，三摄在 43 帧重叠区内按共同跳变误差选取同一 raw109 接点。采样时间、原生条件和世界状态均保持不变。
+
+左前修复以同帧 35K 和 Qwen 锚定灯杆位置，保留当前 ReCam 杆身纹理。第一版杆后出现暗线。第二版排除旧边界后重建静态背景，1 米组只改动 raw045–059，0.25 米组只改动 raw046–059。动态物体与处理范围外的变化均为零。其后按三目标定限制重叠区校正，用同摄原生条件约束低频偏移和结构。两项校正的逐帧作用范围见 [1 米](checks/tri_full_guard_joint.json) 和 [0.25 米](checks/tri_full_guard025_joint.json)。
+
+首版队列的 `review_only` 保留其历史含义。当前默认选择由上表独立审计、解码摘要和冷读回共同决定。中间版本折叠在对应场景中。
 
 ## 三目交付口径
 
@@ -71,6 +97,22 @@ flowchart LR
 
 远端 CPU 在 `full_geom_study.py` 写出全段诊断后按顺序对 `full_geom_donor.py` 和 `full_geom_color.py` 分别执行 `right10 pilot`、`right10 clip`、`right10 full`。然后用 ReCam 环境的 `full_guard_stream.py prepare` 准备原版与修复版配对输入，在 drivingeditor 环境执行 `full_guard_audit.py --preflight`。独立控制器 `full_guard_stream.py run` 等待 R16 后获取 GPU 锁，执行 12 步采样与冷重放、第二窗验证、双窗独立的 50 步正式采样和三路读回。状态见 `full_guard01/status.json`。
 
+### 重放本轮选用版本
+
+1. 原始 1 米右前双窗完成后，在 CPU 环境执行 `full_guard_summary.py`。0.25 米修复用 `full_quarter_guard.py`，按 `upstream`、`prepare`、`preflight`、`run` 顺序执行。第二、四步用 ReCam 环境，其余用 drivingeditor CPU 环境。最后一步传入 [1 米复核](checks/tri_full_guard_zoom.json) 的文件 SHA256。
+2. 左前灯杆单独运行 `full_pole_eval.py` 和 `full_pole_clean_eval.py`，分别按 `four`、`clip`、`full` 验证。CPU 调用下列命令复核现有版本。已有回执绑定第二版灯杆摘要。首次在准备齐全的原始双窗上生成时，用 `all --pole full_pole02 --pole-sha256 d21dbcdb2fe566e95afdbf5779389825d8d0d49a4f0e05ae8c753c2f07b69733` 替换 `read`。
+3. 三组输出均由 `full_delivery.py` 在独立进程中验证。轻量回执随 Git 发布，原始 PNG、视频和模型均由实验服务器保留。本机播放器使用 D 盘的解码核验副本。
+
+```bash
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -Bu full_overlap_joint.py full_guard01 read
+python -Bu full_overlap_joint.py full_guard025_01 read
+python -Bu full_a7_overlap.py read
+python -Bu full_delivery.py
+```
+
+对两档依次用 `full_final_review.py right10 joint01`、`full_final_left.py right10 joint01` 复验右前构图和左前外观。0.25 米的场景参数为 `right025`。下游可读取 `full_overlap_joint.Observations("full_guard01")[58]`、`full_overlap_joint.Observations("full_guard025_01")[58]` 和 `full_a7_overlap.Observations()[93]`。
+
 ## 闭环验收
 
 [全段五层核对](checks/tri_full_grid.json) 已核对 51 条分支，每条 199 个世界状态，合计 30,447 路相机请求、16,950 次独立渲染。变速四档从 raw108、三档原横移从 raw096、a9 恢复从 raw101、a3 位姿四档从 raw105 起，颜色、深度、归属、透明度和阴影摘要均与同环境原轨一致。逐项证据见 [需求矩阵](../../../scene065_closed_loop_matrix_20261214/index.html)。本机执行 `full_matrix.py` 同步 22 项实测，追加 `--check` 可只读回验。
@@ -108,6 +150,8 @@ run_cpu full_vision_midpoint.py run
 ## R16 · a7 删除
 
 [三路输入](checks/tri_full_a7_inputs.json) · [右前双窗计划](checks/tri_full_a7_binding.json)
+
+首版有 80 个时刻出现跨视角告警。经 4 帧、17 帧试验后，用 `full_a7_overlap.py all` 校正三摄重叠区，保持 597 张图中心 424 列与其余非重叠区域逐像素不变。正前与左前平均重叠误差从 11.48 降到 9.64，正前与右前从 21.14 降到 13.79。参见 [首版](checks/tri_full_a7_audit.json) 和 [校正后](checks/tri_full_a7_overlap.json)。
 
 左前两窗的源和条件与删后 35K 逐像素相同，沿用已有完整 ReCam。正前复核旧整图 199 帧，使用原始的 raw100 接窗。右前 106 帧来自 5 个同摄静态层锚点和既有正前道路参考，余下 93 帧取删后原生，源与条件相同。左前、右前从 raw099 取第二窗。预检与正式检查分开记录，三路均按实际 raw 和曝光时间核对。
 
