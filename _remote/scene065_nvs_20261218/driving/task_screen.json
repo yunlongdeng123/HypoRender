@@ -1,0 +1,350 @@
+{
+ "scope": "Original poses only, four independent cold starts, 35K vs unedited real-conditioned ReCam",
+ "source": "9e7e7c20dbe7a69ec70b8f4cc004d68dde51971cff92b8e88531e1167522e4a1",
+ "scene": "waymo-val-065",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "scene_inputs": {
+  "tracks": "e211065e3cadec9fe153558391f30ac2641a534ad7fb8a9d255c8f57f0e8a04a",
+  "views": "bbebabefee31bd2de35cc56b8a76bfdca64e5725324d95ef2a12aa1e9d84a8fe"
+ },
+ "lidar": "96d3665daab217e3c65b5c12c729eaa6bb34689957aabefa3f4473fd74c88908",
+ "branch_order": [
+  "native",
+  "recam"
+ ],
+ "speed_order": [
+  "real",
+  "native",
+  "recam"
+ ],
+ "coordinates": "832x480 projected 3D box bounds, inclusive. Region for review only.",
+ "ray_order": [
+  "all",
+  "in_front",
+  "near",
+  "behind"
+ ],
+ "policy": "Reject if any task component worsens vs 35K. Hold projected people for independent review. No automatic release.",
+ "rows": [
+  {
+   "raw": 39,
+   "decision": "reject_task_regression",
+   "regression": [
+    "added"
+   ],
+   "reference_detections": 4,
+   "matches": [
+    1,
+    2
+   ],
+   "extra_detections": [
+    1,
+    2
+   ],
+   "action": "拒绝整帧替换，行人区域单独核查",
+   "speed_mps": [
+    8.5583,
+    8.2644,
+    8.6435
+   ],
+   "speed_error_mps": [
+    0.2939,
+    0.0852
+   ],
+   "protected": [
+    {
+     "name": "pedestrian_31",
+     "track_id": "hwjbzpqVKF5st6Cw21qCyg",
+     "camera": "front",
+     "centre_px": [
+      136.63,
+      284.36
+     ],
+     "box_px": [
+      126,
+      270,
+      147,
+      299
+     ],
+     "centre_blocked_by_label": false,
+     "static_rays": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "possible_object": true,
+     "matched": {
+      "real": false,
+      "native": false,
+      "recam": false
+     },
+     "review": "reference_blind_spot",
+     "allow_pseudo_label": false
+    }
+   ],
+   "unassigned_person_detections": [
+    {
+     "branch": "real",
+     "camera": "front_right",
+     "confidence": 0.325
+    }
+   ]
+  },
+  {
+   "raw": 51,
+   "decision": "reject_task_regression",
+   "regression": [
+    "speed_abs_mps"
+   ],
+   "reference_detections": 7,
+   "matches": [
+    3,
+    6
+   ],
+   "extra_detections": [
+    2,
+    0
+   ],
+   "action": "拒绝整帧替换，行人区域单独核查",
+   "speed_mps": [
+    7.1873,
+    7.2786,
+    7.8661
+   ],
+   "speed_error_mps": [
+    0.0913,
+    0.6788
+   ],
+   "protected": [
+    {
+     "name": "pedestrian_31",
+     "track_id": "hwjbzpqVKF5st6Cw21qCyg",
+     "camera": "front",
+     "centre_px": [
+      119.11,
+      283.72
+     ],
+     "box_px": [
+      106,
+      267,
+      132,
+      300
+     ],
+     "centre_blocked_by_label": false,
+     "static_rays": [
+      14,
+      0,
+      0,
+      14
+     ],
+     "possible_object": true,
+     "matched": {
+      "real": false,
+      "native": false,
+      "recam": false
+     },
+     "review": "reference_blind_spot",
+     "allow_pseudo_label": false
+    }
+   ],
+   "unassigned_person_detections": []
+  },
+  {
+   "raw": 58,
+   "decision": "reject_task_regression",
+   "regression": [
+    "speed_abs_mps"
+   ],
+   "reference_detections": 3,
+   "matches": [
+    1,
+    2
+   ],
+   "extra_detections": [
+    2,
+    1
+   ],
+   "action": "拒绝整帧替换，行人区域单独核查",
+   "speed_mps": [
+    6.2855,
+    6.2523,
+    6.7398
+   ],
+   "speed_error_mps": [
+    0.0332,
+    0.4542
+   ],
+   "protected": [
+    {
+     "name": "pedestrian_41",
+     "track_id": "bAnSAg-ZcFjHJtZT6Z1YKw",
+     "camera": "front",
+     "centre_px": [
+      145.56,
+      271.66
+     ],
+     "box_px": [
+      138,
+      259,
+      153,
+      285
+     ],
+     "centre_blocked_by_label": true,
+     "static_rays": [
+      4,
+      4,
+      0,
+      0
+     ],
+     "possible_object": true,
+     "matched": {
+      "real": false,
+      "native": false,
+      "recam": false
+     },
+     "review": "occlusion",
+     "allow_pseudo_label": false
+    },
+    {
+     "name": "pedestrian_31",
+     "track_id": "hwjbzpqVKF5st6Cw21qCyg",
+     "camera": "front",
+     "centre_px": [
+      110.77,
+      284.59
+     ],
+     "box_px": [
+      96,
+      267,
+      125,
+      303
+     ],
+     "centre_blocked_by_label": false,
+     "static_rays": [
+      16,
+      0,
+      1,
+      15
+     ],
+     "possible_object": true,
+     "matched": {
+      "real": false,
+      "native": false,
+      "recam": false
+     },
+     "review": "reference_blind_spot",
+     "allow_pseudo_label": false
+    }
+   ],
+   "unassigned_person_detections": [
+    {
+     "branch": "native",
+     "camera": "front_right",
+     "confidence": 0.417
+    }
+   ]
+  },
+  {
+   "raw": 77,
+   "decision": "reject_task_regression",
+   "regression": [
+    "speed_abs_mps"
+   ],
+   "reference_detections": 5,
+   "matches": [
+    4,
+    5
+   ],
+   "extra_detections": [
+    2,
+    1
+   ],
+   "action": "拒绝整帧替换，行人区域单独核查",
+   "speed_mps": [
+    4.7206,
+    5.1721,
+    5.7851
+   ],
+   "speed_error_mps": [
+    0.4515,
+    1.0645
+   ],
+   "protected": [
+    {
+     "name": "pedestrian_41",
+     "track_id": "bAnSAg-ZcFjHJtZT6Z1YKw",
+     "camera": "front",
+     "centre_px": [
+      104.45,
+      275.9
+     ],
+     "box_px": [
+      96,
+      262,
+      113,
+      290
+     ],
+     "centre_blocked_by_label": true,
+     "static_rays": [
+      7,
+      0,
+      4,
+      3
+     ],
+     "possible_object": true,
+     "matched": {
+      "real": false,
+      "native": false,
+      "recam": false
+     },
+     "review": "occlusion",
+     "allow_pseudo_label": false
+    },
+    {
+     "name": "pedestrian_31",
+     "track_id": "hwjbzpqVKF5st6Cw21qCyg",
+     "camera": "front",
+     "centre_px": [
+      112.36,
+      294.96
+     ],
+     "box_px": [
+      93,
+      273,
+      131,
+      317
+     ],
+     "centre_blocked_by_label": false,
+     "static_rays": [
+      57,
+      0,
+      0,
+      57
+     ],
+     "possible_object": true,
+     "matched": {
+      "real": false,
+      "native": false,
+      "recam": false
+     },
+     "review": "reference_blind_spot",
+     "allow_pseudo_label": false
+    }
+   ],
+   "unassigned_person_detections": []
+  }
+ ],
+ "summary": {
+  "reject": 4,
+  "unknown": 0,
+  "candidate": 0,
+  "speed_mae_mps": [
+   0.21745,
+   0.57067
+  ]
+ },
+ "recommendation": "不批准整帧替换。保护行人投影区域并复核遮挡与身份，分别检查跟车目标速度回退和区域外观。",
+ "world_writes": 0,
+ "release": false
+}

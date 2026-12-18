@@ -1,0 +1,59 @@
+{
+ "adapter_sha256": "fc59547d84560e34a057077ed9544c8f0e26fa00aeef50f3a523cfcc407244b9",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "torch": "2.8.0+cpu",
+ "scope": "PyTorch CPU fixture, synthetic tensors with S1 renderer interface and real 35K scale.",
+ "actual_s1_gpu_render": false,
+ "official_reproduction": false,
+ "production_updates": 0,
+ "step1": {
+  "depth": {
+   "loss": 0.15000028908252716,
+   "grad_l1_xyz_color": [
+    0.148425180464983,
+    0
+   ]
+  },
+  "rgb": {
+   "loss": 0.02999998815357685,
+   "grad_l1_xyz_color": [
+    0,
+    0.1819385103881359
+   ]
+  }
+ },
+ "step2": {
+  "depth": {
+   "loss": 0.14985182881355286,
+   "grad_l1_xyz_color": [
+    0.15743154774827417,
+    0
+   ]
+  },
+  "rgb": {
+   "loss": 0.02981805056333542,
+   "grad_l1_xyz_color": [
+    0,
+    0.1920050613116473
+   ]
+  }
+ },
+ "zero_initial_delta": true,
+ "logged_pose_exact": true,
+ "xyz_road_changes": 0,
+ "untrusted_changes": 0,
+ "dynamic_changes": 0,
+ "row_policy_veto": true,
+ "unknown_geometry_frozen": true,
+ "no_cross_gradient": true,
+ "adam_replay_exact": true,
+ "rejected": [
+  "empty",
+  "absent",
+  "dynamic"
+ ],
+ "source_receipts": {
+  "counts.json": "3424ae5176e6e9106ca5683fc21f8a51c0611ee117e59ec0ec05a56dcdff982b",
+  "support.json": "9ff1ab893fb914dc53021c1db06eacc94d794d923d4a3842b504437864fcb343"
+ }
+}

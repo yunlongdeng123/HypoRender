@@ -1,0 +1,1141 @@
+{
+ "scene": "waymo-val-065",
+ "checkpoint": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "coverage_sha256": "86ebec46bdc53636091b078293d226f19aa722b8a709a8245143fa61b9ea0200",
+ "stage": "CPU evidence review and proposed probes only",
+ "active_shift_raw": [
+  21,
+  95
+ ],
+ "definitions": {
+  "range": "All raw intervals include both endpoints.",
+  "screen": "One raw counts once per actor. At least one camera contains the box centre with no other annotated box in front. Body fragments may extend beyond this test.",
+  "owner": "Matches any pixel with this 35K identity in the relevant camera, not a mask or ReCam quality guarantee.",
+  "static": "At least 3 valid logged static LiDAR rays. More than half nearer than the box by 0.35 m means possible occlusion. No shifted-depth truth.",
+  "priority": "Only reviewed original-photo positives with a native rendering gap can enter recover. Probe frames without review are proposals, not observed failures.",
+  "limits": "No visual result is used to change world occupancy. Inspect exposed surfaces before introducing any asset."
+ },
+ "summary": {
+  "tracks": 34,
+  "vehicles": 29,
+  "with_bank": 16,
+  "without_bank": 18,
+  "counts": {
+   "outside_centre_screen": 11,
+   "retain": 14,
+   "occlusion_review": 3,
+   "existing_sparse": 1,
+   "existing_check_occlusion": 1,
+   "recover": 2,
+   "identity_review": 2
+  }
+ },
+ "groups": {
+  "recover": [
+   "pedestrian_31",
+   "a27"
+  ],
+  "identity_review": [
+   "pedestrian_15",
+   "pedestrian_41"
+  ],
+  "occlusion_review": [
+   "a8",
+   "a14",
+   "a21"
+  ],
+  "existing_check_occlusion": [
+   "a23"
+  ],
+  "existing_sparse": [
+   "a18"
+  ],
+  "outside_centre_screen": [
+   "a0",
+   "a4",
+   "a5",
+   "a6",
+   "a15",
+   "a16",
+   "a24",
+   "a26",
+   "a28",
+   "pedestrian_16",
+   "pedestrian_17"
+  ],
+  "retain": [
+   "a1",
+   "a2",
+   "a3",
+   "a7",
+   "a9",
+   "a10",
+   "a11",
+   "a12",
+   "a13",
+   "a17",
+   "a19",
+   "a20",
+   "a22",
+   "a25"
+  ]
+ },
+ "targets": {
+  "a0": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 46,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a1": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 83809,
+   "log": {
+    "unblocked_centres": 96,
+    "measured_camera_frames": 100,
+    "nearer_majority": 14,
+    "low_foreground_candidate_frames": 82
+   },
+   "right10": {
+    "centre_in_image": 146,
+    "unblocked_centres": 98,
+    "owner_anywhere": 150,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 65,
+    "unblocked_during_shift": 42,
+    "new_unblocked_cam_frames": 2
+   }
+  },
+  "a2": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 20323,
+   "log": {
+    "unblocked_centres": 26,
+    "measured_camera_frames": 25,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 25
+   },
+   "right10": {
+    "centre_in_image": 199,
+    "unblocked_centres": 52,
+    "owner_anywhere": 199,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 51,
+    "new_unblocked_cam_frames": 26
+   }
+  },
+  "a3": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 75158,
+   "log": {
+    "unblocked_centres": 105,
+    "measured_camera_frames": 108,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 103
+   },
+   "right10": {
+    "centre_in_image": 105,
+    "unblocked_centres": 105,
+    "owner_anywhere": 199,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 75,
+    "new_unblocked_cam_frames": 2
+   }
+  },
+  "a4": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a5": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a6": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 47,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a7": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 224183,
+   "log": {
+    "unblocked_centres": 166,
+    "measured_camera_frames": 154,
+    "nearer_majority": 8,
+    "low_foreground_candidate_frames": 146
+   },
+   "right10": {
+    "centre_in_image": 199,
+    "unblocked_centres": 163,
+    "owner_anywhere": 199,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 39,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a8": {
+   "category": "occlusion_review",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 29,
+    "measured_camera_frames": 29,
+    "nearer_majority": 29,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 46,
+    "unblocked_centres": 26,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      37,
+      42
+     ],
+     [
+      55,
+      74
+     ]
+    ],
+    "labelled_during_shift": 67,
+    "unblocked_during_shift": 26,
+    "new_unblocked_cam_frames": 0
+   },
+   "holdout_pair_raws": [
+    39,
+    59,
+    64
+   ],
+   "assessment": "Parked cars overlap behind foreground structures. Resolve their identities and visible parts first.",
+   "candidate_raws_log": [],
+   "new_unblocked_target": []
+  },
+  "a9": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 237481,
+   "log": {
+    "unblocked_centres": 199,
+    "measured_camera_frames": 193,
+    "nearer_majority": 14,
+    "low_foreground_candidate_frames": 179
+   },
+   "right10": {
+    "centre_in_image": 199,
+    "unblocked_centres": 199,
+    "owner_anywhere": 199,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 75,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a10": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 11110,
+   "log": {
+    "unblocked_centres": 66,
+    "measured_camera_frames": 69,
+    "nearer_majority": 1,
+    "low_foreground_candidate_frames": 62
+   },
+   "right10": {
+    "centre_in_image": 124,
+    "unblocked_centres": 70,
+    "owner_anywhere": 126,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 67,
+    "unblocked_during_shift": 16,
+    "new_unblocked_cam_frames": 7
+   }
+  },
+  "a11": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 5078,
+   "log": {
+    "unblocked_centres": 43,
+    "measured_camera_frames": 62,
+    "nearer_majority": 37,
+    "low_foreground_candidate_frames": 19
+   },
+   "right10": {
+    "centre_in_image": 75,
+    "unblocked_centres": 43,
+    "owner_anywhere": 74,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 61,
+    "unblocked_during_shift": 43,
+    "new_unblocked_cam_frames": 2
+   }
+  },
+  "a12": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 3082,
+   "log": {
+    "unblocked_centres": 42,
+    "measured_camera_frames": 15,
+    "nearer_majority": 13,
+    "low_foreground_candidate_frames": 2
+   },
+   "right10": {
+    "centre_in_image": 66,
+    "unblocked_centres": 44,
+    "owner_anywhere": 62,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 64,
+    "unblocked_during_shift": 44,
+    "new_unblocked_cam_frames": 4
+   }
+  },
+  "a13": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 46629,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 191,
+    "unblocked_centres": 0,
+    "owner_anywhere": 190,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a14": {
+   "category": "occlusion_review",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 63,
+    "measured_camera_frames": 63,
+    "nearer_majority": 63,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 63,
+    "unblocked_centres": 62,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      0,
+      2
+     ],
+     [
+      4,
+      62
+     ]
+    ],
+    "labelled_during_shift": 69,
+    "unblocked_during_shift": 42,
+    "new_unblocked_cam_frames": 0
+   },
+   "holdout_pair_raws": [
+    39,
+    54,
+    59
+   ],
+   "assessment": "Partly visible vehicles overlap. Prioritize this moving track for attribution before declaring a missing vehicle.",
+   "candidate_raws_log": [],
+   "new_unblocked_target": []
+  },
+  "a15": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a16": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a17": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 99112,
+   "log": {
+    "unblocked_centres": 55,
+    "measured_camera_frames": 58,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 55
+   },
+   "right10": {
+    "centre_in_image": 53,
+    "unblocked_centres": 53,
+    "owner_anywhere": 66,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 32,
+    "new_unblocked_cam_frames": 4
+   }
+  },
+  "a18": {
+   "category": "existing_sparse",
+   "type": "vehicle",
+   "gaussians": 7,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 2,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   },
+   "blocked_by": {
+    "197": {
+     "front": [
+      "a22"
+     ]
+    },
+    "198": {
+     "front": [
+      "a22"
+     ]
+    }
+   },
+   "assessment": "Only two labelled instants. A foreground box covers the centre. Avoid classifying a detection failure from the owner map alone."
+  },
+  "a19": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 79023,
+   "log": {
+    "unblocked_centres": 92,
+    "measured_camera_frames": 108,
+    "nearer_majority": 18,
+    "low_foreground_candidate_frames": 74
+   },
+   "right10": {
+    "centre_in_image": 142,
+    "unblocked_centres": 92,
+    "owner_anywhere": 142,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 39,
+    "unblocked_during_shift": 39,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a20": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 77462,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 198,
+    "unblocked_centres": 0,
+    "owner_anywhere": 198,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a21": {
+   "category": "occlusion_review",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 10,
+    "measured_camera_frames": 10,
+    "nearer_majority": 10,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 35,
+    "unblocked_centres": 9,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      36,
+      44
+     ]
+    ],
+    "labelled_during_shift": 60,
+    "unblocked_during_shift": 9,
+    "new_unblocked_cam_frames": 0
+   },
+   "holdout_pair_raws": [
+    39,
+    44
+   ],
+   "assessment": "Strong foreground occlusion. Resolve any visible roof or side before adding a car.",
+   "candidate_raws_log": [],
+   "new_unblocked_target": []
+  },
+  "a22": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 1929,
+   "log": {
+    "unblocked_centres": 50,
+    "measured_camera_frames": 17,
+    "nearer_majority": 16,
+    "low_foreground_candidate_frames": 1
+   },
+   "right10": {
+    "centre_in_image": 82,
+    "unblocked_centres": 50,
+    "owner_anywhere": 68,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a23": {
+   "category": "existing_check_occlusion",
+   "type": "vehicle",
+   "gaussians": 32454,
+   "log": {
+    "unblocked_centres": 161,
+    "measured_camera_frames": 161,
+    "nearer_majority": 37,
+    "low_foreground_candidate_frames": 104
+   },
+   "right10": {
+    "centre_in_image": 161,
+    "unblocked_centres": 161,
+    "owner_anywhere": 147,
+    "unblocked_without_owner": [
+     [
+      38,
+      51
+     ]
+    ],
+    "labelled_during_shift": 58,
+    "unblocked_during_shift": 58,
+    "new_unblocked_cam_frames": 0
+   },
+   "holdout_pair_raws": [
+    44,
+    54
+   ],
+   "assessment": "A wall and vegetation occlude the region. Retain the existing asset and check its visibility transition.",
+   "log_rays_over_target_owner_gaps": {
+    "total": 2165,
+    "foreground": 2165
+   }
+  },
+  "a24": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a25": {
+   "category": "retain",
+   "type": "vehicle",
+   "gaussians": 1112,
+   "log": {
+    "unblocked_centres": 51,
+    "measured_camera_frames": 45,
+    "nearer_majority": 44,
+    "low_foreground_candidate_frames": 1
+   },
+   "right10": {
+    "centre_in_image": 101,
+    "unblocked_centres": 51,
+    "owner_anywhere": 83,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a26": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "a27": {
+   "category": "recover",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 28,
+    "measured_camera_frames": 28,
+    "nearer_majority": 20,
+    "low_foreground_candidate_frames": 8
+   },
+   "right10": {
+    "centre_in_image": 39,
+    "unblocked_centres": 28,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      157,
+      167
+     ],
+     [
+      176,
+      192
+     ]
+    ],
+    "labelled_during_shift": 0,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   },
+   "candidate_raws_log": [
+    [
+     182,
+     186
+    ],
+    [
+     190,
+     192
+    ]
+   ],
+   "new_unblocked_target": [],
+   "plan": {
+    "camera": "front_left",
+    "four": [
+     182,
+     184,
+     189,
+     192
+    ],
+    "clip": [
+     179,
+     195
+    ],
+    "objective": "Restore the car in native 35K. Keep the pole in front where supported and check the a19 overlap at the end.",
+    "observed": [
+     184
+    ],
+    "reference": "index.html?raw=184",
+    "finding": "A dark sedan is present in the photo but absent in native 35K. Same-pose ReCam recovers its appearance. Ego translation is already zero.",
+    "probe_frames": [
+     {
+      "raw": 182,
+      "right_m": 0.0,
+      "original_px": [
+       331.45,
+       274.6
+      ],
+      "target_px": [
+       331.45,
+       274.6
+      ],
+      "nearer_static": 12,
+      "static_count": 33,
+      "visual_review": false
+     },
+     {
+      "raw": 184,
+      "right_m": 0.0,
+      "original_px": [
+       355.18,
+       275.4
+      ],
+      "target_px": [
+       355.18,
+       275.4
+      ],
+      "nearer_static": 16,
+      "static_count": 55,
+      "visual_review": true
+     },
+     {
+      "raw": 189,
+      "right_m": 0.0,
+      "original_px": [
+       415.8,
+       277.83
+      ],
+      "target_px": [
+       415.8,
+       277.83
+      ],
+      "nearer_static": 85,
+      "static_count": 152,
+      "visual_review": false
+     },
+     {
+      "raw": 192,
+      "right_m": 0.0,
+      "original_px": [
+       452.41,
+       279.36
+      ],
+      "target_px": [
+       452.41,
+       279.36
+      ],
+      "nearer_static": 87,
+      "static_count": 194,
+      "visual_review": false
+     }
+    ],
+    "blocked_centres_in_clip": [
+     193,
+     194,
+     195
+    ]
+   }
+  },
+  "a28": {
+   "category": "outside_centre_screen",
+   "type": "vehicle",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "pedestrian_15": {
+   "category": "identity_review",
+   "type": "pedestrian",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 21,
+    "measured_camera_frames": 21,
+    "nearer_majority": 13,
+    "low_foreground_candidate_frames": 8
+   },
+   "right10": {
+    "centre_in_image": 21,
+    "unblocked_centres": 21,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      0,
+      20
+     ]
+    ],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   },
+   "holdout_pair_raws": [
+    4,
+    9,
+    14,
+    19
+   ],
+   "assessment": "A figure in the bus shelter is partly occluded. Check shelter geometry and residual appearance before adding an asset.",
+   "candidate_raws_log": [
+    [
+     13,
+     20
+    ]
+   ],
+   "new_unblocked_target": []
+  },
+  "pedestrian_16": {
+   "category": "outside_centre_screen",
+   "type": "pedestrian",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 58,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "pedestrian_17": {
+   "category": "outside_centre_screen",
+   "type": "pedestrian",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 0,
+    "measured_camera_frames": 0,
+    "nearer_majority": 0,
+    "low_foreground_candidate_frames": 0
+   },
+   "right10": {
+    "centre_in_image": 0,
+    "unblocked_centres": 0,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [],
+    "labelled_during_shift": 5,
+    "unblocked_during_shift": 0,
+    "new_unblocked_cam_frames": 0
+   }
+  },
+  "pedestrian_31": {
+   "category": "recover",
+   "type": "pedestrian",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 128,
+    "measured_camera_frames": 106,
+    "nearer_majority": 10,
+    "low_foreground_candidate_frames": 96
+   },
+   "right10": {
+    "centre_in_image": 184,
+    "unblocked_centres": 128,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      15,
+      135
+     ],
+     [
+      168,
+      174
+     ]
+    ],
+    "labelled_during_shift": 75,
+    "unblocked_during_shift": 75,
+    "new_unblocked_cam_frames": 0
+   },
+   "candidate_raws_log": [
+    [
+     45,
+     45
+    ],
+    [
+     48,
+     135
+    ],
+    [
+     168,
+     174
+    ]
+   ],
+   "new_unblocked_target": [],
+   "plan": {
+    "camera": "front",
+    "four": [
+     49,
+     51,
+     58,
+     64
+    ],
+    "clip": [
+     48,
+     64
+    ],
+    "objective": "Recover the crossing person at the edited exposure. Verify the two legs of the motion around raw058.",
+    "observed": [
+     51,
+     58
+    ],
+    "reference": "index.html?raw=51",
+    "finding": "The original photo shows a pedestrian. The 35K render and shifted final image lack a distinct person near the projected location.",
+    "probe_frames": [
+     {
+      "raw": 49,
+      "right_m": 0.9098,
+      "original_px": [
+       122.48,
+       283.76
+      ],
+      "target_px": [
+       104.38,
+       283.99
+      ],
+      "nearer_static": 0,
+      "static_count": 7,
+      "visual_review": false
+     },
+     {
+      "raw": 51,
+      "right_m": 0.9535,
+      "original_px": [
+       119.11,
+       283.72
+      ],
+      "target_px": [
+       99.59,
+       283.96
+      ],
+      "nearer_static": 0,
+      "static_count": 14,
+      "visual_review": true
+     },
+     {
+      "raw": 58,
+      "right_m": 1.0,
+      "original_px": [
+       110.77,
+       284.59
+      ],
+      "target_px": [
+       88.25,
+       284.84
+      ],
+      "nearer_static": 0,
+      "static_count": 16,
+      "visual_review": true
+     },
+     {
+      "raw": 64,
+      "right_m": 0.9694,
+      "original_px": [
+       106.89,
+       285.27
+      ],
+      "target_px": [
+       83.39,
+       285.49
+      ],
+      "nearer_static": 0,
+      "static_count": 58,
+      "visual_review": false
+     }
+    ],
+    "blocked_centres_in_clip": []
+   }
+  },
+  "pedestrian_41": {
+   "category": "identity_review",
+   "type": "pedestrian",
+   "gaussians": 0,
+   "log": {
+    "unblocked_centres": 84,
+    "measured_camera_frames": 129,
+    "nearer_majority": 3,
+    "low_foreground_candidate_frames": 77
+   },
+   "right10": {
+    "centre_in_image": 145,
+    "unblocked_centres": 86,
+    "owner_anywhere": 0,
+    "unblocked_without_owner": [
+     [
+      54,
+      58
+     ],
+     [
+      66,
+      71
+     ],
+     [
+      83,
+      110
+     ],
+     [
+      122,
+      135
+     ],
+     [
+      151,
+      171
+     ],
+     [
+      187,
+      198
+     ]
+    ],
+    "labelled_during_shift": 42,
+    "unblocked_during_shift": 24,
+    "new_unblocked_cam_frames": 5
+   },
+   "holdout_pair_raws": [
+    84,
+    94,
+    154
+   ],
+   "assessment": "A distant sidewalk silhouette occurs in both the photo and native render. Check for static remnants and disocclusions before adding an asset.",
+   "candidate_raws_log": [
+    [
+     81,
+     110
+    ],
+    [
+     122,
+     135
+    ],
+    [
+     151,
+     171
+    ],
+    [
+     187,
+     198
+    ]
+   ],
+   "new_unblocked_target": [
+    [
+     58,
+     "front"
+    ],
+    [
+     68,
+     "front"
+    ],
+    [
+     69,
+     "front"
+    ],
+    [
+     70,
+     "front"
+    ],
+    [
+     71,
+     "front"
+    ]
+   ]
+  }
+ }
+}

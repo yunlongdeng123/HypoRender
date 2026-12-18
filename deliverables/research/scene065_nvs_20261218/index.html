@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene 065 · 横移画质与三维监督</title>
+<style>
+:root{color-scheme:dark;--line:#2a3a4d;--a:#69dfcb;--muted:#a7bace;--gold:#ffca82;--box:#111c29}
+*{box-sizing:border-box}body{margin:0;background:#09111b;color:#ecf3fb;font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1370px;margin:auto;padding:35px 3.5%}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.04em;margin:6px 0}h2{font-size:21px}h3{font-size:16px;margin-bottom:6px}p,small,footer{color:var(--muted)}small{font-size:13px}a{color:#8bcfff;text-decoration:none}a:hover{text-decoration:underline}nav,.row,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}nav,.row{justify-content:space-between}.tag,b,em{color:var(--a);font-weight:600;font-style:normal}.tag{font:600 12px ui-monospace,Consolas;letter-spacing:.12em}.warn{color:var(--gold)}
+section{margin:28px 0}.panel,details{border:1px solid var(--line);border-radius:12px;background:var(--box);padding:18px}summary{cursor:pointer}details{margin:12px 0}summary+*{margin-top:12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin:20px 0 8px}.flow div{padding:12px 8px;text-align:center;background:#142234;border-radius:8px}.flow i{color:#7191aa;font-style:normal}.flow small{display:block}
+.duo,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.three{grid-template-columns:repeat(3,minmax(0,1fr))}button{border:1px solid #395167;background:#132133;color:#deebf9;padding:7px 12px;font:inherit;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#133837;border-color:#459884;color:var(--a)}.tools{gap:6px;margin-top:12px}.tools span{flex:1}
+figure{margin:0;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--box)}figcaption{padding:8px 14px;display:flex;justify-content:space-between;align-items:center}img{display:block;width:100%;height:auto}figure p{padding:20px 15px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}th,td{padding:9px 13px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted);font-size:14px}td:first-child,th:first-child{text-align:left}td:last-child{color:var(--a)}.panel p+p{margin-top:8px}.n{font:600 24px ui-monospace,Consolas;display:block;margin-bottom:8px}.bar{height:6px;background:#223346;width:100%;border-radius:4px;margin-top:12px}.bar div{height:100%;background:var(--a);border-radius:4px}.bar div.warn{background:var(--gold)}
+footer{padding:15px 0;border-top:1px solid var(--line);font-size:13px}#memo{margin:8px 0 14px}
+@media(max-width:850px){.flow,.three{grid-template-columns:1fr}.flow i{display:none}.duo{grid-template-columns:1fr}.tools span{flex-basis:100%;height:0}.panel{padding:13px}main{padding:20px 4%}.flow div{display:flex;justify-content:space-between}figcaption{font-size:14px}}
+</style>
+<main>
+<nav><div class="tag">SCENE 065　 /　 S1 35K　 /　 2026.12.18</div><div class="tools"><a href="#actors">实例覆盖</a><a href="#drive">驾驶评测</a><a href="../../../_remote/scene065_nvs_20261218/README.md">复验说明 ↗</a></div></nav>
+<h1>右移 1 米再回正，画面跟上了吗？</h1>
+<p>右前静态背景在 ReCam 输出时出现明显回拉。正前路面重新投影后更接近实测几何，虚线衔接仍需修复。</p>
+<div class="flow"><div>物理状态与标定<small>三目共享轨迹</small></div><i>→</i><div>35K 分层渲染<small>实例与实测深度</small></div><i>→</i><div>外观修复<small>按需 Qwen · ReCam</small></div><i>→</i><div>筛选候选区域<small>几何 · 在场 · 任务</small></div><i>→</i><div>冻结底座 + 残差<small class="warn">待验 · 未回训</small></div></div>
+<small>已有回放 offline 复核　/　raw039 · 051 · 058 · 077　/　四帧小样　/　CPU　/　未替换正式版</small>
+<section>
+<div class="row"><h2>01　右前视的位移损失发生在哪一层</h2><a href="checks/lock_v2.json">分层匹配记录 ↗</a></div>
+<div class="three">
+<div class="panel"><span class="n">101.0%</span>35K 目标条件<div class="bar"><div style="width:100%"></div></div></div>
+<div class="panel"><span class="n">99.2%</span>实际送入 ReCam 的源图<div class="bar"><div style="width:99.2%"></div></div></div>
+<div class="panel"><span class="n warn">51.2%</span>ReCam 原输出及当前交付<div class="bar"><div class="warn" style="width:51.2%"></div></div></div>
+</div>
+<p>对每个共同角点，将观测位移投影到由标定和 LiDAR 预测的位移上，取比值中位数。100% 表示跟随预期位移。四阶段共有 11 点，来自 raw039、051、077。raw058 没有四阶段共同点，另用下方固定测点核验。</p>
+</section>
+<section>
+<div class="row"><h2>02　四帧试修</h2><span id="label" class="tag"></span></div>
+<div class="tools" id="buttons"><button data-mode="road">正前 · 路面重投影</button><button data-mode="right">右前 · 平滑校正</button><button data-mode="fault">失败例 · 屋顶</button><button data-mode="blur">失败例 · 标线</button><span></span><button data-raw="051">raw051</button><button data-raw="058">raw058</button></div>
+<div class="duo"><figure><figcaption>当前交付 <small>35K + Qwen + ReCam</small></figcaption><a target="_blank"><img alt="既有回放"></a><p hidden>本地抽帧未挂载，可查看下方记录。</p></figure><figure><figcaption><span id="caption"></span><small>CPU 候选</small></figcaption><a target="_blank"><img alt="候选小样"></a><p hidden>本地抽帧未挂载，可查看下方记录。</p></figure></div>
+<p id="memo"></p>
+<div class="panel">
+<div class="row"><h3>实测重投影位置的纹理误差　<small>灰阶，越低越好</small></h3><small><a href="checks/fixed.json">固定测点</a>　<a href="checks/texture.json">细节迁移</a>　<a href="checks/road.json">正前路面</a></small></div>
+<div class="tbl"><table><thead><tr><th>相机</th><th>测点次</th><th>35K</th><th>源图</th><th>当前交付</th><th>平滑校正</th><th>细节迁移</th><th>仅处理路面</th></tr></thead><tbody>
+<tr><td>左前</td><td>13,471</td><td>4.27</td><td>4.81</td><td>5.11</td><td>4.54</td><td>4.42</td><td>—</td></tr>
+<tr><td>正前</td><td>4,524</td><td>7.74</td><td>7.32</td><td>14.55</td><td>14.00</td><td>7.83</td><td>5.36</td></tr>
+<tr><td>右前</td><td>12,599</td><td>3.83</td><td>4.04</td><td>5.92</td><td>4.59</td><td>3.78</td><td>—</td></tr>
+</tbody></table></div>
+<p>先按原位实拍、当帧静态深度和可见性选点，再映射至目标机位。比较两尺度高斯滤波之差的平均绝对误差。各方法用相同点集。细节迁移在 12 张图上的误差均有下降，抽帧仍出现重影和模糊，已停用。</p>
+</div>
+<details><summary>复核每帧路面与早期方案</summary>
+<div class="tbl"><table><thead><tr><th>正前</th><th>相邻取材 raw</th><th>测点次</th><th>当前交付</th><th>路面重投影</th></tr></thead>
+<tbody><tr><td>039</td><td>037 · 038 · 040 · 041</td><td>1,235</td><td>16.38</td><td>7.25</td></tr><tr><td>051</td><td>050 · 052 · 053</td><td>1,176</td><td>15.04</td><td>5.56</td></tr><tr><td>058</td><td>056 · 057</td><td>1,072</td><td>16.53</td><td>4.92</td></tr><tr><td>077</td><td>075 · 076 · 078</td><td>1,041</td><td>9.76</td><td>3.35</td></tr></tbody></table></div>
+<p>训练帧实测路面拟合局部平面，保留至少两个时刻纹理相容的位置。屏蔽源和目标动态框、实例归属及深度冲突。更新区只取相邻时刻，区外沿用原交付。首版自由光流造成屋瓦弯曲，<a href="checks/lock_v1.json">失败记录</a>单独保留。</p></details>
+</section>
+<section id="actors">
+<div class="row"><h2>03　哪些目标需要先补建</h2><a href="../../../_remote/scene065_nvs_20261218/coverage/index.html">实拍、35K 与行人投影 ↗</a></div>
+<div class="duo">
+<div class="panel"><h3>行人　<b>0 / 5</b> 有独立身份</h3><p>优先补 31 号。四个时刻正前各有 24、33、46、68 个同帧彩色点。点覆盖框高的 83%–89%，只占框面积约 4%。保留独立种子，按帧建模姿态，禁止当作背景吸收。</p><a href="../../../_remote/scene065_nvs_20261218/coverage/ped31_seed.json">行人种子 ↗</a></div>
+<div class="panel"><h3>车辆　<b>16 / 29</b> 有独立身份</h3><p>50 米外、框中心入画且未被其他标注框挡住的 457 个车时刻中，341 个有独立身份，327 个在对应视角有归属像素。先补回正后的 a27，检查 a18 的 7 个高斯。a8、a14、a21 先排查遮挡。</p><a href="../../../_remote/scene065_nvs_20261218/coverage/priority.json">34 条轨迹清单 ↗</a></div>
+</div>
+<p>按同一对象和 raw 去重。a27 在横移段尚未入场，不能解释 raw058 的退化。a18 只在末尾两帧有位姿，两次框中心均被 a22 挡住。</p>
+</section>
+<section id="drive">
+<div class="row"><h2>04　哪些结果可以反向优化 35K</h2><a href="../../../_remote/scene065_nvs_20261218/recondreamer/real_inputs.json">三目输入核验 ↗</a></div>
+<div class="duo">
+<div class="panel"><h3>原位任务对照　<span class="warn">0 / 4 整帧入选</span></h3><p>以实拍为参照，19 个检测中，原位 35K 匹配 9 个，未编辑 ReCam 匹配 15 个。跟车目标速度平均绝对差却从 0.217 增至 0.571 m/s。实拍检测器四次均未检出 31 号，仍按物理在场名单保护。</p><a href="../../../_remote/scene065_nvs_20261218/driving/task_screen.json">逐帧筛选 ↗</a>　<a href="../../../_remote/scene065_nvs_20261218/driving/uniad_preflight.json">UniAD 预检 ↗</a></div>
+<div class="panel"><h3>三维更新　<span class="warn">0 像素获准回训</span></h3><p>四帧三目共 62,575 个静态深度支持像素次，60,580 个落在有效裁剪内。固定原轨与地面中心，生成外观只更新颜色。位置改动要求非地面身份和多时刻实测深度，当前保持关闭。</p><a href="../../../_remote/scene065_nvs_20261218/recondreamer/ENTRY.md">S1 接口 ↗</a>　<a href="../../../_remote/scene065_nvs_20261218/recondreamer/cpu_test.json">梯度隔离与恢复 ↗</a></div></div>
+<div class="panel"><h3>下一轮顺序</h3>
+<p>① 在 35K 层固定路面和标线，把多帧实测投影放到扩散前。验证输入、输出的标线中心连续，先解决遮挡边界。</p>
+<p>② 物理在场但无视觉身份的目标单独初始化。Qwen 只修复已确认的单层缺陷，ReCam 前后都检查三目位移和跨摄像头同物体投影。</p>
+<p>③ 原位比较真实与生成的感知、轨迹。横移按目标标定检查相对位置与任务变化。四帧通过再测 raw048–064，最后才考虑 199 帧三目。</p></div>
+</section>
+<section><h2>方法来源</h2>
+<p><a href="https://arxiv.org/html/2412.13188v1">StreetCrafter</a>　借用彩色点云在目标机位提供几何条件的思路，复用已有模型。<br>
+<a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Zhao_ReconDreamer_Harmonizing_Generative_and_Reconstructive_Models_for_Driving_Scene_Representation_ICCV_2025_paper.pdf#page=4">ReconDreamer++</a>　借用地面、背景和动态对象分离，原轨旁路及实测深度约束。<br>
+<a href="https://arxiv.org/abs/2403.16092">WAD 2024</a>　参考实拍与渲染感知差异的评测思路。本页的阈值和筛选规则由本项目设置。</p></section>
+<footer>免责声明　横移无同机位实拍真值。稀疏位移和纹理误差只衡量局部，无法证明全图、遮挡或时序真实。相邻帧含未来观测，仅供离线研究。跟车速度为代理量，UniAD 尚未运行。本轮未启动 GPU、扩散推理或高斯训练。</footer>
+</main>
+<script>
+let mode='road',raw='058';
+const lookup={
+ road:['before','road','邻帧实测路面','看白车左侧双线和右侧虚线。近处双线位置已改变，路面与保留区交界仍有断续。'],
+ right:['old','soft','带形变上限的校正','看屋顶与树冠。局部位移改善，但 raw058 的共同角点仍有 8.09 像素误差。'],
+ fault:['old','new','首版光流 · 已停用','墙面接缝和屋脊弯曲明显，少量匹配点的改善不足以放行。'],
+ blur:['before','front','仅迁移细节 · 已停用','正前标线出现拖影。车道边缘和车辆附近需要单独检查。']
+};
+function show(){
+ const [a,b,title,memo]=lookup[mode];
+ document.getElementById('caption').textContent=title;document.getElementById('memo').textContent=memo;
+ document.getElementById('label').textContent='raw'+raw+'  /  832 × 480';
+ document.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.mode===mode||t.dataset.raw===raw)));
+ document.querySelectorAll('figure').forEach((p,i)=>{
+ const img=p.querySelector('img'),link=p.querySelector('a'),note=p.querySelector('p');
+ img.onload=()=>{note.hidden=true;link.hidden=false};img.onerror=()=>{note.hidden=false;link.hidden=true};
+ if(location.protocol!=='file:'){note.hidden=false;link.hidden=true;return}
+ link.href='file:///D:/worldsim_artifacts/scene065_nvs_20261218/examples/'+(i?b:a)+raw+'.png';img.src=link.href;
+ })
+}
+document.querySelectorAll('button').forEach(t=>t.onclick=()=>{if(t.dataset.mode)mode=t.dataset.mode;else raw=t.dataset.raw;show()});show()
+</script></html>

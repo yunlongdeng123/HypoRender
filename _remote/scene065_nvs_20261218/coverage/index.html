@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scene-065 · 交通参与者投影与回放</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111a;--ink:#e4eef7;--dim:#a6bcd1;--line:#293e51;--mint:#67dfcb;--warm:#ffbf73}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1480px;padding:22px 3%;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,2.1vw,32px);letter-spacing:.02em}
+h2{font-size:18px}
+small,footer,details{color:var(--dim);font-size:14px}
+a{color:var(--mint);text-underline-offset:4px}
+nav,header,.row,.tools,.note,.flow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+.tools{justify-content:space-between;margin:16px 0 12px}
+button{background:#101e2c;border:1px solid #30475e;color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer;font:inherit}
+button:hover,button[aria-pressed=true]{border-color:var(--mint);background:#103632;color:var(--mint)}
+.note{background:#11202e;border-left:3px solid var(--mint);border-radius:3px 10px 10px 3px;padding:11px 15px}
+.note b{color:var(--warm)}
+section{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:7px}
+figure{margin:0;background:#121e2b;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figcaption{color:#d1e1ef;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+figcaption span{font-size:13px;color:var(--dim);text-align:right}
+.viewer{position:relative;aspect-ratio:832/480;background:linear-gradient(90deg,#25364866 1px,transparent 1px),linear-gradient(#25364866 1px,transparent 1px),#0e1926;background-size:8.33% 12.5%}
+.viewer canvas,.viewer svg{position:absolute;width:100%;height:100%;inset:0}
+.viewer svg{pointer-events:none}
+.viewer img{display:none}
+.viewer .sub{position:absolute;bottom:8px;left:0;width:100%;text-align:center;font-size:13px;color:var(--dim)}
+.hide-box [data-state="ready"] svg{display:none}
+.row.output h2,.muted{color:var(--mint)}
+details{border-block:1px solid var(--line);margin-top:18px;padding:9px 0}
+summary{cursor:pointer;font-weight:600;color:#d9e7ee}
+.flow{margin:14px 0;color:var(--mint);gap:8px}
+.flow span{background:#132233;border-radius:6px;padding:7px 11px;color:var(--ink)}
+footer{margin-top:12px}
+#clock{color:var(--dim);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0;white-space:nowrap}
+td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+.scroll{overflow:auto}
+code{overflow-wrap:anywhere}
+@media(max-width:800px){body{font-size:15px}.tools,nav{gap:6px}button{padding:6px 9px}.grid{gap:6px}figcaption{font-size:14px;padding:5px;flex-wrap:wrap}figcaption span{font-size:12px}.viewer .sub{font-size:11px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.viewer{aspect-ratio:832/480}header{gap:2px}small,footer,details{font-size:13px}.row{gap:3px}.tools{margin-top:10px}.note{padding:9px 11px}.grid figcaption{padding:7px 10px}}
+</style>
+<header><div><small>SCENE 065　 /　35K 三目　 /　实例覆盖</small><h1>交通参与者投影与回放</h1></div><nav><a href="coverage.json">覆盖统计</a><a href="projections.js">投影坐标</a></nav></header>
+<div class="tools">
+ <nav aria-label="抽帧"><button data-case="184">a27 · raw184</button><button data-case="51">行人 31 · raw051</button><button data-case="58">行人 31 · raw058</button></nav>
+ <nav aria-label="显示方式"><button id="zoom" aria-pressed="true">局部放大</button><button id="outline" aria-pressed="true">投影框</button></nav>
+</div>
+<div id="note" class="note" aria-live="polite"></div>
+<main id="wall"></main>
+<div class="row" style="margin-top:12px"><small id="clock"></small><small id="status" aria-live="polite"></small></div>
+<details>
+ <summary>投影坐标与遮挡依据</summary>
+ <div class="flow"><span>候选页 ID 与原始轨迹</span>→<span>三维标注框</span>→<span>曝光位姿与相机标定</span>→<span>同帧投影与画面对照</span></div>
+ <p id="identity"></p><div class="scroll"><table>
+ <thead><tr><th>机位</th><th>中心距</th><th>中心坐标</th><th>投影外框（左、上、右、下）</th><th>中心射线遮挡框</th></tr></thead>
+ <tbody id="values"></tbody>
+ </table></div>
+ <p id="depth"></p>
+ <p>按原始帧的物体框和相机曝光位姿投影，统一到 832 × 480 视场。橙框为三维框八个角点投影的外接矩形。上下局部放大采用相同的像素范围。</p>
+ <p id="paths"></p>
+</details>
+<footer>免责声明　标注框不代表精确轮廓。中心射线未被其他标注框挡住时，仍可能存在部分遮挡或未标注的静态遮挡。静态激光雷达深度已剔除标注框内回波，仅用于检查近处遮挡。新机位没有实拍真值。画面观察仅针对所选帧。</footer>
+<script src="projections.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const dir="file:///D:/worldsim_artifacts/", base=dir+"scene065_edit_20261213/progressive/";
+const media=base+"gpu/media/", old=dir+"S1_front3_vehicle_box_only_20261210/three_view/";
+const params=new URLSearchParams(location.search);
+let k=Number(params.get("raw")), closeup=true, active=0, resources=[];
+function rect(r,v){
+ const [x,y]=r.views[0].centre, [xx,yy]=r.views[1].centre;
+ const w=closeup?(r.raw===184?218:140):832, h=w*480/832;
+ const sx=closeup?(x+xx-w)/2:0,sy=closeup?(y+yy-h)/2:0;
+ const [l,t,a,b]=v.rect;
+ return {sx,sy,w,h,svg:'<svg viewBox="0 0 832 480"><rect x="'+((l-sx)*832/w)+'" y="'+((t-sy)*480/h)+'" width="'+((a-l)*832/w)+'" height="'+((b-t)*480/h)+'" rx="3" fill="none" stroke="#ffb65a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'};
+}
+function render(){
+ const id=++active;
+ for(const e of resources){if(e.tagName==="VIDEO"){e.removeAttribute("src");e.load()}}
+ resources=[];
+ const r=window.projections.find(o=>o.raw===k)||window.projections[0];
+ const car=r.raw===184, v=r.cam, f=String(r.raw).padStart(3,"0"), canvas=$("wall");
+ const rig=car?"左前视":"正前视", label=car?"a27":"行人 31";
+ canvas.replaceChildren();
+ document.querySelectorAll("[data-case]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.case)===r.raw));
+ $("note").innerHTML='<b>'+rig+'　·　'+label+'　·　无独立高斯</b><span>'+(car?
+ "已回正。实拍中的黑色轿车在 35K 中缺失，ReCam 使用同机位实拍源后可再次看到。":
+ "原位实拍可见过街行人。右移后的 35K 与最终图在预计投影位置均难以辨认人形。")+'</span>';
+ $("clock").textContent='raw'+f+'　·　'+(r.raw/10).toFixed(1)+' 秒　·　曝光偏移 '+r.exposure_ms+' ms　·　832 × 480';
+ $("identity").innerHTML=(car?'<span id="actor">车辆候选页 a27</span>':'行人 31（仿真编号，对应轨迹索引 30）')+'　·　原始轨迹 ID <code>'+r.track+'</code>';
+ $("values").innerHTML=r.views.map((view,j)=>'<tr><td>'+(j?(car?'回正':'右移'):'原位')+'</td><td>'+view.distance.toFixed(2)+' m</td><td>'+view.centre.join(', ')+'</td><td>'+view.rect.join(', ')+'</td><td>'+(view.blockers.join(', ')||'无')+'</td></tr>').join('');
+ $("depth").textContent='原位有 '+r.rays+' 条穿过目标框的射线具有静态深度，其中 '+r.near+' 条在框前至少 0.35 米处命中。';
+ const photo=car?old+"truth_holdout/raw184.png":base+"right10_review_20261218/photo_0"+r.raw+".png";
+ const final=media+"joint_guard/right10_"+v+"_joint01.mp4";
+ const noMedia=params.get("data")==="1"||location.protocol!=="file:";
+ let count=0,miss=0;
+ const expected=car?6:5;
+ $("paths").replaceChildren();
+ function status(){
+  $("status").textContent=miss===expected?"纯数据展示 · 本机媒体不可用":'帧载入 '+count+' / '+expected+(miss?'　·　仅显示几何 '+miss+' 格':'');
+ }
+ status();
+ r.views.forEach((view,j)=>{
+  const section=document.createElement('section'),box=rect(r,view);
+  const row=j?(car?'回正后 · 与原位重合':'右移 '+r.shift.toFixed(3)+' m'):'原始机位';
+  section.innerHTML='<div class="row '+(j?'output':'')+'"><h2>'+row+'</h2><small>投影中心 ('+view.centre.join(', ')+')　·　'+(view.blockers.length?'被标注框遮挡':'无标注框挡住中心')+'</small></div><div class="grid"></div>';
+  canvas.append(section);
+  const sources=[
+   [j&&!car?"目标机位":"原位实拍",j&&!car?"几何示意":j?"同一原始帧":"记录图像",j&&!car?null:photo],
+   ["35K 原生","",j?media+"r04_right10_"+v+"_35k.mp4":car?old+"step_035000/raw184.png":media+"log_"+v+"_native.mp4"],
+   [j?"最终 ReCam":"原位 ReCam",j&&!car?"生成源图":"实拍源图",j?final:media+"unedited_"+v+"_recam.mp4"]
+  ];
+  sources.forEach(([title,subtitle,url])=>{
+   const fig=document.createElement("figure");
+   fig.innerHTML='<figcaption>'+title+'<span>'+subtitle+'</span></figcaption><div class="viewer"><canvas width="832" height="480" aria-label="'+row+' '+title+' '+label+'"></canvas>'+box.svg+'<div class="sub">载入中</div></div>';
+   section.lastElementChild.append(fig);
+   const sub=fig.querySelector('.sub');
+   if(!url){fig.dataset.state="projection";sub.textContent='仅标注投影 · 无实拍';return}
+   let done=false;
+   function fail(){
+    if(id!==active||done)return;done=true;
+    fig.dataset.state="missing";sub.textContent="仅显示几何";miss++;status();
+   }
+   if(noMedia){fail();return}
+   const video=url.endsWith(".mp4"), el=document.createElement(video?"video":"img");
+   resources.push(el);
+   function paint(){
+    if(id!==active||done)return;
+    const W=el.videoWidth||el.naturalWidth,H=el.videoHeight||el.naturalHeight;
+    if(video&&Math.floor(el.currentTime*10)!==r.raw)return fail();
+    if(!((W===480||W===1440)&&H===320||W===832&&H===480))return fail();
+    const context=fig.querySelector('canvas').getContext('2d');
+    const a=H===320?480/832:1,b=H===320?320/555:1;
+    try{context.drawImage(el,box.sx*a,(box.sy+(H===320?38:0))*b,box.w*a,box.h*b,0,0,832,480)}catch{fail();return}
+    done=true;fig.dataset.state="ready";sub.textContent="";count++;status();
+    if((url===photo&&!j)||url===final){
+     const link=document.createElement('a');link.href=url===photo?photo:final+'#t='+r.raw/10;
+     link.textContent=url===photo?'原位实拍':'打开最终回放';
+     if(url===photo){
+      $("paths").prepend(link,document.createTextNode("　"));
+      if(car)$("actor").innerHTML='<a href="../../../context/reference_actor_candidates/index.html#scene=waymo-val-065&amp;actor=a27">车辆候选页 a27</a>';
+     }else $("paths").append(link);
+    }
+   }
+   el.onerror=fail;
+   if(video){
+    el.preload="auto";el.muted=true;
+    el.onloadedmetadata=()=>{if(id===active&&Math.abs(el.duration-19.9)<.08)el.currentTime=(r.raw+.2)/10;else fail()};
+    el.onseeked=paint;
+   }else el.onload=paint;
+   el.src=url;
+   setTimeout(fail,8000);
+  });
+ });
+}
+document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{k=Number(b.dataset.case);render()});
+$("zoom").onclick=()=>{closeup=!closeup;$("zoom").setAttribute("aria-pressed",closeup);render()};
+$("outline").onclick=()=>{const off=document.body.classList.toggle("hide-box");$("outline").setAttribute("aria-pressed",!off)};
+render();
+</script>
+</html>

@@ -1,0 +1,237 @@
+{
+ "stage": "sparse_static_depth_four_cpu",
+ "model": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+ "case": "right10",
+ "resolution": [
+  480,
+  320
+ ],
+ "mask": "all projected dynamic boxes plus native owner",
+ "support": "train-only neighbour LiDAR. Min 2 raw votes, 20 cm window, no conflicting depths.",
+ "notes": "Conservative rectangles can include background. Counts measure mask support, not visibility.",
+ "rows": [
+  {
+   "raw": 39,
+   "camera": "front_right",
+   "donor_raw": [
+    37,
+    38,
+    40,
+    41
+   ],
+   "unmasked_owner_risk_px": 9101,
+   "masked_dynamic_px": 9606,
+   "eligible_static_px": 14652,
+   "protected_ground_px": 3167,
+   "eligible_non_ground_px": 11485,
+   "ped31_veto_xyxy_exclusive": null,
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 51,
+   "camera": "front_right",
+   "donor_raw": [
+    50,
+    52,
+    53
+   ],
+   "unmasked_owner_risk_px": 20713,
+   "masked_dynamic_px": 38420,
+   "eligible_static_px": 7029,
+   "protected_ground_px": 233,
+   "eligible_non_ground_px": 6796,
+   "ped31_veto_xyxy_exclusive": null,
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 58,
+   "camera": "front_right",
+   "donor_raw": [
+    56,
+    57
+   ],
+   "unmasked_owner_risk_px": 35211,
+   "masked_dynamic_px": 65015,
+   "eligible_static_px": 3561,
+   "protected_ground_px": 21,
+   "eligible_non_ground_px": 3540,
+   "ped31_veto_xyxy_exclusive": null,
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 77,
+   "camera": "front_right",
+   "donor_raw": [
+    75,
+    76,
+    78
+   ],
+   "unmasked_owner_risk_px": 8501,
+   "masked_dynamic_px": 14994,
+   "eligible_static_px": 8487,
+   "protected_ground_px": 1504,
+   "eligible_non_ground_px": 6983,
+   "ped31_veto_xyxy_exclusive": null,
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 39,
+   "camera": "front",
+   "donor_raw": [
+    37,
+    38,
+    40,
+    41
+   ],
+   "unmasked_owner_risk_px": 25028,
+   "masked_dynamic_px": 35650,
+   "eligible_static_px": 4072,
+   "protected_ground_px": 3654,
+   "eligible_non_ground_px": 418,
+   "ped31_veto_xyxy_exclusive": [
+    62,
+    173,
+    86,
+    200
+   ],
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 51,
+   "camera": "front",
+   "donor_raw": [
+    50,
+    52,
+    53
+   ],
+   "unmasked_owner_risk_px": 19575,
+   "masked_dynamic_px": 37840,
+   "eligible_static_px": 2632,
+   "protected_ground_px": 2289,
+   "eligible_non_ground_px": 343,
+   "ped31_veto_xyxy_exclusive": [
+    44,
+    171,
+    71,
+    202
+   ],
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 58,
+   "camera": "front",
+   "donor_raw": [
+    56,
+    57
+   ],
+   "unmasked_owner_risk_px": 28166,
+   "masked_dynamic_px": 36660,
+   "eligible_static_px": 598,
+   "protected_ground_px": 544,
+   "eligible_non_ground_px": 54,
+   "ped31_veto_xyxy_exclusive": [
+    36,
+    170,
+    66,
+    203
+   ],
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 77,
+   "camera": "front",
+   "donor_raw": [
+    75,
+    76,
+    78
+   ],
+   "unmasked_owner_risk_px": 22885,
+   "masked_dynamic_px": 43502,
+   "eligible_static_px": 1831,
+   "protected_ground_px": 1660,
+   "eligible_non_ground_px": 171,
+   "ped31_veto_xyxy_exclusive": [
+    38,
+    173,
+    76,
+    212
+   ],
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 39,
+   "camera": "front_left",
+   "donor_raw": [
+    37,
+    38,
+    40,
+    41
+   ],
+   "unmasked_owner_risk_px": 2875,
+   "masked_dynamic_px": 3408,
+   "eligible_static_px": 7581,
+   "protected_ground_px": 6322,
+   "eligible_non_ground_px": 1259,
+   "ped31_veto_xyxy_exclusive": null,
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 51,
+   "camera": "front_left",
+   "donor_raw": [
+    50,
+    52,
+    53
+   ],
+   "unmasked_owner_risk_px": 2822,
+   "masked_dynamic_px": 3502,
+   "eligible_static_px": 4609,
+   "protected_ground_px": 3355,
+   "eligible_non_ground_px": 1254,
+   "ped31_veto_xyxy_exclusive": null,
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 58,
+   "camera": "front_left",
+   "donor_raw": [
+    56,
+    57
+   ],
+   "unmasked_owner_risk_px": 2965,
+   "masked_dynamic_px": 3301,
+   "eligible_static_px": 2070,
+   "protected_ground_px": 1009,
+   "eligible_non_ground_px": 1061,
+   "ped31_veto_xyxy_exclusive": [
+    473,
+    164,
+    480,
+    197
+   ],
+   "masked_depth_overlap_px": 0
+  },
+  {
+   "raw": 77,
+   "camera": "front_left",
+   "donor_raw": [
+    75,
+    76,
+    78
+   ],
+   "unmasked_owner_risk_px": 741,
+   "masked_dynamic_px": 741,
+   "eligible_static_px": 5453,
+   "protected_ground_px": 4317,
+   "eligible_non_ground_px": 1136,
+   "ped31_veto_xyxy_exclusive": [
+    476,
+    167,
+    480,
+    207
+   ],
+   "masked_depth_overlap_px": 0
+  }
+ ],
+ "peak_rss_kib_linux": 76448
+}
