@@ -1,0 +1,455 @@
+{
+ "binding": "35ef995716f27bfa6cfb5654de50e9b10e5118c3099df7b6430fecfaf1957297",
+ "static": {
+  "status": "TRAIN_ONLY_INPUTS_VERIFIED",
+  "gate_sha256": "92f909dd816279d4cf3908fa0e603fcc2032f35ece07dfd1ce3a8c34923dc365",
+  "train_raws": 160,
+  "holdout_raws": 39,
+  "static": {
+   "before": 443079,
+   "removed": 96,
+   "strict": 93,
+   "after": 442983,
+   "observed_road_retained": 15927,
+   "contact_road_rows_preserved": 21,
+   "road_peak_m": 0.27789,
+   "train_boxes": 148,
+   "contact_m": 0.12,
+   "padding_m": [
+    0.16,
+    0.16,
+    0.09
+   ],
+   "remove_sha256": "cb634fd68671f6d1f51f90552afc856f5796c275180cd585c350c4fbed5334ab",
+   "kept_lineage_sha256": "aae1789bbce142b38d09c0225ad029ff1241116e783b0724122c8a3b64dac8f8"
+  },
+  "cpu_row_fixture": {
+   "removed": 96,
+   "sh0_changed": 996,
+   "road_verified": 15927,
+   "zero_sh": 63
+  }
+ },
+ "torch": "2.2.2+cu118",
+ "loaded_native_entry": true,
+ "smoke_done": false,
+ "optimizer_updates": 0,
+ "gpu_launches": 0,
+ "training_times": 109,
+ "owner_tag": 1031,
+ "one_sweep_points": 4987,
+ "body_parameters": 39914,
+ "initialized_state_reload": true,
+ "checkpoint_mismatch_rejected": true,
+ "adjacency_pairs": 107,
+ "correspondences": 3356,
+ "render_modes": {
+  "absent": 15,
+  "nearest": 7,
+  "measured": 109,
+  "interpolated": 27,
+  "no_visual_support": 41
+ },
+ "translation_error_m": 1.2218952178955078e-06,
+ "raw_delete_recover": 199,
+ "stages": {
+  "four": {
+   "views": 12,
+   "val_views": 0,
+   "front": [
+    {
+     "raw": 38,
+     "camera": "CAM_FRONT",
+     "visible_projection": 18,
+     "measured": 18,
+     "pixel_hits": 18
+    },
+    {
+     "raw": 51,
+     "camera": "CAM_FRONT",
+     "visible_projection": 33,
+     "measured": 33,
+     "pixel_hits": 33
+    },
+    {
+     "raw": 58,
+     "camera": "CAM_FRONT",
+     "visible_projection": 40,
+     "measured": 40,
+     "pixel_hits": 40
+    },
+    {
+     "raw": 77,
+     "camera": "CAM_FRONT",
+     "visible_projection": 57,
+     "measured": 57,
+     "pixel_hits": 57
+    }
+   ]
+  },
+  "sequence": {
+   "views": 51,
+   "val_views": 12,
+   "front": [
+    {
+     "raw": 48,
+     "camera": "CAM_FRONT",
+     "visible_projection": 31,
+     "measured": 31,
+     "pixel_hits": 31
+    },
+    {
+     "raw": 49,
+     "camera": "CAM_FRONT",
+     "visible_projection": 31,
+     "measured": 33
+    },
+    {
+     "raw": 50,
+     "camera": "CAM_FRONT",
+     "visible_projection": 31,
+     "measured": 31,
+     "pixel_hits": 31
+    },
+    {
+     "raw": 51,
+     "camera": "CAM_FRONT",
+     "visible_projection": 33,
+     "measured": 33,
+     "pixel_hits": 33
+    },
+    {
+     "raw": 52,
+     "camera": "CAM_FRONT",
+     "visible_projection": 33,
+     "measured": 33,
+     "pixel_hits": 33
+    },
+    {
+     "raw": 53,
+     "camera": "CAM_FRONT",
+     "visible_projection": 38,
+     "measured": 38,
+     "pixel_hits": 38
+    },
+    {
+     "raw": 54,
+     "camera": "CAM_FRONT",
+     "visible_projection": 38,
+     "measured": 40
+    },
+    {
+     "raw": 55,
+     "camera": "CAM_FRONT",
+     "visible_projection": 42,
+     "measured": 42,
+     "pixel_hits": 42
+    },
+    {
+     "raw": 56,
+     "camera": "CAM_FRONT",
+     "visible_projection": 41,
+     "measured": 41,
+     "pixel_hits": 41
+    },
+    {
+     "raw": 57,
+     "camera": "CAM_FRONT",
+     "visible_projection": 42,
+     "measured": 42,
+     "pixel_hits": 42
+    },
+    {
+     "raw": 58,
+     "camera": "CAM_FRONT",
+     "visible_projection": 40,
+     "measured": 40,
+     "pixel_hits": 40
+    },
+    {
+     "raw": 59,
+     "camera": "CAM_FRONT",
+     "visible_projection": 40,
+     "measured": 41
+    },
+    {
+     "raw": 60,
+     "camera": "CAM_FRONT",
+     "visible_projection": 39,
+     "measured": 39,
+     "pixel_hits": 39
+    },
+    {
+     "raw": 61,
+     "camera": "CAM_FRONT",
+     "visible_projection": 38,
+     "measured": 38,
+     "pixel_hits": 38
+    },
+    {
+     "raw": 62,
+     "camera": "CAM_FRONT",
+     "visible_projection": 44,
+     "measured": 44,
+     "pixel_hits": 44
+    },
+    {
+     "raw": 63,
+     "camera": "CAM_FRONT",
+     "visible_projection": 43,
+     "measured": 43,
+     "pixel_hits": 43
+    },
+    {
+     "raw": 64,
+     "camera": "CAM_FRONT",
+     "visible_projection": 43,
+     "measured": 42
+    }
+   ]
+  },
+  "holdout": {
+   "views": 3,
+   "val_views": 3,
+   "front": [
+    {
+     "raw": 39,
+     "camera": "CAM_FRONT",
+     "visible_projection": 18,
+     "measured": 22
+    }
+   ]
+  },
+  "a27": {
+   "views": 12,
+   "val_views": 6,
+   "front": [
+    {
+     "raw": 182,
+     "camera": "CAM_FRONT",
+     "visible_projection": 0,
+     "measured": 0
+    },
+    {
+     "raw": 184,
+     "camera": "CAM_FRONT",
+     "visible_projection": 0,
+     "measured": 0
+    },
+    {
+     "raw": 189,
+     "camera": "CAM_FRONT",
+     "visible_projection": 0,
+     "measured": 0
+    },
+    {
+     "raw": 192,
+     "camera": "CAM_FRONT",
+     "visible_projection": 0,
+     "measured": 0
+    }
+   ]
+  },
+  "edge": {
+   "views": 12,
+   "val_views": 0,
+   "front": [
+    {
+     "raw": 136,
+     "camera": "CAM_FRONT",
+     "visible_projection": 58,
+     "measured": 58,
+     "pixel_hits": 58
+    },
+    {
+     "raw": 138,
+     "camera": "CAM_FRONT",
+     "visible_projection": 60,
+     "measured": 60,
+     "pixel_hits": 60
+    },
+    {
+     "raw": 140,
+     "camera": "CAM_FRONT",
+     "visible_projection": 34,
+     "measured": 34,
+     "pixel_hits": 34
+    },
+    {
+     "raw": 176,
+     "camera": "CAM_FRONT",
+     "visible_projection": 33,
+     "measured": 33,
+     "pixel_hits": 33
+    }
+   ]
+  },
+  "edge_clip": {
+   "views": 51,
+   "val_views": 12,
+   "front": [
+    {
+     "raw": 128,
+     "camera": "CAM_FRONT",
+     "visible_projection": 65,
+     "measured": 65,
+     "pixel_hits": 65
+    },
+    {
+     "raw": 129,
+     "camera": "CAM_FRONT",
+     "visible_projection": 65,
+     "measured": 71
+    },
+    {
+     "raw": 130,
+     "camera": "CAM_FRONT",
+     "visible_projection": 66,
+     "measured": 66,
+     "pixel_hits": 66
+    },
+    {
+     "raw": 131,
+     "camera": "CAM_FRONT",
+     "visible_projection": 63,
+     "measured": 63,
+     "pixel_hits": 63
+    },
+    {
+     "raw": 132,
+     "camera": "CAM_FRONT",
+     "visible_projection": 63,
+     "measured": 63,
+     "pixel_hits": 63
+    },
+    {
+     "raw": 133,
+     "camera": "CAM_FRONT",
+     "visible_projection": 77,
+     "measured": 77,
+     "pixel_hits": 77
+    },
+    {
+     "raw": 134,
+     "camera": "CAM_FRONT",
+     "visible_projection": 77,
+     "measured": 72
+    },
+    {
+     "raw": 135,
+     "camera": "CAM_FRONT",
+     "visible_projection": 62,
+     "measured": 62,
+     "pixel_hits": 62
+    },
+    {
+     "raw": 136,
+     "camera": "CAM_FRONT",
+     "visible_projection": 58,
+     "measured": 58,
+     "pixel_hits": 58
+    },
+    {
+     "raw": 137,
+     "camera": "CAM_FRONT",
+     "visible_projection": 57,
+     "measured": 57,
+     "pixel_hits": 57
+    },
+    {
+     "raw": 138,
+     "camera": "CAM_FRONT",
+     "visible_projection": 60,
+     "measured": 60,
+     "pixel_hits": 60
+    },
+    {
+     "raw": 139,
+     "camera": "CAM_FRONT",
+     "visible_projection": 60,
+     "measured": 48
+    },
+    {
+     "raw": 140,
+     "camera": "CAM_FRONT",
+     "visible_projection": 34,
+     "measured": 34,
+     "pixel_hits": 34
+    },
+    {
+     "raw": 141,
+     "camera": "CAM_FRONT",
+     "visible_projection": 34,
+     "measured": 0
+    },
+    {
+     "raw": 142,
+     "camera": "CAM_FRONT",
+     "visible_projection": 34,
+     "measured": 0
+    },
+    {
+     "raw": 143,
+     "camera": "CAM_FRONT",
+     "visible_projection": 0,
+     "measured": 0
+    },
+    {
+     "raw": 144,
+     "camera": "CAM_FRONT",
+     "visible_projection": 0,
+     "measured": 0
+    }
+   ]
+  },
+  "edge_val": {
+   "views": 3,
+   "val_views": 3,
+   "front": [
+    {
+     "raw": 139,
+     "camera": "CAM_FRONT",
+     "visible_projection": 60,
+     "measured": 48
+    }
+   ]
+  }
+ },
+ "status": "CPU_CHECKS_PASSED",
+ "analytic_loss_fixture": {
+  "38": {
+   "supervised": 15,
+   "norm": 1.628704309463501
+  },
+  "51": {
+   "supervised": 33,
+   "norm": 0.9606046101544052
+  },
+  "58": {
+   "supervised": 27,
+   "norm": 1.0488526253029704
+  },
+  "77": {
+   "supervised": 57,
+   "norm": 0.46056954679079354
+  },
+  "136": {
+   "supervised": 58,
+   "norm": 0.44071408989839256
+  },
+  "138": {
+   "supervised": 60,
+   "norm": 0.3995280871167779
+  },
+  "140": {
+   "supervised": 34,
+   "norm": 0.9347210980486125
+  },
+  "176": {
+   "supervised": 29,
+   "norm": 1.1106936703436077
+  }
+ },
+ "holdout_loss_blocked": true,
+ "peak_rss_kib": 718268
+}

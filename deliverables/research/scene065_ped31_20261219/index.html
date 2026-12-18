@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene 065 · 31 号行人独立重建</title>
+<style>
+:root{color-scheme:dark;--ink:#e6ecf5;--mute:#9aaec2;--edge:#273746;--teal:#64e6ca;--orange:#ffc180;--bg:#0b1119}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{margin:auto;width:min(1320px,94vw);padding:26px 0 42px}
+header,.controls,.legend,nav,.tag,.flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.tag,.num{font:600 13px/1.55 Consolas,monospace;letter-spacing:.04em;color:var(--teal)}
+.tag{justify-content:flex-start}.tag i{width:9px;height:9px;background:var(--teal);border-radius:50%}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(24px,3vw,35px);letter-spacing:-.02em;margin:4px 0}
+h2{font-size:19px;margin:0 0 11px}h3{font-size:16px}p,.legend,footer,small{color:var(--mute)}
+a{color:#8bc8ff;text-decoration:none}a:hover{text-decoration:underline}b{color:var(--ink)}
+.badge{border:1px solid #39655f;color:var(--teal);background:#10312f;border-radius:6px;padding:4px 12px}
+.kpis,.grid,.gallery,.flow{display:grid;gap:12px}.kpis{grid-template-columns:repeat(4,1fr);margin:23px 0 19px}
+.kpis article,section,details{border:1px solid var(--edge);border-radius:12px;background:#101a25}
+.kpis article{padding:13px 18px}.kpis b{display:block;font:600 26px/1.5 Consolas,monospace}.kpis small{font-size:13px}
+section,details{padding:18px;margin-top:16px}.grid{grid-template-columns:1fr 1fr}.grid section{min-width:0}
+button{cursor:pointer;padding:7px 14px;border-radius:7px;border:1px solid #354a5d;background:#131f2d;color:#cbd9eb;font:inherit}
+button[aria-pressed=true]{border-color:var(--teal);background:#143a39;color:var(--teal)}
+button:hover{background:#203247}nav{justify-content:flex-start;gap:6px}input{accent-color:var(--teal)}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0 11px}
+figure{border:1px solid #314356;background:#0d1620;overflow:hidden;border-radius:8px}
+canvas{display:block;width:100%;aspect-ratio:5/3;background:#080e14}figcaption{padding:7px 12px}
+.legend{font-size:14px}.pos{color:var(--teal)}.weak{color:var(--orange)}#caption{margin:8px 0 0}
+.flow{grid-template-columns:1.1fr 26px 1.6fr 26px 1.2fr 26px 1.2fr;align-items:center;gap:5px}
+.flow div{padding:14px 9px;text-align:center;border:1px solid #344c62;border-radius:7px;background:#162433}
+.flow .center{background:#102b2c;border-color:#2f6862}.flow strong{font-size:23px;color:var(--teal);text-align:center}
+.flow small{display:block;font-size:13px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:8px 7px;border-bottom:1px solid var(--edge)}th{color:var(--mute);font-weight:400}
+tr:last-child td{border:0}td:first-child{white-space:nowrap}ol{margin:0;padding-left:22px}li{padding:4px 0}li::marker{color:var(--teal)}
+summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;margin-right:14px}footer{font-size:13px;padding:18px 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:0}.flow{grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr}.kpis{grid-template-columns:1fr 1fr}.kpis article{padding:12px}.gallery{gap:6px}section{padding:13px}main{width:95vw}.legend{gap:5px}}
+@media(max-width:640px){.gallery,.flow{grid-template-columns:1fr}.flow strong{transform:rotate(90deg);line-height:1}.gallery canvas{max-height:260px;object-fit:contain}.kpis{gap:7px}.kpis b{font-size:21px}nav{gap:4px}button{font-size:13px;padding:6px 8px}body{font-size:14px}td,th{padding:6px 3px;font-size:13px}.badge{font-size:13px}}
+</style>
+<main>
+<header><div><div class="tag"><i></i> WAYMO · SCENE 065　/　S1　·　2026.12.19</div>
+<h1>31 号行人独立重建</h1>
+<p>从原始三目数据初始化，保留 35K 作为对照。第一阶段只看原生高斯。</p></div>
+<span class="badge">CPU 核验通过　·　待开卡</span></header>
+<div class="kpis">
+<article><small>训练时刻 / 验证时刻</small><b>160 / 39</b><small>每个时刻三路相机</small></article>
+<article><small>行人有同帧点的训练时刻</small><b>109</b><small>含 4 帧新找回的行人观测</small></article>
+<article><small>训练点 / 外观候选点</small><b>4,987 / 3,052</b><small>另有 1,261 个验证点</small></article>
+<article><small>正式训练步数</small><b>0 / 5,000</b><small>5K 评审后决定是否到 10K</small></article>
+</div>
+<section>
+<h2>行人在哪些位置丢失了</h2>
+<div class="controls"><nav id="tabs"></nav><label><input type="checkbox" id="bounds" checked> 显示三维框投影</label></div>
+<div class="gallery">
+<figure><canvas width="700" height="420"></canvas><figcaption>正前实拍</figcaption></figure>
+<figure><canvas width="700" height="420"></canvas><figcaption>旧 S1 35K · 同机位</figcaption></figure>
+<figure><canvas width="700" height="420"></canvas><figcaption>实拍 + 同帧 LiDAR</figcaption></figure>
+</div>
+<div class="legend"><span id="counts"></span><span><span class="pos">● 外观候选</span>　<span class="weak">● 仅作弱几何证据</span></span></div>
+<p id="caption"></p>
+</section>
+<section>
+<h2>训练与编辑流程</h2>
+<div class="flow" aria-label="架构组件图">
+<div><b>原始观测</b><small>三目实拍 · LiDAR</small><small>位姿 · 对象轨迹</small></div><strong>→</strong>
+<div class="center"><b>按身份拆分</b><small>静态背景 · 道路去污染</small><small>16 辆车 · 31 号行人逐帧局部点</small></div><strong>→</strong>
+<div><b>共享三维渲染</b><small>同一深度排序</small><small>RGB · 深度 · 身份</small></div><strong>→</strong>
+<div><b>原生三目验收</b><small>保留 · 删除 · 恢复</small><small>车辆回归 · 留出对照</small></div>
+</div>
+<p style="margin-top:12px">训练时按行人区域分配监督。高置信点约束外观，邻帧只约束互相匹配点的残差。验证时刻仅使用物理轨迹与训练帧姿态估计。</p>
+</section>
+<div class="grid">
+<section><h2>观测覆盖与盲区</h2>
+<table><tr><th>分组</th><th>有轨迹</th><th>有实测点</th><th>有外观候选</th></tr>
+<tr><td>训练</td><td>148</td><td>109</td><td>86</td></tr><tr><td>验证</td><td>36</td><td>27</td><td>22</td></tr></table>
+<p>三维车框曾挡掉 21 帧的全部候选。按同帧最近回波和行人语义复核后，找回 4 帧训练观测与 1 帧验证观测。只有正前视提供直接证据，左右前用于检查误生成。</p>
+<p style="margin-top:10px">独立姿态查询覆盖 143 帧。其中 109 帧为同帧训练观测，27 帧由相邻训练点插值，7 帧取近邻。另 41 个在场时刻缺少可用形体，物理在场记录保留。</p>
+</section>
+<section><h2>防止人体写入背景</h2><table>
+<tr><td>静态种子</td><td>排除 96 个候选点，保留 442,983 个</td></tr>
+<tr><td>道路几何</td><td>保留全部 15,927 个道路支撑</td></tr>
+<tr><td>道路颜色</td><td>剔除 2,449 次取色，更新 996 行，其中 63 行使用中性初值</td></tr>
+<tr><td>监督保护</td><td>640 次相机投影，与已分配车辆像素重叠为 0</td></tr>
+<tr><td>删人恢复</td><td>199 帧查询状态恢复，0.4 米位移最大误差 0.000002 米以内</td></tr></table></section>
+</div>
+<section><h2>验证帧上的点位检查</h2>
+<p>先用训练帧形体和各时刻物理轨迹确定点位，再打开验证集。27 个有实测点的验证时刻共 1,261 个点。按 480 × 320 正前视投影，每个实测点到最近模型点的距离中位数为 <b>0.50 像素</b>，P90 为 <b>1.25 像素</b>。raw139 的 48 个候选点均在 2 像素内。<a href="checks/shapes.json">逐帧双向距离 ↗</a></p></section>
+<section><h2>开卡后的判断顺序</h2><ol>
+<li><b>真实短跑</b>　至少 600 秒训练迭代。记录显存和梯度，保存第 600 步，冷恢复重放到 611，检查 2K 阶段切换及评价。</li>
+<li><b>从第 0 步正式训练到 5K</b>　分别检查常规和车框边缘两组四帧的形体、实例归属和删除恢复。单列 raw039、139 验证帧，复查 a9、a3、a10 及缺少身份的 a27。</li>
+<li><b>四帧通过再看连续 17 帧</b>　raw048–064 检查步态和闪烁，raw128–144 检查遮挡与残影。根据旧车退化与行人效果决定是否进入 10K。</li>
+</ol></section>
+<details><summary>代码、输入与验收记录</summary><p>
+<a href="../../../_remote/scene065_ped31_20261219/README.md">运行说明</a>
+<a href="checks/cpu.json">CPU 结果</a>
+<a href="checks/manifest.json">文件摘要</a>
+<a href="../../../_remote/scene065_ped31_20261219/observations/audit.json">实测点回算</a>
+<a href="../../../_remote/scene065_ped31_20261219/occlusion/summary.json">框边缘复核</a>
+<a href="../../../_remote/scene065_ped31_20261219/initial/gate.json">训练集隔离</a>
+<a href="../../../_remote/scene065_ped31_20261219/initial/road_color.json">道路颜色</a>
+<a href="../../../_remote/scene065_ped31_20261219/evaluation/old35k_cpu.json">旧模型误差</a></p>
+<p>新现场为 AutoDL 的 _wsjob/scene065_ped31_20261219。实拍与旧 35K 对照图由本机 D 盘读取。</p></details>
+<footer><b>免责声明</b>　上图是实拍、旧 35K 与同帧观测。稀疏点距离只衡量位置接近程度，不能证明轮廓、可见性或外观正确。补充的 598 个点中，69 个有额外稀疏静态深度可查，实例掩膜 255 表示忽略。新模型的形体、删人残影、跨视角与时序质量须在开卡后验证。</footer>
+</main>
+<script src="samples.js"></script>
+<script>
+const notes={'038':'车与行人投影重叠，18 个点均未达到外观阈值。','051':'该帧部分点被分割模型标为骑行者。行人身份以原始轨迹为准。','058':'对照衣物颜色、双腿和身后车体的边缘。','077':'行人投影变大，可以检查腿部形状和路面交界。','039':'验证专用。该帧的图像和回波均不参与初始化与训练。'};
+notes['139']='验证专用。行人仍在黑色皮卡左侧。48 个候选点的投影射线穿过 a20 的三维框，同帧深度和行人语义支持保留这些证据。';
+const $=s=>document.querySelector(s),canvas=[...document.querySelectorAll('canvas')];
+let current='139',token=0;
+const load=url=>new Promise((yes,no)=>{let i=new Image;i.onload=()=>yes(i);i.onerror=no;i.src=url});
+for(const k of ['038','051','058','077','039','139']){
+ const b=document.createElement('button');b.textContent='raw'+k+(+k%5===4?' · 验证':'');b.dataset.raw=k;b.onclick=()=>draw(k);$('#tabs').append(b)
+}
+async function draw(k){
+ const seq=++token;current=k;document.body.dataset.ready='';const s=samples[k];const [x,y,u,v]=s.box;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.raw===k));
+ $('#counts').textContent='raw'+k+'　·　'+s.pts.length+' 个同帧点　·　'+s.k+' 个外观候选点';
+ $('#caption').textContent=notes[k];let photos;
+ try{photos=await Promise.all([load(s.photo),load(s.native)])}catch{photos=[]}
+ if(token!==seq)return;
+ const left=Math.round((x+u)/2)-35,top=Math.round((y+v)/2)-21;
+ canvas.forEach((cn,i)=>{
+  let c=cn.getContext('2d');c.fillStyle='#101923';c.fillRect(0,0,700,420);c.imageSmoothingEnabled=false;
+  if(photos.length){let img=photos[i===1?1:0];c.drawImage(img,left+(img.naturalWidth===1440?480:0),top,70,42,0,0,700,420)}
+  else{c.fillStyle='#9caebb';c.font='24px sans-serif';c.fillText(i===2?'点位示意':'本机回放需挂载 D 盘',28,48)}
+  if($('#bounds').checked){
+   c.lineWidth=3;c.strokeStyle='#f2faf9';c.setLineDash([9,6]);c.strokeRect((x+.5-left)*10,(y+.5-top)*10,(u-x)*10,(v-y)*10);c.setLineDash([])
+  }
+  if(i===2)for(let [a,b,t] of s.pts){c.beginPath();c.arc((a+.5-left)*10,(b+.5-top)*10,4,0,7);c.fillStyle=t>=.5?'#52ffce':'#ffb75c';c.fill();c.strokeStyle='#001c1d';c.lineWidth=1.5;c.stroke()}
+ });document.body.dataset.ready=photos.length?k:'offline'
+}
+$('#bounds').onchange=()=>draw(current);draw(current);
+</script></html>

@@ -1,0 +1,211 @@
+{
+ "schema": "ped31.same_sweep.v1",
+ "stage": "four",
+ "code": "1e9abe0ecedc2a1f01e5fdf30f2f2f47d88122630ffcc46f15141f92c57beb85",
+ "instances": "e362703d1d320557e9283c60454149fe5cfd35f28a9989414f446447820393f5",
+ "views": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+ "pedestrian": 31,
+ "track_id": "hwjbzpqVKF5st6Cw21qCyg",
+ "actor_key": 15,
+ "camera_order": [
+  "front_left",
+  "front",
+  "front_right"
+ ],
+ "split": "raw % 5 == 4 is val",
+ "interpretation": "One sweep, actor-local metres, T_source_actor for S1 PhysicalViews. Pixel centres at integer coordinates. No future scans, crop fills, neighbouring colours or generated images.",
+ "masks": "Original vehicle mask labels are projected boxes; 255 is ignored. No semantic mask becomes a physical presence decision.",
+ "weighting": "At nearest valid depth, Cityscapes pedestrian 11: 1.0, rider 12: 0.72, vehicle semantics: 0.12, other: 0.28. Positive vehicle instance box factor 0.55. These are heuristic weights.",
+ "timing": "Per-camera exposure pose and raw-time actor box. No actor interpolation or rolling shutter compensation.",
+ "training_updates": 0,
+ "gpu": false,
+ "visual_acceptance": null,
+ "frames": [
+  {
+   "raw": 38,
+   "split": "train",
+   "present": true,
+   "raw_returns": 20,
+   "within_box": 18,
+   "seeds": 18,
+   "supervision": 18,
+   "views": {
+    "front_left": {
+     "status": "outside_fov"
+    },
+    "front": {
+     "status": "evaluated",
+     "xyxy": [
+      73.346,
+      178.037,
+      84.962,
+      193.241
+     ],
+     "centre_blocked": false,
+     "in_frame": 18,
+     "farther": 0,
+     "blocked_by_actor": 0,
+     "blocked_by_static": 0,
+     "invalid": 0,
+     "vehicle_box": 0,
+     "floor_rejected": 0,
+     "human": 0,
+     "rider": 0,
+     "vehicle_semantic": 12,
+     "accepted": 18,
+     "accepted_person_or_rider": 0
+    },
+    "front_right": {
+     "status": "outside_fov"
+    }
+   },
+   "lidar_sha256": "ee6ff4624926eaa2b3f71380f097d4714ff1e141c8cab5135df882c034169f92",
+   "ego_sha256": "d7355d217f8d7c159c520c50800c091ba4e03db4116acf317fa1008730fc4a88",
+   "strong": 0
+  },
+  {
+   "raw": 51,
+   "split": "train",
+   "present": true,
+   "raw_returns": 33,
+   "within_box": 33,
+   "seeds": 33,
+   "supervision": 33,
+   "views": {
+    "front_left": {
+     "status": "outside_fov"
+    },
+    "front": {
+     "status": "evaluated",
+     "xyxy": [
+      61.208,
+      176.219,
+      75.644,
+      194.552
+     ],
+     "centre_blocked": false,
+     "in_frame": 33,
+     "farther": 0,
+     "blocked_by_actor": 0,
+     "blocked_by_static": 0,
+     "invalid": 0,
+     "vehicle_box": 0,
+     "floor_rejected": 0,
+     "human": 0,
+     "rider": 19,
+     "vehicle_semantic": 0,
+     "accepted": 33,
+     "accepted_person_or_rider": 19
+    },
+    "front_right": {
+     "status": "outside_fov"
+    }
+   },
+   "lidar_sha256": "52bc33cda80f3d83cf84122bb40229d748f9aa19b70239ecc447726ac8e65529",
+   "ego_sha256": "56b9a7782fe8c4521f6f3aaca3f1e3b51a25d32fd7c9d2ce12d4aabb05d8d879",
+   "strong": 19
+  },
+  {
+   "raw": 58,
+   "split": "train",
+   "present": true,
+   "raw_returns": 46,
+   "within_box": 45,
+   "seeds": 40,
+   "supervision": 40,
+   "views": {
+    "front_left": {
+     "status": "outside_fov"
+    },
+    "front": {
+     "status": "evaluated",
+     "xyxy": [
+      55.585,
+      175.82,
+      71.611,
+      196.002
+     ],
+     "centre_blocked": false,
+     "in_frame": 45,
+     "farther": 0,
+     "blocked_by_actor": 0,
+     "blocked_by_static": 0,
+     "invalid": 0,
+     "vehicle_box": 0,
+     "floor_rejected": 5,
+     "human": 13,
+     "rider": 7,
+     "vehicle_semantic": 19,
+     "accepted": 40,
+     "accepted_person_or_rider": 20
+    },
+    "front_right": {
+     "status": "outside_fov"
+    }
+   },
+   "lidar_sha256": "962e377aea0a28dbbaeb226d46077ca86eb4201adcce6143b1f5356a41d64b89",
+   "ego_sha256": "2de35a33454ded4c386e79a0cf6eb94ae930ab18e5ec5a4a7c9546be2a44b6ac",
+   "strong": 20
+  },
+  {
+   "raw": 77,
+   "split": "train",
+   "present": true,
+   "raw_returns": 68,
+   "within_box": 66,
+   "seeds": 57,
+   "supervision": 57,
+   "views": {
+    "front_left": {
+     "status": "outside_fov"
+    },
+    "front": {
+     "status": "evaluated",
+     "xyxy": [
+      53.783,
+      179.484,
+      75.184,
+      204.333
+     ],
+     "centre_blocked": false,
+     "in_frame": 66,
+     "farther": 0,
+     "blocked_by_actor": 0,
+     "blocked_by_static": 0,
+     "invalid": 0,
+     "vehicle_box": 0,
+     "floor_rejected": 9,
+     "human": 12,
+     "rider": 26,
+     "vehicle_semantic": 0,
+     "accepted": 57,
+     "accepted_person_or_rider": 38
+    },
+    "front_right": {
+     "status": "outside_fov"
+    }
+   },
+   "lidar_sha256": "826c8882ffd68674c96e0daf2cf6aee47277f0d64261d78413916ed8af505a15",
+   "ego_sha256": "5a8d276376973dbe6b7737b42b54c29dfe540701bc4f0045411150150d791284",
+   "strong": 38
+  }
+ ],
+ "packages": {
+  "train": {
+   "file": "train.npz",
+   "sha256": "ccba198ad39f0882b7eee5dc9cd20a6ee430e18cf07b255fa9f3d7af672f7ed6",
+   "frames": 4,
+   "present": 4,
+   "seed_frames": 4,
+   "seeds": 148,
+   "supervision": 148,
+   "strong_seeds": 77,
+   "projection_error_px": 7.621679685598792e-06,
+   "bytes": 18316
+  }
+ },
+ "verified": true,
+ "predecessor_replays": 0,
+ "elapsed_s": 4.204,
+ "peak_rss_kib": 67132
+}

@@ -1,0 +1,108 @@
+{
+ "source": "full.json",
+ "alias_source": "_remote/scene065_edit_20261213/candidates.json",
+ "split_policy": "val if raw % 5 == 4",
+ "experimental": true,
+ "primary_changed": false,
+ "all_times": 199,
+ "conflicting_times": 40,
+ "splits": {
+  "train": {
+   "base_points": 4510,
+   "extra_points": 477,
+   "combined": 4987,
+   "base_frames": 105,
+   "added_frames": [
+    138,
+    140,
+    166,
+    176
+   ],
+   "combined_frames": 109,
+   "candidate_box_intersections": {
+    "a9": 292,
+    "a20": 236,
+    "a13": 66
+   },
+   "instance_ignore_255": 477,
+   "with_known_static_depth": 58,
+   "points_by_raw": {
+    "130": 3,
+    "131": 2,
+    "132": 7,
+    "133": 18,
+    "135": 25,
+    "136": 38,
+    "137": 53,
+    "138": 60,
+    "140": 34,
+    "166": 4,
+    "167": 31,
+    "168": 22,
+    "170": 25,
+    "171": 28,
+    "172": 35,
+    "173": 23,
+    "175": 36,
+    "176": 33
+   }
+  },
+  "val": {
+   "base_points": 1140,
+   "extra_points": 121,
+   "combined": 1261,
+   "base_frames": 26,
+   "added_frames": [
+    139
+   ],
+   "combined_frames": 27,
+   "candidate_box_intersections": {
+    "a9": 83,
+    "a20": 53,
+    "a13": 20
+   },
+   "instance_ignore_255": 121,
+   "with_known_static_depth": 11,
+   "points_by_raw": {
+    "129": 2,
+    "134": 17,
+    "139": 48,
+    "169": 22,
+    "174": 32
+   }
+  }
+ },
+ "explanation": "Counts are candidate points, never labels. A return may intersect more than one box. Instance 255 means ignored. All rays were tested against LiDAR. Static depth is sparse.",
+ "raw139": {
+  "raw": 139,
+  "split": "val",
+  "base": 0,
+  "actor_blocked": 64,
+  "extra": 48,
+  "blockers": {
+   "a20": 48,
+   "a9": 22
+  },
+  "filters": {
+   "not_person_11": 16
+  },
+  "nearest_only": true,
+  "pixel_candidates": 64,
+  "sparse_static_depth_known": 4,
+  "ignored_instance_255": 48,
+  "uv_minmax": [
+   [
+    189.823,
+    184.769
+   ],
+   [
+    199.812,
+    208.94
+   ]
+  ],
+  "depth_minmax_m": [
+   27.2216,
+   27.7797
+  ]
+ }
+}
