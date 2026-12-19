@@ -2,7 +2,12 @@
 (() => {
   const $ = id => document.getElementById(id);
   const screen = $('screen'), slider = $('time'), strip = $('strip');
-  const [camera,...panels] = [...screen.querySelectorAll('canvas')].map(c => c.getContext('2d', {alpha:false}));
+  const shots = [...screen.querySelectorAll('.shot')];
+  const [camera,...panels] = shots.map(s => s.querySelector('canvas').getContext('2d', {alpha:false}));
+  const zoom = $('editZoom'), viewport = zoom.querySelector('.zoom-image');
+  const enlarged = viewport.querySelector('canvas').getContext('2d', {alpha:false});
+  const choices = [...zoom.querySelectorAll('.group button')];
+  let selected=0;
   const clips = window.STUDY.video_study.clips;
   const number = n => String(n).padStart(3,'0');
   const first = c => c.frame_range_inclusive[0];
@@ -58,10 +63,10 @@
     const w = full?832:312, h = full?480:180;
     const x = full?0:(i%4)*624, y = full?0:Math.floor(i/4)*180;
     if(photo)camera.drawImage(photo,0,0,832,480);
-    camera.canvas.parentElement.classList.toggle('ready',!!photo);
+    shots[0].classList.toggle('ready',!!photo);
     panels.forEach((ctx,j)=>{
       if(img)ctx.drawImage(img,x+j*w,y,w,h,0,0,832,480);
-      ctx.canvas.parentElement.classList.toggle('ready',!!img);
+      shots[j+1].classList.toggle('ready',!!img);
     });
     if(img&&photo){
       screen.dataset.raw=String(raw);
@@ -71,7 +76,34 @@
       delete screen.dataset.resolution;
     }
     screen.setAttribute('aria-busy',String(!img||!photo));
+    if(zoom.open)paintZoom();
   }
+
+  // Use the same canvases and update the open viewer when the full frame replaces a preview.
+  function paintZoom(){
+    choices.forEach((btn,i)=>{
+      btn.setAttribute('aria-pressed',String(i===selected));
+      btn.disabled=!shots[i].classList.contains('ready');
+    });
+    enlarged.drawImage(shots[selected].querySelector('canvas'),0,0);
+    enlarged.canvas.setAttribute('aria-label',choices[selected].textContent+' · '+$('frame').textContent);
+    zoom.querySelector('output').textContent=$('frame').textContent;
+  }
+  function openZoom(i,event){
+    const rect=shots[i].querySelector('canvas').getBoundingClientRect();
+    const x=event.detail?(event.clientX-rect.left)/rect.width:.5;
+    const y=event.detail?(event.clientY-rect.top)/rect.height:.5;
+    selected=i;
+    paintZoom();
+    zoom.showModal();
+    // On narrow screens the image can be panned. Start at the tapped detail.
+    viewport.scrollLeft=x*viewport.scrollWidth-viewport.clientWidth/2;
+    viewport.scrollTop=y*viewport.scrollHeight-viewport.clientHeight/2;
+  }
+  choices.forEach((btn,i)=>btn.onclick=()=>{selected=i;paintZoom()});
+  zoom.onclick=e=>{
+    if(e.target===zoom||e.target===enlarged.canvas||e.target.closest('.zoom-close'))zoom.close();
+  };
 
   function thumbnails(){
     const canvas = $('thumbs'), sheet = cache.get(sheetName(clip));
@@ -178,6 +210,7 @@
   for(const btn of modes)btn.onclick=()=>{
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
     screen.dataset.view=btn.dataset.mode;
+    shots.forEach(shot=>shot.inert=btn.dataset.mode==='wipe');
     $('split').hidden=btn.dataset.mode!=='wipe';
   };
   $('split').oninput=()=>screen.style.setProperty('--split',$('split').value+'%');
@@ -187,20 +220,40 @@
   slider.oninput=()=>{const next=+slider.value;init();request(next)};
   slider.onchange=()=>{if(clip)request(+slider.value,true)};
 
-  // In side-by-side mode a horizontal drag also scrubs time. Wipe mode owns its own divider.
-  let drag=null;
+  // Keep pointer capture on the button so a tap and a keyboard click both open the viewer.
+  let drag=null, suppressClick=false;
+  shots.forEach((shot,i)=>{
+    shot.querySelector('button').onclick=e=>{
+      if(screen.dataset.view!=='pair'||!shot.classList.contains('ready'))return;
+      if(e.detail&&suppressClick)return;
+      openZoom(i,e);
+    };
+  });
   screen.onpointerdown=e=>{
-    if(screen.dataset.view!=='pair'||!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+    const button=e.target.closest('.shot button');
+    if(!button||screen.dataset.view!=='pair'||!e.isPrimary||e.button!==0)return;
     init();
-    drag={pointer:e.pointerId,x:e.clientX,start:raw};
-    screen.setPointerCapture(e.pointerId);
+    suppressClick=false;
+    drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,start:raw};
+    button.setPointerCapture(e.pointerId);
   };
   screen.onpointermove=e=>{
     if(!drag||drag.pointer!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!suppressClick&&Math.hypot(dx,dy)<7)return;
+    suppressClick=true;
+    if(!drag.scrubbing&&Math.abs(dx)<=Math.abs(dy))return;
+    drag.scrubbing=true;
+    screen.classList.add('scrubbing');
     const width=Math.min(540,screen.clientWidth*.86);
-    const delta=Math.round((e.clientX-drag.x)/width*(clip.frame_count-1));
+    const delta=Math.round(dx/width*(clip.frame_count-1));
     const n=Math.max(first(clip),Math.min(last(clip),drag.start+delta));
     if(n!==raw)request(n);
   };
-  screen.onlostpointercapture=()=>{if(drag){drag=null;request(raw,true)}};
+  screen.onlostpointercapture=e=>{
+    if(!drag||drag.pointer!==e.pointerId)return;
+    screen.classList.remove('scrubbing');
+    if(drag.scrubbing)request(raw,true);
+    drag=null;
+  };
 })();

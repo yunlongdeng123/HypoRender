@@ -7,7 +7,7 @@
 - [驶近路口](https://yunlongdeng123.github.io/HypoRender/#drive) 沿实测轨迹回放三目画面。3DGS 按原相机位姿渲染，扩散后处理参考同一时刻各相机的实拍图。第 70 帧的自车和周围参与者位置与两个闭环回合的首帧对齐。
 - [制动响应峰值](https://yunlongdeng123.github.io/HypoRender/?trip=brake&frame=52#drive) 显示第 5.2 秒的三目前视和后车位置差。可在「视觉跟车」和「制动干预」之间切换，保留时间位置。
 - [行人让行](https://yunlongdeng123.github.io/HypoRender/#feedback) 保持行人路径和跟车约束相同，只切换行人运动预测。图中选取一对轨迹，汇总包含两个种子各 32 次推演。
-- [路口候行](https://yunlongdeng123.github.io/HypoRender/?edit=138#editing) 取第 119–150 帧，[驶近路口](https://yunlongdeng123.github.io/HypoRender/?edit=004#editing) 取第 004–028 帧。并排比较正前视相机实拍、保留前车的重建结果、反事实编辑移除前车的结果。两组重建均经过扩散后处理。「滑动」对比移除前后的画面。链接中的 edit 指定原始帧号。
+- [路口候行](https://yunlongdeng123.github.io/HypoRender/?edit=138#editing) 取第 119–150 帧，[驶近路口](https://yunlongdeng123.github.io/HypoRender/?edit=004#editing) 取第 004–028 帧。点击任一画面放大，在大图下方切换同帧实拍、保留前车和移除前车的结果。横向拖动画面可切帧，「滑动」可对比移除前后的细节。链接中的 edit 指定原始帧号。
 
 ~~~mermaid
 flowchart LR

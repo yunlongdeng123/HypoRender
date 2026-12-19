@@ -15,11 +15,11 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/yunlongdeng123/HypoRender/main/docs/v91/hyporender.png">
   <link rel="icon" href="assets/icon.svg?v=hr14">
   <link rel="preload" as="image" href="assets/drive/approach.webp">
-  <link rel="stylesheet" href="style.css?v=front19">
+  <link rel="stylesheet" href="style.css?v=zoom19">
   <link rel="stylesheet" href="drive.css?v=front19">
   <script defer src="data.js?v=front19"></script>
   <script defer src="assets/drive/frames.js?v=syn13"></script>
-  <script defer src="edit.js?v=front19"></script>
+  <script defer src="edit.js?v=zoom19"></script>
   <script defer src="drive.js?v=front19"></script>
   <script defer src="app.js?v=frames13"></script>
 </head>
@@ -93,7 +93,7 @@
   <section class="wrap block demo" id="editing" aria-label="前车移除与遮挡恢复">
     <p class="kicker">SCENE EDITING</p>
     <h2>移除前车，露出被遮挡的皮卡</h2>
-    <p class="lead">拖动时间轴查看同一时刻的正前视画面。选择「滑动」对比移除前后的细节。</p>
+    <p class="lead">点击画面放大，拖动时间轴逐帧查看。选择「滑动」对比移除前后的细节。</p>
     <div class="film-head">
       <span class="scene">SCENE 065 <b>/</b> FRONT</span>
       <div class="group clips" role="group" aria-label="选择精选片段">
@@ -107,21 +107,33 @@
     </div>
     <div id="screen" class="screen" data-view="pair">
       <figure class="shot actual">
-        <canvas width="832" height="480" role="img" aria-label="同一时刻的正前视相机实拍"></canvas>
+        <button type="button" aria-haspopup="dialog" aria-label="放大正前视相机实拍"><canvas width="832" height="480"></canvas></button>
         <figcaption><strong>相机实拍</strong><span>正前视相机 · 畸变校正与裁剪</span></figcaption>
       </figure>
       <figure class="shot keep">
-        <canvas width="832" height="480" role="img" aria-label="保留白色前车的重建画面"></canvas>
+        <button type="button" aria-haspopup="dialog" aria-label="放大保留前车的重建画面"><canvas width="832" height="480"></canvas></button>
         <figcaption><strong>保留前车</strong><span>3DGS 重建 + 扩散后处理</span></figcaption>
       </figure>
       <figure class="shot remove">
-        <canvas width="832" height="480" role="img" aria-label="反事实编辑移除白色前车后的重建画面"></canvas>
+        <button type="button" aria-haspopup="dialog" aria-label="放大移除前车的编辑画面"><canvas width="832" height="480"></canvas></button>
         <figcaption><strong>移除前车</strong><span>3DGS 重建 + 反事实编辑 + 扩散后处理</span></figcaption>
       </figure>
       <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
       <input type="range" id="split" aria-label="拖动查看保留前车和移除前车的结果" min="0" max="100" value="50" hidden>
     </div>
     <p class="caption wipe-method">两侧均采用 3DGS 重建与扩散后处理。右侧通过反事实编辑移除前车。</p>
+    <dialog id="editZoom" aria-label="正前视画面对比">
+      <button type="button" class="zoom-close" aria-label="关闭大图" autofocus>×</button>
+      <div class="zoom-image"><canvas width="832" height="480" role="img"></canvas></div>
+      <div class="zoom-bar">
+        <div class="group" role="group" aria-label="切换同一帧的画面">
+          <button type="button">相机实拍</button>
+          <button type="button">保留前车</button>
+          <button type="button">移除前车</button>
+        </div>
+        <output></output>
+      </div>
+    </dialog>
     <div class="transport">
       <button id="backFrame" aria-label="上一帧" title="上一帧" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="filmstrip" id="strip">
