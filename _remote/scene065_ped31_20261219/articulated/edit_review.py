@@ -72,7 +72,8 @@ def main():
     from core.review import review
     import train
     key=verify()
-    assert ROOT==job and run.name=='sh_5k' and run.parent.parent==ROOT/'runs'
+    assert ROOT==job and (run.name=='sh_5k' or run.name.startswith('sh_5k_retry')) and run.parent.parent==ROOT/'runs'
+    assert Path(load(run.parent/'formal.json')['checkpoint']).parent==run
     assert load(run.parent/'smoke_passed.json')['binding']==key==load(run.parent/'formal.json')['binding']
     ck=load(run/'last_checkpoint.json')
     path=Path(ck['path'])
@@ -83,7 +84,12 @@ def main():
         shared=False,shadow_geometry='R',shadow_objective='domain',evaluate_only=True)
     _,bundle,_,counter,_,first,_=train.setup(cli,out,write_restore_probe=False)
     assert first==counter['optimizer_updates']==5000 and not counter['smoke']
-    rec=controls(bundle,dict(binding=key,step=first,checkpoint=ck['sha256'],script=sha(__file__)))
+    from paired import paired
+    with torch.no_grad():
+        validation=paired(bundle)
+    (out/'paired.json').write_text(json.dumps(validation,allow_nan=False,indent=2))
+    rec=controls(bundle,dict(binding=key,step=first,checkpoint=ck['sha256'],script=sha(__file__),
+                             paired=validation))
     (out/'layer_edit.json').write_text(json.dumps(rec,allow_nan=False,indent=2))
     print('CONTROL_CHECK',out,rec['engineering_ok'],flush=True)
     assert rec['engineering_ok']

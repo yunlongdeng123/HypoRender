@@ -68,7 +68,16 @@
     evidence("工程短跑", num(train.smoke_seconds,1) + " 秒", "恢复" + yes(train.restored),
       "与正式训练分开计步", train.restored);
   }
-  const body = data.body5000 || data.body600;
+  const resume = data.provenance?.recovery;
+  if (resume) {
+    evidence("正式训练断点", "第 " + resume.step + " 步",
+      resume.equal ? "完整状态恢复通过" : "保存文件已核验",
+      "额外计算 " + resume.discarded + " 步 · 不计入有效步数", resume.equal ? true : null);
+  }
+  if (train.saved && train.cadence) {
+    evidence("最近完整保存","第 "+train.saved+" 步","每 "+train.cadence+" 步滚动保存","每 20 步检查显存余量");
+  }
+  const body = data.body5000 || data.body1200 || data.body1000 || data.body600;
   if (body?.editing?.length) {
     const restored = body.editing.every(r => r.restore_max === 0 && r.identity_rgb_delta === 0);
     evidence((body.smoke ? "短测" : "正式") + " · " + body.step + " 步",
@@ -80,10 +89,22 @@
     evidence("轨迹姿态", f.valid + " / 184 个时刻", "关键点投影误差",
       num(f.metrics.initial_weighted_px) + " → " + num(f.metrics.weighted_px) + " 像素 · " + f.measured + " 帧拟合");
   }
+  for (const g of data.gaps || []) {
+    evidence("遮挡区间",raw(g.first)+"–"+raw(g.last),
+      g.blocked_centres+" 帧投影中心被挡",
+      "框内 "+g.in_box+" 个回波 · "+g.behind_actors+" 个受前景遮挡");
+  }
   if (data.layer_edit) {
     const e = data.layer_edit;
     evidence("分层编辑", e.views + " 个相机视图", "工程检查" + yes(e.engineering_ok),
       "独立图层、平移、姿态替换与恢复", e.engineering_ok);
+    if (e.paired?.mean) {
+      const mean = e.paired.mean;
+      for (const [id, label] of [["old5k","旧版 5K"],["new5k","关节高斯 5K"],["old35k","旧版 35K"]]) {
+        evidence(label,"4 个验证时刻 × 3 路","PSNR " + num(mean[id].psnr) + " dB · SSIM " + num(mean[id].ssim,3),
+          "raw039、044、049、139 · 全图有效像素");
+      }
+    }
   }
   if (hasReview) {
     for (const [key, name] of Object.entries(stageNames)) {

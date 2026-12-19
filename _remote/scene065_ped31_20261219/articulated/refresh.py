@@ -35,7 +35,7 @@ def fetch(src, rel, checksum):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--attempt',default='1797697599953892924')
+    parser.add_argument('--attempt',default='1797700222344123998')
     parser.add_argument('--version',type=int,default=2)
     parser.add_argument('--note')
     args=parser.parse_args()
@@ -55,13 +55,15 @@ def main():
         fetch(f'{src}/{key}/preview.jpg',key+'_preview.jpg',data[key]['preview_sha256'])
     selected=data['review'] or data.get('engineering')
     if selected:
-        folder='review5k' if data['review'] else 'review2k'
+        folder=data['review_folder'] if data['review'] else 'review2k'
+        assert folder in ('review2k','key5k','review5k')
         for row in selected['rows']:
             rel=row['preview']
             if not rel:
                 continue
             assert re.fullmatch(r'images/[a-z0-9_]+_raw[0-9]{3}_CAM_FRONT(_LEFT|_RIGHT)?\.png',rel)
-            fetch(f'{src}/{folder}/{rel}',folder+'/'+rel,row['preview_sha256'])
+            local='review5k' if data['review'] else 'review2k'
+            fetch(f'{src}/{folder}/{rel}',local+'/'+rel,row['preview_sha256'])
     data['note']=args.note or '31 号行人在 184 个时刻有物理轨迹。113 个时刻拟合到姿态，28 个采用插值，6 个短时沿用邻近姿态。其余 37 个时刻保留物理身份，暂停视觉渲染。'
     script='window.PED31 = '+json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))+';\n'
     dest=PAGE/'status.js'

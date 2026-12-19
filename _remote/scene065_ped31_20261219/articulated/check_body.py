@@ -13,11 +13,12 @@ import torch
 
 @torch.no_grad()
 def check(path):
-    job = path.parents[3]
+    stage = path.parent.parent if path.parent.name=='rolling' else path.parent
+    job = stage.parents[2]
     sys.path[:0] = [str(job), str(job/'runtime/code'),str(job/'runtime/engine'),str(job/'runtime/base_code')]
     from core import spec
     from core.person import Person, velocity_context
-    assert job == spec.ROOT and path.parents[2] == job/'runs'
+    assert job == spec.ROOT and stage.parent.parent == job/'runs'
     key = spec.verify()
     rec = json.loads(Path(str(path)+'.json').read_bytes())
     assert rec['sha256'] == spec.sha(path)
