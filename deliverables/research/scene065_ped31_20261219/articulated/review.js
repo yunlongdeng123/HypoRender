@@ -37,7 +37,7 @@
   const actualGroups = groups.filter(([, stages]) => reviewRows.some(r => stages.includes(r.stage)));
   let tab = hasReview ? "review" : "probe4", group = 0, idx = 0, frames = [], request = 0;
   const step = train.step ?? review.step;
-  $("phase").textContent = train.phase || (hasReview ? "5K 评估记录" : "独立人体探针");
+  $("phase").textContent = data.state === "complete" && review.step === 5000 ? "正式训练完成" : (train.phase || (hasReview ? "5K 评估记录" : "独立人体探针"));
   $("step").textContent = Number.isFinite(step) ? step.toLocaleString("en-US") + " / 5,000 步" : "";
   $("updated").textContent = train.updated || "正前视 · 原生高斯渲染";
   if (data.note) {
@@ -73,6 +73,8 @@
     evidence("正式训练断点", "第 " + resume.step + " 步",
       resume.equal ? "完整状态恢复通过" : "保存文件已核验",
       "额外计算 " + resume.discarded + " 步 · 不计入有效步数", resume.equal ? true : null);
+    if (resume.sampler_matches) evidence("断点重放",resume.sampler_matches+" 步采样一致",
+      "损失差均值 "+num(resume.repeated_mean_loss_delta,5),"最大差 "+num(resume.repeated_max_loss_delta,5));
   }
   if (train.saved && train.cadence) {
     evidence("最近完整保存","第 "+train.saved+" 步","每 "+train.cadence+" 步滚动保存","每 20 步检查显存余量");
@@ -113,6 +115,13 @@
       const subset = reviewRows.filter(r => r.stage === key && r.preview);
       evidence(version+" · " + name, s.frames + " / " + s.expected + " 个相机视图",
         "工程检查" + yes(s.engineering_ok), "对照图 " + subset.length + " 张", s.engineering_ok);
+      if (["sequence","edge_clip"].includes(key)) {
+        const pairs = Object.values(s.temporal || {}).filter(p => p.residual_motion_px?.n > 0);
+        const count = pairs.reduce((acc,p) => acc + p.residual_motion_px.n,0);
+        if (count) evidence("正前视 · "+name, count+" / 16 对相邻帧可测",
+          "中心偏差变化最大 "+num(Math.max(...pairs.map(p=>p.residual_motion_px.max)))+" px",
+          key === "edge_clip" ? "raw141–144 遮挡，缺少可用观测" : "以行人投影框中心为参照");
+      }
     }
   } else {
     evidence("整场 5K", "目标 5,000 步", train.phase || "待载入", "等待正式评估记录");
