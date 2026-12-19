@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scene 065 · a17 左切闭环</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1017;color:#e6eef8;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--a:#75e7ce;--b:#94bdec;--line:#263a4c}
+main{width:min(96%,1760px);margin:0 auto;padding:13px 0 30px}h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,2vw,30px)}h2{font-size:19px}small,.muted,footer{color:#9fb4c8}a{color:#a5cfff;text-decoration:none}button,select{font:inherit;color:inherit;background:#141f2c;border:1px solid #31465c;border-radius:8px;padding:6px 12px;cursor:pointer}button:hover,select:hover{background:#1c3343}select{max-width:100%}button.on,button.hot{background:#153631;color:var(--a);border-color:#438c80}b{font-weight:650}output{font:600 17px Consolas;color:var(--a)}
+header,.bar,.legend,.pairtitle,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.pairtitle,.line{justify-content:space-between}.bar,.legend{margin:10px 0}.tag{font-size:12px;letter-spacing:1px;color:#86c5ba}#cases{display:flex;gap:5px;flex-wrap:wrap}#slider{flex:1;min-width:140px;accent-color:var(--a);height:23px}#keys button{padding:3px 11px;font-size:14px}#story{color:#bcd0e4;margin:6px 0}.legend span{margin-left:auto}
+.row{border-radius:11px;border:1px solid var(--line);background:#101b26;overflow:hidden;margin:10px 0}.pairtitle{padding:7px 12px;color:var(--a)}#r1 .pairtitle{color:var(--b)}.numbers{display:flex;gap:16px;flex-wrap:wrap;color:#dceaf9;font-size:14px}.view{display:grid;grid-template-columns:1fr 3fr}.view canvas,.view video{width:100%;height:auto;display:block;background:#081018}.view canvas{aspect-ratio:3/2}.view video{aspect-ratio:9/2}.movie{position:relative;overflow:hidden;cursor:zoom-in}.movie:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.22%,#101b26 33.22% 33.48%,transparent 33.48% 66.56%,#101b26 66.56% 66.82%,transparent 66.82%);pointer-events:none}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;text-align:center;font-size:13px;color:#b7cbdd;background:#142231;padding:4px 0}.notes{padding:6px 10px;color:#a9c2d6;font-size:13px}.movie i{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;color:#9cb2c8;font-style:normal}.movie i:empty{display:none}.row.late .view{opacity:.38}
+.panel,details{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#101923}summary{cursor:pointer;color:#b9d6ed;font-weight:600}.plot{width:100%;height:155px;display:block;cursor:crosshair}.table{overflow:auto}table{border-collapse:collapse;text-align:left;min-width:680px;width:100%}td,th{padding:9px 8px;border-bottom:1px solid var(--line)}th{color:#99b1c9;font-weight:500}.hit{color:#ffab90}.teal{color:var(--a)}.blue{color:var(--b)}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}.flow b{background:#172c3d;border:1px solid #35536a;border-radius:7px;padding:7px 13px;text-align:center}.flow em{color:var(--a);font-style:normal}p,footer{margin-top:9px}dialog{max-width:96vw;width:min(90vw,990px);margin:auto;background:#101923;border:1px solid #557186;color:white;padding:10px;border-radius:12px}dialog::backdrop{background:#000c}dialog div.clip{overflow:hidden}dialog video{width:300%;max-width:none;display:block}dialog .line{padding-bottom:8px}
+@media(max-width:740px){body{font-size:13px}.numbers{font-size:12px;gap:7px}.view{grid-template-columns:1fr}.view canvas{max-height:156px;object-fit:contain}.cols{display:none}.pairtitle{gap:4px}.notes{font-size:12px}button,select{padding:6px}.legend span{margin-left:0}.bar{gap:5px}.panel{padding:9px}}
+</style></head>
+<body><main>
+<header><div><div class="tag">SCENE 065　/　UniAD × SMART</div><h1>a17 向左加塞 · 闭环回放</h1></div>
+<div class="bar"><select id="group" aria-label="模型与渲染"></select><a id="ledger" target="_blank">实验记录 ↗</a></div></header>
+<div class="bar"><div id="cases"></div><span>对照</span><select id="against" aria-label="下排对照"></select></div>
+<div id="story"></div><div class="bar" id="research"><button id="testLive">在线闭环</button><button id="testStill">同位姿修复前后</button><a href="#quality">查看碰撞诊断 ↓</a></div>
+<section id="matched" class="panel" hidden>
+<div class="line"><h2>固定轨迹 · 正前视</h2><span id="matchraw" class="teal"></span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:10px 0;color:#b0c9de"><b>仅清理残影</b><b>清理残影 + ReCam</b></div>
+<video muted playsinline id="pairvid" style="width:100%;display:block;aspect-ratio:3/1" src="media/paired_front.mp4" preload="metadata"></video>
+<div class="bar" id="timeline"></div><p>两组使用相同自车位姿、周车状态、左右前视和初始历史，仅替换正前视输入。这里的规划输出不执行，便于隔离画面影响。</p></section>
+<div id="live">
+<div class="bar"><button id="play" class="hot">播放</button><button id="back" aria-label="上一帧">←</button><input type="range" min="0" id="slider" aria-label="世界时刻"><button id="next" aria-label="下一帧">→</button><output id="raw"></output><select id="speed" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div>
+<div class="legend" id="keys"></div>
+<div id="rows"></div>
+<div class="legend"><b class="teal">自车</b>　<b style="color:#ffb462">a17</b>　<b style="color:#ad9bff">a3</b>　<small>俯视图等比例 · 虚线为车道边界</small><span class="muted">点选单路画面放大 · 键盘 ← → 逐帧</span></div>
+<section class="panel"><div class="line"><h2>自车响应</h2><div><span class="teal">━ 上排</span>　<span class="blue">━ 下排</span>　<select id="metric" aria-label="曲线指标"><option value="v">速度 m/s</option><option value="acc">纵向控制 m/s²</option><option value="gap">a17 纵向净距 m</option><option value="lane">自车偏离车道中心 m</option></select></div></div><canvas id="chart" class="plot"></canvas><div id="difference" class="muted"></div></section>
+</div>
+<section id="quality" class="panel">
+<div class="line"><h2>画质、跟踪与接触</h2><a href="checks/diagnosis.json" target="_blank">规划与物理复核 ↗</a></div>
+<p>固定 a17 的左切轨迹。每组从相同的三目历史启动。时间按 10 Hz 世界时钟与帧间车框相交采样估算。</p>
+<div class="table"><table><thead><tr><th>独立闭环</th><th>raw065 至 095 匹配</th><th>首次接触</th><th>终帧速度</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>原生 35K</td><td>0 / 7</td><td>9.675 s</td><td>2.99 m/s</td><td>raw065 置信度降至 0.285</td></tr>
+<tr><td>清理旧车位</td><td>0 / 7</td><td>9.670 s</td><td>3.05 m/s</td><td>残影减轻，跟踪仍丢失</td></tr>
+<tr><td>原生 + 跟踪门限 0.12</td><td>0 / 7</td><td>9.690 s</td><td>3.00 m/s</td><td>低分轨迹 7 次进入运动预测</td></tr>
+<tr><td class="teal">清理 + 在线 ReCam</td><td class="teal">2 / 7</td><td>9.735 s</td><td>2.99 m/s</td><td>raw065、070 恢复匹配，raw075 再次失配</td></tr>
+</tbody></table></div>
+<p><b>画面影响</b>　固定 ReCam 组走过的世界状态，只修正画面下方中央也能恢复两次匹配，只修外围则没有恢复。中央区域包含车辆与邻近路面。<a href="checks/matched.json" target="_blank">四组同轨迹重放 ↗</a></p>
+<p><b>规划与执行</b>　按固定加塞轨迹投影，原生组在 raw070 给出的三秒规划已与 a17 重叠。raw085 起改用逐步增至 3 m/s² 的制动可以避开前车，但按日志运动的后车 a0 在 raw115 发生接触。<a href="checks/paired.json" target="_blank">原生与清理对照 ↗</a></p>
+<p><b>真实相机对照</b>　原轨迹上，18 次决策里实拍有 8 次、35K 有 9 次半秒规划距离小于直线最大制动下界。两组均用三前视与后三路黑图。<a href="../../../_remote/scene065_cut_20261219/uniad/road_pair.json" target="_blank">实拍配对 ↗</a></p>
+</section>
+<section class="panel"><div class="line"><h2>回合结果</h2><small>前 1 秒为共同历史，碰撞时停止</small></div><div class="table"><table><thead><tr><th>控制方案</th><th>结束帧</th><th>末速 m/s</th><th>a17 车心过线</th><th>接触对象</th><th>三目时刻</th><th>模型输入</th><th>a17 匹配</th></tr></thead><tbody id="table"></tbody></table></div><p class="muted">a17 匹配按 UniAD 车辆跟踪框与物理中心最近、距离不超过 2.5 米、分数至少 0.30 统计。匹配只用于事后检查。</p></section>
+<section class="panel"><h2>每次决策的数据流</h2><div class="flow"><b>三维世界状态<br><small>自车 · 周车 · 地图</small></b><em>→</em><b>35K 三目渲染<br><small>可选清理与正前视 ReCam</small></b><em>→</em><b>UniAD<br><small>RGB · 自车运动</small></b><em>→</em><b>轨迹跟踪<br><small>加速度 · 转角</small></b><em>→</em><b>车辆动力学<br><small>10 Hz 碰撞检查</small></b><em>↺ 更新世界</em></div>
+<div class="flow"><b>最近 11 个状态</b><em>→</em><b>固定轨迹 / SMART / 其他车辆日志</b><em>→</em><b>周车位姿</b><em>↗ 同步更新</em></div>
+<p>UniAD 每 0.5 秒输出 6 个轨迹点。跟踪器每 0.1 秒更新一次控制量。a17 的固定左移量为 3.18 米。L3 在 SMART 的 128 个候选中按左切目标、预计间距和碰撞筛选，越线前预计后距不足 2 米时改用原车道目标。</p></section>
+<details><summary>排查模型与画面</summary><p>旧版 UniAD_SIM 有历史特征，但接入时传入的帧间位移为零。实测位姿版本逐步核验历史位移与偏航差。主实验采用与轨迹累积轴匹配的 <a target="_blank" href="https://github.com/OpenDriveLab/UniAD/releases/tag/v1.0.1">官方 v1.0.1 权重</a>。旧版本留作对照。</p><p>ReCam 从 raw060 开始使用当下及之前 16 个 10 Hz 时刻，同机位条件和源图一致，端点复制至 121 帧，12 步采样只取最后一个真实时刻。相邻窗口不使用未来画面。左右前视保持对应机位的 35K 输出。</p><p>路面清理仅针对 a17 离开的位置，利用此前时刻的道路点与颜色。原生和清理版各自闭环，分叉后的相机位置可能不同。</p>
+<p><a href="checks/media.json" target="_blank">媒体清单 ↗</a>　<a id="hashes" target="_blank">逐帧摘要 ↗</a>　<a href="../../../_remote/scene065_cut_20261219/uniad/receipt.json" target="_blank">位姿核验 ↗</a></p></details>
+<footer>免责声明　这是 scene-065 的短时闭环诊断。UniAD 接入三路前视，三路后视以黑图补位。影片为本机压缩预览，模型读取无损 PNG。近车形变、生成细节和插值仍可能影响判断。在线 ReCam 只处理指定决策帧的正前视。碰撞采用动态对象平面框，不能用单个回合推断通用驾驶安全性。</footer>
+</main>
+<dialog id="zoom"><div class="line"><b id="ztitle"></b><div><button id="zp">播放</button> <button id="close">关闭</button></div></div><div class="clip"><video muted playsinline id="zvideo"></video></div></dialog>
+<script src="results.js"></script><script src="app.js"></script></body></html>

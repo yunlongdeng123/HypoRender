@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
-<title>Scene 065 · 199 帧横移与闭环测试</title>
+<title>Scene 065 · a17 加塞闭环与三目编辑</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1017;color:#e9f0f7;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{font-size:clamp(21px,2vw,32px);font-weight:660}h2{font-size:20px;margin:28px 0 10px}a{color:#90caff;text-decoration:none}a:hover{text-decoration:underline}input{accent-color:#72e1ca;flex:1;min-width:96px}button,summary{font:inherit;color:#c8d8eb;cursor:pointer}button{border:1px solid #2e4254;background:#131e2a;padding:6px 13px;border-radius:7px}button[aria-pressed=true]{color:#8ff6de;background:#163734;border-color:#438779}button:disabled{opacity:.5;cursor:default}button:hover:enabled{border-color:#79c7c5}header,nav,.bar,.segment,.title,.legend,.flow,.center,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.title,.legend{justify-content:space-between}nav{gap:18px;font-size:14px}.tag,.selected,output{color:#79e7ce}.tag{font:600 13px/1.6 Consolas,monospace;letter-spacing:.06em}.muted,small,.legend,.flow{color:#9fb5cc}small{font-size:13px}
@@ -13,6 +13,27 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 <script defer src="bev_data.js"></script><script defer src="bev.js"></script><script defer src="full_data.js"></script><script defer src="full.js"></script>
 </head>
 <body>
+<div style="width:min(96%,1760px);margin:12px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap" id="workspaces">
+<a href="#cutin">a17 左切闭环</a><a href="#recam">ReCam 碰撞对照</a><a href="#runs">199 帧三目编辑</a><a style="margin-left:auto" target="_blank" href="../../../scene065_cut_20261219/index.html">独立回放 ↗</a>
+</div>
+<iframe id="cutin" title="a17 左切闭环三目回放" style="width:100%;height:1500px;border:0" src="../../../scene065_cut_20261219/index.html"></iframe>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const panel=document.getElementById('cutin'),old=document.querySelector('main'),nav=document.getElementById('workspaces');
+ function swap(){
+  const recam=location.hash==='#recam',active=recam||location.hash==='#cutin'||(!location.hash&&!location.search);
+  panel.hidden=!active;old.hidden=active;
+  if(recam)panel.contentWindow.postMessage('showRecam','*');
+  if(location.hash==='#cutin')panel.contentWindow.postMessage('showL1','*');
+  [...nav.children].slice(0,3).forEach((link,i)=>{link.style.cssText='display:inline-block;border-radius:8px;padding:6px 14px;background:'+(i===(recam?1:active?0:2)?'#17423c;color:#8ce6d4':'#142334;color:#b3cbe1')});
+  if(!active)panel.contentWindow.postMessage('pauseReview','*');
+  if(active||location.hash==='#runs')window.scrollTo(0,0)
+ }
+ panel.addEventListener('load',swap);
+ window.addEventListener('message',e=>{if(e.source===panel.contentWindow&&e.data?.cutTop)window.scrollTo(0,0);if(e.source===panel.contentWindow&&Number.isFinite(e.data?.cutHeight))panel.style.height=Math.min(9000,Math.max(640,e.data.cutHeight+15))+'px'});
+ addEventListener('hashchange',swap);swap();
+});
+</script>
 <main>
 <header><div><div class="tag">SCENE 065　/　R04 · R16　·　10 Hz　·　199 帧</div><h1>自车横移与闭环验证</h1></div>
 <nav><a href="index.html">三目工作台</a><a href="../../../scene065_closed_loop_matrix_20261214/index.html">需求矩阵</a><a href="qwen_turbo_ab/index.html">Qwen 8 / 40 步</a></nav></header>
