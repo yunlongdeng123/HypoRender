@@ -7,7 +7,8 @@ flowchart LR
   A[三目实拍与同帧 LiDAR] --> B[训练帧分离与遮挡检查]
   B --> C[静态层与道路取色]
   B --> D[车辆局部高斯]
-  B --> E[行人逐时刻局部点]
+  B --> K[正前视关键点与同帧点云]
+  K --> E[24 关节蒙皮与共享可变形高斯]
   F[物理轨迹与相机标定] --> G[同一深度排序的 S1 渲染]
   C --> G
   D --> G
@@ -18,7 +19,11 @@ flowchart LR
   J[原机位旧 35K] --> I
 ```
 
-## 优云智算运行入口
+## 当前入口
+
+行人 31 当前采用共享的关节高斯，见[复现实验](articulated/README.md)和[训练及对照页](../../deliverables/research/scene065_ped31_20261219/articulated/index.html)。下方保留旧版逐时刻点层的部署与 CPU 复验记录。旧版训练入口已停用，本轮只使用其冻结的场景初始化与数据加载逻辑。
+
+## 旧版逐时刻点层与优云智算迁移
 
 部署源目录为 `/root/autodl-tmp/_wsjob/scene065_ped31_20261219`。相邻的 `scene065_ped31_20261219_lean` 是独立训练目录，仅修改配置内的四个私有路径与正前图像缩放时机。原始观测、旧权重、缓存和原运行清单只读。当前使用 [CPU 复验回执](../../deliverables/research/scene065_ped31_20261219/checks/youyun_cpu.json)，原始运行清单与新清单的关系见[加载器记录](../../deliverables/research/scene065_ped31_20261219/checks/youyun_lean.json)。
 
@@ -41,7 +46,7 @@ CUDA_VISIBLE_DEVICES="" "$PY" -B youyun/ready.py --refresh
 1. `paths.py` 按 G1 原始清单比对 1,990 份输入，缺失时只补回 `frozen_evidence/observations` 链接。核对旧 35K 评价文件、恢复比较器、时间轴与缓存的结果见[路径记录](../../deliverables/research/scene065_ped31_20261219/checks/youyun_paths.json)和 CPU 复验回执。
 2. `repeat.py` 验证初始身份、独立删除与恢复、留出投影及评价逻辑。`baseline_sweep.py` 解码 597 组对照并重算 117 张验证图。相机集合按原生时间索引构建，旧标记中的 20 个冲突时刻只作记录。
 3. `seed_replay.py` 复算原始点云顺序、车辆和行人过滤、道路取色。`loader_cpu.py` 在 CPU 测试中将相机数组映射到临时文件，重定向张量分配，在 199 个时刻比对缩放前后送入模型的张量。通过后核对 480 个训练观测、117 个留出观测、静态道路证据与采样器恢复。常驻图像数组减少 93.75%，计算范围只含正前实拍、动态 RGB、天空和实例四类。
-4. 单卡开机后，在同一源目录的全新终端用 `"$PY" -B -u youyun/ready.py --execute` 启动。运行前复核主存至少 16 GiB、可用显存至少 20,000 MiB、磁盘至少 22,000,000,000 字节。三份扩展仅含 sm_86 cubin，无 PTX。按 [NVIDIA 兼容规则](https://docs.nvidia.com/cuda/ada-compatibility-guide/index.html) 检查实际算力，兼容示例见[设备列表](https://developer.nvidia.com/cuda/gpus)。如需不同架构，在隔离环境重建三份扩展并重新核验，保留原环境及 24 通道光栅化配置。
+4. 旧版启动脚本为 `youyun/ready.py`。运行前复核主存至少 16 GiB、可用显存至少 20,000 MiB、磁盘至少 22,000,000,000 字节。三份扩展仅含 sm_86 cubin，无 PTX。按 [NVIDIA 兼容规则](https://docs.nvidia.com/cuda/ada-compatibility-guide/index.html) 检查实际算力，兼容示例见[设备列表](https://developer.nvidia.com/cuda/gpus)。如需不同架构，在隔离环境重建三份扩展并重新核验，保留原环境及 24 通道光栅化配置。
 5. 训练日志位于 `scene065_ped31_20261219_lean/runs/<时间戳>`。先做至少 600 秒真实训练短跑，恢复第 600 步、重放至 611，检查 2K 切换和评价，随后正式从零到 5K 停止。手动评价在该独立目录执行。
 
 ## 原始实验与复建说明
@@ -71,4 +76,4 @@ CUDA_VISIBLE_DEVICES="" "$PY" -B launch.py
 
 行人身份绑定轨迹 `hwjbzpqVKF5st6Cw21qCyg`，独立编辑标签 1031。以每个训练时刻的单次扫描为局部形体，学习受限位置、颜色、尺度和透明度残差。相邻训练帧的双向近邻在 0.16 米内形成局部对应，插值时只保留一份形体。没有匹配时使用两帧以内的单帧数据，超出范围单列形体缺失。身体六个高度段共享外观修正。颜色可信度低于 0.5 的点只用于弱几何监督，颜色初始值由同高度可靠训练观测的中位数给出。独立梯度不更新道路和车辆。行人可见贡献由总有效透明度减去所有现有对象和静态贡献得到，保留原始 CUDA 通道数。实例提供 `edited(active=False)`、`edited(translation_m=...)` 和 `edited(pose_source=...)`，退出上下文即恢复。
 
-**免责声明**　CPU 实测范围包括原始数据、原生入口加载、相机投影、点层查询、行人初始状态重载和解析梯度测试。尚未执行 CUDA 栅格化、真实训练或 GPU 冷恢复。逐时刻局部点没有人体骨骼约束，仅原机位正前有直接观测。三维框覆盖区域可能含背景。无独立背景真值时，删除残影需单独复核。
+**免责声明**　CPU 实测范围包括原始数据、原生入口加载、相机投影、点层查询、行人初始状态重载和解析梯度测试。旧版试跑在 600 步后结束，正式更新为零。逐时刻局部点没有人体骨骼约束，仅原机位正前有直接观测。三维框覆盖区域可能含背景。无独立背景真值时，删除残影需单独复核。

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行人 31 · 关节高斯重建 | Scene 065</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="status.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <a class="back" href="../index.html"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg> SCENE 065 <span>/</span> 三目观测</a>
+      <h1>行人 31 <span>关节高斯重建</span></h1>
+    </div>
+    <div class="status">
+      <p><b id="phase"></b> <span id="step"></span></p>
+      <small id="updated"></small>
+    </div>
+  </header>
+  <section class="desk" aria-label="对照工作台">
+    <nav id="tabs" aria-label="实验阶段"></nav>
+    <div class="controls">
+      <select id="group" aria-label="评估组" hidden></select>
+      <div id="frames" aria-label="时刻"></div>
+      <div class="actions">
+        <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+        <button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button id="zoom" title="放大同步对照" aria-label="放大同步对照" disabled><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+    </div>
+    <div id="visual" aria-live="polite"></div>
+    <div class="caption"><span id="context"></span><span id="info"></span></div>
+    <div id="stats"></div>
+  </section>
+  <p id="note" hidden></p>
+  <section class="records">
+    <div class="sectiontitle"><h2>实验记录</h2><small>训练 160 个时刻　验证 39 个时刻</small></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>阶段</th><th>覆盖</th><th>检查结果</th><th>证据</th></tr></thead>
+      <tbody id="evidence"></tbody>
+    </table></div>
+  </section>
+  <section class="method">
+    <div class="sectiontitle"><h2>重建流程</h2><small>参考 OmniRe 的<a href="https://github.com/ziyc/drivestudio/blob/main/models/nodes/smpl.py">人体建模</a>与<a href="https://github.com/ziyc/drivestudio/blob/main/models/nodes/deformable.py">非刚体形变</a></small></div>
+    <div class="flow">
+      <div><svg viewBox="0 0 32 32"><path d="M4 9h6l2-3h8l2 3h6v17H4z"/><circle cx="16" cy="17" r="6"/></svg><b>场景观测</b><small>三目实拍、标定与同帧 LiDAR</small></div>
+      <div><svg viewBox="0 0 32 32"><circle cx="17" cy="5" r="3"/><path d="m6 17 5-6 9-1 5 7m-9-6-2 8-7 9m7-9 7 3 3 6"/><circle cx="14" cy="19" r="1.5"/></svg><b>24 关节骨架</b><small>正前视关键点拟合，轨迹确定根位姿</small></div>
+      <div><svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="13" ry="6" transform="rotate(35 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="6" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="2"/></svg><b>共享规范空间高斯</b><small>关节蒙皮与时变 MLP 修正形变</small></div>
+      <div><svg viewBox="0 0 32 32"><path d="m3 10 13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg><b>整场渲染</b><small>人与车、背景统一排序，输出身份与图像</small></div>
+    </div>
+    <p>各时刻共用同一组人体高斯。骨架带动关节运动，形变网络根据局部坐标和时刻修正位置、旋转和尺度。验证时刻为 raw 编号除以 5 余 4 的帧。</p>
+  </section>
+  <footer><strong>免责声明</strong>　实验采用自建骨架及 SMPL 关节顺序，未使用官方 SMPL 人体网格。独立人体图不含场景遮挡。投影框可能包含背景，删人后显露区域缺少独立实拍真值。工程检查与视觉验收分开记录。</footer>
+</main>
+<dialog id="viewer"><div><b id="zoomTitle"></b><button id="close">关闭　×</button></div><div id="enlarged"></div></dialog>
+</body>
+</html>

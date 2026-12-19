@@ -36,14 +36,14 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 </style>
 <main>
 <header><div><div class="tag"><i></i> WAYMO · SCENE 065　/　S1　·　2026.12.19</div>
-<h1>31 号行人独立重建</h1>
+<h1>31 号行人 · 三目观测与初始化</h1>
 <p>从原始三目数据初始化，保留 35K 作为对照。第一阶段只看原生高斯。</p></div>
-<a class="badge" href="#youyun">优云智算　·　CPU 核验通过 ↓</a></header>
+<a class="badge" href="articulated/index.html">查看关节高斯重建与训练进度 ↗</a></header>
 <div class="kpis">
 <article><small>训练时刻 / 验证时刻</small><b>160 / 39</b><small>每个时刻三路相机</small></article>
 <article><small>行人有同帧点的训练时刻</small><b>109</b><small>含 4 帧新找回的行人观测</small></article>
 <article><small>训练点 / 外观候选点</small><b>4,987 / 3,052</b><small>另有 1,261 个验证点</small></article>
-<article><small>正式训练步数</small><b>0 / 5,000</b><small>5K 评审后决定是否到 10K</small></article>
+<article><small>有姿态支撑的时刻 / 在场时刻</small><b>147 / 184</b><small>113 个直接拟合，34 个由邻帧推断</small></article>
 </div>
 <section>
 <h2>行人在哪些位置丢失了</h2>
@@ -60,11 +60,11 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 <h2>训练与编辑流程</h2>
 <div class="flow" aria-label="架构组件图">
 <div><b>原始观测</b><small>三目实拍 · LiDAR</small><small>位姿 · 对象轨迹</small></div><strong>→</strong>
-<div class="center"><b>按身份拆分</b><small>静态背景 · 道路去污染</small><small>16 辆车 · 31 号行人逐帧局部点</small></div><strong>→</strong>
+<div class="center"><b>按身份拆分</b><small>静态背景 · 道路去污染</small><small>16 辆车 · 31 号行人关节高斯</small></div><strong>→</strong>
 <div><b>共享三维渲染</b><small>同一深度排序</small><small>RGB · 深度 · 身份</small></div><strong>→</strong>
 <div><b>原生三目验收</b><small>保留 · 删除 · 恢复</small><small>车辆回归 · 留出对照</small></div>
 </div>
-<p style="margin-top:12px">训练时按行人区域分配监督。高置信点约束外观，邻帧只约束互相匹配点的残差。验证时刻仅使用物理轨迹与训练帧姿态估计。</p>
+<p style="margin-top:12px">训练时按行人区域分配监督。高置信点约束外观，24 个关节驱动共享的人体高斯，形变网络细调位置、方向和尺度。验证时刻仅使用物理轨迹与训练帧姿态估计。</p>
 </section>
 <div class="grid">
 <section><h2>观测覆盖与盲区</h2>
@@ -96,7 +96,7 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 </table></div>
 <p style="margin-top:12px">迁入的三个 CUDA 扩展仅带 sm_86 内核。<a href="https://developer.nvidia.com/cuda/gpus">RTX 3090 与 RTX 4090</a> 符合<a href="https://docs.nvidia.com/cuda/ada-compatibility-guide/index.html">二进制架构要求</a>。启动前检查实际设备、显存、主存和磁盘空间。</p>
 </section>
-<section><h2>开卡后的判断顺序</h2><ol>
+<section><h2>训练与验收顺序</h2><ol>
 <li><b>真实短跑</b>　至少 600 秒训练迭代。记录显存和梯度，保存第 600 步，冷恢复重放到 611，检查 2K 阶段切换及评价。</li>
 <li><b>从第 0 步正式训练到 5K</b>　分别检查常规和车框边缘两组四帧的形体、实例归属和删除恢复。单列 raw039、139 验证帧，复查 a9、a3、a10 及缺少身份的 a27。</li>
 <li><b>四帧通过再看连续 17 帧</b>　raw048–064 检查步态和闪烁，raw128–144 检查遮挡与残影。根据旧车退化与行人效果决定是否进入 10K。</li>
@@ -113,8 +113,8 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 <a href="../../../_remote/scene065_ped31_20261219/initial/gate.json">训练集隔离</a>
 <a href="../../../_remote/scene065_ped31_20261219/initial/road_color.json">道路颜色</a>
 <a href="../../../_remote/scene065_ped31_20261219/evaluation/old35k_cpu.json">旧模型误差</a></p>
-<p style="overflow-wrap:anywhere">优云智算运行目录为 _wsjob/scene065_ped31_20261219_lean。实拍与旧 35K 对照图由本机 D 盘读取。</p></details>
-<footer><b>免责声明</b>　上图为实拍、旧 35K 与同帧观测。31 号行人只有正前视提供直接证据。补充的 598 个点中，69 个有额外稀疏静态深度可查。迁移后 12 个逐帧投影分位数有微小数值差，最大约 0.00000251 像素，总体指标相同。CPU 复验采用文件映射与 CPU 张量，未运行 CUDA 光栅化、训练或完整训练状态冷恢复。新模型的形体、删除残影、跨视角与时序质量待开卡后验收。</footer>
+<p style="overflow-wrap:anywhere">优云智算训练目录为 _wsjob/scene065_articulated31_r2。实拍与旧 35K 对照图由本机 D 盘读取。</p></details>
+<footer><b>免责声明</b>　上图为实拍、旧 35K 与同帧观测。31 号行人只有正前视提供直接证据。补充的 598 个点中，69 个有额外稀疏静态深度可查。迁移后 12 个逐帧投影分位数有微小数值差，最大约 0.00000251 像素，总体指标相同。本页记录训练前的原始观测和 CPU 复验。训练进度与编辑结果见关节高斯重建页。</footer>
 </main>
 <script src="samples.js"></script>
 <script>
