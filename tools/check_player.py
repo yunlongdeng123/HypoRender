@@ -73,12 +73,31 @@ for cut in study["video_study"]["clips"]:
         check(f.with_name(f.stem + "-" + side + ".webp"), digest)
 folder = assets / "frames"
 sums = json.loads((folder / "checksums.json").read_bytes())
+camera_dir = folder / "actual"
+comparison = study["video_study"]["comparison"]
+assert comparison["columns"] == ["actual", "keep", "remove"]
+camera = json.loads((site / comparison["actual_checksums"]).read_bytes())
+assert camera["camera"] == study["video_study"]["camera"] == "CAM_FRONT"
+assert camera["size"] == [832, 480]
+photos = camera["frames"]
+expected = set()
 for cut in study["video_study"]["clips"]:
     first, last = cut["frame_range_inclusive"]
     pairs = [f"{n:03d}.webp" for n in range(first, last+1)]
+    expected.update(pairs)
+    for i, name in enumerate(pairs):
+        ref = photos[name]
+        path = camera_dir / name
+        check(path, ref["sha256"])
+        assert path.stat().st_size == ref["bytes"]
+        if i:
+            assert 0.08 < ref["timestamp_s"] - photos[pairs[i-1]]["timestamp_s"] < 0.12
     hashes = sums[cut["id"]]
     assert set(hashes) == set(pairs + [cut["id"] + ".webp"])
     assert len(set(hashes.values())) == len(hashes)
     for name, digest in hashes.items():
         check(folder / name, digest)
-print("Verified frame pairs, scrub sheets, source clips, ten-Hz timing, 1,020 projections and paired traffic.")
+assert expected == set(photos) == {p.name for p in camera_dir.glob("*.webp")}
+assert len(expected) == comparison["actual_frame_count"]
+assert len({r["original_sha256"] for r in photos.values()}) == len(expected)
+print(f"Verified {len(expected)} camera references, frame pairs, scrub sheets, source clips, ten-Hz timing, 1,020 projections and paired traffic.")

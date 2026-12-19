@@ -15,12 +15,12 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/yunlongdeng123/HypoRender/main/docs/v91/hyporender.png">
   <link rel="icon" href="assets/icon.svg?v=hr14">
   <link rel="preload" as="image" href="assets/drive/approach.webp">
-  <link rel="stylesheet" href="style.css?v=frames13">
-  <link rel="stylesheet" href="drive.css?v=hr14">
-  <script defer src="data.js?v=hr14"></script>
+  <link rel="stylesheet" href="style.css?v=front19">
+  <link rel="stylesheet" href="drive.css?v=front19">
+  <script defer src="data.js?v=front19"></script>
   <script defer src="assets/drive/frames.js?v=syn13"></script>
-  <script defer src="edit.js?v=frames13"></script>
-  <script defer src="drive.js?v=hr14"></script>
+  <script defer src="edit.js?v=front19"></script>
+  <script defer src="drive.js?v=front19"></script>
   <script defer src="app.js?v=frames13"></script>
 </head>
 <body>
@@ -83,7 +83,7 @@
     <output id="timer" for="seek">0.0 / 10.9 s</output>
     <button id="pace" aria-label="切换播放速度">1×</button>
   </div>
-  <div class="note"><div><span id="source">原轨迹</span><span id="description">三目 ReCam 沿实测轨迹驶近路口，白色前车在正前方停车。</span></div>
+  <div class="note"><div><span id="source">实测轨迹</span><div><strong id="cameraMethod">三目画面 · 3DGS 重建 + 扩散后处理</strong><span id="description">俯视图中，实线为已走轨迹，虚线为后续轨迹。</span></div></div>
     <button id="cue">切到跟车起点 ↗</button>
   </div>
   <p class="notice" role="status" hidden>视频加载失败。<button id="again">重新载入</button></p>
@@ -93,7 +93,7 @@
   <section class="wrap block demo" id="editing" aria-label="前车移除与遮挡恢复">
     <p class="kicker">SCENE EDITING</p>
     <h2>移除前车，露出被遮挡的皮卡</h2>
-    <p class="lead">拖动缩略图逐帧查看。选择「滑动」对比同一帧的车尾和路面细节。</p>
+    <p class="lead">拖动时间轴查看同一时刻的正前视画面。选择「滑动」对比移除前后的细节。</p>
     <div class="film-head">
       <span class="scene">SCENE 065 <b>/</b> FRONT</span>
       <div class="group clips" role="group" aria-label="选择精选片段">
@@ -101,34 +101,40 @@
         <button data-clip="1" aria-pressed="false">驶近路口 <small>004–028</small></button>
       </div>
       <div class="group modes" role="group" aria-label="画面对照方式">
-        <button data-mode="pair" aria-pressed="true"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 2h6v12H1zM11 2h6v12h-6z"/></svg>并排</button>
+        <button data-mode="pair" aria-pressed="true"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 2h4v12H1zM7 2h4v12H7zM13 2h4v12h-4z"/></svg>并排</button>
         <button data-mode="wipe" aria-pressed="false"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M6 2H1v12h5M12 2h5v12h-5M9 0v16"/></svg>滑动</button>
       </div>
     </div>
     <div id="screen" class="screen" data-view="pair">
+      <figure class="shot actual">
+        <canvas width="832" height="480" role="img" aria-label="同一时刻的正前视相机实拍"></canvas>
+        <figcaption><strong>相机实拍</strong><span>正前视相机 · 畸变校正与裁剪</span></figcaption>
+      </figure>
       <figure class="shot keep">
-        <canvas width="832" height="480" role="img" aria-label="保留白色前车的正前视画面"></canvas>
-        <figcaption>保留前车</figcaption>
+        <canvas width="832" height="480" role="img" aria-label="保留白色前车的重建画面"></canvas>
+        <figcaption><strong>保留前车</strong><span>3DGS 重建 + 扩散后处理</span></figcaption>
       </figure>
       <figure class="shot remove">
-        <canvas width="832" height="480" role="img" aria-label="移除白色前车后同一时刻的正前视画面"></canvas>
-        <figcaption>移除前车</figcaption>
+        <canvas width="832" height="480" role="img" aria-label="反事实编辑移除白色前车后的重建画面"></canvas>
+        <figcaption><strong>移除前车</strong><span>3DGS 重建 + 反事实编辑 + 扩散后处理</span></figcaption>
       </figure>
       <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
       <input type="range" id="split" aria-label="拖动查看保留前车和移除前车的结果" min="0" max="100" value="50" hidden>
     </div>
+    <p class="caption wipe-method">两侧均采用 3DGS 重建与扩散后处理。右侧通过反事实编辑移除前车。</p>
     <div class="transport">
       <button id="backFrame" aria-label="上一帧" title="上一帧" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="filmstrip" id="strip">
         <canvas id="thumbs" aria-hidden="true"></canvas>
         <i aria-hidden="true"></i>
-        <input type="range" id="time" min="119" max="150" step="1" value="119" aria-label="逐帧查看保留和移除前车的画面">
+        <input type="range" id="time" min="119" max="150" step="1" value="119" aria-label="同步查看相机实拍、保留前车和移除前车的画面">
       </div>
       <button id="forwardFrame" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <output for="time" id="frame">第 119 帧</output>
     </div>
     <p class="frame-error" id="frameError" hidden><span></span> <button id="retryFrame">重新加载</button></p>
-    <p class="caption">两组均使用 ReCamDriving。移除分支采用 Qwen 分层补全和皮卡车尾对齐。在完整的 199 帧中，时序修复使固定车尾区域的相邻帧 RGB 平均绝对差由 3.81 降至 2.08 灰阶。</p>
+    <p class="caption">保留前车时，扩散后处理参考同帧实拍。移除前车时，先补全被遮挡的路面和皮卡车尾，再做扩散后处理。</p>
+    <p class="caption">在全部 199 帧中，时序修复使皮卡车尾固定区域的相邻帧 RGB 平均绝对差从 3.81 降至 2.08 灰阶。</p>
   </section>
   <section class="wrap block traffic" id="feedback" aria-labelledby="feedback-h">
     <p class="kicker">TRAFFIC INTERACTION</p>
@@ -148,13 +154,13 @@
     <div class="eval-study">
       <dl>
         <div><dt>规划一致性 · WorldLens</dt><dd>0.243 → 0.098 m</dd>
-          <dd>在 199 个原机位时刻冻结 UniAD。相对实拍输入，加入 ReCam 后的 1 秒规划位移差缩小，改善主要来自低速段。</dd></div>
+          <dd>在 199 个原机位时刻冻结 UniAD。相对实拍输入，扩散后处理使 1 秒规划位移差缩小，改善主要来自低速段。</dd></div>
         <div><dt>交通行为 · WOSAC</dt><dd>0.530 → 0.863</dd>
           <dd>对场景 065 进行 32 次联合推演，用官方工具评分。加入跟车、车道约束和制动记忆后，模拟轨迹的真实度高于直接运动外推。</dd></div>
         <div><dt>增强训练 · SimScale</dt><dd>15.19 → 12.67</dd>
           <dd>225 组两阶段 EPDMS 百分制。只用自车历史，将一半真实训练样本替换为合成轨迹。配对差的 95% 区间为 [-4.67, -0.46] 分。三个训练种子均下降。</dd></div>
       </dl>
-      <p class="eval-finding"><strong>逐步更新三维观测</strong>　相同随机输入下，关闭里程计保护后，首帧重投影加 ReCam 的 32 次推演全部发生自车碰撞。按当前三维状态逐步渲染，原生与加入 ReCam 两组均为 0/32，自车平均位移误差分别为 0.405 米和 0.430 米。开启里程计保护后，包括首帧重投影在内的四组均为零碰撞。</p>
+      <p class="eval-finding"><strong>逐步更新三维观测</strong>　相同随机输入下，关闭里程计保护后，首帧重投影加扩散后处理的 32 次推演全部发生自车碰撞。按当前三维状态逐步渲染，原生渲染与扩散后处理两组均为 0/32，自车平均位移误差分别为 0.405 米和 0.430 米。开启里程计保护后，包括首帧重投影在内的四组均为零碰撞。</p>
       <a href="https://github.com/yunlongdeng123/HypoRender/tree/01928bbc821accd387c16d6d13410ac8e6f235ba/research/streetworld_iteration_20261212">实验设置、分组结果与复核代码 ↗</a>
     </div>
 
@@ -186,15 +192,15 @@
         <div class="read"><button type="button" id="replay">播放曲线</button><output for="tick" id="delta"></output></div>
       </figure>
     </div>
-    <p class="caption">三前视 ReCam 观测经深度重投影，SSDLite 检测与三维框关联后参与跟车决策。曲线采用实测地面与运动学模型，Bullet 复验单独统计。</p>
+    <p class="caption">三前视画面经扩散后处理和深度重投影，SSDLite 检测与三维框关联后参与跟车决策。曲线采用实测地面与运动学模型，Bullet 复验单独统计。</p>
     <div class="online-study">
       <div>
         <h3>在线重渲染闭环</h3>
-        <p>S1 35K 按当前世界状态逐帧渲染，只在深度与对象身份一致的区域引入 ReCam 外观。制动后，后车位置在 1.7 秒首次分化，最大差值为 1.200 米。屏蔽视觉匹配后，自车在 2.292 秒与前车碰撞。</p>
+        <p>S1 35K 按当前世界状态逐帧渲染，只在深度与对象身份一致的区域使用扩散后处理的外观。制动后，后车位置在 1.7 秒首次分化，最大差值为 1.200 米。屏蔽视觉匹配后，自车在 2.292 秒与前车碰撞。</p>
       </div>
       <div>
         <h3>同一世界状态下，外观变化会影响检测匹配</h3>
-        <p>固定 81 个世界状态，243 张原生图与在线底图逐字节一致。引入 ReCam 后，检测框与三维投影框的匹配帧数在正前车 a9 上保持 81 帧，在右侧车 a3 上从 81 帧降至 52 帧。</p>
+        <p>固定 81 个世界状态，243 张原生图与在线底图逐字节一致。采用扩散后处理的外观时，检测框与三维投影框的匹配帧数在正前车 a9 上保持 81 帧，在右侧车 a3 上从 81 帧降至 52 帧。</p>
         <p>其余 29 帧均有与 a3 投影框交并比（IoU）大于 0.18 的车辆候选，每帧最高置信度为 0.206–0.296，低于固定阈值 0.30。</p>
       </div>
     </div>
@@ -204,7 +210,7 @@
   <section class="wrap block" id="research" aria-labelledby="research-h">
     <p class="kicker">FRAMEWORK</p>
     <h2 id="research-h">统一世界状态，驱动闭环仿真</h2>
-    <p class="lead">车辆的存在、位置与碰撞由三维世界状态决定。渲染器按状态生成三目观测，ReCam 提供外观。驾驶策略根据观测输出动作，物理引擎推进下一时刻。</p>
+    <p class="lead">车辆的存在、位置与碰撞由三维世界状态决定。3DGS 按状态渲染三目画面，扩散后处理改善外观。驾驶策略根据观测输出动作，物理引擎推进下一时刻。</p>
     <div class="flow" role="group" aria-label="场景、物理、观测和驾驶策略的反馈路径">
       <div class="node"><em>01</em><strong>场景与编辑</strong><span>道路地图 · 车辆实例</span></div>
       <b>→</b><div class="node main-node"><em>02</em><strong>三维世界状态</strong><span>身份 · 位姿 · 速度</span></div>
@@ -217,7 +223,7 @@
 </main>
 <footer class="wrap">
   <div class="footrow"><a href="#project" class="brand"><img width="26" height="22" alt="" src="assets/icon.svg?v=hr14">HypoRender</a>
-    <div><a href="results.json?v=hr14">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/HypoRender/tree/research/worldsim-v91-controllable-scene-editing" target="_blank" rel="noopener noreferrer">GitHub · v9.1 ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
+    <div><a href="results.json?v=front19">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/HypoRender/tree/research/worldsim-v91-controllable-scene-editing" target="_blank" rel="noopener noreferrer">GitHub · v9.1 ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
   </div>
   <p><strong>免责声明</strong>　本页取自 scene-065。驶近路口和场景编辑使用原机位离线扩散结果。跟车与制动使用在线三维渲染和离线外观先验，彩框是三维包围盒的投影，可能包含被遮挡部分。行人让行按物理轨迹验证。配对制动曲线为独立的三维框辅助实验。WorldLens 动作项按论文适配，SimScale 使用自车历史策略。</p>
 </footer>

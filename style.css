@@ -56,18 +56,26 @@ h1 span{color:var(--accent);background:linear-gradient(113deg,#84f9e6 0%,#5cddfd
 .modes button{font-size:13px;padding:6px 9px}
 .modes button[aria-pressed=true]{background:#16293b;color:#e3f9ff;border-color:#283d52}
 .modes svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
-.screen{--split:50%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;position:relative;isolation:isolate}
-.shot{position:relative;border-radius:8px;overflow:hidden;background:#0e1e30;aspect-ratio:832/480}
+.screen{--split:50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.8vw,12px);position:relative;isolation:isolate}
+.shot{position:relative;border-radius:6px;overflow:hidden;background:var(--panel,#0e1e30)}
 .screen[data-view=pair]{touch-action:pan-y;cursor:ew-resize;user-select:none}
-.shot canvas{position:absolute;inset:0;opacity:0;display:block;width:100%;height:100%}
-.screen[aria-busy=true] .shot:before{content:"载入画面…";display:grid;place-items:center;color:var(--muted);position:absolute;inset:0;font-size:14px}
-.ready .shot canvas{opacity:1}
-.shot figcaption{position:absolute;top:14px;left:15px;font-size:13px;text-shadow:0 1px 2px #0004;padding:4px 11px;border:1px solid #e7f6ff40;border-radius:4px;background:#041020b8;display:flex;align-items:center;gap:8px;pointer-events:none}
-.shot figcaption:before{content:"";width:7px;height:7px;background:#f1f7ff;border-radius:50%}
-.remove figcaption:before{background:#5ef7e1}
+.shot canvas{display:block;width:100%;height:auto;aspect-ratio:832/480;opacity:0}
+.shot:before{content:"载入画面…";display:grid;place-items:center;color:var(--muted);position:absolute;top:0;left:0;width:100%;aspect-ratio:832/480;font-size:14px}
+.shot.ready:before{display:none}
+.shot.ready canvas{opacity:1}
+.shot figcaption{pointer-events:none;text-align:center}
+.shot strong{position:absolute;top:12px;left:12px;font:500 13px/1.55 system-ui;padding:4px 10px;border:1px solid #e7f6ff40;border-radius:4px;background:#041020ce;display:flex;align-items:center;gap:7px}
+.shot strong:before{content:"";width:7px;height:7px;background:#f1f7ff;border-radius:50%}
+.actual strong:before{background:var(--amber)}
+.remove strong:before{background:var(--accent)}
+.shot figcaption span{display:block;color:#c9ddee;font-size:clamp(12px,1.05vw,14px);padding:9px 3px;line-height:1.45;text-wrap:balance}
+.remove figcaption span{color:#94eceb}
 .screen[data-view=wipe]{display:block;max-width:832px;margin:auto;border-radius:8px;overflow:hidden}
+[data-view=wipe] .actual,[data-view=wipe] figcaption span{display:none}
 [data-view=wipe] .remove{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
-[data-view=wipe] .remove figcaption{left:auto;right:15px}
+[data-view=wipe] .remove strong{left:auto;right:12px}
+.wipe-method{display:none}
+[data-view=wipe]+.wipe-method{display:block;margin-top:9px}
 .divider{display:none;position:absolute;top:0;bottom:0;left:var(--split);background:white;width:2px;transform:translateX(-50%);pointer-events:none}
 [data-view=wipe] .divider{display:block}
 .divider span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding-bottom:3px;width:40px;height:40px;text-align:center;line-height:35px;font-size:24px;background:#081729c9;border:2px solid white;border-radius:50%}
@@ -91,6 +99,10 @@ h1 span{color:var(--accent);background:linear-gradient(113deg,#84f9e6 0%,#5cddfd
 .frame-error{text-align:center;padding:0 0 10px;font-size:14px;color:var(--muted)}
 .frame-error button{color:var(--accent)}
 @media(max-width:860px){.clips small{display:none}}
+@media(min-width:621px) and (max-width:760px){
+  [data-view=pair] .shot strong{font-size:11px;padding:2px 6px;top:6px;left:6px}
+  .shot figcaption span{min-height:52px;display:grid;place-items:center;padding:5px;word-break:keep-all;text-wrap:balance}
+}
 .caption{font-size:14px;text-align:center;color:var(--muted);max-width:890px;margin-inline:auto;line-height:1.9}
 .demo{padding-bottom:clamp(46px,7vh,80px)}
 .block{padding:clamp(50px,6vw,90px) 0;border-top:1px solid var(--line)}
@@ -177,7 +189,8 @@ footer p strong{font-weight:500}
   .film-head{margin-bottom:10px}
   .group button{padding:6px 9px;font-size:13px}
   .group svg{display:none}
-  .shot figcaption{font-size:12px;left:10px;top:10px;padding:3px 8px}
+  .shot strong{font-size:12px;left:10px;top:10px;padding:3px 8px}
+  .shot figcaption span{padding:6px;font-size:12px}
   .transport{gap:6px;margin:12px 0}.transport button{width:28px;min-height:40px}
   .transport output{min-width:58px;font-size:12px}.filmstrip{height:40px}
   .caption{font-size:13px;text-align:left}

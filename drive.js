@@ -89,7 +89,7 @@
 
   const names=['左前视','正前视','右前视'];
   const modes={
-    approach:['原轨迹','三目 ReCam 沿实测轨迹驶近路口。俯视图中，实线为已走轨迹，虚线为后续轨迹。','查看跟车起点',70],
+    approach:['实测轨迹','俯视图中，实线为已走轨迹，虚线为后续轨迹。','查看跟车起点',70],
     follow:['闭环','自车根据三目前视跟随白色前车，停车后保持约 5.15 米净距。','对照制动干预',15],
     brake:['闭环','自车从 1.5 秒开始制动，后车在 1.6 秒调整加速度。相对自然跟车，后车纵向位置最多相差 0.83 米。','查看最大差值',52]
   };
@@ -273,6 +273,9 @@
     $('drive').dataset.trip=key;
     for(const el of all('[data-trip]'))el.setAttribute('aria-pressed',String(el.dataset.trip===name));
     $('source').textContent=modes[key][0];$('description').textContent=modes[key][1];
+    $('cameraMethod').textContent=key==='approach'
+      ? '三目画面 · 3DGS 重建 + 扩散后处理'
+      : '三目画面 · 3DGS 在线渲染 + 离线扩散外观';
     $('cue').textContent=modes[key][2]+' ↗';
     seek.max=bigSeek.max=frames.length-1;
     const vid=document.createElement('video');stream=vid;

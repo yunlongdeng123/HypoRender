@@ -67,6 +67,7 @@ h1{font-size:clamp(56px,5.2vw,84px)}
 #pace{min-width:45px;padding:5px;border-radius:4px;border:1px solid #2b445c;color:#b6d2e9}
 .note{font-size:14px;line-height:1.7;color:#b4cadf;padding-top:13px;gap:10px}
 .note>div{gap:12px}
+.note #cameraMethod{display:inline-block;margin-right:1em;color:#dcecfb;font-weight:550}
 .note #source{font:500 13px/21px system-ui;color:#7de7ea;border:1px solid #28485a;padding:1px 9px;border-radius:3px;letter-spacing:0;white-space:nowrap}
 .note button,#impact,.notice button{font-size:14px;color:var(--accent);white-space:nowrap}
 .note button:hover,#impact:hover,.notice button:hover{text-decoration:underline}
@@ -118,6 +119,7 @@ h1{font-size:clamp(56px,5.2vw,84px)}
  .pairs figcaption{padding:11px;font-size:14px}.pairs b{font-size:16px}.pairs em{display:none}
 }
 @media(max-width:740px){
+ .note #cameraMethod{display:block;margin-right:0}
  .wrap{width:92%}
  .bar .brand{font-size:0;gap:0}.repo,nav a:last-child{display:none}nav{gap:18px}
  .rig{grid-template-columns:40% 1fr;--gap:7px}

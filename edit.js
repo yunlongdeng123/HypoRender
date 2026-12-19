@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const screen = $('screen'), slider = $('time'), strip = $('strip');
-  const panels = [...screen.querySelectorAll('canvas')].map(c => c.getContext('2d', {alpha:false}));
+  const [camera,...panels] = [...screen.querySelectorAll('canvas')].map(c => c.getContext('2d', {alpha:false}));
   const clips = window.STUDY.video_study.clips;
   const number = n => String(n).padStart(3,'0');
   const first = c => c.frame_range_inclusive[0];
@@ -12,10 +12,12 @@
   const cache = new Map(), pending = new Map();
   const base = 'assets/frames/';
   const frameName = n => number(n)+'.webp';
+  const cameraName = n => 'actual/'+frameName(n);
   const sheetName = c => c.id+'.webp';
+  const previews = new Map();
   let clip, raw, generation=0, timer, warmed=false;
 
-  // A full-resolution image holds the two views together, with no independent clocks.
+  // Pair and camera share a raw index. Never show the previous camera frame during a seek.
   function get(name, priority='auto'){
     if(cache.has(name))return Promise.resolve(cache.get(name));
     if(pending.has(name))return pending.get(name);
@@ -24,14 +26,20 @@
     pic.src = base+name;
     const ready = pic.decode().then(()=>{
       const sheet = clips.find(c=>sheetName(c)===name);
-      const width = sheet ? 4*624 : 1664;
+      const width = sheet ? 4*624 : name.startsWith('actual/') ? 832 : 1664;
       const height = sheet ? Math.ceil(sheet.frame_count/4)*180 : 480;
       if(pic.naturalWidth!==width || pic.naturalHeight!==height)throw Error('Invalid dimensions: '+name);
+      if(width===832&&!previews.has(name)){
+        const thumb=document.createElement('canvas');
+        thumb.width=312;thumb.height=180;
+        thumb.getContext('2d',{alpha:false}).drawImage(pic,0,0,312,180);
+        previews.set(name,thumb);
+      }
       cache.set(name,pic);
-      // Keep the two small contact sheets and the entry frames hot. Bound decoded HD memory.
-      if(cache.size>10){
+      // Bound HD image memory. Small camera previews stay available for scrubbing.
+      if(cache.size>14){
         for(const key of cache.keys()){
-          if(key===frameName(raw)||clips.some(c=>key===sheetName(c)||key===frameName(first(c))))continue;
+          if(key===cameraName(raw)||key===frameName(raw)||clips.some(c=>key===sheetName(c)||key===frameName(first(c))))continue;
           cache.delete(key);
           break;
         }
@@ -42,15 +50,27 @@
     return ready;
   }
 
-  function paint(img,full){
+  function paint(){
+    const name=cameraName(raw), photo=cache.get(name)||previews.get(name);
+    const full=cache.has(frameName(raw));
+    const img=cache.get(frameName(raw))||cache.get(sheetName(clip));
     const i = raw-first(clip);
     const w = full?832:312, h = full?480:180;
     const x = full?0:(i%4)*624, y = full?0:Math.floor(i/4)*180;
-    panels.forEach((ctx,j)=>ctx.drawImage(img,x+j*w,y,w,h,0,0,832,480));
-    screen.dataset.raw = String(raw);
-    screen.dataset.resolution = full?'full':'preview';
-    screen.classList.add('ready');
-    screen.setAttribute('aria-busy','false');
+    if(photo)camera.drawImage(photo,0,0,832,480);
+    camera.canvas.parentElement.classList.toggle('ready',!!photo);
+    panels.forEach((ctx,j)=>{
+      if(img)ctx.drawImage(img,x+j*w,y,w,h,0,0,832,480);
+      ctx.canvas.parentElement.classList.toggle('ready',!!img);
+    });
+    if(img&&photo){
+      screen.dataset.raw=String(raw);
+      screen.dataset.resolution=full&&cache.has(name)?'full':'preview';
+    }else{
+      delete screen.dataset.raw;
+      delete screen.dataset.resolution;
+    }
+    screen.setAttribute('aria-busy',String(!img||!photo));
   }
 
   function thumbnails(){
@@ -77,11 +97,26 @@
     get(sheetName(other),'low').catch(()=>{});
   }
 
+  // Generate the small scrub previews in the browser, with two low-priority requests at most.
+  let warmGeneration=0;
+  function warmCamera(cut){
+    if(navigator.connection?.saveData)return;
+    const token=++warmGeneration;
+    let warmIndex=first(cut);
+    async function next(){
+      while(token===warmGeneration&&warmIndex<=last(cut)){
+        const name=cameraName(warmIndex++);
+        if(!previews.has(name))await get(name,'low').catch(()=>{});
+      }
+    }
+    next();next();
+  }
+
   function request(n,immediate=false){
     clearTimeout(timer);
     const current=++generation;
     raw=Math.min(last(clip),Math.max(first(clip),n));
-    const file=frameName(raw), sheet=sheetName(clip);
+    const file=frameName(raw), sheet=sheetName(clip), photo=cameraName(raw);
     $('frameError').hidden=true;
     slider.value=raw;
     $('backFrame').disabled=raw===first(clip);
@@ -90,32 +125,23 @@
     $('frame').textContent=label;
     slider.setAttribute('aria-valuetext',label);
     strip.style.setProperty('--at',100*(raw-first(clip))/(last(clip)-first(clip))+'%');
-    // Do not leave the previous cut on screen while decoding the requested frame.
-    if(cache.has(file))paint(cache.get(file),true);
-    else if(cache.has(sheet))paint(cache.get(sheet),false);
-    else{
-      screen.classList.remove('ready');
-      screen.setAttribute('aria-busy','true');
-      screen.removeAttribute('data-raw');
-      screen.removeAttribute('data-resolution');
-    }
+    paint();
     if(!cache.has(sheet)){
-      get(sheet).then(img=>{
+      get(sheet).then(()=>{
         if(current!==generation)return;
         thumbnails();
-        if(!cache.has(file))paint(img,false);
+        paint();
       }).catch(()=>{ /* The individual pair works even if the sheet is offline. */ });
     }
-    if(cache.has(file))return;
-    const load=()=>get(file,'high').then(img=>{
+    if(cache.has(file)&&cache.has(photo))return;
+    const load=()=>Promise.allSettled([get(file,'high'),get(photo,'high')]).then(results=>{
       if(current!==generation)return;
-      paint(img,true);
-      warmOther();
-    }).catch(()=>{
-      if(current!==generation)return;
-      screen.setAttribute('aria-busy','false');
-      $('frameError').querySelector('span').textContent='高清帧暂时无法加载。';
-      $('frameError').hidden=false;
+      paint();
+      if(results.some(r=>r.status==='rejected')){
+        screen.setAttribute('aria-busy','false');
+        $('frameError').querySelector('span').textContent='部分画面未能加载。';
+        $('frameError').hidden=false;
+      }else warmOther();
     });
     if(immediate)load();
     else timer=setTimeout(load,85);
@@ -130,6 +156,7 @@
     $('thumbs').width=1;
     thumbnails();
     request(n,true);
+    warmCamera(clip);
   }
 
   const param = Number(new URLSearchParams(location.search).get('edit'));

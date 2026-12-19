@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-19",
   "selection": "scene-065 · 三目前视与俯视轨迹、前车移除、交通交互",
   "video_study": {
     "scene": "scene-065",
     "training_step": 35000,
     "camera_motion": "original pose",
     "camera": "CAM_FRONT",
+    "comparison": {
+      "columns": ["actual", "keep", "remove"],
+      "match": "same raw frame, original camera pose, 832x480 crop",
+      "actual": "Rectified front camera photograph, resized and center-cropped",
+      "actual_checksums": "assets/frames/actual/checksums.json",
+      "actual_frame_count": 57
+    },
     "source": "https://github.com/yunlongdeng123/HypoRender/blob/8dbd00547ed5258de6e424c1ea4f3a78db882f80/deliverables/research/S1_front3_recam199_20261211/temporal_auto_20261212/summary.json",
     "keep_source": "https://github.com/yunlongdeng123/HypoRender/blob/8dbd00547ed5258de6e424c1ea4f3a78db882f80/deliverables/research/S1_front3_recam199_20261211/checks/final_delivery_validation.json",
     "keep": "ReCamDriving",
