@@ -1,0 +1,282 @@
+{
+  "status": "YOUYUN_CPU_PASSED",
+  "host": {
+    "boot": "45df2694-28a3-4450-96a0-8c05a2ec0072",
+    "memory_max": 5368709120,
+    "free_bytes": 40314077184,
+    "gpu_nodes": [],
+    "utc": "2026-12-19T15:12:07.965020+00:00"
+  },
+  "provenance": {
+    "binding": "9f8486cda585b19432229955af0602431a386965ed9fcc513dbaf3de784de238",
+    "parent": "35ef995716f27bfa6cfb5654de50e9b10e5118c3099df7b6430fecfaf1957297",
+    "files": 211,
+    "pinned": 1990,
+    "cache": 720,
+    "cache_sha256": "0671ed6ec411a2ba23a13394542573d71a3667299d78ad5124683a0cd7a79faa",
+    "tools": {
+      "paths.py": "b9020ed8498e6c24722ae3a185d5ca087a2d1c065a2bb0d9d0c4249bdbfdddee",
+      "baseline_sweep.py": "4b8085b7d56f685e4cfeca59739a2274a158e8325eaa22b7e191c544e25aaf52",
+      "create_lean.py": "95fbdc756fb45d50961c60ae19e7a8ecd8696b8435fd90fcb6b9876a617a6f7f",
+      "seed_replay.py": "2ab0fcd1607ecf3905833f5c0ffd44768f1eb81448108d598d6e8b01fb760c8c",
+      "loader_cpu.py": "0ca052412fc37aa03561faa31770b9e0aabd1edf78f16b4e5a21f99c9279dc1f",
+      "repeat.py": "98430ada8ad9cec16d496844cbb8c0a02f99b6e7de70b8b0379d251882d22c8b",
+      "ready.py": "a57e22d17af63ce6dfc70936d6c33bd68af30ba868d5bbed010947c8578c1cce"
+    },
+    "extensions": {
+      "simple_knn/_C": {
+        "sha256": "029b77f7f2f2b0df7068621d62cad60578b27ff0e6fdc87bbd04ed15243e4ad9",
+        "cubin": [
+          "86"
+        ],
+        "ptx": false
+      },
+      "diff_gaussian_rasterization/_C": {
+        "sha256": "0eaff4d7a9b8ef6e711627f4c19824bf427c4387f7c6453fcb769a2c919c920e",
+        "cubin": [
+          "86"
+        ],
+        "ptx": false
+      },
+      "_nvdiffrast_c": {
+        "sha256": "e364bb7210b4fc9720cd83ed8275dced39086e2177bdaa3e59f5b38aeeb2a1a1",
+        "cubin": [
+          "86"
+        ],
+        "ptx": false
+      }
+    },
+    "python": "3.9.25"
+  },
+  "results": {
+    "repeat": {
+      "binding": "9f8486cda585b19432229955af0602431a386965ed9fcc513dbaf3de784de238",
+      "tests_passed": 7,
+      "cpu_exact_except_binding_and_rss": true,
+      "points": 4987,
+      "modes": {
+        "absent": 15,
+        "nearest": 7,
+        "measured": 109,
+        "interpolated": 27,
+        "no_visual_support": 41
+      },
+      "translation_error_m": 1.2218952178955078e-06,
+      "changed_quantiles": 12,
+      "max_abs_diff_px": 2.5091392441556337e-06,
+      "pooled_px": {
+        "n": 1261,
+        "median": 0.4974352426327204,
+        "p90": 1.2527446977439378,
+        "within2": 0.957176843774782
+      },
+      "measured": 27,
+      "holdout": 39
+    },
+    "baseline": {
+      "status": "BASELINE_SWEEP_PASSED",
+      "time_utc": "2026-12-19T15:09:41.011265+00:00",
+      "scope": "Native 35K and observation inputs only",
+      "gpu_launches": 0,
+      "optimizer_updates": 0,
+      "checkpoint_opened": false,
+      "new_model_evaluated": false,
+      "binding": "35ef995716f27bfa6cfb5654de50e9b10e5118c3099df7b6430fecfaf1957297",
+      "runtime_manifest_sha256": "41677c0b918185b56d92395f1cf8ddb5323271926ee6b6def7dc891916591ee0",
+      "checked_runtime_files": [
+        "core/edge.py",
+        "evaluation/__init__.py",
+        "evaluation/baseline.py",
+        "evaluation/ped31_eval.py",
+        "observations/metrics.json",
+        "observations/train.npz",
+        "observations/val.npz",
+        "occlusion/extra_train.npz",
+        "occlusion/extra_val.npz"
+      ],
+      "code_sha256": "4b8085b7d56f685e4cfeca59739a2274a158e8325eaa22b7e191c544e25aaf52",
+      "python": "3.9.25",
+      "numpy": "1.26.4",
+      "pillow": "9.5.0",
+      "checkpoint_id": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+      "old_manifest_sha256": "3fae7267bd9ad9ece9f036894fdcdd87c90978a8fd6d1f45694a37888f44aeed",
+      "views_sha256": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+      "tracks_sha256": "e211065e3cadec9fe153558391f30ac2641a534ad7fb8a9d255c8f57f0e8a04a",
+      "frame_count": 199,
+      "cameras": [
+        "CAM_FRONT_LEFT",
+        "CAM_FRONT",
+        "CAM_FRONT_RIGHT"
+      ],
+      "reference_views": 597,
+      "paired_rgb_sha256": "43fb9a66d1913a76621149fa29965af8eb1d484788086cba8620d31f9e5a1e9a",
+      "split": "val iff raw % 5 == 4",
+      "unused_legacy_train_flag_diff_raw": [
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        68,
+        70,
+        71,
+        150,
+        151,
+        152,
+        153,
+        155,
+        156,
+        157,
+        158,
+        160,
+        161
+      ],
+      "counts": {
+        "train": {
+          "CAM_FRONT_LEFT": {
+            "views": 160,
+            "roi": 0,
+            "negative": 160,
+            "unknown": 0,
+            "supported_pixels": 0,
+            "edge_pixels": 0
+          },
+          "CAM_FRONT": {
+            "views": 160,
+            "roi": 109,
+            "negative": 12,
+            "unknown": 39,
+            "supported_pixels": 4987,
+            "edge_pixels": 477
+          },
+          "CAM_FRONT_RIGHT": {
+            "views": 160,
+            "roi": 0,
+            "negative": 160,
+            "unknown": 0,
+            "supported_pixels": 0,
+            "edge_pixels": 0
+          }
+        },
+        "val": {
+          "CAM_FRONT_LEFT": {
+            "views": 39,
+            "roi": 0,
+            "negative": 39,
+            "unknown": 0,
+            "supported_pixels": 0,
+            "edge_pixels": 0
+          },
+          "CAM_FRONT": {
+            "views": 39,
+            "roi": 27,
+            "negative": 3,
+            "unknown": 9,
+            "supported_pixels": 1261,
+            "edge_pixels": 121
+          },
+          "CAM_FRONT_RIGHT": {
+            "views": 39,
+            "roi": 0,
+            "negative": 39,
+            "unknown": 0,
+            "supported_pixels": 0,
+            "edge_pixels": 0
+          }
+        }
+      },
+      "heldout": {
+        "views": 117,
+        "mae_8bit": 5.867592214664941,
+        "psnr_db": 26.585142540846974,
+        "max_mae_error": 0.0,
+        "max_psnr_error_db": 0.0
+      }
+    },
+    "seeds": {
+      "binding": "9f8486cda585b19432229955af0602431a386965ed9fcc513dbaf3de784de238",
+      "status": "CPU_STATIC_ORDER_PASSED",
+      "scope": "Remote source points and row operations, no CUDA kNN, no model fitting",
+      "static_ply": 482771,
+      "after_distance_filter": 460271,
+      "after_body_and_road": 458898,
+      "max_xyz_error": 0.0,
+      "removed_vehicle": 15819,
+      "removed_person": 96,
+      "remaining": 442983,
+      "surviving_lineage": "aae1789bbce142b38d09c0225ad029ff1241116e783b0724122c8a3b64dac8f8",
+      "road_ids_exact": 15927,
+      "color_corrections": 996,
+      "zero_sh": 63,
+      "optimizer_updates": 0
+    },
+    "loader": {
+      "binding": "9f8486cda585b19432229955af0602431a386965ed9fcc513dbaf3de784de238",
+      "source_sha256": "0ca052412fc37aa03561faa31770b9e0aabd1edf78f16b4e5a21f99c9279dc1f",
+      "gpu_launches": 0,
+      "optimizer_updates": 0,
+      "scope": "File-backed CPU camera loader and metadata. CUDA allocations redirected to CPU.",
+      "vehicle_bank": {
+        "actors": 16,
+        "poses": 2351,
+        "train_boxes": 1788,
+        "validation_body_boxes": 0
+      },
+      "resize": {
+        "front_views": 199,
+        "original_bytes": 27387494400,
+        "reduced_bytes": 1711718400,
+        "byte_identical": [
+          "rgb",
+          "dynamic_rgb",
+          "sky",
+          "instances",
+          "depth"
+        ],
+        "tensor_bytes_sha256": "42572afa04161fb8972a8a7398d2966f47e151d4ddb2dfc9e4c96ebf71f28a47"
+      },
+      "points": {
+        "static": 460271,
+        "dynamic": 672078
+      },
+      "training": 480,
+      "holdout": 117,
+      "guard_pixels": {
+        "CAM_FRONT": 55231,
+        "CAM_FRONT_LEFT": 0,
+        "CAM_FRONT_RIGHT": 0
+      },
+      "front_cache_max_error": {
+        "rgb": 0.0,
+        "depth": 0.0,
+        "extrinsics": 0.0
+      },
+      "witnesses": {
+        "source_observed_points": 16480,
+        "witness_pixels": 67,
+        "frames": 48
+      },
+      "replay": {
+        "coverage": 480,
+        "saved_at": 600,
+        "matched_draws": 1400,
+        "latest_draw": 2000,
+        "compared": {
+          "leaves": 1609,
+          "arrays": 1,
+          "tensors": 123
+        },
+        "scope": "CPU sampler and initial pedestrian and vehicle trajectories only"
+      },
+      "peak_rss_kib": 4339356,
+      "status": "CPU_LOADER_PASSED"
+    }
+  },
+  "native_cpu_sha256": "35ee833a2fdff39ad7b6b3b770c44d0b58b17f280ce859cff61253192b11d08f",
+  "native_plan": "PLAN ONLY 9f8486cda585b19432229955af0602431a386965ed9fcc513dbaf3de784de238 R smoke, 600->611 replay, R2000->SH, fresh R->SH 5000, four, STOP",
+  "training_updates": 0,
+  "gpu_smoke": false,
+  "diffusion": false
+}

@@ -38,7 +38,7 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 <header><div><div class="tag"><i></i> WAYMO · SCENE 065　/　S1　·　2026.12.19</div>
 <h1>31 号行人独立重建</h1>
 <p>从原始三目数据初始化，保留 35K 作为对照。第一阶段只看原生高斯。</p></div>
-<span class="badge">CPU 核验通过　·　待开卡</span></header>
+<a class="badge" href="#youyun">优云智算　·　CPU 核验通过 ↓</a></header>
 <div class="kpis">
 <article><small>训练时刻 / 验证时刻</small><b>160 / 39</b><small>每个时刻三路相机</small></article>
 <article><small>行人有同帧点的训练时刻</small><b>109</b><small>含 4 帧新找回的行人观测</small></article>
@@ -82,6 +82,20 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 </div>
 <section><h2>验证帧上的点位检查</h2>
 <p>先用训练帧形体和各时刻物理轨迹确定点位，再打开验证集。27 个有实测点的验证时刻共 1,261 个点。按 480 × 320 正前视投影，每个实测点到最近模型点的距离中位数为 <b>0.50 像素</b>，P90 为 <b>1.25 像素</b>。raw139 的 48 个候选点均在 2 像素内。<a href="checks/shapes.json">逐帧双向距离 ↗</a></p></section>
+<section id="youyun">
+<div class="controls"><h2>优云智算 · 迁移复验</h2><a href="checks/youyun_cpu.json">查看 CPU 回执 ↗</a></div>
+<p>补回车辆观测读取路径，199 个时刻逐一核对来源。每帧在进入内存队列前完成原有的缩放，保留原始标定与点云投影。</p>
+<div style="overflow-x:auto;margin-top:12px"><table>
+<tr><th>检查项</th><th>实测结果</th><th>判断依据</th></tr>
+<tr><td>输入与缓存</td><td>1,990 份输入 · 720 份缓存</td><td>输入摘要与原始清单一致，缓存通过完整性检查</td></tr>
+<tr><td>正前加载</td><td>25.51 → 1.59 GiB</td><td>仅计四类图像数组。199 帧 RGB、动态 RGB、天空、实例与投影深度逐字节一致</td></tr>
+<tr><td>三目划分</td><td>480 张训练 · 117 张验证</td><td>按 raw % 5 = 4 留出，忽略旧索引中 20 个时刻的过期标记</td></tr>
+<tr><td>旧 35K 对照</td><td>597 组 · 验证集 26.585 dB</td><td>逐张核验。117 张有效区域的 PSNR 和 MAE 与原记录一致</td></tr>
+<tr><td>三维初始化</td><td>458,898 → 442,983 个静态点</td><td>过滤 15,819 个车辆点和 96 个行人残留点，保留 15,927 个道路点</td></tr>
+<tr><td>状态恢复</td><td>第 600 次采样后重放 1,400 次</td><td>CPU 采样时刻、相机、时间扰动一致，行人和车辆初始状态重新加载通过</td></tr>
+</table></div>
+<p style="margin-top:12px">迁入的三个 CUDA 扩展仅带 sm_86 内核。<a href="https://developer.nvidia.com/cuda/gpus">RTX 3090 与 RTX 4090</a> 符合<a href="https://docs.nvidia.com/cuda/ada-compatibility-guide/index.html">二进制架构要求</a>。启动前检查实际设备、显存、主存和磁盘空间。</p>
+</section>
 <section><h2>开卡后的判断顺序</h2><ol>
 <li><b>真实短跑</b>　至少 600 秒训练迭代。记录显存和梯度，保存第 600 步，冷恢复重放到 611，检查 2K 阶段切换及评价。</li>
 <li><b>从第 0 步正式训练到 5K</b>　分别检查常规和车框边缘两组四帧的形体、实例归属和删除恢复。单列 raw039、139 验证帧，复查 a9、a3、a10 及缺少身份的 a27。</li>
@@ -89,15 +103,18 @@ summary{cursor:pointer}details p{margin-top:10px}details a{display:inline-block;
 </ol></section>
 <details><summary>代码、输入与验收记录</summary><p>
 <a href="../../../_remote/scene065_ped31_20261219/README.md">运行说明</a>
-<a href="checks/cpu.json">CPU 结果</a>
-<a href="checks/manifest.json">文件摘要</a>
+<a href="checks/youyun_cpu.json">优云 CPU 复验</a>
+<a href="checks/youyun_lean.json">加载器变更</a>
+<a href="checks/youyun_paths.json">迁移路径修复</a>
+<a href="checks/cpu.json">原始 CPU 结果</a>
+<a href="checks/manifest.json">原始文件摘要</a>
 <a href="../../../_remote/scene065_ped31_20261219/observations/audit.json">实测点回算</a>
 <a href="../../../_remote/scene065_ped31_20261219/occlusion/summary.json">框边缘复核</a>
 <a href="../../../_remote/scene065_ped31_20261219/initial/gate.json">训练集隔离</a>
 <a href="../../../_remote/scene065_ped31_20261219/initial/road_color.json">道路颜色</a>
 <a href="../../../_remote/scene065_ped31_20261219/evaluation/old35k_cpu.json">旧模型误差</a></p>
-<p>新现场为 AutoDL 的 _wsjob/scene065_ped31_20261219。实拍与旧 35K 对照图由本机 D 盘读取。</p></details>
-<footer><b>免责声明</b>　上图是实拍、旧 35K 与同帧观测。稀疏点距离只衡量位置接近程度，不能证明轮廓、可见性或外观正确。补充的 598 个点中，69 个有额外稀疏静态深度可查，实例掩膜 255 表示忽略。新模型的形体、删人残影、跨视角与时序质量须在开卡后验证。</footer>
+<p style="overflow-wrap:anywhere">优云智算运行目录为 _wsjob/scene065_ped31_20261219_lean。实拍与旧 35K 对照图由本机 D 盘读取。</p></details>
+<footer><b>免责声明</b>　上图为实拍、旧 35K 与同帧观测。31 号行人只有正前视提供直接证据。补充的 598 个点中，69 个有额外稀疏静态深度可查。迁移后 12 个逐帧投影分位数有微小数值差，最大约 0.00000251 像素，总体指标相同。CPU 复验采用文件映射与 CPU 张量，未运行 CUDA 光栅化、训练或完整训练状态冷恢复。新模型的形体、删除残影、跨视角与时序质量待开卡后验收。</footer>
 </main>
 <script src="samples.js"></script>
 <script>
