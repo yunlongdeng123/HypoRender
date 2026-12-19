@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>车队起步 · 行人让行对照 | HypoRender</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14-10 7 10 7Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="5"/></symbol>
+</svg>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow">TRAFFIC INTERACTION <span> / </span> SCENE 065</div>
+      <h1>车队起步时，皮卡会为行人停车吗？</h1>
+      <p>两组保持相同的起步指令和行人路径。第二组根据行人位置与速度，预测未来 3 秒的过街范围。</p>
+    </div>
+    <div class="context"><a href="https://yunlongdeng123.github.io/HypoRender/#drive" target="_blank" rel="noopener noreferrer">HypoRender 项目页 ↗</a>
+      <span>正常起步 · 种子 113 · 第 1 回合</span>
+    </div>
+  </header>
+  <section aria-label="同步回放">
+    <div class="toolbar">
+      <div id="modes" class="switch" role="group" aria-label="视图">
+        <button data-mode="all" aria-pressed="true">三目同步</button>
+        <button data-mode="front" aria-pressed="false">聚焦正前</button>
+        <button data-mode="observer" aria-pressed="false" hidden>路侧辅助机位</button>
+        <button data-mode="bev" aria-pressed="false">仅看轨迹</button>
+      </div>
+      <div class="status"><span id="progress"></span><button id="locate" aria-pressed="false" hidden>标出行人</button></div>
+    </div>
+    <div class="transport">
+      <button id="toggle" class="primary" aria-label="播放" title="播放或暂停（空格）"><svg><use href="#play"/></svg></button>
+      <button id="back" aria-label="前一帧" title="前一帧（←）"><svg><use href="#prev"/></svg></button>
+      <button id="next" aria-label="后一帧" title="后一帧（→）"><svg><use href="#prev"/></svg></button>
+      <div class="scrub">
+        <input aria-label="模拟时间" type="range" id="time" min="0" max="80" step="1" value="68">
+        <div class="markers"><button data-tick="0">0 s</button><button data-tick="30">3.0 s 起步</button><button data-tick="68">6.8 s 首次接触</button><button data-tick="80">8 s</button></div>
+      </div>
+      <div class="stamp"><b id="seconds">6.8 s</b><small id="raw">raw138</small></div>
+      <button class="jump" data-tick="68">定位接触</button>
+    </div>
+    <div id="samples" hidden></div>
+    <div id="panels" data-mode="all"></div>
+    <div class="key">
+      <div class="legend"><span class="a9">a9 白色 Mazda</span><span class="a20">a20 黑色皮卡</span><span class="ped">31 号行人</span></div>
+      <span id="details">raw070–150 · 81 个时刻 · 10 Hz</span>
+    </div>
+  </section>
+  <section class="stats" aria-label="项目页原实验">
+    <div><h2>项目页原实验</h2><span>正常起步 · 各 64 回合</span></div>
+    <div><span>仅跟车</span><strong class="bad">64 / 64</strong><span>回合新增接触</span></div>
+    <div><span>跟车 + 行人预测</span><strong class="good">0 / 64</strong><span>回合新增接触</span></div>
+    <p>每组使用两个种子，各推演 32 次。慢起步时两组均为零接触。本页仅重放其中一对轨迹。</p>
+  </section>
+  <section class="method">
+    <h2>从世界状态到相机观测</h2>
+    <div class="pipeline">
+      <div><b>起步指令与行人路径</b><span>保持输入一致</span></div><i>→</i>
+      <div><b>两组交通策略</b><span>仅跟车 / 加入行人预测</span></div><i>→</i>
+      <div><b>逐帧世界状态</b><span>车辆位姿与行人运动</span></div><i>→</i>
+      <div class="fork"><b>三维框相交 → 接触事件</b><b>高斯渲染 → 同步三目</b></div>
+    </div>
+    <p>模拟器每 0.01 秒检查三维框。仅跟车时，a20 在 6.75 秒接触行人，回放首个接触帧为 6.8 秒。加入行人预测后，a20 在 6.5 秒停下，8 秒内与行人的最小平面框间距为 1.65 米。</p>
+    <details>
+      <summary>数据与核验</summary>
+      <p>行人可见率为遮挡后与独立渲染时的透明度权重之比，按机位计算。虚线框标出行人三维框的图像投影。</p>
+      <p>两条轨迹共用 81 个时刻。三目覆盖按本地可用图像计数，路侧辅助机位单列。点击画面可同步放大两组同一机位，空格播放或暂停，方向键逐帧查看。</p>
+      <pre id="checks"></pre>
+    </details>
+    <p id="limits" hidden></p>
+  </section>
+</main>
+<dialog id="zoom" aria-labelledby="zoomTitle">
+  <div class="dialog-head">
+    <h2 id="zoomTitle"></h2>
+    <div class="switch" id="levels" role="group" aria-label="缩放">
+      <button data-scale="1" aria-pressed="true">全景</button>
+      <button data-scale="2" aria-pressed="false">2×</button>
+      <button data-scale="4" aria-pressed="false">4×</button>
+      <button data-scale="8" aria-pressed="false">8×</button>
+    </div>
+    <button id="close" aria-label="关闭">×</button>
+  </div>
+  <div id="enlarged"></div>
+  <div class="dialog-controls">
+    <button id="zplay" aria-label="播放"><svg><use href="#play"/></svg></button>
+    <input aria-label="放大回放时间" type="range" id="ztime" min="0" max="80" step="1" value="68">
+    <span id="zstamp"></span>
+  </div>
+  <p>放大后默认跟随行人投影。点击任一画面可同步调整两组放大位置。</p>
+</dialog>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

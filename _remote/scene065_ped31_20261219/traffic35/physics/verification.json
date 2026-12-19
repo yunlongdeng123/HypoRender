@@ -1,0 +1,137 @@
+{
+  "pair_sha256": "bf3dc81b1e0055f1a1fe7f5a83331b678962ebb0458d0c5b6b4d035e77d79c01",
+  "pair_metrics": {
+    "plain": {
+      "contact_s": 6.75,
+      "displayed_contact_step": 68,
+      "stop_s": 7.8,
+      "min_xy_box_gap_m": 0.0,
+      "first_min_gap_s": 6.75,
+      "speed_at_screenshot_m_s": 2.3999999999999995,
+      "speed_at_step68_m_s": 1.5,
+      "a20_distance_m": 7.68,
+      "a9_distance_m": 6.239999999999998,
+      "ego_distance_m": 12.230885871127283
+    },
+    "yield": {
+      "contact_s": null,
+      "displayed_contact_step": null,
+      "stop_s": 6.5,
+      "min_xy_box_gap_m": 1.6456882843934535,
+      "first_min_gap_s": 8.0,
+      "speed_at_screenshot_m_s": 0.41177263585527546,
+      "speed_at_step68_m_s": 0.0,
+      "a20_distance_m": 4.565599745700605,
+      "a9_distance_m": 4.910783154604857,
+      "ego_distance_m": 11.893738338374954
+    }
+  },
+  "objects_per_step": 27,
+  "shared_pedestrian_states": 81,
+  "interpolation_ms": 10,
+  "replay": {
+    "groups": {
+      "go": {
+        "plain": {
+          "new_contacts": 64,
+          "cases": 64
+        },
+        "yield": {
+          "new_contacts": 0,
+          "cases": 64
+        }
+      },
+      "slow": {
+        "plain": {
+          "new_contacts": 0,
+          "cases": 64
+        },
+        "yield": {
+          "new_contacts": 0,
+          "cases": 64
+        }
+      }
+    },
+    "trials": {
+      "113_go_10": {
+        "replay_sha256": "f608dd8b806a54945e177edbaf014beb7e65bc4e5a53c57e2f75665caa6fde48",
+        "exact_match": true,
+        "new_contacts": 32,
+        "episodes": 32,
+        "ped_sha256": "a6a4a9cef51abf6a930d197108d812c8a19dd41187e10b4f1b6bac7b060cc1ac"
+      },
+      "113_go_11": {
+        "replay_sha256": "5385363798d6140d084af9978d5c8bc298c1f07edd59e0e538c94c9271067f35",
+        "exact_match": true,
+        "new_contacts": 0,
+        "episodes": 32,
+        "ped_sha256": "a6a4a9cef51abf6a930d197108d812c8a19dd41187e10b4f1b6bac7b060cc1ac"
+      },
+      "17_go_10": {
+        "replay_sha256": "734c97d781db4022b58543da89cecb7c9d9c19da4ee38670b273c62c95b4c694",
+        "exact_match": true,
+        "new_contacts": 32,
+        "episodes": 32,
+        "ped_sha256": "15accb12433fe7cd7c8e11726aa21e02b09fe0d434339d6ba3409fce079d21fd"
+      },
+      "17_go_11": {
+        "replay_sha256": "65f554c3de77106e2ac011b6eec018be674edfe97bb76a1ddc81ee4e08fa6cd0",
+        "exact_match": true,
+        "new_contacts": 0,
+        "episodes": 32,
+        "ped_sha256": "15accb12433fe7cd7c8e11726aa21e02b09fe0d434339d6ba3409fce079d21fd"
+      },
+      "113_slow_10": {
+        "replay_sha256": "0d40c66fb4e956d0ecea1233d71f4c05390a06167610e84ef06625a8e5214100",
+        "exact_match": true,
+        "new_contacts": 0,
+        "episodes": 32,
+        "ped_sha256": "a6a4a9cef51abf6a930d197108d812c8a19dd41187e10b4f1b6bac7b060cc1ac"
+      },
+      "113_slow_11": {
+        "replay_sha256": "6862ba4a301893ed23a38f82207a8837a0882ed90727a79b40b97bda196a9a28",
+        "exact_match": true,
+        "new_contacts": 0,
+        "episodes": 32,
+        "ped_sha256": "a6a4a9cef51abf6a930d197108d812c8a19dd41187e10b4f1b6bac7b060cc1ac"
+      },
+      "17_slow_10": {
+        "replay_sha256": "420d3cd1b8dc9e8aafa6d15bb172cd282c41a6c14d9443ed6fc834cc47caa3e3",
+        "exact_match": true,
+        "new_contacts": 0,
+        "episodes": 32,
+        "ped_sha256": "15accb12433fe7cd7c8e11726aa21e02b09fe0d434339d6ba3409fce079d21fd"
+      },
+      "17_slow_11": {
+        "replay_sha256": "80f4e6aad01249851db3bcbff87d13111ac4c458bc4a662b5fa9f2ddba775418",
+        "exact_match": true,
+        "new_contacts": 0,
+        "episodes": 32,
+        "ped_sha256": "15accb12433fe7cd7c8e11726aa21e02b09fe0d434339d6ba3409fce079d21fd"
+      }
+    },
+    "roundtrip": {
+      "plain": {
+        "max_abs_xyz_m": 3.552713678800501e-15,
+        "exact_heading": true,
+        "state_count": 2187
+      },
+      "yield": {
+        "max_abs_xyz_m": 3.552713678800501e-15,
+        "exact_heading": true,
+        "state_count": 2187
+      }
+    },
+    "episodes": 256,
+    "input_history_raw": [
+      60,
+      70
+    ],
+    "future_labels_used_by_policy": false,
+    "new_contact_pair": [
+      "a20",
+      "ped31"
+    ],
+    "contact_rule": "strict 2D OBB overlap and overlapping height, excluding initially overlapping pairs"
+  }
+}
