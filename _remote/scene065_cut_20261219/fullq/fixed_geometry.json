@@ -1,0 +1,210 @@
+{
+  "case": "fixed",
+  "stage": "single_frame_only",
+  "source": "diff115/L1",
+  "landmark_status": "posthoc diagnostic",
+  "placement": "text and DiT CPU offload, VAE on GPU; stock runtime label is hard-coded",
+  "passes_both": 0,
+  "frames": [
+    {
+      "raw": 45,
+      "old_shape_ok": true,
+      "landmark": {
+        "input_red": [
+          {
+            "pixels": 1412,
+            "xy": [
+              171.462,
+              190.421
+            ]
+          },
+          {
+            "pixels": 1496,
+            "xy": [
+              433.167,
+              199.542
+            ]
+          }
+        ],
+        "generated_red": [
+          {
+            "pixels": 1190,
+            "xy": [
+              473.22,
+              189.287
+            ]
+          },
+          {
+            "pixels": 1178,
+            "xy": [
+              227.98,
+              187.988
+            ]
+          }
+        ],
+        "center_shift": [
+          48.286,
+          -6.344
+        ],
+        "shift_relative_to_gap": 0.18609,
+        "max_shift_relative_to_gap": 0.21616,
+        "criterion": "center < 8% and both lamps < 12% of input lamp gap",
+        "ok": false
+      },
+      "passes_both": false,
+      "forward_calls": 8,
+      "seconds": 124.19149280199963,
+      "peak_reserved_gib": 6.14453125
+    },
+    {
+      "raw": 60,
+      "old_shape_ok": true,
+      "landmark": {
+        "input_red": [
+          {
+            "pixels": 1561,
+            "xy": [
+              439.962,
+              192.554
+            ]
+          },
+          {
+            "pixels": 1422,
+            "xy": [
+              164.603,
+              195.12
+            ]
+          }
+        ],
+        "generated_red": [
+          {
+            "pixels": 968,
+            "xy": [
+              236.791,
+              187.25
+            ]
+          },
+          {
+            "pixels": 1166,
+            "xy": [
+              472.609,
+              188.708
+            ]
+          }
+        ],
+        "center_shift": [
+          52.417,
+          -5.858
+        ],
+        "shift_relative_to_gap": 0.19155,
+        "max_shift_relative_to_gap": 0.26371,
+        "criterion": "center < 8% and both lamps < 12% of input lamp gap",
+        "ok": false
+      },
+      "passes_both": false,
+      "forward_calls": 8,
+      "seconds": 62.12868951100063,
+      "peak_reserved_gib": 6.14453125
+    },
+    {
+      "raw": 75,
+      "old_shape_ok": true,
+      "landmark": {
+        "input_red": [
+          {
+            "pixels": 1259,
+            "xy": [
+              170.768,
+              203.535
+            ]
+          },
+          {
+            "pixels": 1478,
+            "xy": [
+              440.334,
+              207.024
+            ]
+          }
+        ],
+        "generated_red": [
+          {
+            "pixels": 1189,
+            "xy": [
+              474.097,
+              189.649
+            ]
+          },
+          {
+            "pixels": 1109,
+            "xy": [
+              232.669,
+              187.73
+            ]
+          }
+        ],
+        "center_shift": [
+          47.832,
+          -16.59
+        ],
+        "shift_relative_to_gap": 0.18781,
+        "max_shift_relative_to_gap": 0.237,
+        "criterion": "center < 8% and both lamps < 12% of input lamp gap",
+        "ok": false
+      },
+      "passes_both": false,
+      "forward_calls": 8,
+      "seconds": 62.58959963400048,
+      "peak_reserved_gib": 6.14453125
+    },
+    {
+      "raw": 95,
+      "old_shape_ok": false,
+      "landmark": {
+        "input_red": [],
+        "generated_red": [
+          {
+            "pixels": 133,
+            "xy": [
+              276.083,
+              336.12
+            ]
+          },
+          {
+            "pixels": 183,
+            "xy": [
+              442.689,
+              377.574
+            ]
+          },
+          {
+            "pixels": 166,
+            "xy": [
+              402.723,
+              379.861
+            ]
+          },
+          {
+            "pixels": 138,
+            "xy": [
+              115.065,
+              380.116
+            ]
+          },
+          {
+            "pixels": 100,
+            "xy": [
+              153.79,
+              381.74
+            ]
+          }
+        ],
+        "criterion": "no new red connected region >= 100 px in 576x384 crop",
+        "ok": false
+      },
+      "passes_both": false,
+      "forward_calls": 8,
+      "seconds": 63.35090625199882,
+      "peak_reserved_gib": 6.14453125
+    }
+  ]
+}

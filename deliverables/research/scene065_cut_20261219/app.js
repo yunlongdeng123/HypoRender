@@ -81,8 +81,8 @@ function show(){
   div.classList.toggle('late',late);div.querySelector('b').textContent=names[key]+(group===g?'':' · '+title[g]);
   div.querySelector('.numbers').innerHTML='<span>自车 '+dec(r.v)+' m/s</span><span>控制 '+dec(r.acc)+' m/s²</span><span>纵向净距 '+dec(r.gap)+' m</span><span class="hit">'+text+'</span>';
   const tick=seek(div.querySelector('video'),n,q.ticks);draw(div.querySelector('canvas'),q.rows,n);
-  const status=late?'已在 '+pad(n)+' 结束':text?'接触帧':r.plan?'UniAD 决策帧':n===q.rows.length-1?'终帧':n<10?'预热':'两次决策之间';
-  div.querySelector('.notes').textContent=[status,r.recam?'正前视已过 ReCam':g==='diff115'?'清理版原图':'',tick!==n?'画面停在 '+pad(tick):'',r.plan?'0.5 秒规划前进 '+dec(r.plan[0][1])+' m':'',r.plan?(r.match?'a17 匹配分数 '+dec(r.match[0]):'a17 未匹配'):'',r.a3!=null?'a3 动作 '+r.a3:'',r.a17?'a17 '+({merge:'切入',settle:'沿目标车道行驶',hold_or_abort:'等待或撤回',all_blocked_native:'沿用原候选'}[r.a17]||r.a17):''].filter(Boolean).join('　·　');
+  const status=late?'已在 '+pad(n)+' 结束 · 此图未送入模型':text?'接触帧 · 未送入 UniAD':r.plan?(n===95&&topKey==='L1'&&q.hit?'最后一次 UniAD 决策':'UniAD 决策帧'):n===q.rows.length-1?'终帧':n<10?'预热':'两次决策之间';
+  div.querySelector('.notes').textContent=[status,r.recam?'正前视 ReCam · 未用 Qwen':g==='diff115'?'清理版原图':'',tick!==n?'画面停在 '+pad(tick):'',r.plan?'0.5 秒规划前进 '+dec(r.plan[0][1])+' m':'',r.plan?(r.match?'a17 匹配分数 '+dec(r.match[0]):'a17 未匹配'):'',r.a3!=null?'a3 动作 '+r.a3:'',r.a17?'a17 '+({merge:'切入',settle:'沿目标车道行驶',hold_or_abort:'等待或撤回',all_blocked_native:'沿用原候选'}[r.a17]||r.a17):''].filter(Boolean).join('　·　');
   if(zoom===i){$('ztitle').textContent=names[key]+' · '+['左前视','正前视','右前视'][column]+' · '+pad(tick);seek($('zvideo'),n,q.ticks)}
  });
  const [a,b]=pair.map(k=>k.case.rows[clock]);
@@ -104,17 +104,18 @@ function compare(){
   let r=$('r'+i);r.querySelector('i').textContent='';r.querySelector('video').src='media/'+pair[i].g+'_'+pair[i].key+'.mp4'
  }
  let q=pair[0].case;
- $('story').textContent=descriptions[topKey]+' '+(group==='diff115'?'从 raw060 起，每次决策用过去 16 帧与当前帧修复正前视。显示 2 Hz 实际输入和终帧。':group==='gate115'?'全局保活和激活门限由 0.35 降至 0.12。事后匹配仍以 0.30 计。':q.ticks[1]===1?'三目 10 Hz 连续渲染 · UniAD 2 Hz':'排查记录 · 仅决策时刻和终帧有图像');
+ $('story').textContent=descriptions[topKey]+' '+(group==='diff115'?'上排仅对正前视做 12 步 ReCam，未用 Qwen。每秒 2 次决策，raw095 后显示接触结果。':group==='gate115'?'全局保活和激活门限由 0.35 降至 0.12。事后匹配仍以 0.30 计。':q.ticks[1]===1?'三目 10 Hz 连续渲染 · UniAD 2 Hz':'排查记录 · 仅决策时刻和终帧有图像');
  $('keys').replaceChildren();
  const marks=[[10,'接管'],[q.invade,'车身侵入'],[q.cross,'车心越线'],[q.entered,'整车越线'],[q.hit?.[0],'接触'],[end,'末帧']];
  if(topKey==='L1'&&end>90)marks.splice(4,0,[60,'原生末次匹配'],[65,'原生丢框'],[90,'近车']);
- if(group==='diff115'){marks.length=0;marks.push([10,'接管'],[55,'修复前'],[60,'首次修复'],[65,'跟踪'],[70,'近车'],[75,'规划'],[90,'近车'],[end,'终帧'])}
+ if(group==='diff115'){marks.length=0;marks.push([10,'接管'],[55,'修复前'],[60,'首次修复'],[65,'跟踪'],[70,'近车'],[75,'规划'],[90,'近车'],[95,'最后决策'],[end,'接触'])}
  if(topKey==='L2'&&g2==='native115'&&k2==='L2_blind')marks.splice(3,0,[30,'a3 动作分叉'],[35,'规划分叉']);
  for(let [n,t] of marks)if(n!=null)$('keys').append(button(t+' '+pad(n),()=>{stop();jump(n)}))
  jump(clock)
 }
 function matched(on){
- stop();$('matched').hidden=!on;$('live').hidden=on;
+ $('compareSettings').hidden=$('story').hidden=false;$('compareSettings').style.display='flex';
+ stop();$('matched').hidden=!on;$('live').hidden=on;$('occupancy').hidden=true;$('testOcc').classList.remove('on');
  $('testStill').classList.toggle('on',on);$('testLive').classList.toggle('on',!on)
 }
 function matchAt(n){
@@ -151,12 +152,25 @@ $('group').onchange=e=>{group=e.target.value;if(['diff115','gate115'].includes(g
 $('next').onclick=()=>{stop();advance(1)};$('back').onclick=()=>{stop();advance(-1)};$('slider').oninput=e=>{stop();jump(+e.target.value)};
 $('speed').onchange=()=>{if(timer){stop();toggle()}};$('metric').onchange=lineChart;
 $('zvideo').onloadedmetadata=show;$('zoom').onclose=()=>{zoom=-1};$('close').onclick=()=>$('zoom').close();
-document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;
+document.addEventListener('keydown',e=>{if(!$('occupancy').hidden)return;if(['INPUT','SELECT'].includes(e.target.tagName))return;
  if(!$('matched').hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){
  e.preventDefault();matchAt(Math.max(0,Math.min(data.paired.ticks.length-1,Math.floor($('pairvid').currentTime*2)+(e.key==='ArrowLeft'?-1:1))));return}if(['ArrowLeft','ArrowRight'].includes(e.key)){stop();advance(e.key==='ArrowLeft'?-1:1);e.preventDefault()}});
 addEventListener('message',e=>{if(e.source===parent&&e.data==='pauseReview')stop()});
 new ResizeObserver(()=>{lineChart();if(parent!==window)parent.postMessage({cutHeight:document.querySelector('main').offsetHeight},'*')}).observe(document.querySelector('main'));
 choose()
-addEventListener('message',e=>{if(e.source===parent&&e.data==='showL1')window.setStudy('native115',30);if(e.source===parent&&e.data==='showRecam')window.setStudy('diff115',65)});
-if(location.hash==='#recam')window.setStudy('diff115',65)
+addEventListener('message',e=>{if(e.source===parent&&e.data==='showL1')window.setStudy('native115',30);if(e.source===parent&&e.data==='showRecam')window.setStudy('diff115',95)});
+$('testOcc').onclick=()=>{
+ matched(false);$('live').hidden=true;$('occupancy').hidden=false;$('story').hidden=true;$('compareSettings').style.display='none';
+ $('testLive').classList.remove('on');$('testOcc').classList.add('on');
+ window.openOcc(Math.min(95,Math.max(60,Math.round(clock/5)*5)))
+};
+for(const a of document.querySelectorAll('#research a[href^="#"]'))a.addEventListener('click',e=>{
+ if(parent===window)return;
+ e.preventDefault();stop();const target=$(a.hash.slice(1));
+ if(target)parent.postMessage({cutScroll:target.getBoundingClientRect().top+scrollY},'*')
+});
+window.seeOccupancy=()=>{window.setStudy('diff115',95);$('testOcc').click()};
+if(location.hash==='#recam')window.setStudy('diff115',95);
+if(location.hash==='#occ')window.seeOccupancy();
+addEventListener('message',e=>{if(e.source===parent&&e.data==='showOcc')window.seeOccupancy()});
 })();

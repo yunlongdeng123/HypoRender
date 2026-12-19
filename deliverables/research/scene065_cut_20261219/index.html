@@ -8,12 +8,34 @@ header,.bar,.legend,.pairtitle,.line{display:flex;align-items:center;gap:9px;fle
 .row{border-radius:11px;border:1px solid var(--line);background:#101b26;overflow:hidden;margin:10px 0}.pairtitle{padding:7px 12px;color:var(--a)}#r1 .pairtitle{color:var(--b)}.numbers{display:flex;gap:16px;flex-wrap:wrap;color:#dceaf9;font-size:14px}.view{display:grid;grid-template-columns:1fr 3fr}.view canvas,.view video{width:100%;height:auto;display:block;background:#081018}.view canvas{aspect-ratio:3/2}.view video{aspect-ratio:9/2}.movie{position:relative;overflow:hidden;cursor:zoom-in}.movie:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.22%,#101b26 33.22% 33.48%,transparent 33.48% 66.56%,#101b26 66.56% 66.82%,transparent 66.82%);pointer-events:none}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;text-align:center;font-size:13px;color:#b7cbdd;background:#142231;padding:4px 0}.notes{padding:6px 10px;color:#a9c2d6;font-size:13px}.movie i{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;color:#9cb2c8;font-style:normal}.movie i:empty{display:none}.row.late .view{opacity:.38}
 .panel,details{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#101923}summary{cursor:pointer;color:#b9d6ed;font-weight:600}.plot{width:100%;height:155px;display:block;cursor:crosshair}.table{overflow:auto}table{border-collapse:collapse;text-align:left;min-width:680px;width:100%}td,th{padding:9px 8px;border-bottom:1px solid var(--line)}th{color:#99b1c9;font-weight:500}.hit{color:#ffab90}.teal{color:var(--a)}.blue{color:var(--b)}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}.flow b{background:#172c3d;border:1px solid #35536a;border-radius:7px;padding:7px 13px;text-align:center}.flow em{color:var(--a);font-style:normal}p,footer{margin-top:9px}dialog{max-width:96vw;width:min(90vw,990px);margin:auto;background:#101923;border:1px solid #557186;color:white;padding:10px;border-radius:12px}dialog::backdrop{background:#000c}dialog div.clip{overflow:hidden}dialog video{width:300%;max-width:none;display:block}dialog .line{padding-bottom:8px}
 @media(max-width:740px){body{font-size:13px}.numbers{font-size:12px;gap:7px}.view{grid-template-columns:1fr}.view canvas{max-height:156px;object-fit:contain}.cols{display:none}.pairtitle{gap:4px}.notes{font-size:12px}button,select{padding:6px}.legend span{margin-left:0}.bar{gap:5px}.panel{padding:9px}}
+#occPair{display:grid;grid-template-columns:2.05fr 1fr 1fr;gap:16px;max-width:1280px;margin:auto}
+#occPair canvas{display:block;width:100%;background:#09131e;border:1px solid var(--line);border-radius:8px}
+#occPair .line{margin:8px 0;gap:3px}#centerCrop{overflow:hidden;border-radius:8px;aspect-ratio:3/2;background:#09131e}#occVideo{width:300%;max-width:none;display:block;transform:translateX(-33.333333%)}#occPair p{font-size:14px}
+#occKeys button{min-width:78px;padding:5px 12px;flex:1}#occKeys button small{display:block}
+#occPlan td:first-child{width:140px}#occPlan td:nth-child(n+2):nth-child(-n+4){background:#142938}
+@media(max-width:780px){#occPair{grid-template-columns:1fr 1fr;gap:8px}#occPair>div:first-child{grid-column:1/3}}
 </style></head>
 <body><main>
 <header><div><div class="tag">SCENE 065　/　UniAD × SMART</div><h1>a17 向左加塞 · 闭环回放</h1></div>
 <div class="bar"><select id="group" aria-label="模型与渲染"></select><a id="ledger" target="_blank">实验记录 ↗</a></div></header>
-<div class="bar"><div id="cases"></div><span>对照</span><select id="against" aria-label="下排对照"></select></div>
-<div id="story"></div><div class="bar" id="research"><button id="testLive">在线闭环</button><button id="testStill">同位姿修复前后</button><a href="#quality">查看碰撞诊断 ↓</a></div>
+<div class="bar" id="compareSettings"><div id="cases"></div><span>对照</span><select id="against" aria-label="下排对照"></select></div>
+<div id="story"></div><div class="bar" id="research"><button id="testLive">在线闭环</button><button id="testOcc">占据与规划</button><button id="testStill">同位姿修复前后</button><a href="#quality">碰撞诊断 ↓</a>　<a href="#cross">跨视角 ↓</a>　<a href="#guide">扩散小样 ↓</a></div>
+<section id="occupancy" class="panel" hidden>
+<div class="line"><h2>UniAD 看见前车了吗？</h2><div><select aria-label="占据对照组" id="occCase"><option value="diff115">正前视 ReCam</option><option value="native115">35K 原生</option></select>　<a href="../../../_remote/scene065_cut_20261219/occ/coverage.json" target="_blank">占据记录 ↗</a></div></div>
+<div class="flow"><b>三前视 + 三路黑图<br><small>标定 · 自车运动 · 直行</small></b><em>→</em><b>时序鸟瞰特征<br><small>视觉跟踪与运动预测</small></b><em>→</em><b>占据预测<br><small>当前与未来 2 秒</small></b><em>→</em><b>规划与碰撞优化<br><small>6 个轨迹点</small></b><em>→</em><b>控制器<br><small>使用前 3 点</small></b></div>
+<div class="bar" id="occKeys"></div>
+<div id="occPair">
+<div><div class="line"><b>正前视 · 模型输入预览</b><output id="occNow"></output></div>
+<div id="centerCrop"><video id="occVideo" preload="auto" playsinline muted></video></div>
+<p class="muted">模型以视觉估计占据。右图橙框来自仿真世界，仅供事后核对。点云、车框和碰撞信号均未传给模型。</p></div>
+<div><div class="line">当前占据<b id="occHit0"></b></div><canvas width="480" height="664" id="occ0"></canvas></div>
+<div><div class="line">预测 +0.5 秒<b id="occHit1"></b></div><canvas width="480" height="664" id="occ1"></canvas></div>
+</div>
+<div class="bar"><span class="teal">■ 占据格</span><span style="color:#ffba68">▢ a17 物理框</span><span class="blue">■ 当前自车</span><span style="color:#da9cfe">○ 优化前</span><span>● 优化后</span><small>框内命中格数 / 总格数　·　每格 0.5 米</small></div>
+<div class="table"><table id="occPlan"></table></div>
+<p id="occExplain"></p><p class="muted">同一决策预测未来 3 秒的轨迹。碰撞优化按邻近占据调整轨迹，控制器再计算加速度和转向。每次切换只看该组自己的驾驶历史。</p>
+<details><summary>单步隔离实验</summary><p>固定 raw095 的输入和优化前轨迹，只向优化器补入 a17 的已知未来占据，第一条加速度指令由 −0.059 变为 −0.722 m/s²。单独修正网格坐标取整后为 −0.0594 m/s²。两项均未写回仿真。<a target="_blank" href="../../../_remote/scene065_cut_20261219/occ/counterfactual.json">逐步对照 ↗</a></p></details>
+</section>
 <section id="matched" class="panel" hidden>
 <div class="line"><h2>固定轨迹 · 正前视</h2><span id="matchraw" class="teal"></span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:10px 0;color:#b0c9de"><b>仅清理残影</b><b>清理残影 + ReCam</b></div>
@@ -26,6 +48,40 @@ header,.bar,.legend,.pairtitle,.line{display:flex;align-items:center;gap:9px;fle
 <div class="legend"><b class="teal">自车</b>　<b style="color:#ffb462">a17</b>　<b style="color:#ad9bff">a3</b>　<small>俯视图等比例 · 虚线为车道边界</small><span class="muted">点选单路画面放大 · 键盘 ← → 逐帧</span></div>
 <section class="panel"><div class="line"><h2>自车响应</h2><div><span class="teal">━ 上排</span>　<span class="blue">━ 下排</span>　<select id="metric" aria-label="曲线指标"><option value="v">速度 m/s</option><option value="acc">纵向控制 m/s²</option><option value="gap">a17 纵向净距 m</option><option value="lane">自车偏离车道中心 m</option></select></div></div><canvas id="chart" class="plot"></canvas><div id="difference" class="muted"></div></section>
 </div>
+<section class="panel" id="cross">
+<div class="line"><h2>跨视角检查与修复</h2><a href="../../../_remote/scene065_cut_20261219/mvcheck/policy.json" target="_blank">逐对记录 ↗</a></div>
+<p>8 个决策时刻，左右各一对共视区。只校正重叠带内的背景，保护车辆区域。背景平均绝对误差从 9.17 降至 7.85，16 对中 15 对改善。独立激光投影路面误差从 12.15 降至 11.61。</p>
+<p>在 raw060、075、095 的 6 对视角中，按 35K 双向深度核验，背景误差从 16.22 降至 15.38。raw060 两对均有小幅回退。<a href="../../../_remote/scene065_cut_20261219/mvcheck/depth.json" target="_blank">深度复核 ↗</a></p>
+<p><b>修复后重新输入 UniAD</b>　固定状态重放 20 次，替换 8 张修复后的正前视。raw075 起仍未匹配 a17，近三个规划点最大变化 6.5 毫米。<a href="../../../_remote/scene065_cut_20261219/occ/fixed_inputs2.json" target="_blank">策略重放 ↗</a></p>
+<p>20 次决策中，a17 只在正前视可见。raw075 车框投影仍全部在画面内，占据已经丢失。raw095 车框投影仅剩 27.27% 在画面内。</p>
+<a href="media/cross_view.jpg" target="_blank"><img alt="raw090 共视区校正和三次接近中的车框裁切" src="media/cross_view.jpg" style="width:100%;display:block;margin:12px auto 0;max-width:1270px"></a>
+</section>
+<section class="panel" id="guide">
+<div class="line"><h2>Qwen 引导 ReCam · 同位姿单帧对照</h2><a href="../../../_remote/scene065_cut_20261219/recam/pe121.json" target="_blank">输入和采样记录 ↗</a></div>
+<div class="flow"><b>目标机位 35K<br><small>a17 可见车身 + 实拍参考</small></b><em>→</em><b>逐帧改写提示词<br><small>Qwen Image 2.1 PE-I2I</small></b><em>→</em><b>Turbo · 8 步<br><small>轮廓与尾灯检查</small></b><em>→</em><b>ReCam · 12 步<br><small>合成图作源，35K 作条件</small></b><em>→</em><b>共视区与占据检查<br><small>固定自车轨迹</small></b></div>
+<p>正前视由左到右为路面清理图、Qwen 合成图、只用清理图引导的 ReCam、用 Qwen 引导的 ReCam。每行是独立时刻，单帧复制到 121 个时间位置。左右前视沿用该时刻的 35K 重渲染。</p>
+<a href="media/pe121.jpg" target="_blank"><img src="media/pe121.jpg" alt="raw045、060、075 逐帧生成和 ReCam 配对" style="display:block;width:100%;max-width:1480px;margin:12px auto"></a>
+<a href="media/glass121.jpg" target="_blank"><img src="media/glass121.jpg" alt="raw095 仅使用后窗参考的 ReCam 配对" style="display:block;width:100%;max-width:1480px;margin:0 auto"></a>
+<p><b>可见性修复</b>　raw095 有三组参考都补出了本应在画外的尾灯。仅保留 raw010 的后窗纹理，按当前可见车身裁切参考，并删去提示词中错误的车尾描述。轮廓交并比 0.969，生成图和 ReCam 都没有新增尾灯。后窗纹理仍偏平，raw060 车牌区域消失。</p>
+<p><b>新画面的跨视角核验</b>　共 8 对，背景误差在 7 对下降。raw095 正前与左右两侧的平均背景误差从 10.12 降至 7.67，双向深度复投误差从 17.61 降至 14.71。<a href="../../../_remote/scene065_cut_20261219/mvcheck/glass121.json" target="_blank">复核数据 ↗</a></p>
+<div class="line" style="margin-top:18px"><h2>只替换当前正前视，UniAD 如何响应</h2>
+<div><a target="_blank" href="../../../_remote/scene065_cut_20261219/occ/pe121_paired.json">前三帧 ↗</a>　<a target="_blank" href="../../../_remote/scene065_cut_20261219/occ/glass121_paired.json">最后决策 ↗</a></div></div>
+<p>每行都重置模型并重放相同历史。左侧数字为清理图引导，右侧为 Qwen 引导。两版都经过 ReCam。负加速度表示制动，数值越接近零，制动越弱。</p>
+<div class="table"><table><thead><tr><th>时刻</th><th>a17 框内占据</th><th>匹配分数</th><th>首条加速度 m/s²</th><th>前三点最大位移差</th></tr></thead><tbody>
+<tr><td>raw045</td><td>0/45 → 0/45</td><td>均未匹配</td><td>−0.115 → −0.106</td><td>7.7 mm</td></tr>
+<tr><td>raw060</td><td>39/40 → 36/40</td><td>0.643 → 0.517</td><td>−0.193 → −0.194</td><td>7.9 mm</td></tr>
+<tr><td>raw075</td><td>0/50 → 0/50</td><td>均未匹配</td><td>−0.129 → −0.138</td><td>10.1 mm</td></tr>
+<tr><td>raw095</td><td>0/40 → 0/40</td><td>均未匹配</td><td class="hit">−0.052 → −0.011</td><td>45.1 mm</td></tr>
+</tbody></table></div>
+<p>raw095 的两版输入都没有恢复前车占据。加上 Qwen 后，控制器的首条制动指令更弱。此对照使用单帧重复，原闭环使用 17 帧真实历史，二者的指令值分开统计。</p>
+<details><summary>查看固定参考、提示词和裁切实验</summary>
+<p>仅检查轮廓会放过错误的车身朝向。增加尾灯位置检查后，固定文本组 0/4 通过，逐帧改写组 3/4 通过。两组都以 raw010 正前实拍的同一辆车为参考。<a href="../../../_remote/scene065_cut_20261219/fullq/pe_geometry.json" target="_blank">逐帧记录 ↗</a></p>
+<p>从左至右为目标车辆层、外观参考、生成结果和候选写回。</p>
+<div class="bar" id="qbuttons"><button class="on" data-case="pe">逐帧改写</button><button data-case="fixed">固定文本</button><button data-case="anchor">裁切参考</button><button data-case="glass">后窗截断 · 四种参考</button></div>
+<a id="qlink" target="_blank" href="media/fullq_pe.jpg"><img id="qsheet" style="width:100%;max-width:1440px" src="media/fullq_pe.jpg" alt="四帧固定参考实验"></a>
+</details>
+<p class="muted">原机位基线共 597 帧。20 次决策中有 17 次相机已经移动，另 3 次的离线视频含未来信息。本次策略重放不直接取用该基线。<a href="../../../_remote/scene065_cut_20261219/baseline_check.json" target="_blank">逐路复用核查 ↗</a></p>
+</section>
 <section id="quality" class="panel">
 <div class="line"><h2>画质、跟踪与接触</h2><a href="checks/diagnosis.json" target="_blank">规划与物理复核 ↗</a></div>
 <p>固定 a17 的左切轨迹。每组从相同的三目历史启动。时间按 10 Hz 世界时钟与帧间车框相交采样估算。</p>
@@ -46,7 +102,7 @@ header,.bar,.legend,.pairtitle,.line{display:flex;align-items:center;gap:9px;fle
 <p>UniAD 每 0.5 秒输出 6 个轨迹点。跟踪器每 0.1 秒更新一次控制量。a17 的固定左移量为 3.18 米。L3 在 SMART 的 128 个候选中按左切目标、预计间距和碰撞筛选，越线前预计后距不足 2 米时改用原车道目标。</p></section>
 <details><summary>排查模型与画面</summary><p>旧版 UniAD_SIM 有历史特征，但接入时传入的帧间位移为零。实测位姿版本逐步核验历史位移与偏航差。主实验采用与轨迹累积轴匹配的 <a target="_blank" href="https://github.com/OpenDriveLab/UniAD/releases/tag/v1.0.1">官方 v1.0.1 权重</a>。旧版本留作对照。</p><p>ReCam 从 raw060 开始使用当下及之前 16 个 10 Hz 时刻，同机位条件和源图一致，端点复制至 121 帧，12 步采样只取最后一个真实时刻。相邻窗口不使用未来画面。左右前视保持对应机位的 35K 输出。</p><p>路面清理仅针对 a17 离开的位置，利用此前时刻的道路点与颜色。原生和清理版各自闭环，分叉后的相机位置可能不同。</p>
 <p><a href="checks/media.json" target="_blank">媒体清单 ↗</a>　<a id="hashes" target="_blank">逐帧摘要 ↗</a>　<a href="../../../_remote/scene065_cut_20261219/uniad/receipt.json" target="_blank">位姿核验 ↗</a></p></details>
-<footer>免责声明　这是 scene-065 的短时闭环诊断。UniAD 接入三路前视，三路后视以黑图补位。影片为本机压缩预览，模型读取无损 PNG。近车形变、生成细节和插值仍可能影响判断。在线 ReCam 只处理指定决策帧的正前视。碰撞采用动态对象平面框，不能用单个回合推断通用驾驶安全性。</footer>
+<footer>免责声明　Qwen 引导结果是四个独立时刻的固定状态实验，未完成连续视频、三目全量或新一轮闭环。a17 无左右共视，背景误差只衡量有对应关系的区域。橙框内的占据格数不区分预测实例。这是 scene-065 的短时闭环诊断。UniAD 接入三路前视，三路后视以黑图补位。影片为本机压缩预览，模型读取无损 PNG。近车形变、生成细节和插值仍可能影响判断。在线 ReCam 只处理指定决策帧的正前视。碰撞采用动态对象平面框，不能用单个回合推断通用驾驶安全性。</footer>
 </main>
 <dialog id="zoom"><div class="line"><b id="ztitle"></b><div><button id="zp">播放</button> <button id="close">关闭</button></div></div><div class="clip"><video muted playsinline id="zvideo"></video></div></dialog>
-<script src="results.js"></script><script src="app.js"></script></body></html>
+<script src="results.js"></script><script src="grids.js"></script><script src="occupancy.js"></script><script src="app.js"></script></body></html>

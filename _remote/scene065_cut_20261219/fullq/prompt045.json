@@ -1,0 +1,24 @@
+{
+  "raw": 45,
+  "request": "Restore only the visible portion of the dark metallic blue-gray sedan in image one. Preserve the exact silhouette, size, rear viewing angle, orientation and position. Use image two only for the same vehicle’s paint, rear window and other visible details. If the vehicle is cropped by the bottom edge preserve the crop exactly, do not reveal the missing parts. Preserve the plain neutral gray background. No legible text, road, shadows, pedestrians or other objects.",
+  "inputs": [
+    "4f8de05873e5729ff7dabc3e4d7cc7d6bf4a0be8a86d1acb058092e0cf8f4da2",
+    "4d557c09f7516bfe6c505ded68d4927b6097cf47e7158467c6440b9c137b3b9c"
+  ],
+  "answer": {
+    "rewritten_prompt": "On <image1> (canvas), restore only the visible portion of the dark metallic blue-gray sedan using paint color, rear window glass tone, taillight red, trim details and other visible surface details taken from the same vehicle in <image2>. Preserve the exact silhouette, size, rear three-quarter viewing angle, orientation and position of the sedan in <image1>, and preserve the exact crop at the bottom edge where the vehicle is cut off by the frame, without revealing or reconstructing any missing parts below the crop line. Use <image2> solely as a detail reference for the vehicle's paint finish, rear window and visible trim; do not copy the pose, angle or background from <image2>. Keep the plain neutral gray background of <image1> completely unchanged, with no legible text, no road surface, no cast shadows, no pedestrians and no other objects added. The restored paint must match the dark metallic blue-gray tone with metallic flake highlights as observed in <image2>, and edge transitions between the restored regions and the original pixels must be seamless with no visible cutout artifacts.",
+    "wh_ratio": "",
+    "ratio_follow": "<image1>"
+  },
+  "revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+  "model": "Qwen/Qwen-Image-2.1-PE-I2I",
+  "seed": 42,
+  "thinking": false,
+  "do_sample": false,
+  "max_new_tokens": 384,
+  "system_sha256": "e378fea686a1431581ba4c654d332ae96adad633f144ae738ec8ce9c4fd66439",
+  "batch_size": 4,
+  "batch_seconds": 662.6705074310303,
+  "peak_reserved_gib": 6.884765625,
+  "kind": "fixed_reference_first_target_second_appearance"
+}

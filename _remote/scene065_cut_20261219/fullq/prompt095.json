@@ -1,0 +1,24 @@
+{
+  "raw": 95,
+  "request": "Restore only the visible portion of the dark metallic blue-gray sedan in image one. Preserve the exact silhouette, size, rear viewing angle, orientation and position. Use image two only for the same vehicle’s paint, rear window and other visible details. If the vehicle is cropped by the bottom edge preserve the crop exactly, do not reveal the missing parts. Preserve the plain neutral gray background. No legible text, road, shadows, pedestrians or other objects.",
+  "inputs": [
+    "a21062eb3ef13e01b41c0d6649930fcaf53be1bbc80e614b60252774c481fb1a",
+    "4d557c09f7516bfe6c505ded68d4927b6097cf47e7158467c6440b9c137b3b9c"
+  ],
+  "answer": {
+    "rewritten_prompt": "On <image1> (canvas), restore only the visible portion of the dark metallic blue-gray sedan currently rendered as a blurred, distorted shape in the lower half of the frame. Using <image2> solely as a detail reference for the same vehicle, reconstruct the visible sedan with <image2>'s paint finish (dark metallic blue-gray with metallic flake sheen), rear window glass with its red high-mount stop lamp, red horizontal taillight clusters, rear bumper trim, and body panel lines, while preserving the exact silhouette, size, rear three-quarter viewing angle, orientation, and position of the car shape already present in <image1>. The car in <image1> is cropped by the bottom edge of the frame; preserve this crop exactly and do not reveal or extend the missing lower parts of the vehicle. Keep the plain neutral gray background of <image1> completely unchanged, with no legible text, no road surface, no cast shadows, no pedestrians, and no other objects added. The restored vehicle must match <image1>'s flat, uniform lighting and gray backdrop, with clean edges against the background.",
+    "wh_ratio": "",
+    "ratio_follow": "<image1>"
+  },
+  "revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+  "model": "Qwen/Qwen-Image-2.1-PE-I2I",
+  "seed": 42,
+  "thinking": false,
+  "do_sample": false,
+  "max_new_tokens": 384,
+  "system_sha256": "e378fea686a1431581ba4c654d332ae96adad633f144ae738ec8ce9c4fd66439",
+  "batch_size": 4,
+  "batch_seconds": 662.6705074310303,
+  "peak_reserved_gib": 6.884765625,
+  "kind": "fixed_reference_first_target_second_appearance"
+}

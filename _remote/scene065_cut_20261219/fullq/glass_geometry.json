@@ -1,0 +1,24 @@
+{
+  "case": "glass",
+  "stage": "single_frame_only",
+  "source": "diff115/L1",
+  "landmark_status": "posthoc diagnostic",
+  "placement": "text and DiT CPU offload, VAE on GPU; stock runtime label is hard-coded",
+  "passes_both": 1,
+  "frames": [
+    {
+      "raw": 95,
+      "old_shape_ok": true,
+      "landmark": {
+        "input_red": [],
+        "generated_red": [],
+        "criterion": "no new red connected region >= 100 px in 576x384 crop",
+        "ok": true
+      },
+      "passes_both": true,
+      "forward_calls": 8,
+      "seconds": 99.59637948999807,
+      "peak_reserved_gib": 6.4765625
+    }
+  ]
+}

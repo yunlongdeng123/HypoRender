@@ -1,5 +1,7 @@
 # Scene 065 · a17 左切与感知反馈
 
+[模型输入与占据](../../deliverables/research/scene065_edit_20261213/progressive/gpu/full.html#occ) · [占据与碰撞优化](occ/README.md) · [逐帧扩散](fullq/README.md) · [跨视角](mvcheck/README.md)
+
 [交互回放](../../deliverables/research/scene065_edit_20261213/progressive/gpu/full.html#recam) · [复核数据](../../deliverables/research/scene065_cut_20261219/checks/diagnosis.json) · [同位姿对照](../../deliverables/research/scene065_cut_20261219/checks/matched.json)
 
 ```mermaid
@@ -44,7 +46,56 @@ flowchart LR
 - 主对照选用与规划时间累积轴匹配的 [UniAD v1.0.1](https://github.com/OpenDriveLab/UniAD/releases/tag/v1.0.1)，启用历史位姿差分。main1 和 pose1 记录旧权重在原始输入和历史修正下的排查。版本与对齐见 [UniAD](uniad/README.md)。
 - 路面清理由 [传感器](sensor/README.md) 单独启用。在线 [ReCam](recam/README.md) 从 raw060 到 raw095 分别在八次决策处理正前视，左右前视取本轮重渲染。每次读取截至当前的连续 17 帧，端点重复到 121 个位置，12 步，seed 0，只读取最后一个真实时间位置。扩散耗时约 305.5 秒。无未来 RGB 输入。初始 raw000 的自车速度由原始 000 到 001 估算，固定横移轴预先由日志方向确定。
 - 位置、速度、角速度和相机曝光按每步实际自车状态构造。自车位姿采用后轴参考，车辆中心前移 1.458 m。跟踪器使用前 1.5 秒轨迹，纵向加速度限幅 −6 至 2.5 m/s²，前轮转角上限 0.40 rad。车框碰撞由物理状态的分离轴检查和帧间细分决定，细分首次命中的时间采样间隔约 5 ms。表中速度为接触所在仿真步的终点速度。
-- [SMART](smart/README.md) 在 CPU 运行。附带合成控制实验只测意图响应，起点与完整闭环不同。Qwen 目录仅有 CPU 准备，未接入此次反馈。
+- [SMART](smart/README.md) 在 CPU 运行。附带合成控制实验只测意图响应，起点与完整闭环不同。原回合只做了 Qwen 预检。后续用本回合的实际世界状态独立验证逐帧提示词、8 步生图及 ReCam，见下文。
+
+## 逐帧扩散与单步策略对照
+
+```mermaid
+flowchart LR
+    W[固定自车与周车历史] --> G[三目 35K]
+    G --> V[正前 a17 车辆层]
+    F[raw010 同车实拍] --> P[PE 双图提示词]
+    V --> P
+    P --> Q[Qwen 2.1 Turbo 8 步]
+    F --> Q
+    Q --> M[可见区域合成]
+    M -->|外观源| R[ReCam]
+    G -->|原生几何条件| R
+    G -->|两侧视角| X[共视误差与背景修复]
+    R --> X
+    R --> U[UniAD 同历史独立重放]
+    G -->|同一侧视图| U
+    U --> B[匹配 占据 规划 首条指令]
+```
+
+基线有 597 个已登记的真实 ReCam 输出。[逐路核查](baseline_check.json)中 60 张策略输入均早于对应离线窗口的末帧，51 张的自车位姿也已偏离原轨迹。左右两侧虽无 a17，仍沿用当前模拟姿态的原生输入。旧图不回灌到在线策略。
+
+前三帧用 PE 逐帧改写和固定参考。raw095 只取参考的后窗，并根据截断状态约束 PE 文本。四帧均通过上游形状和尾灯检查。两臂各自用路面清理图或车辆层合成图作为源，条件均来自同一姿态未经清理的 35K。12 步、seed 0、480 × 320。每次只用一个实时时刻，复制端点到 121 个时间位置。正前视重叠区修复另存。配对策略重放使用修复前的 ReCam，保持模型先前全部实际历史不变。
+
+每臂重置 UniAD，逐项核对历史的像素、跟踪与规划，最后一次仅替换正前视，共 118 次真实前向。以下为相同状态的两种源图，前者为清理图，后者为 Qwen 合成图。只统计当前车框内占据与下一步指令。
+
+| 时刻 | 车框内占据 | 第一条加速度 m/s² | 前三点最大差 |
+|---|---|---|---|
+| raw045 | 0/45 → 0/45 | −0.115 → −0.106 | 7.7 mm |
+| raw060 | 39/40 → 36/40 | −0.193 → −0.194 | 7.9 mm |
+| raw075 | 0/50 → 0/50 | −0.129 → −0.138 | 10.1 mm |
+| raw095 | 0/40 → 0/40 | −0.052 → −0.011 | 45.1 mm |
+
+[前三帧](occ/pe121_paired.json)和[后窗截断](occ/glass121_paired.json)两组均只在 raw060 匹配 a17。raw060 的车牌区域消失，raw095 消除了多画的灯组，但玻璃表面过于均匀，车辆身份与外观验收仍未通过。raw075 车框投影尚完整，且占据为零。单纯归因于截断与这组证据不符。下一轮优先隔离跟踪候选、送入占据头的查询与规划前三点的响应。复核用 `python -B verify_diagnosis.py`。
+
+把时间位置缩至 17 的六次工程试验出现严重失真，相关系数仅 0.577–0.605，已中断相应策略重放并排除结果。现有接触时刻和速度只对应原始四组闭环。新试验脚本如下，需先按 [Qwen](fullq/README.md) 与[后窗](fullq/glass.md)准备输入。
+
+```bash
+PY=/root/autodl-tmp/envs/drivingeditor/bin/python
+"$PY" -B reuse.py
+bash recam/guided.sh pe pe121 --raw 75 60 45 --grid 121
+bash recam/guided.sh glass glass121 --raw 95 --grid 121
+for name in pe121 glass121; do
+    "$PY" -B mvcheck/guided_audit.py "$name"
+    "$PY" -B recam/review_pair.py "$name"
+    bash occ/guided_replay.sh "$name"
+done
+```
 
 ## 复验
 

@@ -1,0 +1,24 @@
+{
+  "raw": 75,
+  "request": "Restore only the visible portion of the dark metallic blue-gray sedan in image one. Preserve the exact silhouette, size, rear viewing angle, orientation and position. Use image two only for the same vehicle’s paint, rear window and other visible details. If the vehicle is cropped by the bottom edge preserve the crop exactly, do not reveal the missing parts. Preserve the plain neutral gray background. No legible text, road, shadows, pedestrians or other objects.",
+  "inputs": [
+    "443b3317017120e4cace861468ae1726d2990289c7058c89bcaf42b9b961754a",
+    "4d557c09f7516bfe6c505ded68d4927b6097cf47e7158467c6440b9c137b3b9c"
+  ],
+  "answer": {
+    "rewritten_prompt": "On <image1> (canvas), restore only the visible portion of the dark metallic blue-gray sedan, keeping its exact silhouette, size, rear three-quarter viewing angle, orientation and position within the frame unchanged. Use <image2> solely as a detail reference for the same vehicle: transfer its paint finish (dark metallic blue-gray with visible metallic flake and glossy reflections), the rear window glass tone and wiper details, the red taillight cluster shapes, the rear bumper trim and the license plate area appearance onto the sedan in <image1>. Where <image1> is cropped by the bottom edge, preserve the crop exactly and do not reveal or extend the missing lower parts of the vehicle. Match the restored paint highlights and reflections to <image1>'s existing lighting direction and color temperature, with natural edge transitions and no cutout artifacts. Preserve the plain neutral gray background of <image1> completely unchanged. The output must contain no legible text, no road, no shadows, no pedestrians and no other objects.",
+    "wh_ratio": "",
+    "ratio_follow": "<image1>"
+  },
+  "revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+  "model": "Qwen/Qwen-Image-2.1-PE-I2I",
+  "seed": 42,
+  "thinking": false,
+  "do_sample": false,
+  "max_new_tokens": 384,
+  "system_sha256": "e378fea686a1431581ba4c654d332ae96adad633f144ae738ec8ce9c4fd66439",
+  "batch_size": 4,
+  "batch_seconds": 662.6705074310303,
+  "peak_reserved_gib": 6.884765625,
+  "kind": "fixed_reference_first_target_second_appearance"
+}
