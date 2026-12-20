@@ -102,19 +102,6 @@ def choose_poses(valid, pose, offset):
     return result
 
 
-def observer_pose():
-    # Optional diagnostic camera, fixed in map coordinates for BOTH branches.
-    # This view is extrapolated outside the measured rig.
-    eye = np.array([2312., 1373.8, -15.4])
-    forward = np.array([2331., 1370., -19.3]) - eye
-    forward /= np.linalg.norm(forward)
-    right = np.cross(forward, [0., 0., 1.])
-    right /= np.linalg.norm(right)
-    out = np.eye(4)
-    out[:3] = np.column_stack((right, np.cross(forward, right), forward, eye))
-    return rigid(out)
-
-
 class Geometry:
     def __init__(self, job, states, scale=1):
         self.job = Path(job)
@@ -154,7 +141,26 @@ class Geometry:
         self.refs = {}
         self.dims = {}
         self.error = dict(xyz_m=0., yaw_rad=0., map_offset_m=0., camera_se3=0.)
+        self.mounts = {}
+        for (t, camera), row in sorted(self.views.items()):
+            mount = np.linalg.inv(rigid(row["T_world_from_ego_exposure"])) @ rigid(row["T_source_world_from_camera"])
+            ref = self.mounts.setdefault(camera, mount)
+            drift = float(abs(mount - ref).max())
+            self.error["mount_drift"] = max(self.error.get("mount_drift", 0.), drift)
+            check(drift < 1e-8 and 2.115 < mount[2,3] < 2.117, "Physical camera mount changed")
+        check(len(self.views)==597 and len(self.mounts)==3, "Expected all 597 calibrations")
         self.observations(cfg)
+        # The utility vehicle and its overhead equipment are two Waymo tracks.
+        # Only the displayed equipment follows its carrier. The archived policy
+        # trajectory and all contact decisions stay byte-for-byte unchanged.
+        self.carrier, self.equipment = "_5I5hn_f7wcVb0-8HolQcg", "iRrRRH9A1cVpEnQ2FQ9ywA"
+        link = np.stack([np.linalg.inv(r[self.carrier]) @ r[self.equipment] for r in self.refs.values()])
+        self.attachment = rigid(link[0])
+        drift = float(np.max(np.linalg.norm(link[:,:3,3] - self.attachment[:3,3],axis=1)))
+        check(len(link)==81 and drift < .5, "Utility equipment not attached in reference")
+        self.bindings["visual_assembly"] = dict(carrier="a19",upper="a23",
+            relative_raw070=self.attachment.tolist(),reference_max_drift_m=drift,
+            physics_modified=False)
         for k, dims in self.physics_dims.items():
             check(np.max(abs(self.dims[70][k] - dims)) < .002, "Wrong dimensions for " + k)
         self.validate()
@@ -252,7 +258,19 @@ class Geometry:
                 # has moved beyond the end of its source trajectory.
                 ref = next(self.refs[t][key] for t in range(a["raw"], 69, -1) if key in self.refs[t])
             actor[key] = pose_at(ref, c - offset, angle)
+        actor[self.equipment] = rigid(actor[self.carrier] @ self.attachment)
         return actor
+
+    def reference_ego(self, branch, index, offset):
+        frames = self.frames[branch]
+        index = min(max(0., index), float(len(frames)-1))
+        lo = math.floor(index)
+        a, b = frames[lo], frames[min(lo+1, len(frames)-1)]
+        w = index - lo
+        x, y = a["original"]["ego"], b["original"]["ego"]
+        center = (1-w)*(xyz(x)+a["map_offset"]) + w*(xyz(y)+b["map_offset"])
+        heading = x["yaw"] + w * wrap(y["yaw"]-x["yaw"])
+        return pose_at(self.refs[a["raw"]]["ego"], center-offset, heading)
 
     def exposure(self, branch, step, name):
         raw = 70 + step
@@ -263,16 +281,24 @@ class Geometry:
         physical_index = step + v["exposure_offset_ms"] / 100.
         actor = self.sample(branch, physical_index, offset)
         ego_box = actor["ego"]
-        ego = ego_box.copy()
-        ego[:3, 3] -= ego_box[:3, :3] @ EGO_BOX
-        E = np.linalg.inv(rigid(v["T_world_from_ego_exposure"])) @ cam_map
+        # Apply the simulated change at the same time to the measured exposure.
+        # Avoid treating the scan clock as a measured camera pose.
+        reference = self.reference_ego(branch, physical_index, offset)
+        delta = ego_box @ np.linalg.inv(reference)
+        ego = rigid(delta @ rigid(v["T_world_from_ego_exposure"]))
+        # Both poses are measured in the source frame. The map offset is applied
+        # exactly once to each simulated state in sample(), never to the mount.
+        E = np.linalg.inv(rigid(v["T_world_from_ego_exposure"])) @ cam_source
+        check(abs(E-self.mounts[v["camera"]]).max()<1e-8, "Exposure mount mismatch")
         T = rigid(ego @ E)
         self.error["camera_se3"] = max(self.error["camera_se3"], float(abs(np.linalg.inv(ego) @ T - E).max()))
         K = np.array(v["K"])
         if name == "observer":
-            T = observer_pose()
+            # Both arms use one measured optical pose and native intrinsics.
+            anchor = self.views[110, "CAM_FRONT"]
+            T = rigid(anchor["T_world_from_camera"]).copy()
             T[:3, 3] -= offset
-            K = np.array([[320., 0, 240], [0, 320., 160.], [0, 0, 1.]])
+            K = np.array(anchor["K"])
         K[:2] *= self.scale
         meta = dict(K=K.tolist(), world_camera=T.tolist(), exposure_offset_ms=v["exposure_offset_ms"],
                     map_offset=offset.tolist(), model_timestamp=v["model_timestamp"],

@@ -163,6 +163,15 @@ def run(opt):
                             image = render_view(bundle, g, branch, raw, name, actor, T, K, meta, audit)
                             rel = "%s/%s/raw%03d.png" % (branch, name, raw)
                             meta.update(write_frame(out, image, rel))
+                            if opt.stage == "four" and branch == "plain" and name in ("front", "observer"):
+                                from copy import deepcopy
+                                original = bundle.args.neg_fov
+                                try:
+                                    bundle.args.neg_fov = False
+                                    alt = render_view(bundle, g, branch, raw, name, actor, T, K, deepcopy(meta), False)
+                                    write_frame(out, alt, "ablation/" + rel)
+                                finally:
+                                    bundle.args.neg_fov = original
                         row["views"][name] = meta
                     save(receipt, row)
                 doc["rows"].append(row)

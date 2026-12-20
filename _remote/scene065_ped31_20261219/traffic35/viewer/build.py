@@ -127,7 +127,7 @@ def main():
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--media", type=Path)
     parser.add_argument("--out", required=True, type=Path, help="Directory for index.html")
-    parser.add_argument("--pending-label", default="待 35K 训练完成")
+    parser.add_argument("--pending-label", default="35K 已完成 · 三目媒体保留在优云")
     args = parser.parse_args()
     road = read(HERE / "road.json")
     pair = read(args.pair)

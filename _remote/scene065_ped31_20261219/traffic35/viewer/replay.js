@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const D = JSON.parse($('payload').textContent);
 const branches = {plain:'仅跟车',yield:'跟车 + 行人预测'};
-const labels = {bev:'BEV 轨迹',left:'左前视',front:'正前视',right:'右前视',observer:'路侧辅助机位'};
+const labels = {bev:'BEV 轨迹',left:'左前视',front:'正前视',right:'右前视',observer:'固定观察位'};
 const views = ['left','front','right'];
 const n = Object.values(D.counts).reduce((s,v)=>s+views.reduce((x,k)=>x+v[k],0),0);
 const hasSide = D.counts.plain.observer + D.counts.yield.observer;
@@ -17,7 +17,7 @@ const el = (tag,cls,parent) => {
   if(parent)parent.appendChild(e);
   return e;
 };
-let tick=D.contact, playing=false, timer, mark=false, zoomView=null, scale=1, point=null;
+let tick=D.contact, playing=false, timer, mark=hasMeta, zoomView=null, scale=1, point=null;
 const tiles=[], enlarged=[];
 const pad = v=>'raw'+String(v+70).padStart(3,'0');
 
@@ -126,7 +126,7 @@ function tile(parent,b,v,big=false){
 }
 
 function visibility(m){
-  if(!m)return '待渲染';
+  if(!m)return hasMeta?'待渲染':'媒体保留在优云';
   if(!m.box)return '行人在画外';
   if(m.fraction===null)return '无有效投影';
   if(m.fraction===0)return '行人不可见';
@@ -220,7 +220,7 @@ for(const [b,label] of Object.entries(branches)){
   const grid=el('div','grid',panel);
   for(const v in labels)tiles.push(tile(grid,b,v));
 }
-$('progress').innerHTML=hasMeta?Number(D.step)/1000+'K 原生 · 本地三目 <b>'+n+' / 486</b> 张'+(hasSide?' · 路侧 '+hasSide+' / 162':''):'<span class="empty">轨迹就绪 · 三目待生成</span>';
+$('progress').innerHTML=hasMeta?Number(D.step)/1000+'K 原生 · 本地三目 <b>'+n+' / 486</b> 张'+(hasSide?' · 固定观察位 '+hasSide+' / 162':''):'<span class="empty">轨迹就绪 · 三目待生成</span>';
 if(!hasMeta)$('progress').firstChild.textContent='轨迹就绪 · '+D.pending;
 if(hasMeta && D.stage!=='full'){
   const sample=$('samples');
@@ -233,9 +233,13 @@ if(hasMeta && D.stage!=='full'){
 }
 if(D.reused&&Object.keys(D.reused).length){
   $('limits').hidden=false;
-  $('limits').textContent='免责声明　部分时刻复用 31 号行人的早期步态，世界位置与朝向沿用当前仿真状态。对应时刻和姿态来源见回放下方。';
+  $('limits').textContent='免责声明　此处用原策略的世界状态重渲染，策略未读取新图像。raw145–150 复用了同一行人 raw135–140 的骨架姿态，世界位置和朝向仍取自仿真。原生渲染中仍可见近车拖影、路面暗痕和横向车辆偏色。';
 }
 $('locate').hidden=!hasMeta;
+$('locate').setAttribute('aria-pressed',mark);
+if(!hasMeta){
+  for(const btn of $('modes').children)btn.hidden=btn.dataset.mode!=='bev';
+}
 $('locate').onclick=()=>{mark=!mark;$('locate').setAttribute('aria-pressed',mark);draw()};
 $('modes').querySelector('[data-mode=observer]').hidden=!hasSide;
 for(const btn of $('modes').children)btn.onclick=()=>mode(btn.dataset.mode);
