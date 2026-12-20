@@ -14,24 +14,27 @@ main{margin:auto;width:min(96%,1760px);padding:20px 0 42px}h1,h2,p{margin:0}h1{f
 </head>
 <body>
 <div style="width:min(96%,1760px);margin:12px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap" id="workspaces">
-<a href="#cutin">a17 左切闭环</a><a href="#recam">ReCam 碰撞对照</a><a href="#runs">199 帧三目编辑</a><a href="#occ">UniAD 占据与规划</a><a style="margin-left:auto" target="_blank" href="../../../scene065_cut_20261219/index.html">独立回放 ↗</a>
+<a href="#cutin">a17 左切闭环</a><a href="#recam">ReCam 碰撞对照</a><a href="#runs">199 帧三目编辑</a><a href="#occ">UniAD 占据与规划</a><a href="#track">a17 跟踪诊断</a><a style="margin-left:auto" target="_blank" href="../../../scene065_cut_20261219/index.html">独立回放 ↗</a>
 </div>
+<iframe id="tracking" hidden title="a17 跟踪诊断" style="width:100%;height:2350px;border:0"></iframe>
 <iframe id="cutin" title="a17 左切闭环三目回放" style="width:100%;height:1500px;border:0" src="../../../scene065_cut_20261219/index.html"></iframe>
 <script>
 addEventListener('DOMContentLoaded',()=>{
  const panel=document.getElementById('cutin'),old=document.querySelector('main'),nav=document.getElementById('workspaces');
  function swap(){
   const recam=location.hash==='#recam',occ=location.hash==='#occ',active=recam||occ||location.hash==='#cutin'||(!location.hash&&!location.search);
-  panel.hidden=!active;old.hidden=active;
+  const track=location.hash==='#track',audit=document.getElementById('tracking');
+  panel.hidden=!active;old.hidden=active||track;audit.hidden=!track;
+  if(track&&!audit.hasAttribute('src'))audit.src='../../../scene065_cut_20261219/tracking.html';
   if(occ)panel.contentWindow.postMessage('showOcc','*');
   if(recam)panel.contentWindow.postMessage('showRecam','*');
   if(location.hash==='#cutin')panel.contentWindow.postMessage('showL1','*');
-  [...nav.children].slice(0,4).forEach((link,i)=>{link.style.cssText='display:inline-block;border-radius:8px;padding:6px 14px;background:'+(i===(occ?3:recam?1:active?0:2)?'#17423c;color:#8ce6d4':'#142334;color:#b3cbe1')});
+  [...nav.children].slice(0,5).forEach((link,i)=>{link.style.cssText='display:inline-block;border-radius:8px;padding:6px 14px;background:'+(i===(track?4:occ?3:recam?1:active?0:2)?'#17423c;color:#8ce6d4':'#142334;color:#b3cbe1')});
   if(!active)panel.contentWindow.postMessage('pauseReview','*');
-  if(active||location.hash==='#runs')window.scrollTo(0,0)
+  if(track||active||location.hash==='#runs')window.scrollTo(0,0)
  }
  panel.addEventListener('load',swap);
- window.addEventListener('message',e=>{if(e.source===panel.contentWindow&&Number.isFinite(e.data?.cutScroll))window.scrollTo(0,panel.getBoundingClientRect().top+scrollY+e.data.cutScroll-10);if(e.source===panel.contentWindow&&e.data?.cutTop)window.scrollTo(0,0);if(e.source===panel.contentWindow&&Number.isFinite(e.data?.cutHeight))panel.style.height=Math.min(9000,Math.max(640,e.data.cutHeight+15))+'px'});
+ window.addEventListener('message',e=>{if(e.source===document.getElementById('tracking').contentWindow&&Number.isFinite(e.data?.trackingHeight))document.getElementById('tracking').style.height=Math.min(9600,Math.max(700,e.data.trackingHeight))+'px';if(e.source===panel.contentWindow&&Number.isFinite(e.data?.cutScroll))window.scrollTo(0,panel.getBoundingClientRect().top+scrollY+e.data.cutScroll-10);if(e.source===panel.contentWindow&&e.data?.cutTop)window.scrollTo(0,0);if(e.source===panel.contentWindow&&Number.isFinite(e.data?.cutHeight))panel.style.height=Math.min(9000,Math.max(640,e.data.cutHeight+15))+'px'});
  addEventListener('hashchange',swap);swap();
 });
 </script>

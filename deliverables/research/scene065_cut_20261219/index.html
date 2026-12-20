@@ -19,7 +19,7 @@ header,.bar,.legend,.pairtitle,.line{display:flex;align-items:center;gap:9px;fle
 <header><div><div class="tag">SCENE 065　/　UniAD × SMART</div><h1>a17 向左加塞 · 闭环回放</h1></div>
 <div class="bar"><select id="group" aria-label="模型与渲染"></select><a id="ledger" target="_blank">实验记录 ↗</a></div></header>
 <div class="bar" id="compareSettings"><div id="cases"></div><span>对照</span><select id="against" aria-label="下排对照"></select></div>
-<div id="story"></div><div class="bar" id="research"><button id="testLive">在线闭环</button><button id="testOcc">占据与规划</button><button id="testStill">同位姿修复前后</button><a href="#quality">碰撞诊断 ↓</a>　<a href="#cross">跨视角 ↓</a>　<a href="#guide">扩散小样 ↓</a></div>
+<div id="story"></div><div class="bar" id="research"><button id="testLive">在线闭环</button><button id="testOcc">占据与规划</button><button id="testStill">同位姿修复前后</button><a href="tracking.html" target="_blank">跟踪失配诊断 ↗</a>　<a href="#quality">碰撞诊断 ↓</a>　<a href="#cross">跨视角 ↓</a>　<a href="#guide">扩散小样 ↓</a></div>
 <section id="occupancy" class="panel" hidden>
 <div class="line"><h2>UniAD 看见前车了吗？</h2><div><select aria-label="占据对照组" id="occCase"><option value="diff115">正前视 ReCam</option><option value="native115">35K 原生</option></select>　<a href="../../../_remote/scene065_cut_20261219/occ/coverage.json" target="_blank">占据记录 ↗</a></div></div>
 <div class="flow"><b>三前视 + 三路黑图<br><small>标定 · 自车运动 · 直行</small></b><em>→</em><b>时序鸟瞰特征<br><small>视觉跟踪与运动预测</small></b><em>→</em><b>占据预测<br><small>当前与未来 2 秒</small></b><em>→</em><b>规划与碰撞优化<br><small>6 个轨迹点</small></b><em>→</em><b>控制器<br><small>使用前 3 点</small></b></div>
