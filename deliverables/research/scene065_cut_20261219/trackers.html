@@ -31,7 +31,7 @@ footer{margin-top:16px;font-size:13px;color:var(--f)}summary{cursor:pointer}deta
 @media(max-width:680px){.viewer{grid-template-columns:1fr}.cards{gap:8px}article{padding:9px 10px}article b{font-size:20px}section{padding:13px 12px}.map{height:320px;flex:auto}#facts{display:block}.pipeline{flex-direction:column}.pipeline>div{width:100%}.pipeline i{transform:rotate(90deg)}.seek input{order:3;flex-basis:100%}.head{gap:6px}article small{font-size:12px}}
 </style></head>
 <body><main>
-<nav><span>SCENE 065　/　a17 固定加塞　/　2 Hz</span><div class="tools"><a href="tracking.html">UniAD 原始诊断</a><a href="https://zju3dv.github.io/StreetWorld/#leaderboard" target="_blank" rel="noopener">StreetWorld 榜单 ↗</a></div></nav>
+<nav><span>SCENE 065　/　a17 固定加塞　/　2 Hz</span><div class="tools"><a href="gpu_live.html">GPU 闭环对照 ↗</a><a href="tracking.html">UniAD 原始诊断</a><a href="https://zju3dv.github.io/StreetWorld/#leaderboard" target="_blank" rel="noopener">StreetWorld 榜单 ↗</a></div></nav>
 <div class="head"><h1>同一段加塞，哪些模型还能看到 a17？</h1><span class="tag">固定自车轨迹 · 离线重放</span></div>
 <p class="muted">raw000–095 共 20 次决策。右侧车辆 a17 向左切入，raw075 起 UniAD 连续五次没有输出匹配框。</p>
 <div class="cards" id="cards"></div>
@@ -65,5 +65,5 @@ footer{margin-top:16px;font-size:13px;color:var(--f)}summary{cursor:pointer}deta
 <div class="scroll"><table><thead><tr><th>模型</th><th>榜单排名 · RC</th><th>本轮读数</th><th>验证范围</th></tr></thead><tbody id="bench"></tbody></table></div>
 <p class="muted">选型依据为 <a href="https://zju3dv.github.io/StreetWorld/assets/project-page-dist/leaderboard/nuscenes.json">StreetWorld · nuScenes 全部 650 场景 · 2 Hz</a> 的路线完成率 RC。上表最后两列为 Waymo scene-065 实验。原回合前 12 次使用清理后 35K，后 8 次正前视使用 ReCam。左右前视保持 35K。UniAD、SparseDrive、VAD 后三摄为黑图，ST-P3 单列有无黑图的结果。</p>
 <details><summary>复现配置与证据</summary><div id="refs"></div></details></section>
-<footer><strong>免责声明</strong>　固定的是原 UniAD 回合的自车运动。新模型的预测没有写回车辆动力学，不能据此判断是否会刹车或避免碰撞。各模型的分数未经跨模型校准。二维关联、三维定位和车辆占据分别评估，ST-P3 的连通区域可能包含邻车。CPU 分块或替代算子的数值仍需与原版 GPU 对照。</footer>
+<footer><strong>免责声明</strong>　固定的是原 UniAD 回合的自车运动。新模型的预测没有写回车辆动力学，不能据此判断是否会刹车或避免碰撞。各模型的分数未经跨模型校准。二维关联、三维定位和车辆占据分别评估，ST-P3 的连通区域可能包含邻车。本页保留前期 CPU 数据，原版 GPU 结果见顶部闭环对照。</footer>
 </main><script src="tracker_view.js"></script><script src="trackers.js"></script></body></html>

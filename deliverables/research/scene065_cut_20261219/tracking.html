@@ -22,7 +22,7 @@ td .good,.good{background:#163e39;color:#89e8cf}td .lost,.lost{background:#42283
 .clipgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.clipgrid figure{margin:0}.clipgrid canvas{display:block;width:100%;background:#0a1119;border-radius:6px}.clipgrid figcaption{display:none;text-align:center;color:#92c2cc;font-size:12px}@media(max-width:760px){.clipgrid{grid-template-columns:1fr 1fr}.shortgrid{display:none}.clipgrid figcaption{display:block}}
 </style></head>
 <body><main>
-<header><h1>a17 加塞时，跟踪在哪一步中断？</h1><div class="bar"><a href="trackers.html" target="_blank"><b>四模型感知对照 ↗</b></a><b>15 组 · 318 次决策</b><a href="../../../_remote/scene065_cut_20261219/trackwhy/audit.json" target="_blank">逐帧核查 ↗</a></div></header>
+<header><h1>a17 加塞时，跟踪在哪一步中断？</h1><div class="bar"><a href="gpu_live.html" target="_blank"><b>GPU 闭环对照 ↗</b></a><a href="trackers.html" target="_blank"><b>四模型感知对照 ↗</b></a><b>15 组 · 318 次决策</b><a href="../../../_remote/scene065_cut_20261219/trackwhy/audit.json" target="_blank">逐帧核查 ↗</a></div></header>
 <p>正前 ReCam 组在 raw075 仍有 a17 的跟踪查询。分数由 0.413 降至 0.255，低于输出阈值 0.35。连续 5 次低分后，raw095 才删除 ID 0。</p>
 <section>
 <div class="title"><select aria-label="对照工况" id="case"></select><div class="bar"><button id="prev">←</button><b id="tick"></b><button id="next">→</button></div></div>

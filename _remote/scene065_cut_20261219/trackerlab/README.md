@@ -1,6 +1,6 @@
 # scene-065 · a17 固定加塞的视觉跟踪对照
 
-[感知对照页](../../../deliverables/research/scene065_cut_20261219/trackers.html) · [原回合](../../../deliverables/research/scene065_cut_20261219/tracking.html) · [StreetWorld 榜单](https://zju3dv.github.io/StreetWorld/#leaderboard)
+[GPU 闭环与后续诊断](gpu20/README.md) · [CPU 感知对照页](../../../deliverables/research/scene065_cut_20261219/trackers.html) · [原回合](../../../deliverables/research/scene065_cut_20261219/tracking.html) · [StreetWorld 榜单](https://zju3dv.github.io/StreetWorld/#leaderboard)
 
 ```mermaid
 flowchart LR
@@ -62,9 +62,10 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 "$P" preflight.py --gpu sparsedrive --arm actual
 "$P" preflight.py --gpu sparsedrive --arm nine
 "$P" preflight.py --gpu vad --arm actual
-"$P" preflight.py --gpu uniad --rear
+bash reargpu/run.sh --rear
+bash reargpu/run.sh --arm clean
 "$P" preflight.py --gpu stp3 --cams 3 --phase probe
 "$P" preflight.py --gpu stp3 --cams 6 --phase probe
 ```
 
-**免责声明**　本轮没有启动 GPU。SparseDrive、VAD 和 ST-P3 使用 CPU 分块或等价算子，尚待原生 GPU 核对。VAD 四次冷启动不能代替完整历史。占据连通域可能与邻车合并，补黑导致的变化需要独立真值判别。固定观测下的跟踪和规划点变化不能证明新的闭环刹车或碰撞结果。
+**免责声明**　本页为前期 CPU 记录，SparseDrive、VAD 和 ST-P3 使用 CPU 分块或等价算子。原生 GPU 结果另见上方闭环与后续诊断。VAD 四次冷启动不能代替完整历史。占据连通域可能与邻车合并，补黑导致的变化需要独立真值判别。固定观测下的跟踪和规划点变化不能证明新的闭环刹车或碰撞结果。

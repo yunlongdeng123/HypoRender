@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a17 加塞 · 跟踪与制动 | Scene 065</title>
+<style>
+:root{color-scheme:dark;--bg:#091018;--panel:#101d29;--line:#273a49;--ink:#e1edf6;--dim:#a2b9cb;--mint:#72e6cc;--gold:#ffbd75;--sky:#87c1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1870px;margin:auto;padding:16px 2.2vw 32px}header,nav,.row,.panel,.actions,.keys,.links{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}header,.row,.panel{justify-content:space-between}header{font-size:14px;color:var(--dim)}a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(23px,2vw,34px);line-height:1.4}h2{font-size:21px;margin-bottom:9px}h3{font-size:17px}p,.muted,small{color:var(--dim)}p{margin:6px 0}small{font-size:13px}.mint,b{color:var(--mint)}.gold{color:var(--gold)}.sky{color:var(--sky)}.row{margin:14px 0 4px}.pill{padding:3px 10px;border:1px solid #315c55;background:#122c2c;border-radius:20px;color:var(--mint);font-size:13px}
+button,select,.link{font:inherit;color:var(--ink);background:#132230;border:1px solid #334b5d;border-radius:7px;padding:6px 12px;cursor:pointer}button:hover,select:hover,button[aria-pressed=true]{background:#143632;border-color:#459c8a;color:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sky)}.actions,.keys{gap:7px}#pairs{margin:15px 0 9px}#pairs button{font-weight:600}.keys button{font-size:13px;padding:4px 9px}input[type=range]{min-width:118px;flex:1;accent-color:var(--mint)}output{font:600 16px ui-monospace,Consolas,monospace;color:var(--mint);min-width:120px}#clock{gap:9px}#caption{font-size:14px;margin:9px 0}
+figure,section{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}figure{margin-top:10px}figcaption{padding:7px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font-size:14px}figcaption strong{margin-right:auto;color:var(--mint);font-size:16px}figure+figure strong{color:var(--sky)}.grid{display:grid;grid-template-columns:1fr 3fr;background:#0b1620;position:relative}.grid svg,.grid canvas{width:100%;display:block}.grid canvas{aspect-ratio:4.5/1}.grid svg{border-right:1px solid var(--line)}.grid .col{display:flex;justify-content:space-around;font-size:13px;background:#192b39;color:#bbcedf;padding:3px}.grid .col span{flex:1;text-align:center}.slot{position:relative}.empty,.missing{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);background:#0a151e}.empty{border-top:1px solid var(--line)}[hidden]{display:none!important}#legend{gap:14px;font-size:13px;margin-top:9px;color:var(--dim)}.links{margin:8px 0}.muted{font-size:14px}.live{color:var(--mint)}.hit{color:var(--gold);font-weight:600}section{padding:16px 19px;margin-top:18px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:right;padding:8px 11px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:500;color:var(--dim)}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#182a36}details summary{cursor:pointer;padding:7px 0;color:var(--sky)}.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.flow span{background:#172f41;border:1px solid #335369;padding:7px 10px;border-radius:6px}.flow em{color:var(--mint);font-style:normal}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>section{min-width:0}footer{margin-top:16px;color:var(--dim);font-size:13px}.gap{margin-top:18px}.note{border-left:2px solid #489f97;padding-left:12px;margin:12px 0}.mono{font-family:ui-monospace,Consolas,monospace}
+@media(max-width:980px){.cols{grid-template-columns:1fr;gap:0}#clock .keys{width:100%}figcaption{font-size:13px;gap:3px 10px}}
+@media(max-width:670px){body{font-size:14px}main{padding:10px}.grid{grid-template-columns:1fr}.grid .col:first-child{display:none}.grid .col{grid-row:1}.grid svg{width:60%;margin:auto;grid-row:3}.grid .slot{grid-row:2}.grid canvas{width:100%}.grid .col span{font-size:12px}figcaption strong{width:100%}button{padding:5px 9px}section{padding:12px}#clock input{order:2;flex-basis:100%}#clock .keys{order:3}.flow span{padding:3px 6px}.grid svg{border:0}h2{font-size:18px}}
+.distrow{display:flex;gap:12px;align-items:center;margin:7px 0}
+.distrow span{flex:1;display:flex;border-radius:4px;overflow:hidden;background:var(--bg)}
+.distrow button{padding:0;border:0;border-radius:0;font:600 14px/24px system-ui;color:#0b161e;height:24px;overflow:hidden}
+.distrow button:focus-visible{outline-offset:-3px}#cause{min-height:26px}#brakeMode{margin:12px 0}
+</style></head>
+<body><main>
+<header><span class="mono">SCENE 065　/　a17　/　SparseDrive-S</span><nav><a href="#rollouts">六组结果</a><a href="#sweep">制动与后车</a><a href="#models">四模型复验</a><a href="trackers.html">固定轨迹回放</a><a href="tracking.html">UniAD 诊断</a></nav></header>
+<div class="row"><h1>跟住了 a17，为什么仍会碰撞？</h1><span class="pill">6 个闭环 · 378 帧 · 76 次推理</span></div>
+<p>原生加塞组在 11 次模型输入中都保持同一 ID。最后一次决策时，纵向净距只剩 1.54 米，车速仍为 7.53 m/s。</p>
+<nav class="actions" id="pairs" aria-label="对照实验"></nav>
+<div id="clock" class="actions"><button id="play">播放</button><button id="prev" aria-label="上一帧">←</button><button id="next" aria-label="下一帧">→</button><input id="seek" aria-label="同步帧" type="range" min="0" max="54" value="45"><output id="stamp"></output><div class="keys" id="keys"></div></div>
+<p id="caption"></p>
+<div id="rows"></div>
+<div class="actions" id="legend"><span class="mint">■ 自车</span><span class="gold">■ a17</span><span class="sky">■ a9</span><span>■ a3</span><span>紫线为当次模型规划</span><span>白圈为匹配框中心</span><span>方向键逐帧 · 空格播放</span></div>
+<section id="rollouts">
+<h2>六组闭环的首次接触</h2>
+<div class="table"><table><thead><tr><th>实验</th><th>a17 匹配</th><th>匹配中心误差</th><th>首次接触</th><th>接触对象</th><th>接触车速</th><th>相对车道右偏</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">未加塞时，自车在 raw054 比同刻日志轨迹偏右 2.01 米。只把原控制的转角置零，原时段内未接触。重新闭环运行零转角对照，自车避开了 a17，随后在 raw104 接触前车 a9。</p>
+<p>原生加塞和零转角加塞都接触了 a17。清理路面后，从相同状态分叉，正前 ReCam 组比清理组晚 1 帧接触，接触车速低 0.20 m/s。两条轨迹从 raw020 决策后各自演进。</p>
+<div class="links"><a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/gpu_results.json">逐组回执 ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/live/steering_check.json">转向坐标复核 ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/control_audit.json">控制重放 ↗</a></div>
+</section>
+<div class="cols"><section id="brake"><h2>制动时机 · 离线动作替换</h2>
+<p>保留原生加塞组的转向和周车轨迹，单独改变纵向制动。表中时刻是干预起点。</p>
+<div class="table"><table><thead><tr><th>起点</th><th>动作</th><th>首次接触</th><th>对象</th></tr></thead><tbody>
+<tr><td>raw040</td><td>逐渐降至 −6 m/s²</td><td>raw083</td><td>a28</td></tr>
+<tr><td>raw045</td><td>逐渐降至 −6 m/s²</td><td>raw055</td><td>a17</td></tr>
+<tr><td>raw050</td><td>立即 −6 m/s²</td><td>raw054</td><td>a17</td></tr>
+</tbody></table></div>
+<p>前两组限制加速度变化率为 6 m/s³，最后一组直接给最大减速度。应同时记录是否避开 a17 和是否与其他车接触。</p>
+</section>
+<section><h2>左前与正前的 a17 · 跨摄复核</h2>
+<p>ReCam 组 7 次干预中，raw045 和 raw050 的左前与正前同时有 a17。raw050 两路分别有 7,639 和 14,425 个原生归属像素，右前为零。</p>
+<div class="table"><table><thead><tr><th>共视区域 · 颜色绝对误差</th><th>清路面</th><th>正前 ReCam</th><th>离线校正</th></tr></thead><tbody>
+<tr><td>车框表面近似 · 361 点</td><td>10.28</td><td>12.27</td><td>保持车辆</td></tr>
+<tr><td>背景 · 16,629 个块</td><td>9.97</td><td>14.54</td><td>11.12</td></tr>
+</tbody></table></div>
+<p>误差按 0–255 颜色值计算。背景校正保护所有车辆区域，车身跨摄差异仍在。</p><a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/visibility.json">共视数据 ↗</a></section></div>
+<section id="sweep"><h2>早一点刹车，首次接触对象如何变化？</h2>
+<p>在 6 个决策时刻分别开始制动。每个时刻包含 5 档目标减速度、7 种持续时间、两种转向，共 70 个组合。鼠标悬停或点击条形可查看接触数。</p>
+<div class="actions" id="brakeMode"><button aria-pressed="true">两种转向</button><button aria-pressed="false">原生转向</button><button aria-pressed="false">零转角</button></div>
+<div id="dist"></div>
+<div class="actions muted" id="cause"></div>
+<p class="note">从 raw045 开始的 70 组全部先碰到 a17。零转角组有 4 条轨迹到 raw115 没有接触，再向后延长，均于 raw116–117 被按日志行驶的 a0 追尾。</p>
+<h3 class="gap">同一批 4 条自车轨迹，只改变后车响应</h3>
+<div class="table"><table><thead><tr><th>后车行为</th><th>首次接触</th><th>车辆</th><th>原 4 组中发生接触</th></tr></thead><tbody>
+<tr><td>全部按日志行驶</td><td>raw116–117</td><td>自车与 a0</td><td>4/4</td></tr>
+<tr><td>a0 跟随自车减速</td><td>raw151–152</td><td>a0 与 a4</td><td>4/4</td></tr>
+<tr><td>a0 和 a4 依次响应</td><td>至 raw198 无接触</td><td>—</td><td class="mint">0/4</td></tr>
+</tbody></table></div>
+<p>后车使用延迟 5 帧的智能驾驶员模型（IDM）做纵向跟驰。自车动作保持不变。单独改变后车响应，接触对象和次数就会改变。对此类评测应分开记录自车追撞、后车追尾与周车之间的接触。</p>
+<div class="links"><a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/rear_chain.json">后车响应对照 ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/braking.json">420 组操作与结果 ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/braking_tail.json">延长回放 ↗</a></div>
+</section>
+<section id="models"><h2>固定 UniAD 轨迹 · 四模型 GPU 复验</h2>
+<p>沿用原先记录的三前视与自车位姿。raw060–095 的正前图经过 ReCam。框匹配要求轿车类别、最近车辆为 a17、中心误差 ≤ 2.5 米、分数 ≥ 0.30。占据模型按车身覆盖栅格单列。</p>
+<div class="table"><table><thead><tr><th>模型与输出</th><th>整段</th><th>raw060–095</th><th>raw075 观察</th></tr></thead><tbody>
+<tr><td>SparseDrive-S · 三维跟踪</td><td>20/20</td><td>8/8</td><td>保持 ID 7</td></tr>
+<tr><td>UniAD · 三维跟踪</td><td>13/20</td><td>3/8</td><td>候选分 0.255，车内占据 0/50</td></tr>
+<tr><td>VAD-Base · 三维框</td><td>8/20</td><td>3/8</td><td>Qwen 引导后由 0.1200 升至 0.2959</td></tr>
+<tr><td>ST-P3 · 车辆占据</td><td>156/762 格</td><td>三时刻滑窗</td><td>三前视与补黑后摄均为 12/50 格</td></tr>
+</tbody></table></div>
+<p class="note">UniAD 的 20 次原始输出均与存档一致。raw040、045 短暂漏匹配，raw075 开始持续漏匹配。屏蔽六层后摄注意力后，raw075 候选分为 0.2836，仍低于 0.35 激活门槛，首个半秒纵向计划由 1.64 米变为 0.80 米。</p>
+<p>ST-P3 三前视共 18 个窗口。raw075 加入黑色后摄后，前方区域的预测占据从 193 格变为 306 格。VAD 与 ST-P3 不提供持续跟踪 ID。</p>
+<div class="links"><a href="../../../_remote/scene065_cut_20261219/trackerlab/scores_gpu.json">三维框评分 ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/reargpu/comparison.json">后摄消融 ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/twogpu/vad_gpu.json">VAD ↗</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/twogpu/stp3_gpu.json">ST-P3 ↗</a></div>
+</section>
+<section><h2>raw075 单步分叉 · 定位更准，计划反而走得更远</h2>
+<p>SparseDrive 先读取 raw000–070 的 15 次观测。每次恢复同一份历史缓存和随机状态，再替换当前图像，每组交替重复 6 次。Qwen 用 9 帧生成引导，只替换 raw075 正前输入。</p>
+<div class="table"><table><thead><tr><th>当前输入</th><th>a17 中心误差</th><th>置信度</th><th>0.5 秒计划前移</th><th>3 秒计划前移</th></tr></thead><tbody id="split"></tbody></table></div>
+<p>相对普通 ReCam，Qwen 引导把定位误差降低 8.85 厘米，3 秒计划却多前进 3.74 米。直接使用清路面图，定位结果与 Qwen 组仅差约 0.7 毫米。<a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/fork.json">24 次单步结果 ↗</a></p>
+</section>
+<section><h2>世界状态如何进入下一帧</h2><div class="flow" role="img" aria-label="闭环架构"><span>世界状态与 a17 轨迹</span><em>→</em><span>35K 三前视</span><em>→</em><span>按组清路面与正前 ReCam</span><em>→</em><span>SparseDrive · 2 Hz</span><em>→</em><span>轨迹控制与动力学 · 10 Hz</span><em>→</em><span>下一帧世界状态 ↺</span></div>
+<p>raw010 开始施加控制，周车按日志运动，首次接触即停止。仿真真值用于渲染、接触和事后评分。鸟瞰图以自车后轴为原点，右与前为正。三前视监看视频为 10 Hz，每 5 帧推理一次。正前 ReCam 在 raw020 至 raw050 的 7 个决策点各使用过去 16 帧及当前帧生成，其他时刻显示重建画面。</p>
+<a href="../../../_remote/scene065_cut_20261219/trackerlab/gpu20/README.md">运行说明与输入来源 ↗</a></section>
+<footer><b>免责声明</b>　结果来自单个场景，闭环使用三前视与三张黑色后摄、本项目轨迹控制器，正前 ReCam 未串联全程 Qwen。raw075 是固定输入对照，6 次为数值重复。离线制动与背景校正均未重跑驾驶模型。后车对照只覆盖通过 raw115 筛选的 4 组，IDM 仅作用于指定后车，其余周车按日志行驶。车框表面近似真实车身，图像块由原生画面选取。回放采用有损编码，模型输入按原图核验。</footer>
+</main><script src="gpu_view.js"></script><script src="gpu_live.js"></script></body></html>
