@@ -1,0 +1,510 @@
+{
+  "scene": "7458568461947999548_700_000_720_000",
+  "target": "9tWcSOmR5vZDNsHHEMTrJA",
+  "frames": [
+    70,
+    80,
+    90,
+    96
+  ],
+  "right_m": {
+    "identity": 0.0,
+    "right_025": 0.25
+  },
+  "sha256": {
+    "source": "91bf81400a984c1c9379e9991026699aca99659d51550e95ecc8a2851ad00be8",
+    "lidar_summary": "3d233923a2c5e9ef51f968a03a74bce8a67eee6e4c563225153cc6a27dd0238c",
+    "script": "62f80747f7ea8146e42ca9d74b62c3922903ad6c436fa19d62970ff277295c94"
+  },
+  "dimensions": [
+    1600,
+    900
+  ],
+  "max_identity_error_px": 4.687428401686771e-13,
+  "method": "Same camera sparse returns only. Per-camera exposure poses, fixed rotation, translation in decision ego coordinates. Nearest positive z per target pixel. Sensor excludes invalid rectification borders. FRONT ROI is projected hull of synchronized 3D box. in_box requires both ROI and source 3D inclusion. Percentages use summed hit counts divided by summed pixel counts.",
+  "limitations": "No filling, cross-camera fusion or visibility ground truth. Line-specific depth is lifted at each camera exposure pose. Motion, rounding and mixed returns affect box membership. A box hit does not establish object identity. Target RGB unobserved.",
+  "summary": {
+    "identity": {
+      "canvas_pct": 1.561777,
+      "sensor_pct": 1.912621,
+      "roi_pct": 3.189966,
+      "in_box_pct": 0.817392,
+      "in_box_hits": [
+        248,
+        364,
+        466,
+        606
+      ],
+      "median_signed_dx_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right_025": {
+      "canvas_pct": 1.529491,
+      "sensor_pct": 1.873083,
+      "roi_pct": 3.182338,
+      "in_box_pct": 0.812851,
+      "in_box_hits": [
+        248,
+        364,
+        466,
+        605
+      ],
+      "median_signed_dx_px": [
+        -24.54836,
+        -32.62682,
+        -41.2292,
+        -46.64661
+      ]
+    }
+  },
+  "samples": [
+    {
+      "raw": 70,
+      "camera": "FRONT",
+      "source_hits": 21312,
+      "border_rejections": 24,
+      "sensor_pixels": 1175284,
+      "age_ms": 9.99903678894043,
+      "modes": {
+        "identity": {
+          "hits": 21288,
+          "canvas_pct": 1.478333,
+          "sensor_pct": 1.811307,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 3.2155493553843715e-13,
+          "pedestrian": {
+            "roi_pixels": 22166,
+            "roi_hits": 847,
+            "roi_pct": 3.821168,
+            "in_box_hits": 248,
+            "in_box_pct": 1.118831,
+            "in_box_disparity_px_p50_p95": [
+              0.0,
+              0.0
+            ],
+            "median_signed_dx_px": 0.0
+          }
+        },
+        "right_025": {
+          "hits": 20944,
+          "canvas_pct": 1.454444,
+          "sensor_pct": 1.782037,
+          "disparity_px_p50_p95": [
+            16.65969,
+            59.63186
+          ],
+          "pedestrian": {
+            "roi_pixels": 22159,
+            "roi_hits": 848,
+            "roi_pct": 3.826887,
+            "in_box_hits": 248,
+            "in_box_pct": 1.119184,
+            "in_box_disparity_px_p50_p95": [
+              24.54838,
+              25.03681
+            ],
+            "median_signed_dx_px": -24.54836
+          }
+        }
+      }
+    },
+    {
+      "raw": 70,
+      "camera": "FRONT_LEFT",
+      "source_hits": 23659,
+      "border_rejections": 22,
+      "sensor_pixels": 1176941,
+      "age_ms": 29.998302459716797,
+      "modes": {
+        "identity": {
+          "hits": 23637,
+          "canvas_pct": 1.641458,
+          "sensor_pct": 2.008342,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 4.687428401686771e-13
+        },
+        "right_025": {
+          "hits": 23255,
+          "canvas_pct": 1.614931,
+          "sensor_pct": 1.975885,
+          "disparity_px_p50_p95": [
+            15.74565,
+            71.74028
+          ]
+        }
+      }
+    },
+    {
+      "raw": 70,
+      "camera": "FRONT_RIGHT",
+      "source_hits": 22695,
+      "border_rejections": 20,
+      "sensor_pixels": 1175329,
+      "age_ms": 0.0,
+      "modes": {
+        "identity": {
+          "hits": 22675,
+          "canvas_pct": 1.574653,
+          "sensor_pct": 1.929247,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 2.5421149729252077e-13
+        },
+        "right_025": {
+          "hits": 21726,
+          "canvas_pct": 1.50875,
+          "sensor_pct": 1.848504,
+          "disparity_px_p50_p95": [
+            22.46397,
+            61.19728
+          ]
+        }
+      }
+    },
+    {
+      "raw": 80,
+      "camera": "FRONT",
+      "source_hits": 21224,
+      "border_rejections": 13,
+      "sensor_pixels": 1175284,
+      "age_ms": 9.999275207519531,
+      "modes": {
+        "identity": {
+          "hits": 21211,
+          "canvas_pct": 1.472986,
+          "sensor_pct": 1.804755,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 2.5421149729252077e-13,
+          "pedestrian": {
+            "roi_pixels": 39222,
+            "roi_hits": 1351,
+            "roi_pct": 3.444495,
+            "in_box_hits": 364,
+            "in_box_pct": 0.928051,
+            "in_box_disparity_px_p50_p95": [
+              0.0,
+              0.0
+            ],
+            "median_signed_dx_px": 0.0
+          }
+        },
+        "right_025": {
+          "hits": 20878,
+          "canvas_pct": 1.449861,
+          "sensor_pct": 1.776422,
+          "disparity_px_p50_p95": [
+            17.72023,
+            45.76807
+          ],
+          "pedestrian": {
+            "roi_pixels": 39448,
+            "roi_hits": 1357,
+            "roi_pct": 3.439972,
+            "in_box_hits": 364,
+            "in_box_pct": 0.922734,
+            "in_box_disparity_px_p50_p95": [
+              32.62684,
+              33.62379
+            ],
+            "median_signed_dx_px": -32.62682
+          }
+        }
+      }
+    },
+    {
+      "raw": 80,
+      "camera": "FRONT_LEFT",
+      "source_hits": 23256,
+      "border_rejections": 34,
+      "sensor_pixels": 1176941,
+      "age_ms": 29.9985408782959,
+      "modes": {
+        "identity": {
+          "hits": 23222,
+          "canvas_pct": 1.612639,
+          "sensor_pct": 1.973081,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 4.687428401686771e-13
+        },
+        "right_025": {
+          "hits": 22967,
+          "canvas_pct": 1.594931,
+          "sensor_pct": 1.951415,
+          "disparity_px_p50_p95": [
+            15.1921,
+            37.87684
+          ]
+        }
+      }
+    },
+    {
+      "raw": 80,
+      "camera": "FRONT_RIGHT",
+      "source_hits": 22463,
+      "border_rejections": 20,
+      "sensor_pixels": 1175329,
+      "age_ms": 0.0,
+      "modes": {
+        "identity": {
+          "hits": 22443,
+          "canvas_pct": 1.558542,
+          "sensor_pct": 1.909508,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 2.5421149729252077e-13
+        },
+        "right_025": {
+          "hits": 21676,
+          "canvas_pct": 1.505278,
+          "sensor_pct": 1.84425,
+          "disparity_px_p50_p95": [
+            22.25639,
+            56.15071
+          ]
+        }
+      }
+    },
+    {
+      "raw": 90,
+      "camera": "FRONT",
+      "source_hits": 20928,
+      "border_rejections": 14,
+      "sensor_pixels": 1175284,
+      "age_ms": 10.000228881835938,
+      "modes": {
+        "identity": {
+          "hits": 20914,
+          "canvas_pct": 1.452361,
+          "sensor_pct": 1.779485,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 3.2155493553843715e-13,
+          "pedestrian": {
+            "roi_pixels": 63926,
+            "roi_hits": 1917,
+            "roi_pct": 2.99878,
+            "in_box_hits": 466,
+            "in_box_pct": 0.728968,
+            "in_box_disparity_px_p50_p95": [
+              0.0,
+              0.0
+            ],
+            "median_signed_dx_px": 0.0
+          }
+        },
+        "right_025": {
+          "hits": 20613,
+          "canvas_pct": 1.431458,
+          "sensor_pct": 1.753874,
+          "disparity_px_p50_p95": [
+            17.35027,
+            45.64002
+          ],
+          "pedestrian": {
+            "roi_pixels": 64191,
+            "roi_hits": 1918,
+            "roi_pct": 2.987958,
+            "in_box_hits": 466,
+            "in_box_pct": 0.725958,
+            "in_box_disparity_px_p50_p95": [
+              41.22923,
+              42.92887
+            ],
+            "median_signed_dx_px": -41.2292
+          }
+        }
+      }
+    },
+    {
+      "raw": 90,
+      "camera": "FRONT_LEFT",
+      "source_hits": 22878,
+      "border_rejections": 35,
+      "sensor_pixels": 1176941,
+      "age_ms": 29.998302459716797,
+      "modes": {
+        "identity": {
+          "hits": 22843,
+          "canvas_pct": 1.586319,
+          "sensor_pct": 1.940879,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 4.547473508864641e-13
+        },
+        "right_025": {
+          "hits": 22545,
+          "canvas_pct": 1.565625,
+          "sensor_pct": 1.915559,
+          "disparity_px_p50_p95": [
+            14.19195,
+            34.6239
+          ]
+        }
+      }
+    },
+    {
+      "raw": 90,
+      "camera": "FRONT_RIGHT",
+      "source_hits": 24387,
+      "border_rejections": 30,
+      "sensor_pixels": 1175329,
+      "age_ms": 0.0,
+      "modes": {
+        "identity": {
+          "hits": 24357,
+          "canvas_pct": 1.691458,
+          "sensor_pct": 2.072356,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 3.2155493553843715e-13
+        },
+        "right_025": {
+          "hits": 23644,
+          "canvas_pct": 1.641944,
+          "sensor_pct": 2.011692,
+          "disparity_px_p50_p95": [
+            22.74658,
+            41.07324
+          ]
+        }
+      }
+    },
+    {
+      "raw": 96,
+      "camera": "FRONT",
+      "source_hits": 21351,
+      "border_rejections": 21,
+      "sensor_pixels": 1175284,
+      "age_ms": 9.999990463256836,
+      "modes": {
+        "identity": {
+          "hits": 21330,
+          "canvas_pct": 1.48125,
+          "sensor_pct": 1.81488,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 2.6812987050722663e-13,
+          "pedestrian": {
+            "roi_pixels": 80707,
+            "roi_hits": 2457,
+            "roi_pct": 3.044346,
+            "in_box_hits": 606,
+            "in_box_pct": 0.750864,
+            "in_box_disparity_px_p50_p95": [
+              0.0,
+              0.0
+            ],
+            "median_signed_dx_px": 0.0
+          }
+        },
+        "right_025": {
+          "hits": 21013,
+          "canvas_pct": 1.459236,
+          "sensor_pct": 1.787908,
+          "disparity_px_p50_p95": [
+            18.75348,
+            47.90297
+          ],
+          "pedestrian": {
+            "roi_pixels": 81251,
+            "roi_hits": 2466,
+            "roi_pct": 3.03504,
+            "in_box_hits": 605,
+            "in_box_pct": 0.744606,
+            "in_box_disparity_px_p50_p95": [
+              46.64664,
+              48.81452
+            ],
+            "median_signed_dx_px": -46.64661
+          }
+        }
+      }
+    },
+    {
+      "raw": 96,
+      "camera": "FRONT_LEFT",
+      "source_hits": 22966,
+      "border_rejections": 55,
+      "sensor_pixels": 1176941,
+      "age_ms": 29.998302459716797,
+      "modes": {
+        "identity": {
+          "hits": 22911,
+          "canvas_pct": 1.591042,
+          "sensor_pct": 1.946657,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 4.547473508864641e-13
+        },
+        "right_025": {
+          "hits": 22666,
+          "canvas_pct": 1.574028,
+          "sensor_pct": 1.92584,
+          "disparity_px_p50_p95": [
+            13.57612,
+            33.90621
+          ]
+        }
+      }
+    },
+    {
+      "raw": 96,
+      "camera": "FRONT_RIGHT",
+      "source_hits": 23072,
+      "border_rejections": 28,
+      "sensor_pixels": 1175329,
+      "age_ms": 0.0,
+      "modes": {
+        "identity": {
+          "hits": 23044,
+          "canvas_pct": 1.600278,
+          "sensor_pct": 1.960643,
+          "disparity_px_p50_p95": [
+            0.0,
+            0.0
+          ],
+          "max_identity_error_px": 2.5421149729252077e-13
+        },
+        "right_025": {
+          "hits": 22369,
+          "canvas_pct": 1.553403,
+          "sensor_pct": 1.903212,
+          "disparity_px_p50_p95": [
+            21.7308,
+            42.24192
+          ]
+        }
+      }
+    }
+  ]
+}

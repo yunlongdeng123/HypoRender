@@ -1,0 +1,1217 @@
+{
+  "scene": "7458568461947999548_700_000_720_000",
+  "source_sha256": "91bf81400a984c1c9379e9991026699aca99659d51550e95ecc8a2851ad00be8",
+  "script_sha256": "716daa7486b3e425e65385d3ddf2a7848771d39143595b16def31b59925f5382",
+  "raws": [
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    96,
+    100,
+    105,
+    110,
+    115
+  ],
+  "projection": "full-height-v2",
+  "dimensions": [
+    1600,
+    900
+  ],
+  "fields": "u,v float32 pixel indices in full/, z float32 optical depth in m",
+  "method": "Waymo both returns, both projection slots, TOP per-beam vehicle poses. Use rolling shutter timing, first-order rotation and lever arm velocity for optical depth, rectify official pixel indices, keep nearest z per pixel. No label or densification.",
+  "limits": "Sparse support only. Beam-to-camera occlusions, mixed returns, motion of other agents and rolling shutter can still cause mismatches. Projection residual compares two reconstructions using the same calibration.",
+  "percentiles": [
+    5,
+    50,
+    95,
+    99
+  ],
+  "residual_gate_px": 4.0,
+  "samples": {
+    "raw060": {
+      "FRONT": {
+        "official_projections": 21951,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.39187,
+          1.6341,
+          8.40284,
+          13.15246
+        ],
+        "in_canvas_positive_z": 21951,
+        "residual_px": [
+          0.30407,
+          1.08743,
+          2.18492,
+          6.49028
+        ],
+        "discarded_residual": 525,
+        "valid_pixels": 21138,
+        "duplicate_pixel_hits": 288,
+        "depth_m": [
+          7.77279,
+          18.96024,
+          57.16252,
+          67.38148
+        ],
+        "coverage_pct": 1.46792,
+        "rgb_sha256": "8e939cd72ed522d9607973c7e5b8ed07d5897856acc26701b3405cd6fad3c12d",
+        "sha256": "8b28c2e120216e3cb868664da502dbe80c0c59437ab4eb70319974a60feb6bdd"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 25512,
+        "second_camera_slot": 2000,
+        "central_pose_residual_px": [
+          0.81653,
+          4.62857,
+          14.0563,
+          25.01451
+        ],
+        "in_canvas_positive_z": 25511,
+        "residual_px": [
+          0.31409,
+          1.07373,
+          2.48723,
+          6.7382
+        ],
+        "discarded_residual": 973,
+        "valid_pixels": 24321,
+        "duplicate_pixel_hits": 217,
+        "depth_m": [
+          5.89766,
+          12.05023,
+          38.83612,
+          58.53628
+        ],
+        "coverage_pct": 1.68896,
+        "rgb_sha256": "54c7d445a02ffde28b582c88e506f9aa7ebcd3d5e83616a25fd491356c72fea2",
+        "sha256": "25ec3e53bc3058d0b0131f34cc195377066d785ca52147d2cb3761f56ed54055"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 22960,
+        "second_camera_slot": 2056,
+        "central_pose_residual_px": [
+          0.7452,
+          5.04292,
+          21.29813,
+          34.82724
+        ],
+        "in_canvas_positive_z": 22960,
+        "residual_px": [
+          0.2656,
+          0.99772,
+          2.20624,
+          5.73135
+        ],
+        "discarded_residual": 400,
+        "valid_pixels": 22460,
+        "duplicate_pixel_hits": 100,
+        "depth_m": [
+          3.68433,
+          10.54162,
+          18.12931,
+          26.33091
+        ],
+        "coverage_pct": 1.55972,
+        "rgb_sha256": "f9c1f26e69dbf1e17c237940129bf0620dcc21319921df66b86cac41ab5837cb",
+        "sha256": "fed22a6e10782c3fe121716cc225706f4f79d63919d9fba7814e35e43c380587"
+      }
+    },
+    "raw065": {
+      "FRONT": {
+        "official_projections": 22058,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.36578,
+          1.59122,
+          8.1643,
+          11.44286
+        ],
+        "in_canvas_positive_z": 22058,
+        "residual_px": [
+          0.25703,
+          0.90652,
+          2.09868,
+          5.69004
+        ],
+        "discarded_residual": 456,
+        "valid_pixels": 21276,
+        "duplicate_pixel_hits": 326,
+        "depth_m": [
+          7.06121,
+          18.56446,
+          54.90759,
+          68.01495
+        ],
+        "coverage_pct": 1.4775,
+        "rgb_sha256": "407b1f37e4e2e5c14edb5035503e86db86d2a4727c4bd6098a4f128763b76685",
+        "sha256": "fdf1b53f9101ed9d2af5f4fb8eae674af5a7a6ca5b2b3e2933d1d33ffb7c70fe"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 25524,
+        "second_camera_slot": 2006,
+        "central_pose_residual_px": [
+          0.67422,
+          4.01892,
+          13.1369,
+          28.22529
+        ],
+        "in_canvas_positive_z": 25523,
+        "residual_px": [
+          0.25682,
+          0.97272,
+          2.41119,
+          6.56108
+        ],
+        "discarded_residual": 920,
+        "valid_pixels": 24346,
+        "duplicate_pixel_hits": 257,
+        "depth_m": [
+          5.91114,
+          13.73708,
+          39.48018,
+          56.96151
+        ],
+        "coverage_pct": 1.69069,
+        "rgb_sha256": "803d57e87356a1f0f12b25bf079a1b0a5c72972a7871e9ec5618182c30b11e9e",
+        "sha256": "8b1b48ecceebb22be3a2e571ee12cbb5e7ea007c960c977a252b516c334fd0c4"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 24931,
+        "second_camera_slot": 2068,
+        "central_pose_residual_px": [
+          0.87139,
+          4.72739,
+          18.11505,
+          25.09485
+        ],
+        "in_canvas_positive_z": 24931,
+        "residual_px": [
+          0.25986,
+          0.91029,
+          2.66238,
+          6.95861
+        ],
+        "discarded_residual": 1013,
+        "valid_pixels": 23794,
+        "duplicate_pixel_hits": 124,
+        "depth_m": [
+          5.30165,
+          9.28011,
+          16.34693,
+          25.99072
+        ],
+        "coverage_pct": 1.65236,
+        "rgb_sha256": "706b6b99ccdc0f503ef115452c445f4aeafb02bf4cc25fb3ae4f75e9b64f9b00",
+        "sha256": "11682eeb480f372ae6f0d1ca027299e42f5c9ddb12674755ab28429974eaec43"
+      }
+    },
+    "raw070": {
+      "FRONT": {
+        "official_projections": 21876,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.40326,
+          1.46763,
+          7.42156,
+          12.68826
+        ],
+        "in_canvas_positive_z": 21876,
+        "residual_px": [
+          0.31321,
+          1.09151,
+          2.15957,
+          4.55119
+        ],
+        "discarded_residual": 307,
+        "valid_pixels": 21312,
+        "duplicate_pixel_hits": 257,
+        "depth_m": [
+          5.81563,
+          21.2191,
+          52.68631,
+          65.72908
+        ],
+        "coverage_pct": 1.48,
+        "rgb_sha256": "6419621dccc287c1867bccf992fb0996e82a7debc8d8342b1316edc32ff30cdb",
+        "sha256": "4a34395720ace9f186204b002be48b31cd47c4414e74a677b9653795bd475610"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 24219,
+        "second_camera_slot": 1907,
+        "central_pose_residual_px": [
+          0.58954,
+          3.89887,
+          17.48503,
+          24.08145
+        ],
+        "in_canvas_positive_z": 24218,
+        "residual_px": [
+          0.33555,
+          1.0805,
+          2.17155,
+          4.89615
+        ],
+        "discarded_residual": 358,
+        "valid_pixels": 23659,
+        "duplicate_pixel_hits": 201,
+        "depth_m": [
+          4.13178,
+          13.704,
+          42.531,
+          54.94997
+        ],
+        "coverage_pct": 1.64299,
+        "rgb_sha256": "66be8daa3043d3f2b9e7372c15082c37042e6f4914b3b4e76b40d0bfcf3d9003",
+        "sha256": "6e6adc7cec6d6c00a3d6b9e2cd2c8b9f2447944f3bdf8ebd62db5e9a6d7af394"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 23367,
+        "second_camera_slot": 2051,
+        "central_pose_residual_px": [
+          0.66214,
+          4.35019,
+          29.50315,
+          34.91436
+        ],
+        "in_canvas_positive_z": 23367,
+        "residual_px": [
+          0.27995,
+          1.08354,
+          2.38407,
+          5.53927
+        ],
+        "discarded_residual": 572,
+        "valid_pixels": 22695,
+        "duplicate_pixel_hits": 100,
+        "depth_m": [
+          4.00618,
+          10.28815,
+          19.3086,
+          31.21342
+        ],
+        "coverage_pct": 1.57604,
+        "rgb_sha256": "82b4924b43804a4815d35007a605d788c8f264a6860096c70595a6b19ec562e4",
+        "sha256": "aab94c23f7ded807eb7c3f1276640d9d6160a0f4203f582260777d6e40d1b5a4"
+      }
+    },
+    "raw075": {
+      "FRONT": {
+        "official_projections": 22276,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.28549,
+          1.16448,
+          5.9589,
+          10.59733
+        ],
+        "in_canvas_positive_z": 22276,
+        "residual_px": [
+          0.26284,
+          0.88295,
+          2.07325,
+          5.35108
+        ],
+        "discarded_residual": 394,
+        "valid_pixels": 21613,
+        "duplicate_pixel_hits": 269,
+        "depth_m": [
+          7.33486,
+          21.49526,
+          50.31428,
+          67.06754
+        ],
+        "coverage_pct": 1.5009,
+        "rgb_sha256": "013cdb97d9bb9deed62bd508bddafda673891490c32b5699a900861883bd9a1e",
+        "sha256": "620e632559a48fcae209f52e9f566b55af62d7746d9fd5454102b6b0e6a40586"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 24185,
+        "second_camera_slot": 1939,
+        "central_pose_residual_px": [
+          0.52052,
+          2.7563,
+          9.09873,
+          21.65567
+        ],
+        "in_canvas_positive_z": 24184,
+        "residual_px": [
+          0.25934,
+          0.90023,
+          2.21595,
+          6.29605
+        ],
+        "discarded_residual": 703,
+        "valid_pixels": 23255,
+        "duplicate_pixel_hits": 226,
+        "depth_m": [
+          6.24259,
+          13.01071,
+          43.25613,
+          54.53294
+        ],
+        "coverage_pct": 1.61493,
+        "rgb_sha256": "fe81a31e87c0270b730c4de9132a03081b60236b82c7097cbcf8d659c41d60f9",
+        "sha256": "cbb1c52a7ec91c01e71e580ed515d525af27e0a1e3625a24dc656b8e55b12aa9"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 23019,
+        "second_camera_slot": 2031,
+        "central_pose_residual_px": [
+          0.59471,
+          3.95111,
+          14.63887,
+          24.72819
+        ],
+        "in_canvas_positive_z": 23019,
+        "residual_px": [
+          0.2362,
+          0.91765,
+          2.12976,
+          4.50365
+        ],
+        "discarded_residual": 294,
+        "valid_pixels": 22637,
+        "duplicate_pixel_hits": 88,
+        "depth_m": [
+          3.87476,
+          10.0871,
+          28.27829,
+          49.64812
+        ],
+        "coverage_pct": 1.57201,
+        "rgb_sha256": "15f7b4a71fbc36f0bde94b5652b4f4dd2eccf3a5256b98b85ca79ecdad1647a1",
+        "sha256": "aeaa240256cd53a1b71829501fbe3bddbca1e3fd99bf08417b11674e462a9b16"
+      }
+    },
+    "raw080": {
+      "FRONT": {
+        "official_projections": 21926,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.36022,
+          1.33263,
+          4.74206,
+          6.92414
+        ],
+        "in_canvas_positive_z": 21926,
+        "residual_px": [
+          0.3164,
+          1.09787,
+          2.1748,
+          5.71769
+        ],
+        "discarded_residual": 438,
+        "valid_pixels": 21224,
+        "duplicate_pixel_hits": 264,
+        "depth_m": [
+          7.76911,
+          19.9736,
+          50.17695,
+          67.2704
+        ],
+        "coverage_pct": 1.47389,
+        "rgb_sha256": "0cc0cd02e56ac0e3873249151f2f0ba77f1a0699b4eb2dd813da74ad6f7e0bab",
+        "sha256": "c9dbd9b23d34df15f3f1d919d7b07133f5e0b293e81c0a4b84e01e2099615dcb"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 24162,
+        "second_camera_slot": 1870,
+        "central_pose_residual_px": [
+          0.41012,
+          2.43724,
+          8.88219,
+          14.39803
+        ],
+        "in_canvas_positive_z": 24159,
+        "residual_px": [
+          0.30442,
+          1.09709,
+          2.27286,
+          6.31495
+        ],
+        "discarded_residual": 672,
+        "valid_pixels": 23256,
+        "duplicate_pixel_hits": 231,
+        "depth_m": [
+          5.73563,
+          13.01025,
+          47.73927,
+          56.45523
+        ],
+        "coverage_pct": 1.615,
+        "rgb_sha256": "73d451eef491653b43b8e696e398b84741e8fd3f28635e3efd095adc92bd85f3",
+        "sha256": "79a9a52a50e514293a4e23880176d1c631974f143844de751cded31186f4b27c"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 22899,
+        "second_camera_slot": 2392,
+        "central_pose_residual_px": [
+          0.54993,
+          3.29069,
+          12.31015,
+          21.92088
+        ],
+        "in_canvas_positive_z": 22899,
+        "residual_px": [
+          0.30737,
+          1.10603,
+          2.17761,
+          4.8462
+        ],
+        "discarded_residual": 324,
+        "valid_pixels": 22463,
+        "duplicate_pixel_hits": 112,
+        "depth_m": [
+          3.74576,
+          9.70016,
+          29.90742,
+          51.1233
+        ],
+        "coverage_pct": 1.55993,
+        "rgb_sha256": "b69f2e4d356f9b50a27c1890227059fb9166b25241f326b7ba3bfc849d110d70",
+        "sha256": "95c0d496b6ecf6e4933308ecf393594dd733489a8119f570c0fd7103f634ef19"
+      }
+    },
+    "raw085": {
+      "FRONT": {
+        "official_projections": 21598,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.39278,
+          1.31949,
+          4.31459,
+          6.88466
+        ],
+        "in_canvas_positive_z": 21598,
+        "residual_px": [
+          0.30147,
+          1.09724,
+          2.18995,
+          5.84685
+        ],
+        "discarded_residual": 446,
+        "valid_pixels": 20953,
+        "duplicate_pixel_hits": 199,
+        "depth_m": [
+          7.81474,
+          20.66815,
+          49.83011,
+          67.42254
+        ],
+        "coverage_pct": 1.45507,
+        "rgb_sha256": "8d2e6d992b5a30190a28ab46dd0e3316059ef42505982d394ec4e9d70b780d91",
+        "sha256": "edd282b3618e10ddcd2cc90d8a4857b566298d0b8cea0544f91ced70cdfaa411"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23975,
+        "second_camera_slot": 1882,
+        "central_pose_residual_px": [
+          0.3453,
+          2.22245,
+          8.94287,
+          15.53346
+        ],
+        "in_canvas_positive_z": 23974,
+        "residual_px": [
+          0.33498,
+          1.1024,
+          2.24936,
+          6.01286
+        ],
+        "discarded_residual": 594,
+        "valid_pixels": 23108,
+        "duplicate_pixel_hits": 272,
+        "depth_m": [
+          5.42891,
+          13.34992,
+          49.52051,
+          57.64633
+        ],
+        "coverage_pct": 1.60472,
+        "rgb_sha256": "ab012c51d3cf5c2ee98b174fd00648cc14ae78ab49c56d035029d8e6aaa89ac4",
+        "sha256": "eebf2225c5550778552d681ae9e209c744a9e60963c1a81211914368feee5a9d"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 24376,
+        "second_camera_slot": 2070,
+        "central_pose_residual_px": [
+          0.40631,
+          2.56823,
+          9.07292,
+          11.54719
+        ],
+        "in_canvas_positive_z": 24376,
+        "residual_px": [
+          0.30761,
+          1.10301,
+          2.30316,
+          6.28763
+        ],
+        "discarded_residual": 722,
+        "valid_pixels": 23497,
+        "duplicate_pixel_hits": 157,
+        "depth_m": [
+          5.86253,
+          9.71816,
+          40.84815,
+          53.28114
+        ],
+        "coverage_pct": 1.63174,
+        "rgb_sha256": "46644e2af5724a6bf3bf435bc1ab558277d92cd9c4eb1b34fd528635ddc80f5d",
+        "sha256": "b1196e820410741141e245337f6aa071fb207ea7a45c791eae6b6fdd3d6cd0e5"
+      }
+    },
+    "raw090": {
+      "FRONT": {
+        "official_projections": 21657,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.32457,
+          1.1587,
+          4.01295,
+          6.68638
+        ],
+        "in_canvas_positive_z": 21657,
+        "residual_px": [
+          0.26133,
+          0.89547,
+          2.0581,
+          5.87636
+        ],
+        "discarded_residual": 480,
+        "valid_pixels": 20928,
+        "duplicate_pixel_hits": 249,
+        "depth_m": [
+          7.79492,
+          20.42694,
+          50.38854,
+          67.65143
+        ],
+        "coverage_pct": 1.45333,
+        "rgb_sha256": "c8d4cb21a0572e025b2bb34aca8dca3f20e019449001e0238417c66c4163fcf4",
+        "sha256": "086e7cc56ce7df2f5b63dd85a05f3826b5467c278d92bc5794ad7e7ec0f75bb5"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23803,
+        "second_camera_slot": 1884,
+        "central_pose_residual_px": [
+          0.28835,
+          1.64818,
+          7.3643,
+          12.41996
+        ],
+        "in_canvas_positive_z": 23800,
+        "residual_px": [
+          0.26023,
+          0.94418,
+          2.27026,
+          6.04181
+        ],
+        "discarded_residual": 577,
+        "valid_pixels": 22878,
+        "duplicate_pixel_hits": 345,
+        "depth_m": [
+          5.34604,
+          14.12171,
+          49.68036,
+          57.72762
+        ],
+        "coverage_pct": 1.58875,
+        "rgb_sha256": "d9869078929e2f547b4689439b7c0090a7687564eb1b9bc862567cd0b1aa5f4c",
+        "sha256": "aa8957baa30012bd558718804bbeaf6b57d3d29ee7b172020243e3bf379b0d52"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 25264,
+        "second_camera_slot": 2058,
+        "central_pose_residual_px": [
+          0.51605,
+          2.38835,
+          9.97457,
+          13.47685
+        ],
+        "in_canvas_positive_z": 25264,
+        "residual_px": [
+          0.26398,
+          0.89676,
+          2.22517,
+          5.84236
+        ],
+        "discarded_residual": 693,
+        "valid_pixels": 24387,
+        "duplicate_pixel_hits": 184,
+        "depth_m": [
+          4.91362,
+          9.65125,
+          43.79371,
+          58.71366
+        ],
+        "coverage_pct": 1.69354,
+        "rgb_sha256": "ebcc4f1f75daecdf47e9392969d49039750699e2e6ad8573af8d5371a541e7cf",
+        "sha256": "27e99337bbac0bab193b7049322b74fac2bd7825ae72ee548ed9dec79511d72d"
+      }
+    },
+    "raw095": {
+      "FRONT": {
+        "official_projections": 21640,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.27574,
+          1.12233,
+          3.49409,
+          5.91825
+        ],
+        "in_canvas_positive_z": 21640,
+        "residual_px": [
+          0.25934,
+          0.91497,
+          2.09836,
+          5.5371
+        ],
+        "discarded_residual": 439,
+        "valid_pixels": 20932,
+        "duplicate_pixel_hits": 269,
+        "depth_m": [
+          7.53426,
+          19.57225,
+          48.83777,
+          67.04747
+        ],
+        "coverage_pct": 1.45361,
+        "rgb_sha256": "e37affa476f0ba2b5e146ca83401aa2e78311e9fbb1d29b760d29f995cc7f57a",
+        "sha256": "01a47d8e8bdff55f117fdf36e81834afe67c531725aa4a8475365bb723cbfcc3"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23452,
+        "second_camera_slot": 1872,
+        "central_pose_residual_px": [
+          0.3938,
+          1.47942,
+          5.40029,
+          8.1783
+        ],
+        "in_canvas_positive_z": 23449,
+        "residual_px": [
+          0.24606,
+          0.92255,
+          2.19193,
+          6.45058
+        ],
+        "discarded_residual": 545,
+        "valid_pixels": 22556,
+        "duplicate_pixel_hits": 348,
+        "depth_m": [
+          7.99828,
+          16.48011,
+          48.00821,
+          57.02178
+        ],
+        "coverage_pct": 1.56639,
+        "rgb_sha256": "cc2de90fb6fb983485645c95822f1fe4ebac1a835546861d3c5cf44e91f70956",
+        "sha256": "a9f4000baaf72c192ff28ffd09be850eee400a74ca10e6055f3cf002dcf2d040"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 24311,
+        "second_camera_slot": 2038,
+        "central_pose_residual_px": [
+          0.32774,
+          1.95934,
+          9.49478,
+          13.71676
+        ],
+        "in_canvas_positive_z": 24311,
+        "residual_px": [
+          0.26128,
+          0.90507,
+          2.25158,
+          6.72639
+        ],
+        "discarded_residual": 758,
+        "valid_pixels": 23377,
+        "duplicate_pixel_hits": 176,
+        "depth_m": [
+          4.91049,
+          10.02551,
+          44.25037,
+          58.17678
+        ],
+        "coverage_pct": 1.6234,
+        "rgb_sha256": "79f5bfa16631786cd7f791cffa7825ee0b362a6997cdf628b470f0500c6911af",
+        "sha256": "a5de8ee56816103259cf4958d83292b6884a694f7135cd61831cfc11b0ab181c"
+      }
+    },
+    "raw096": {
+      "FRONT": {
+        "official_projections": 21976,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.27641,
+          1.07079,
+          3.05305,
+          5.48408
+        ],
+        "in_canvas_positive_z": 21976,
+        "residual_px": [
+          0.27317,
+          1.01835,
+          2.16701,
+          5.46905
+        ],
+        "discarded_residual": 393,
+        "valid_pixels": 21351,
+        "duplicate_pixel_hits": 232,
+        "depth_m": [
+          7.41611,
+          18.92463,
+          48.56465,
+          66.67454
+        ],
+        "coverage_pct": 1.48271,
+        "rgb_sha256": "078841e3c280d8fb9ae7ad105d7ed4895bc45bc5b572fde0a908686045c2ccaa",
+        "sha256": "b19a73a001bd38f86d88e4f50e4c037806a4ff5aad50783ab79c28cc20032f1e"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23864,
+        "second_camera_slot": 1881,
+        "central_pose_residual_px": [
+          0.40322,
+          1.57935,
+          4.98904,
+          6.94264
+        ],
+        "in_canvas_positive_z": 23864,
+        "residual_px": [
+          0.25389,
+          0.9748,
+          2.1709,
+          6.23636
+        ],
+        "discarded_residual": 534,
+        "valid_pixels": 22966,
+        "duplicate_pixel_hits": 364,
+        "depth_m": [
+          7.94927,
+          16.50122,
+          46.66582,
+          57.20477
+        ],
+        "coverage_pct": 1.59486,
+        "rgb_sha256": "1cda8c00fa29cf8ad660a4db52f10766e6545371cbf38043cd69ef7c24db4cb0",
+        "sha256": "c5a9f202a16245f7b7bccceabcc05ed2ef08ee44d43b9bc311d92ca435b6eacf"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 24048,
+        "second_camera_slot": 2023,
+        "central_pose_residual_px": [
+          0.38484,
+          2.0179,
+          8.77666,
+          12.50724
+        ],
+        "in_canvas_positive_z": 24048,
+        "residual_px": [
+          0.29761,
+          1.06656,
+          2.3285,
+          6.77186
+        ],
+        "discarded_residual": 769,
+        "valid_pixels": 23072,
+        "duplicate_pixel_hits": 207,
+        "depth_m": [
+          4.86785,
+          10.02835,
+          44.2323,
+          58.27407
+        ],
+        "coverage_pct": 1.60222,
+        "rgb_sha256": "bf9c74d584dd72cf5a0b36b35ba701bdcbe31abbefbe016f8e78cad58462abc3",
+        "sha256": "d8dc69d8526209d2ed6b96fce2a3fd666287ac3da1e0225fc1970240fc42d4de"
+      }
+    },
+    "raw100": {
+      "FRONT": {
+        "official_projections": 21717,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.37497,
+          1.16856,
+          2.87782,
+          5.57431
+        ],
+        "in_canvas_positive_z": 21717,
+        "residual_px": [
+          0.33821,
+          1.09091,
+          2.15448,
+          5.36959
+        ],
+        "discarded_residual": 409,
+        "valid_pixels": 21056,
+        "duplicate_pixel_hits": 252,
+        "depth_m": [
+          7.16586,
+          18.20374,
+          47.16735,
+          65.55078
+        ],
+        "coverage_pct": 1.46222,
+        "rgb_sha256": "fabef80b7c8b187f7923cc6ab53ada1532ef5366de328a20f3b114c8579e90c6",
+        "sha256": "3140115a0106291a67f604dfc5fb3a91daee7ea919e07123307089237d3b07be"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23344,
+        "second_camera_slot": 1848,
+        "central_pose_residual_px": [
+          0.32272,
+          1.45975,
+          4.57103,
+          6.33698
+        ],
+        "in_canvas_positive_z": 23344,
+        "residual_px": [
+          0.33466,
+          1.06979,
+          2.1466,
+          5.7725
+        ],
+        "discarded_residual": 428,
+        "valid_pixels": 22536,
+        "duplicate_pixel_hits": 380,
+        "depth_m": [
+          7.94971,
+          17.52629,
+          47.82641,
+          55.7013
+        ],
+        "coverage_pct": 1.565,
+        "rgb_sha256": "41e950d4d53125b4ede8e462eef1a83cf797844467fe4dcae5e06fdb5336f25f",
+        "sha256": "cfd3974472b1dce3006f69e98e53d2aec61f3a18b4f9cebd7964fc0db2323928"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 23705,
+        "second_camera_slot": 2015,
+        "central_pose_residual_px": [
+          0.31738,
+          1.71378,
+          6.9626,
+          10.4957
+        ],
+        "in_canvas_positive_z": 23705,
+        "residual_px": [
+          0.33729,
+          1.10569,
+          2.32419,
+          7.17725
+        ],
+        "discarded_residual": 859,
+        "valid_pixels": 22636,
+        "duplicate_pixel_hits": 210,
+        "depth_m": [
+          6.62821,
+          11.54017,
+          43.94672,
+          57.83168
+        ],
+        "coverage_pct": 1.57194,
+        "rgb_sha256": "4f6014094dc1c1229012c86c925ec90af3dc0ac6719e7133173bd1afc44d3ea0",
+        "sha256": "7a6ab2a5bb505bc26a2e22e04b680c718ce468f51c6e763c31484fc49c2941f6"
+      }
+    },
+    "raw105": {
+      "FRONT": {
+        "official_projections": 21789,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.2827,
+          1.06904,
+          2.24531,
+          5.34072
+        ],
+        "in_canvas_positive_z": 21789,
+        "residual_px": [
+          0.33674,
+          1.07921,
+          2.15286,
+          5.3346
+        ],
+        "discarded_residual": 416,
+        "valid_pixels": 21171,
+        "duplicate_pixel_hits": 202,
+        "depth_m": [
+          6.92305,
+          18.10699,
+          47.98277,
+          65.0451
+        ],
+        "coverage_pct": 1.47021,
+        "rgb_sha256": "e9cb8049e8808a5a281e05eb9b01c50a392cb479b694665f7dd9b81da0691542",
+        "sha256": "5fa13de7cb4e5732917f36f541e67a856dc8aa3d3c2cb7b6ca2d7254292b6837"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23311,
+        "second_camera_slot": 1842,
+        "central_pose_residual_px": [
+          0.30716,
+          1.18946,
+          3.2058,
+          6.0615
+        ],
+        "in_canvas_positive_z": 23311,
+        "residual_px": [
+          0.31584,
+          1.05778,
+          2.13123,
+          5.72575
+        ],
+        "discarded_residual": 405,
+        "valid_pixels": 22490,
+        "duplicate_pixel_hits": 416,
+        "depth_m": [
+          8.03245,
+          19.31531,
+          49.44412,
+          57.64147
+        ],
+        "coverage_pct": 1.56181,
+        "rgb_sha256": "edf06ced03da9adbc23df8b332c398a89fdb040f0566416c2662901f33d006dd",
+        "sha256": "2b53bc5cadc42935baec8b92a2f48b323e4a4c030881eeb1f26028188b9624fc"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 23502,
+        "second_camera_slot": 2040,
+        "central_pose_residual_px": [
+          0.3408,
+          1.27283,
+          4.12168,
+          6.75069
+        ],
+        "in_canvas_positive_z": 23502,
+        "residual_px": [
+          0.35575,
+          1.10585,
+          2.29609,
+          6.63976
+        ],
+        "discarded_residual": 754,
+        "valid_pixels": 22551,
+        "duplicate_pixel_hits": 197,
+        "depth_m": [
+          6.50066,
+          13.01058,
+          42.57743,
+          55.50266
+        ],
+        "coverage_pct": 1.56604,
+        "rgb_sha256": "3cc1c5754e8baa625af3e04cce7a05f06b7fe0db8ffa62c59de760846cf9066b",
+        "sha256": "90cbeac6f730f505c487294d8678a0f86a0c8373c6d5cc8b1c1c8023f468e072"
+      }
+    },
+    "raw110": {
+      "FRONT": {
+        "official_projections": 21864,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.29461,
+          1.05992,
+          2.1353,
+          5.02756
+        ],
+        "in_canvas_positive_z": 21864,
+        "residual_px": [
+          0.28631,
+          1.04037,
+          2.19731,
+          5.17105
+        ],
+        "discarded_residual": 390,
+        "valid_pixels": 21297,
+        "duplicate_pixel_hits": 177,
+        "depth_m": [
+          6.84115,
+          17.66853,
+          45.70218,
+          64.65659
+        ],
+        "coverage_pct": 1.47896,
+        "rgb_sha256": "d69d19ff44a20e2ce31c681e153d47ff8db48ce469a56579bccdf1be18cd96c4",
+        "sha256": "6ed84c8bc9fa39ed7fcec527a71472847a660a9e11692e43944a93566f4f5b2a"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23314,
+        "second_camera_slot": 1809,
+        "central_pose_residual_px": [
+          0.31139,
+          1.09845,
+          2.31253,
+          6.01667
+        ],
+        "in_canvas_positive_z": 23314,
+        "residual_px": [
+          0.32084,
+          1.0944,
+          2.16518,
+          5.88706
+        ],
+        "discarded_residual": 445,
+        "valid_pixels": 22546,
+        "duplicate_pixel_hits": 323,
+        "depth_m": [
+          7.91321,
+          19.44178,
+          49.01011,
+          56.68071
+        ],
+        "coverage_pct": 1.56569,
+        "rgb_sha256": "b4a90ac069343237540dbb19399b5c10e7e6565f691a84058e3b4fb1fb0e1740",
+        "sha256": "4b51d8a298d2268e0dffd6bb0acd7b3a3b6287b88b6502b9c239fdcc1b2f8559"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 23399,
+        "second_camera_slot": 2025,
+        "central_pose_residual_px": [
+          0.2727,
+          0.97251,
+          2.74661,
+          6.45833
+        ],
+        "in_canvas_positive_z": 23399,
+        "residual_px": [
+          0.24991,
+          0.94111,
+          2.31416,
+          6.40789
+        ],
+        "discarded_residual": 670,
+        "valid_pixels": 22486,
+        "duplicate_pixel_hits": 243,
+        "depth_m": [
+          6.06846,
+          13.95331,
+          42.80572,
+          56.37109
+        ],
+        "coverage_pct": 1.56153,
+        "rgb_sha256": "e728c700e500e5bdee28337aaafa0381df8a51113ddbe5e01ed86e746c9e1a9c",
+        "sha256": "7553e967c58f6d5487410268dceb2dd70145a7c1e653071acac588c3d7e03d8c"
+      }
+    },
+    "raw115": {
+      "FRONT": {
+        "official_projections": 21739,
+        "second_camera_slot": 0,
+        "central_pose_residual_px": [
+          0.3797,
+          1.22744,
+          2.27852,
+          5.61131
+        ],
+        "in_canvas_positive_z": 21739,
+        "residual_px": [
+          0.32703,
+          1.06647,
+          2.16425,
+          5.63019
+        ],
+        "discarded_residual": 430,
+        "valid_pixels": 21038,
+        "duplicate_pixel_hits": 271,
+        "depth_m": [
+          6.96314,
+          18.32035,
+          48.13284,
+          66.15042
+        ],
+        "coverage_pct": 1.46097,
+        "rgb_sha256": "04bfaaf3de8da2c84151bb921e4ac86694b7c53494677425b2fc2b3f4fa8e8bb",
+        "sha256": "6a3c8e140ab88b0e1b67933dc1a8541fc518574f921c2cfb4d684788b77c9f55"
+      },
+      "FRONT_LEFT": {
+        "official_projections": 23350,
+        "second_camera_slot": 1839,
+        "central_pose_residual_px": [
+          0.28944,
+          1.04215,
+          2.2024,
+          6.00073
+        ],
+        "in_canvas_positive_z": 23350,
+        "residual_px": [
+          0.27705,
+          1.02407,
+          2.17363,
+          5.96645
+        ],
+        "discarded_residual": 469,
+        "valid_pixels": 22509,
+        "duplicate_pixel_hits": 372,
+        "depth_m": [
+          7.85136,
+          20.36741,
+          49.29321,
+          57.40005
+        ],
+        "coverage_pct": 1.56313,
+        "rgb_sha256": "867d171aa48ab39c152b8ddaca28c91f4621f5cea5e79a60f07d27c5d386d40e",
+        "sha256": "39398fe7e3172e721fd0aa73ebdfe7ac1b5e52a27e28c109d3a91168052c7f0d"
+      },
+      "FRONT_RIGHT": {
+        "official_projections": 23687,
+        "second_camera_slot": 2060,
+        "central_pose_residual_px": [
+          0.36967,
+          1.17547,
+          2.32825,
+          5.94995
+        ],
+        "in_canvas_positive_z": 23687,
+        "residual_px": [
+          0.33355,
+          1.08421,
+          2.24744,
+          5.90508
+        ],
+        "discarded_residual": 586,
+        "valid_pixels": 22861,
+        "duplicate_pixel_hits": 240,
+        "depth_m": [
+          6.04125,
+          14.29952,
+          44.08487,
+          56.76177
+        ],
+        "coverage_pct": 1.58757,
+        "rgb_sha256": "44b26e349deaacadc4b9d1d177e7b57d921652166e90d1c8ec0f6a00683b1bd2",
+        "sha256": "0105cbba79f4301d09adee87c0c4f7e6f4c64eaf9b27d01d9ee986cc168b4793"
+      }
+    }
+  },
+  "totals": {
+    "FRONT": {
+      "valid_pixels": 275289,
+      "min_per_frame": 20928,
+      "max_per_frame": 21613,
+      "max_frame_p95_px": 2.19731,
+      "discarded_residual": 5523
+    },
+    "FRONT_LEFT": {
+      "valid_pixels": 300426,
+      "min_per_frame": 22490,
+      "max_per_frame": 24346,
+      "max_frame_p95_px": 2.48723,
+      "discarded_residual": 7623
+    },
+    "FRONT_RIGHT": {
+      "valid_pixels": 298916,
+      "min_per_frame": 22460,
+      "max_per_frame": 24387,
+      "max_frame_p95_px": 2.66238,
+      "discarded_residual": 8414
+    }
+  }
+}

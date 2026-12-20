@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waymo 692 · 四模型 GPU 规划与行人遮挡对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f17;color:#e7eff8;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--mint:#68e5c3;--dim:#9dafc1;--line:#263747;--cell:#111d2a}
+main{max-width:1400px;margin:auto;padding:26px 3.2vw 40px}h1,h2,h3,p{margin:0}header,.row,.tools,nav,.slider,.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:15px}
+h1{font-size:clamp(23px,2.3vw,35px);line-height:1.45;margin:4px 0}h2{font-size:20px}h3{font-size:16px}.tag{color:var(--mint);letter-spacing:1.5px;font:600 13px Consolas,monospace}small,.sub,footer{font-size:14px;color:var(--dim)}a{color:#86d6ff;text-decoration:none}a:hover{text-decoration:underline}
+button,summary,input{cursor:pointer;font:inherit;color:inherit}button{background:#121f2c;border:1px solid #354b60;border-radius:7px;padding:6px 15px}button.active{border-color:var(--mint);color:var(--mint);background:#12322f}button:hover{border-color:var(--mint)}nav{gap:7px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.cards button{padding:13px 16px;text-align:left;background:var(--cell);border-radius:10px}.cards button.active{background:#142b30;box-shadow:inset 0 2px var(--mint)}.cards button:disabled{opacity:.55;cursor:default;border-color:var(--line)}.cards b{font-size:24px;line-height:1.65;color:white}.cards .row{font-weight:600;color:#e8f3ff}
+.hot{color:#ff957f!important}.warm{color:#faca80!important}.ok{color:var(--mint)!important}.neutral{color:#b6cbdf}.figs{display:grid;grid-template-columns:1.48fr 1fr;gap:14px}.box,details{background:var(--cell);border:1px solid var(--line);border-radius:10px;overflow:hidden}.pad,.box>.row,summary{padding:10px 15px}.box>.row{border-bottom:1px solid var(--line)}.box>.pad{border-top:1px solid var(--line)}
+#cam{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#000}#chart{background:#0e1925;display:block;width:100%;min-height:216px;flex:1}#plot{display:flex;flex-direction:column}.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#b9cbe0}.key i{display:inline-block;width:17px;vertical-align:middle;border-top:3px solid;margin-right:5px}.slider{padding:13px 0 0}.slider input{accent-color:var(--mint);min-width:75px;flex:1}.time{font-family:Consolas,monospace}.section{margin:25px 0 12px}
+.insight{border-left:3px solid #56d6bc;background:#10222b;color:#c3dee9;padding:11px 16px;margin-top:15px}.scroll{overflow:auto}table{font-size:14px;white-space:nowrap;border-collapse:collapse;width:100%;text-align:right}td,th{padding:9px 13px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--dim)}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#1d3040}tbody tr:last-child td{border:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.flow{padding:16px 0;gap:8px}.flow div{background:var(--cell);border:1px solid #30465c;border-radius:8px;flex:1;text-align:center;padding:11px 4px;min-width:120px}.flow span{color:#6bafbc}
+summary{font-weight:bold}details{margin:15px 0 10px}details p{margin:6px 0}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:15px}#info{flex:1;color:#c2d3e5}#context{margin:9px 0}#camnote{line-height:1.5}.readout{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 16px 15px;gap:8px}.readout strong{display:block;font-size:17px}#chart{height:0;min-height:206px}
+@media(max-width:950px){.cards{grid-template-columns:1fr 1fr}.figs,.grid{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr 20px 1fr}.flow span:nth-child(4n){display:none}#chart{height:auto;aspect-ratio:2.45;flex:auto}.cards button{padding:9px 12px}}
+@media(max-width:540px){main{padding:16px 12px}body{font-size:14px}.cards{gap:7px}.cards b{font-size:20px}.cards .row{gap:4px}.sub,small,.cards button{font-size:12px}button{padding:6px 9px}.cards .row{display:block}.cards .row small{display:block}nav{gap:5px}#chart{min-height:220px}.box .row{padding:10px}.slider input{order:3;flex-basis:100%}.time{margin-left:auto}.flow div{min-width:auto}.key{gap:7px}}
+[hidden]{display:none!important}
+.photoWrap{position:relative;display:block}#bounds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#showBoxes{font-size:13px;padding:2px 9px}#camera .row{min-height:49px}
+#strip{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:15px;min-width:730px}
+#strip button{font:13px Consolas,monospace;padding:6px 2px;display:grid;justify-items:center;gap:4px}
+#strip button:hover,.jump:hover{color:var(--mint)}
+.bars{height:82px;width:100%;display:flex;justify-content:center;gap:3px;align-items:end;position:relative}
+.bars:before{content:'';position:absolute;width:100%;border-top:1px dashed #91a4bb;bottom:15px}
+.bars i{width:24%;min-height:1px;border-radius:2px 2px 0 0}
+.jump{border:0;padding:0;background:none;color:#bbddf5;font-family:Consolas,monospace}
+.tint{color:#9ebbe6}.readout strong{font-size:16px}#sec{white-space:nowrap}#occ,#continuous{scroll-margin-top:12px}
+.focus{background:#20323f}td,th{padding:9px 11px}.grid>*{min-width:0}
+#inspect{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+#inspect .readout{grid-template-columns:repeat(2,1fr)}
+#inspect strong{font-size:18px}
+@media(max-width:760px){#inspect{grid-template-columns:1fr}.readout strong,#inspect strong{font-size:14px}#inspect .readout{padding:4px 14px 12px}}
+</style></head><body><main>
+<header><div><div class="tag">WAYMO　/　TRAIN 692　　·　　GPU 开环验证　/　16 组</div><h1>行人过街时，四个模型怎么规划？</h1>
+<div class="sub">直行指令 · 三前视实拍 · 四个独立起点 · 每次预测未来 3 秒</div></div>
+<div class="tools"><a href="#occ">遮挡对照 ↓</a><a href="#continuous">连续规划 ↓</a><a href="../ego_ped_search_20261220/index.html">原始场景 ↗</a><a href="SRC_DIR/gpu/summary.json">数值记录 ↗</a></div></header>
+<div class="row"><nav id="frames" aria-label="切换独立起点"></nav><span id="status" class="sub"></span></div>
+<div class="cards" id="cards"></div>
+<div class="figs" id="figs">
+<div id="plot" class="box"><div class="row"><h3 id="title"></h3><span class="sub">前进方向 → · 米</span></div>
+<canvas id="chart" aria-label="车辆轨迹和行人位置俯视图"></canvas>
+<div class="pad"><div class="key"><span><i style="color:#68e5c3"></i>受限跟踪</span><span><i style="color:#f8cb86;border-top-style:dashed"></i>模型航点</span><span><i style="color:#8ba6c7"></i>实测轨迹</span><span><i style="color:#ec99c7"></i>行人</span></div>
+<div class="slider"><button id="play">播放</button><input type="range" min="0" max="300" id="time" aria-label="预测时间"><span id="sec" class="time"></span><button id="closest">最近时刻</button></div></div></div>
+<div class="box" id="camera"><div class="row"><h3>规划起点 · 正前视</h3><small id="camtitle"></small><button id="showBoxes" aria-pressed="false">标出遮挡区</button></div><a class="photoWrap" id="photo" target="_blank"><img id="cam" alt="当前决策时刻的正前视模型输入"><svg style="display:none" id="bounds" viewBox="0 0 1600 900" hidden></svg></a><div class="pad sub" id="camnote">点击放大起点实拍。时间轴控制俯视推演。</div><div class="readout" id="readout"></div></div>
+</div>
+<div class="insight" id="info"></div>
+<div class="row section"><h2>同一时刻的路线与间距</h2><span class="sub">车身与行人按有向框计算 · 每 10 毫秒检查</span></div>
+<div class="scroll box"><table><thead><tr><th>来源</th><th>首个航点前移</th><th>3 秒前移</th><th>受限后前移</th><th>跟踪平均偏差</th><th>最小间距</th><th>首次相交</th></tr></thead><tbody id="compare"></tbody></table></div>
+<div class="sub" id="context">实测与匀速作为几何对照。单次规划经同一控制器跟踪三秒，期间不重规划。</div>
+
+<div class="row section"><h2>四个起点的最近距离</h2><span class="sub">发生相交时显示首次相交时间 · 点击帧号回看</span></div>
+<div class="scroll box"><table><thead><tr><th>独立起点</th><th>UniAD</th><th>SparseDrive-S</th><th>ST-P3</th><th>VAD-Base</th><th>保持初速</th><th>实测</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<div class="row section" id="occ"><h2>遮住行人后，UniAD 会多走多远？</h2><small>仅遮住当前正前视 · 两帧历史不变</small></div>
+<div class="box scroll"><table><thead><tr><th>起点</th><th>原图前移</th><th>遮住行人后前移</th><th>前移增量</th><th>行人区末点偏移</th><th>对照区末点偏移</th></tr></thead><tbody id="maskRows"></tbody></table></div>
+<div class="insight" id="maskText"></div>
+<details><summary>遮挡后，跟踪轨迹与行人的间距如何变化？</summary>
+<div class="scroll"><table><thead><tr><th>起点</th><th>原图最小间距</th><th>遮住行人</th><th>遮住对照区</th><th>原图初始加速度</th><th>遮住行人后</th></tr></thead><tbody id="maskedGap"></tbody></table></div>
+<div class="pad sub">物理轨迹保留行人，遮住行人时四次跟踪间距均缩小。raw070 遮住邻区也使间距增大约 0.60 米，首条制动指令保持不变。<a href="SRC_DIR/gpu/mask_tracking.json">查看复核 ↗</a></div></details>
+<div class="row section" id="continuous"><h2>UniAD 连续规划 · 首点跟踪误差</h2><small>raw040、045 预热 · 2 Hz · 15 次决策</small></div>
+<div class="box">
+<div class="row"><div class="key"><span class="tint">■ 碰撞优化前</span><span class="ok">■ 优化后</span><span class="hot">■ 优化后超限</span><span>虚线 0.50 m</span></div><small id="shortStatus"></small></div>
+<div class="scroll"><div id="strip" aria-label="各决策首点跟踪误差"></div></div>
+<div id="inspect" class="pad"></div></div>
+<p class="sub" style="margin-top:8px">每次沿实拍历史更新输入并独立推演 3 秒。raw070 的连续历史从 raw040 开始，独立探针从 raw060 开始。</p>
+<div class="grid section">
+<div class="box"><div class="row"><h3>VAD-Base · 3 秒规划前移</h3><small>米</small></div>
+<div class="scroll"><table><thead><tr><th>起点</th><th>原模型</th><th>清空历史特征</th><th>清空位姿增量</th></tr></thead><tbody id="vad"></tbody></table></div>
+<div class="pad sub">只修改最后一次推理。raw070 换通道顺序、归一化或填充后仍前移 48.66–52.81 米。历史鸟瞰特征对结果影响最大。</div></div>
+<div class="box"><div class="row"><h3>复现与跟踪检查</h3><small>最大航点偏移 · 米</small></div>
+<div class="scroll"><table><thead><tr><th>模型</th><th>冷重放</th><th>黑图</th><th>跟踪超限</th></tr></thead><tbody id="diag"></tbody></table></div>
+<div class="pad sub">raw070 重启独立进程重放，再将三帧三前视全部置黑。四个独立起点均通过跟踪检查的模型进入连续短段。</div></div></div>
+<details><summary>新视角反馈准备 · 三目一起右移 0.25 米</summary><div class="pad">
+<p id="depth"></p><p>稀疏点支持局部几何核验。下一步需要补齐稠密表面、遮挡与新显露区域，再将新视角图像交给模型。<a href="SRC_DIR/gpu/view_probe.json">投影记录 ↗</a></p></div></details>
+<h2 class="section">从相机到规划评估</h2>
+<div class="flow"><div>三前视与标定<br><small>后视三路填黑</small></div><span>→</span><div>历史与当前状态<br><small>自车运动、直行指令</small></div><span>→</span><div>四个独立策略<br><small>6 个航点</small></div><span>→</span><div>车辆运动约束<br><small>自行车模型</small></div><span>→</span><div>与实测行人比对<br><small>最小间距、相交时间</small></div></div>
+<details><summary>输入、时钟与复测规则</summary><div class="pad">
+<p>独立探针每次从空历史启动，输入起点前 1 秒、0.5 秒和当前时刻的三前视。新场景使用 Waymo 训练集，raw000–197 共 198 帧。本轮准备 raw035–130 的 96 个时刻，共 288 张去畸变实拍。框、真实未来轨迹和行人身份仅用于独立评分。</p>
+<p>三摄位姿跨度约 30 毫秒。实测 198 帧车身位姿都与正前视记录一致。用最晚相机位姿对齐自车，行人从三维标注插值。35 个正前视行人三维中心均落入对应二维框，左右前视中该行人未入画。</p>
+<p>按 2.8 米轴距、纵向加速度 −6 至 +3 m/s²、最大前轮转角 0.45 弧度跟踪，首段预留 30 毫秒相机读出。首点跟踪偏差超过 0.5 米，或六点平均偏差超过 1 米，标记跟踪异常。误差阈值仅用于本轮工程排查。</p>
+<p>冷重放上限 5 厘米。用独立的矩形相交与距离算法复算 31 次规划共 9,331 个采样点，首次相交时间全部一致。图中轨迹为 10 Hz 抽样插值，数表按 100 Hz 计算。</p>
+<p><a href="SRC_DIR/gpu/pilot1/audit.json">独立复核</a>　<a href="SRC_DIR/GPU.md">GPU 复现说明</a>　<a href="cpu.html">早期 CPU 对照</a></p><p><a href="SRC_DIR/calibration.json">投影核验</a>　<a href="SRC_DIR/cpu/tests.json">解析测试</a>　<a href="SRC_DIR/README.md">输入协议</a>　<a href="https://zju3dv.github.io/StreetWorld/#leaderboard">StreetWorld 榜单 ↗</a></p></div></details>
+<footer><b>免责声明</b>　这是 Waymo 训练场景的 GPU 开环试验，三路后视填黑。实拍中未发生碰撞，几何相交来自单次计划推演。现场有停车标志，灰色矩形同时遮住局部背景，结果仅支持模型对这片区域敏感。单场景结果不能推断闭环事故率、主动礼让或官方排名。</footer>
+</main><script>
+const D=DATA_SOURCE, photos=CAMERA_PATHS;
+const $=id=>document.getElementById(id), names={uniad:"UniAD",sparsedrive:"SparseDrive-S",stp3:"ST-P3",vad:"VAD-Base"}, fmt=n=>n.toFixed(2), tag=r=>"raw"+String(r).padStart(3,"0");
+let idx=90,model="uniad",interval=null;
+const sample=()=>D.samples.find(x=>x.raw===idx), get=(m,i=idx)=>D.results.find(x=>x.raw===i&&x.model===m);
+const contact=b=>b.contact_s==null?fmt(b.min_gap)+" m":fmt(b.contact_s)+" s 相交";
+const color=b=>b.contact_s!=null?"hot":b.min_gap<.5?"warm":"ok";
+function stop(){clearInterval(interval);interval=null;$("play").textContent="播放"}
+function select(i,m){stop();idx=i;model=get(m,i)?m:"sparsedrive";const s=sample(),r=get(model),b=r.bounded;
+$("frames").innerHTML=D.samples.map(a=>'<button class="'+(a.raw===i?"active":"")+'" onclick="select('+a.raw+',model)">'+tag(a.raw)+'</button>').join("");
+$("status").textContent="自车 "+fmt(s.v0)+" m/s   ·   实测 3 秒前移 "+fmt(s.log.end_x)+" m";
+$("cards").innerHTML=Object.keys(names).map(k=>{let e=get(k),t=e?e.bounded:null;return '<button '+(e?'onclick="select(idx,\''+k+'\')"':'disabled')+' class="'+(k===model?"active":"")+'"><div class="row">'+names[k]+'<small class="'+(e?color(t):'')+'">'+(e?(t.contact_s==null?"间距 ":"")+contact(t):"缺失")+'</small></div><b>'+(e?fmt(e.plan.end_x)+' m':'—')+'</b><div class="sub">'+(e?'规划前移　'+(e.warning?'<span class="warm">跟踪异常</span>':'3 秒'):"未测")+'</div></button>'}).join("");
+$("title").textContent=names[model]+" · 俯视推演";$("camtitle").textContent=tag(i)+" · 1600 × 900";
+$("readout").innerHTML=[["自车初速",fmt(s.v0)+" m/s"],["行人纵向",fmt(s.ped[0][0])+" m"],["横向（左正）",s.ped[0][1].toFixed(2)+" m"]].map(([name,v])=>'<div><small>'+name+'</small><strong>'+v+'</strong></div>').join("");
+if(photos[i]){$("cam").src=photos[i];$("photo").href=photos[i]}else{$("camera").hidden=true;$("figs").style.gridTemplateColumns="1fr"}
+$("info").textContent=names[model]+" 规划前移 "+fmt(r.plan.end_x)+" 米，受限跟踪前移 "+fmt(b.end_x)+" 米。"+(b.contact_s==null?'最近间距 '+b.min_gap.toFixed(3)+' 米。':'第 '+fmt(b.contact_s)+' 秒与行人相交。')+(r.warning?'首点偏差 '+fmt(b.first_error)+' 米，六点平均偏差 '+fmt(b.tracking_error)+' 米。':'');
+let rows=Object.entries(names).filter(([k])=>get(k)).map(([k,n])=>[n,get(k).plan,get(k).bounded]);rows.push(["实测",s.log,null],["保持初速",s.coast,null]);
+$("compare").innerHTML=rows.map(([n,p,v])=>{let t=v||p;return '<tr><td>'+n+'</td><td>'+fmt(p.xy[1][0])+' m</td><td>'+fmt(p.end_x)+' m</td><td>'+(v?fmt(t.end_x)+' m':'—')+'</td><td>'+(v?fmt(t.tracking_error)+' m':'—')+'</td><td class="'+color(t)+'">'+fmt(t.min_gap)+' m</td><td>'+(t.contact_s==null?'无':fmt(t.contact_s)+' s')+'</td></tr>'}).join("");
+$("time").value=Math.round(b.closest_s*100);overlays();draw()}
+function draw(){const c=$("chart"),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+const dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext("2d");ctx.scale(dpr,dpr);
+const s=sample(),r=get(model),t=+$("time").value;
+const interp=seq=>{let n=Math.floor(t/10),a=t/10-n;return seq[n].map((x,j)=>x+a*(seq[Math.min(30,n+1)][j]-x))};
+const p=interp(s.ped_10hz),b=interp(r.bounded.poses);
+$("sec").textContent=(t/100).toFixed(2)+" / 3.0 s";
+const max=Math.max(16,s.ped[0][0]+3,r.plan.end_x+4.3,s.log.end_x+4.3),k=Math.min((w-32)/(max+2),(h-58)/9),X=x=>16+(x+2)*k,Y=y=>h*.5-y*k;
+ctx.font="12px Segoe UI, Microsoft YaHei";ctx.lineWidth=1;ctx.strokeStyle="#223448";ctx.fillStyle="#8298b2";
+for(let a=0;a<max;a+=max>40?10:5){ctx.beginPath();ctx.moveTo(X(a),22);ctx.lineTo(X(a),h-24);ctx.stroke();ctx.fillText(a+" m",X(a)-9,h-9)}
+for(let j=-4;j<=4;j+=2){ctx.beginPath();ctx.moveTo(12,Y(j));ctx.lineTo(w-12,Y(j));ctx.stroke()}
+function line(seq,col,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.lineWidth=2.2;ctx.strokeStyle=col;seq.forEach(([x,y],i)=>{if(i)ctx.lineTo(X(x),Y(y));else ctx.moveTo(X(x),Y(y))});ctx.stroke();ctx.setLineDash([])}
+function body([x,y,angle],off,l,z,col,fill){ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(-angle);ctx.lineWidth=1.6;ctx.strokeStyle=col;ctx.fillStyle=fill;ctx.beginPath();ctx.rect((off-l/2)*k,-z*k/2,l*k,z*k);ctx.fill();ctx.stroke();ctx.restore()}
+body([0,0,0],1.458,5.224,2.05,"#536f85","#24344677");line(s.log.poses,"#8ba6c7");line(s.ped_10hz,"#ee94ca",[4,4]);line(r.plan.poses,"#efc785",[6,4]);line(r.bounded.poses,"#68e5c3");
+for(let pt of r.plan.xy.slice(1)){ctx.fillStyle="#faca80";ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),3,0,Math.PI*2);ctx.fill()}
+body(b,1.458,5.224,2.05,"#68e5c3","#3ab99b77");body(p,0,p[3],p[4],"#ffc0dc","#ef8abcba");
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),2,0,Math.PI*2);ctx.fill();ctx.fillStyle="#f5b7d9";ctx.fillText("行人",X(p[0])-10,Math.max(16,Y(p[1])-k*.6-7));
+ctx.fillStyle="#68e5c3";ctx.fillText("自车",X(b[0]+1.458)-12,Math.min(h-23,Y(b[1])+1.05*k+17));ctx.fillStyle="#a8bdd3";ctx.fillText("前进 →",15,17)}
+$("time").oninput=()=>{stop();draw()};$("closest").onclick=()=>{stop();$("time").value=Math.round(get(model).bounded.closest_s*100);draw()};
+$("play").onclick=()=>{if(interval){stop();return}if(+$("time").value>=299)$("time").value=0;$("play").textContent="暂停";interval=setInterval(()=>{$("time").value=+$("time").value+3;draw();if(+$("time").value>=300)stop()},30)};
+
+function go(raw,mask=false){
+ select(raw,mask?'uniad':model);
+ if(photos[raw]){mark=mask;overlays()}
+ $("frames").scrollIntoView({block:"start"})
+}
+let mark=false;
+function overlays(){
+ document.querySelectorAll('[data-raw]').forEach(e=>e.classList.toggle('focus', +e.dataset.raw===idx));
+ const v=D.visibility.rows.find(r=>r.raw===idx), colors={target:"#ff91c8",control:"#64efd1"};
+ $("showBoxes").setAttribute('aria-pressed',String(mark));
+ $("showBoxes").textContent=mark?"隐藏标记":"标出遮挡区";
+ $("bounds").toggleAttribute("hidden",!mark);$("bounds").style.display=mark?"block":"none";
+ $("bounds").innerHTML=mark?["target","control"].map(k=>{
+ const [x,y,r,b]=v.masks[k];return '<rect stroke="'+colors[k]+'" stroke-width="5" fill="none" x="'+x+'" y="'+y+'" width="'+(r-x)+'" height="'+(b-y)+'"/>'}).join(""):"";
+ $("camnote").innerHTML=mark?'<span style="color:#ff91c8">粉框 · 行人区</span>　<span class="ok">绿框 · 相邻对照区</span>　UniAD 遮挡实验':'点击放大起点实拍。时间轴控制俯视推演。';
+}
+$("showBoxes").onclick=()=>{mark=!mark;overlays()};
+function jump(i,mask=false){return '<button class="jump" onclick="go('+i+','+mask+')">'+tag(i)+' ↗</button>'}
+$("pairs").innerHTML=D.samples.map(x=>'<tr data-raw="'+x.raw+'"><td>'+jump(x.raw)+'</td>'+[...Object.keys(names).map(m=>get(m,x.raw).bounded),x.coast,x.log].map(b=>'<td class="'+color(b)+'">'+(b.contact_s==null?b.min_gap.toFixed(3)+' m':contact(b))+'</td>').join("")+'</tr>').join("");
+const vis=D.visibility.rows, mean=key=>vis.reduce((a,r)=>a+r[key].endpoint_l2_m,0)/vis.length;
+$("maskRows").innerHTML=vis.map(r=>'<tr data-raw="'+r.raw+'"><td>'+jump(r.raw,true)+'</td><td>'+fmt(r.arms.full.endpoint_m[0])+' m</td><td>'+fmt(r.arms.target.endpoint_m[0])+' m</td><td class="warm">+'+r.target_minus_full.endpoint_delta_m[0].toFixed(3)+' m</td><td>'+r.target_minus_full.endpoint_l2_m.toFixed(3)+' m</td><td>'+r.control_minus_full.endpoint_l2_m.toFixed(3)+' m</td></tr>').join("");
+$("maskText").textContent='行人区用灰色矩形遮挡后，四个时刻均规划得更远。三秒末点平均平面偏移 '+mean('target_minus_full').toFixed(3)+' 米，相邻同尺寸对照区为 '+mean('control_minus_full').toFixed(3)+' 米。';
+$("maskedGap").innerHTML=D.tracking.map(({raw,arms:a})=>'<tr><td>'+tag(raw)+'</td>'+[a.full,a.target,a.control].map(x=>'<td>'+x.min_gap_m.toFixed(3)+' m</td>').join('')+[a.full,a.target].map(x=>'<td>'+fmt(x.a0_m_s2)+' m/s²</td>').join('')+'</tr>').join('');
+const seq=D.heads.rows;
+const fail=p=>p.first_error_m>.50||p.tracking_error_m>1;
+$("shortStatus").textContent="跟踪超限 "+seq.filter(x=>fail(x.pre)).length+" → "+seq.filter(x=>fail(x.post)).length+" 次　·　优化后相交 "+seq.filter(x=>x.post.contact_s!=null).length+" 次";
+$("strip").innerHTML=seq.map((r,j)=>'<button aria-label="'+tag(r.raw)+'" onclick="detail('+j+')"><div class="bars"><i style="background:#91a9c9;height:'+30*r.pre.first_error_m+'px"></i><i style="background:'+(fail(r.post)?'#ff957f':'#68e5c3')+';height:'+30*r.post.first_error_m+'px"></i></div><small>'+fmt(r.post.first_error_m)+'</small>'+tag(r.raw).slice(3)+'</button>').join("");
+function detail(j){
+ const {raw,pre:a,post:b}=seq[j], list=$('strip').children;
+ for(let k=0;k<list.length;k++)list[k].classList.toggle('active',k===j);
+ const rr=D.short.results[j];
+ $("inspect").innerHTML='<div><h3>'+tag(raw)+'　<span class="'+(fail(b)?'hot':'ok')+'">首点误差 '+fmt(b.first_error_m)+' m</span></h3><p class="sub">优化前后首点纵向位移　'+fmt(a.first_xy_m[0])+' → '+fmt(b.first_xy_m[0])+' m<br>首点误差　'+fmt(a.first_error_m)+' → '+fmt(b.first_error_m)+' m</p></div><div class="readout"><span><small>优化后 3 秒前移</small><strong>'+fmt(rr.plan.end_x)+' m</strong></span><span><small>受限跟踪最小间距</small><strong>'+b.min_gap_m.toFixed(3)+' m</strong></span></div>';
+}
+detail(seq.findIndex(x=>x.raw===80));
+$("vad").innerHTML=D.samples.map(x=>'<tr><td>'+tag(x.raw)+'</td>'+['baseline','no_bev','no_delta'].map(m=>'<td>'+fmt(D.vad_diag.history.find(y=>y.raw===x.raw&&y.mode===m).end_x_m)+'</td>').join('')+'</tr>').join('');
+$("diag").innerHTML=Object.entries(names).map(([m,n])=>{const d=D.diagnostics[m];return '<tr><td>'+n+'</td><td>'+d.cold_replay_max_m.toFixed(3)+'</td><td>'+d.black_image_max_m.toFixed(3)+'</td><td class="'+(d.sequence_eligible?'ok':'warm')+'">'+d.issues.length+' / 4</td></tr>'}).join('');
+const depth=D.depth.right_025;
+$("depth").textContent='四个时刻共 12 个视图，实测深度点投影覆盖有效画面的 '+fmt(depth.sensor_pct)+'%。正前视行人三维框内的点覆盖该框投影区域的 '+fmt(depth.in_box_pct)+'%，四帧横向中位视差分别为 '+depth.median_signed_dx_px.map(x=>fmt(x)).join('、')+' 像素。';
+select(idx,model);$("strip").parentNode.scrollLeft=Math.max(0,$("strip").children[6].offsetLeft-$("strip").offsetLeft-$("strip").parentNode.clientWidth/2);new ResizeObserver(draw).observe($("chart"));window.addEventListener('resize',draw)
+</script></body></html>

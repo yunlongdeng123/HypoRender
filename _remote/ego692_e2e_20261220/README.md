@@ -1,6 +1,6 @@
 # Waymo train-692 · 自车与过街行人
 
-[回放与指标](../../deliverables/research/ego692_e2e_20261220/index.html) · [场景来源](../ego_ped_search_20261220/README.md) · [投影检查](calibration.json) · [评分](cpu/results.json) · [开卡前检查](cpu/preflight.json)
+[GPU 复核与遮挡对照](GPU.md) · [四模型回放](../../deliverables/research/ego692_e2e_20261220/index.html) · [场景来源](../ego_ped_search_20261220/README.md) · [投影检查](calibration.json) · [评分](cpu/results.json) · [开卡前检查](cpu/preflight.json)
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
 - 六点间隔 0.5 秒，前向、左向为正。保留原始输出并减去虚拟激光雷达的平面安装偏置 (0.943713, 0) 米。模型航点用于展示和跟踪。控制器每 0.5 秒以当前目标点计算加速度和纯追踪转角，预留 30 毫秒相机读出。轴距 2.8 米，纵向加速度 −6 至 +3 m/s²，转角 ±0.45 弧度，速度下界 0。自车长宽 5.224 × 2.05 米，中心前移 1.458 米。每 10 毫秒按有向矩形计算与同一行人的间距。该控制器用于比较三秒单次计划的可跟踪性，未回传新观测。
 - 探针使用四个不连续起点，CPU 已完成 10 组。raw070 四款同包，另三处仅 ST-P3 和 SparseDrive-S。校验时间、完整性、点位、位移、接触与可跟踪性。初始三模型执行入口摘要 81cbe014…，登记 SparseDrive 选项后为 106cbb60…，两者仅相差命令行选项。VAD 的回执在退出时读取了后者。没有把同一回合的历史帧作为额外独立样本。
 
-## 本轮观察
+## 早期 CPU 观察
 
 | raw070 | 规划前移 | 受限跟踪前移 | 与行人最小间距 |
 |---|---:|---:|---:|
@@ -61,9 +61,9 @@ flock /tmp/ego692_model_load.lock "$(cat "$m/python.txt")" -Bu policy.py "$m" 70
 "$CPU" score.py repeat/metrics.json repeat/uniad70.json
 ```
 
-## 开卡后
+## GPU 入口
 
-先复核 SSH、启动身份、GPU 型号、显存、活动任务和挂载。下列执行入口本轮仅完成无卡预检，未执行 CUDA。每个模型独立进程，先四个起点与冷重放，再做黑图敏感性及 VAD 历史对照。CPU 与 GPU 同包位移差单列，关注 UniAD 分割头、SparseDrive 注意力和自定义聚合在设备间的漂移。正式 GPU 仍需真实短跑和冷恢复检查。
+先复核 SSH、启动身份、GPU 型号、显存、活动任务和挂载。以下为开卡前准备的命令。已完成的 GPU 结果见 [GPU 复核](GPU.md)。每个模型独立进程，先四个起点与冷重放，再做黑图敏感性及 VAD 历史对照。CPU 与 GPU 同包位移差单列，关注 UniAD 分割头、SparseDrive 注意力和自定义聚合在设备间的漂移。正式 GPU 仍需真实短跑和冷恢复检查。
 
 ```bash
 "$CPU" batch.py --out gpu/pilot1 --execute
