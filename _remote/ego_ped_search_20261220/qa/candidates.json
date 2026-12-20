@@ -1,0 +1,616 @@
+{
+  "dataset": "Waymo Perception v1.4.3",
+  "evidence": "scene_metadata_only",
+  "source": {
+    "https://raw.githubusercontent.com/ziyc/drivestudio/e59bda4fa681f829dbb1d65f0de582b0f633c450/data/waymo_train_list.txt": "b2324162d66db054e17571a31fd28c59b9c6eba9",
+    "https://raw.githubusercontent.com/heesangh/D3VL-and-WaymoQA/3f6d8403c7066cc366e151420ada31fddcbba5ab/train.jsonl": "12f6bc8f8207f9efbfbc28fdc6182b7c9c6cdc9b",
+    "https://raw.githubusercontent.com/heesangh/D3VL-and-WaymoQA/3f6d8403c7066cc366e151420ada31fddcbba5ab/test.jsonl": "178948ae44fbe5fe69a28bf50e98d0137ec8b57c"
+  },
+  "training_qa": "https://github.com/heesangh/D3VL-and-WaymoQA/blob/3f6d8403c7066cc366e151420ada31fddcbba5ab/train.jsonl",
+  "line_numbers": "1-based",
+  "scene_numbers": "DriveStudio 0-based",
+  "validation_coverage": "not published by WaymoQA",
+  "test_use": "check ID overlap only",
+  "same_instant_confirmed": false,
+  "visibility_confirmed": false,
+  "ego_contact_confirmed": false,
+  "tiers": [
+    {
+      "pedestrian": "yes",
+      "ped_motion": "yes",
+      "ped_in_ego_path": "yes",
+      "ped_crosswalk": "yes",
+      "ego_deceleration": "yes",
+      "moving_lead_2_lengths": "no",
+      "significant_risk": "yes",
+      "risk_object": "pedestrians",
+      "light": "day"
+    },
+    {
+      "same_dir_vehicle": "no",
+      "traffic_signal": "no",
+      "weather": "clear"
+    },
+    {
+      "stop_sign": "no",
+      "mitigation": "yes",
+      "advice": [
+        "stop immediately",
+        "slow down"
+      ]
+    }
+  ],
+  "counts": {
+    "listed_training": 798,
+    "annotated_training": 762,
+    "excluded_test": 150,
+    "basic": 12,
+    "preferred": 3,
+    "strict": 1,
+    "local": 15,
+    "local_annotated": 4
+  },
+  "local_crosscheck": [
+    {
+      "scene": "waymo-train-008",
+      "context": "10094743350625019937_3420_000_3440_000",
+      "qa_split": "train",
+      "ped_in_ego_path": "no"
+    },
+    {
+      "scene": "waymo-train-212",
+      "context": "14705303724557273004_3105_000_3125_000",
+      "qa_split": "train",
+      "ped_in_ego_path": "no"
+    },
+    {
+      "scene": "waymo-train-537",
+      "context": "4295449061847708198_3769_000_3789_000",
+      "qa_split": "train",
+      "ped_in_ego_path": "no"
+    },
+    {
+      "scene": "waymo-train-564",
+      "context": "473735159277431842_630_095_650_095",
+      "qa_split": "train",
+      "ped_in_ego_path": "no"
+    },
+    {
+      "scene": "waymo-val-004",
+      "context": "10335539493577748957_1372_870_1392_870",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-020",
+      "context": "11660186733224028707_420_000_440_000",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-029",
+      "context": "12820461091157089924_5202_916_5222_916",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-035",
+      "context": "13299463771883949918_4240_000_4260_000",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-065",
+      "context": "15021599536622641101_556_150_576_150",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-067",
+      "context": "1505698981571943321_1186_773_1206_773",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-079",
+      "context": "16229547658178627464_380_000_400_000",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-081",
+      "context": "16767575238225610271_5185_000_5205_000",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-086",
+      "context": "17152649515605309595_3440_000_3460_000",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-113",
+      "context": "2506799708748258165_6455_000_6475_000",
+      "qa_split": null
+    },
+    {
+      "scene": "waymo-val-140",
+      "context": "4575389405178805994_4900_000_4920_000",
+      "qa_split": null
+    }
+  ],
+  "candidates": [
+    {
+      "scene": "waymo-train-198",
+      "split": "training",
+      "context": "14276116893664145886_1785_080_1805_080",
+      "tier": 3,
+      "labels": {
+        "stop_sign": "no",
+        "advice": "slow down",
+        "weather": "clear",
+        "ped_in_ego_path": "yes",
+        "mitigation": "yes",
+        "pedestrian": "yes",
+        "risk_object": "pedestrians",
+        "ped_motion": "yes",
+        "ped_crosswalk": "yes",
+        "ego_deceleration": "yes",
+        "significant_risk": "yes",
+        "moving_lead_2_lengths": "no",
+        "traffic_signal": "no",
+        "same_dir_vehicle": "no",
+        "light": "day"
+      },
+      "lines": {
+        "stop_sign": 2690,
+        "advice": 5822,
+        "weather": 17352,
+        "ped_in_ego_path": 21497,
+        "mitigation": 24934,
+        "pedestrian": 27236,
+        "risk_object": 34733,
+        "ped_motion": 35109,
+        "ped_crosswalk": 38633,
+        "ego_deceleration": 38634,
+        "significant_risk": 39134,
+        "moving_lead_2_lengths": 42256,
+        "traffic_signal": 46913,
+        "same_dir_vehicle": 47960,
+        "light": 48794
+      }
+    },
+    {
+      "scene": "waymo-train-639",
+      "split": "training",
+      "context": "6234738900256277070_320_000_340_000",
+      "tier": 2,
+      "labels": {
+        "weather": "clear",
+        "pedestrian": "yes",
+        "risk_object": "pedestrians",
+        "ped_in_ego_path": "yes",
+        "moving_lead_2_lengths": "no",
+        "same_dir_vehicle": "no",
+        "stop_sign": "yes",
+        "ego_deceleration": "yes",
+        "ped_motion": "yes",
+        "mitigation": "yes",
+        "significant_risk": "yes",
+        "ped_crosswalk": "yes",
+        "traffic_signal": "no",
+        "advice": "not applicable",
+        "light": "day"
+      },
+      "lines": {
+        "weather": 4939,
+        "pedestrian": 8568,
+        "risk_object": 16394,
+        "ped_in_ego_path": 24274,
+        "moving_lead_2_lengths": 25857,
+        "same_dir_vehicle": 28446,
+        "stop_sign": 31011,
+        "ego_deceleration": 31471,
+        "ped_motion": 33801,
+        "mitigation": 36577,
+        "significant_risk": 39115,
+        "ped_crosswalk": 41548,
+        "traffic_signal": 46919,
+        "advice": 48343,
+        "light": 50047
+      }
+    },
+    {
+      "scene": "waymo-train-766",
+      "split": "training",
+      "context": "912496333665446669_1680_000_1700_000",
+      "tier": 2,
+      "labels": {
+        "mitigation": "no",
+        "ped_motion": "yes",
+        "significant_risk": "yes",
+        "stop_sign": "yes",
+        "pedestrian": "yes",
+        "risk_object": "pedestrians",
+        "ego_deceleration": "yes",
+        "moving_lead_2_lengths": "no",
+        "ped_crosswalk": "yes",
+        "weather": "clear",
+        "advice": "stop immediately",
+        "light": "day",
+        "traffic_signal": "no",
+        "ped_in_ego_path": "yes",
+        "same_dir_vehicle": "no"
+      },
+      "lines": {
+        "mitigation": 1334,
+        "ped_motion": 4670,
+        "significant_risk": 9866,
+        "stop_sign": 11158,
+        "pedestrian": 13546,
+        "risk_object": 15431,
+        "ego_deceleration": 25241,
+        "moving_lead_2_lengths": 25936,
+        "ped_crosswalk": 33423,
+        "weather": 33581,
+        "advice": 36972,
+        "light": 39282,
+        "traffic_signal": 40169,
+        "ped_in_ego_path": 40400,
+        "same_dir_vehicle": 48549
+      }
+    },
+    {
+      "scene": "waymo-train-023",
+      "split": "training",
+      "context": "10455472356147194054_1560_000_1580_000",
+      "tier": 1,
+      "labels": {
+        "risk_object": "pedestrians",
+        "moving_lead_2_lengths": "no",
+        "mitigation": "yes",
+        "advice": "not applicable",
+        "significant_risk": "yes",
+        "traffic_signal": "no",
+        "light": "day",
+        "ped_motion": "yes",
+        "pedestrian": "yes",
+        "ped_in_ego_path": "yes",
+        "ego_deceleration": "yes",
+        "same_dir_vehicle": "yes",
+        "ped_crosswalk": "yes",
+        "weather": "cloudy",
+        "stop_sign": "no"
+      },
+      "lines": {
+        "risk_object": 8205,
+        "moving_lead_2_lengths": 13283,
+        "mitigation": 19159,
+        "advice": 23464,
+        "significant_risk": 30887,
+        "traffic_signal": 33235,
+        "light": 35579,
+        "ped_motion": 35818,
+        "pedestrian": 36033,
+        "ped_in_ego_path": 37746,
+        "ego_deceleration": 38376,
+        "same_dir_vehicle": 39397,
+        "ped_crosswalk": 42121,
+        "weather": 44112,
+        "stop_sign": 47804
+      }
+    },
+    {
+      "scene": "waymo-train-102",
+      "split": "training",
+      "context": "12251442326766052580_1840_000_1860_000",
+      "tier": 1,
+      "labels": {
+        "mitigation": "yes",
+        "ped_crosswalk": "yes",
+        "same_dir_vehicle": "yes",
+        "pedestrian": "yes",
+        "moving_lead_2_lengths": "no",
+        "weather": "clear",
+        "traffic_signal": "yes",
+        "ped_motion": "yes",
+        "ped_in_ego_path": "yes",
+        "significant_risk": "yes",
+        "risk_object": "pedestrians",
+        "advice": "slow down",
+        "stop_sign": "no",
+        "ego_deceleration": "yes",
+        "light": "day"
+      },
+      "lines": {
+        "mitigation": 1476,
+        "ped_crosswalk": 1561,
+        "same_dir_vehicle": 6707,
+        "pedestrian": 7310,
+        "moving_lead_2_lengths": 15895,
+        "weather": 17015,
+        "traffic_signal": 17499,
+        "ped_motion": 19727,
+        "ped_in_ego_path": 20177,
+        "significant_risk": 20500,
+        "risk_object": 27044,
+        "advice": 27101,
+        "stop_sign": 30139,
+        "ego_deceleration": 44475,
+        "light": 49606
+      }
+    },
+    {
+      "scene": "waymo-train-128",
+      "split": "training",
+      "context": "12896629105712361308_4520_000_4540_000",
+      "tier": 1,
+      "labels": {
+        "light": "day",
+        "advice": "not applicable",
+        "risk_object": "pedestrians",
+        "pedestrian": "yes",
+        "same_dir_vehicle": "yes",
+        "ped_motion": "yes",
+        "ped_crosswalk": "yes",
+        "significant_risk": "yes",
+        "weather": "cloudy",
+        "traffic_signal": "yes",
+        "moving_lead_2_lengths": "no",
+        "stop_sign": "no",
+        "ped_in_ego_path": "yes",
+        "mitigation": "yes",
+        "ego_deceleration": "yes"
+      },
+      "lines": {
+        "light": 4120,
+        "advice": 4200,
+        "risk_object": 7877,
+        "pedestrian": 8794,
+        "same_dir_vehicle": 9362,
+        "ped_motion": 11232,
+        "ped_crosswalk": 15815,
+        "significant_risk": 22461,
+        "weather": 22565,
+        "traffic_signal": 24647,
+        "moving_lead_2_lengths": 30142,
+        "stop_sign": 31695,
+        "ped_in_ego_path": 31768,
+        "mitigation": 42634,
+        "ego_deceleration": 44949
+      }
+    },
+    {
+      "scene": "waymo-train-558",
+      "split": "training",
+      "context": "4641822195449131669_380_000_400_000",
+      "tier": 1,
+      "labels": {
+        "advice": "stop immediately",
+        "stop_sign": "no",
+        "traffic_signal": "yes",
+        "significant_risk": "yes",
+        "ego_deceleration": "yes",
+        "pedestrian": "yes",
+        "ped_motion": "yes",
+        "moving_lead_2_lengths": "no",
+        "risk_object": "pedestrians",
+        "same_dir_vehicle": "no",
+        "weather": "cloudy",
+        "mitigation": "yes",
+        "light": "day",
+        "ped_in_ego_path": "yes",
+        "ped_crosswalk": "yes"
+      },
+      "lines": {
+        "advice": 8920,
+        "stop_sign": 10761,
+        "traffic_signal": 12323,
+        "significant_risk": 14555,
+        "ego_deceleration": 17669,
+        "pedestrian": 17951,
+        "ped_motion": 24676,
+        "moving_lead_2_lengths": 24874,
+        "risk_object": 28229,
+        "same_dir_vehicle": 28819,
+        "weather": 30420,
+        "mitigation": 38091,
+        "light": 38702,
+        "ped_in_ego_path": 39470,
+        "ped_crosswalk": 48156
+      }
+    },
+    {
+      "scene": "waymo-train-692",
+      "split": "training",
+      "context": "7458568461947999548_700_000_720_000",
+      "tier": 1,
+      "labels": {
+        "weather": "cloudy",
+        "same_dir_vehicle": "yes",
+        "risk_object": "pedestrians",
+        "stop_sign": "yes",
+        "ped_motion": "yes",
+        "ped_in_ego_path": "yes",
+        "ego_deceleration": "yes",
+        "advice": "stop immediately",
+        "pedestrian": "yes",
+        "ped_crosswalk": "yes",
+        "moving_lead_2_lengths": "no",
+        "light": "day",
+        "mitigation": "yes",
+        "traffic_signal": "no",
+        "significant_risk": "yes"
+      },
+      "lines": {
+        "weather": 5077,
+        "same_dir_vehicle": 5594,
+        "risk_object": 5711,
+        "stop_sign": 6266,
+        "ped_motion": 6792,
+        "ped_in_ego_path": 16607,
+        "ego_deceleration": 19138,
+        "advice": 21785,
+        "pedestrian": 23337,
+        "ped_crosswalk": 23552,
+        "moving_lead_2_lengths": 27149,
+        "light": 29419,
+        "mitigation": 30992,
+        "traffic_signal": 31949,
+        "significant_risk": 34322
+      }
+    },
+    {
+      "scene": "waymo-train-792",
+      "split": "training",
+      "context": "9747453753779078631_940_000_960_000",
+      "tier": 1,
+      "labels": {
+        "weather": "cloudy",
+        "advice": "not applicable",
+        "moving_lead_2_lengths": "no",
+        "ped_in_ego_path": "yes",
+        "traffic_signal": "yes",
+        "risk_object": "pedestrians",
+        "ego_deceleration": "yes",
+        "same_dir_vehicle": "yes",
+        "ped_motion": "yes",
+        "mitigation": "yes",
+        "light": "day",
+        "stop_sign": "no",
+        "pedestrian": "yes",
+        "ped_crosswalk": "yes",
+        "significant_risk": "yes"
+      },
+      "lines": {
+        "weather": 1900,
+        "advice": 4005,
+        "moving_lead_2_lengths": 18019,
+        "ped_in_ego_path": 18500,
+        "traffic_signal": 20284,
+        "risk_object": 23277,
+        "ego_deceleration": 24112,
+        "same_dir_vehicle": 24433,
+        "ped_motion": 24739,
+        "mitigation": 29380,
+        "light": 29925,
+        "stop_sign": 39186,
+        "pedestrian": 40566,
+        "ped_crosswalk": 42881,
+        "significant_risk": 45610
+      }
+    },
+    {
+      "scene": "waymo-train-014",
+      "split": "training",
+      "context": "1022527355599519580_4866_960_4886_960",
+      "tier": 1,
+      "labels": {
+        "stop_sign": "no",
+        "ped_crosswalk": "yes",
+        "advice": "not applicable",
+        "pedestrian": "yes",
+        "significant_risk": "yes",
+        "ego_deceleration": "yes",
+        "weather": "clear",
+        "same_dir_vehicle": "yes",
+        "ped_in_ego_path": "yes",
+        "mitigation": "no",
+        "ped_motion": "yes",
+        "moving_lead_2_lengths": "no",
+        "traffic_signal": "no",
+        "risk_object": "pedestrians",
+        "light": "day"
+      },
+      "lines": {
+        "stop_sign": 3110,
+        "ped_crosswalk": 4575,
+        "advice": 5932,
+        "pedestrian": 12751,
+        "significant_risk": 16967,
+        "ego_deceleration": 19331,
+        "weather": 25327,
+        "same_dir_vehicle": 27997,
+        "ped_in_ego_path": 28014,
+        "mitigation": 38970,
+        "ped_motion": 42735,
+        "moving_lead_2_lengths": 43919,
+        "traffic_signal": 44636,
+        "risk_object": 48800,
+        "light": 49643
+      }
+    },
+    {
+      "scene": "waymo-train-599",
+      "split": "training",
+      "context": "5451442719480728410_5660_000_5680_000",
+      "tier": 1,
+      "labels": {
+        "risk_object": "pedestrians",
+        "ped_motion": "yes",
+        "ego_deceleration": "yes",
+        "traffic_signal": "yes",
+        "same_dir_vehicle": "yes",
+        "pedestrian": "yes",
+        "ped_crosswalk": "yes",
+        "moving_lead_2_lengths": "no",
+        "significant_risk": "yes",
+        "weather": "cloudy",
+        "ped_in_ego_path": "yes",
+        "mitigation": "no",
+        "stop_sign": "no",
+        "light": "day",
+        "advice": "stop immediately"
+      },
+      "lines": {
+        "risk_object": 9198,
+        "ped_motion": 11682,
+        "ego_deceleration": 25302,
+        "traffic_signal": 26698,
+        "same_dir_vehicle": 29588,
+        "pedestrian": 33504,
+        "ped_crosswalk": 34026,
+        "moving_lead_2_lengths": 36320,
+        "significant_risk": 36567,
+        "weather": 38610,
+        "ped_in_ego_path": 41055,
+        "mitigation": 44118,
+        "stop_sign": 44787,
+        "light": 49884,
+        "advice": 50251
+      }
+    },
+    {
+      "scene": "waymo-train-608",
+      "split": "training",
+      "context": "5576800480528461086_1000_000_1020_000",
+      "tier": 1,
+      "labels": {
+        "risk_object": "pedestrians",
+        "pedestrian": "yes",
+        "traffic_signal": "no",
+        "moving_lead_2_lengths": "no",
+        "ped_in_ego_path": "yes",
+        "same_dir_vehicle": "yes",
+        "ped_motion": "yes",
+        "light": "day",
+        "mitigation": "no",
+        "weather": "clear",
+        "advice": "not applicable",
+        "ego_deceleration": "yes",
+        "ped_crosswalk": "yes",
+        "significant_risk": "yes",
+        "stop_sign": "no"
+      },
+      "lines": {
+        "risk_object": 4539,
+        "pedestrian": 18510,
+        "traffic_signal": 18674,
+        "moving_lead_2_lengths": 20071,
+        "ped_in_ego_path": 21157,
+        "same_dir_vehicle": 23916,
+        "ped_motion": 28623,
+        "light": 28769,
+        "mitigation": 32222,
+        "weather": 33746,
+        "advice": 40683,
+        "ego_deceleration": 43685,
+        "ped_crosswalk": 45722,
+        "significant_risk": 46549,
+        "stop_sign": 49507
+      }
+    }
+  ]
+}

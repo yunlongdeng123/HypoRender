@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>自车会给过街行人让行吗？ · HypoRender</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="kicker">HYPORENDER <i>/</i> EGO &amp; PEDESTRIAN</div>
+      <h1>自车会给过街行人让行吗？</h1>
+      <p>沿用行人与周车的实测轨迹，只改变自车的速度。</p>
+    </div>
+    <div class="scene">
+      <b id="scene"></b>
+      <span id="range"></span>
+    </div>
+  </header>
+  <section class="workspace" aria-label="自车与行人同步对照">
+    <article class="photo">
+      <div class="bar">
+        <h2><i class="dot ped"></i>实拍 · 正前视</h2>
+        <div class="group">
+          <button id="annotate" aria-pressed="true">行人框</button>
+          <div id="zoom" class="set" aria-label="图像缩放">
+            <button data-z="1" aria-pressed="true">1×</button><button data-z="2">2×</button><button data-z="4">4×</button>
+          </div>
+        </div>
+      </div>
+      <div class="imageField" id="viewport">
+        <div id="imageLayer"></div>
+        <div id="box" hidden><span>行人</span></div>
+        <div class="fallback" id="fallback" hidden></div>
+      </div>
+      <div class="caption"><span>实拍画面仅对应原轨迹</span><span id="imageTag"></span></div>
+    </article>
+    <article class="plan">
+      <div class="bar">
+        <h2>同帧俯视 · 几何推演</h2>
+        <div class="set" id="view"><button data-focus="all" aria-pressed="true">全程</button><button data-focus="near">局部</button></div>
+      </div>
+      <div class="map"><canvas id="bev" role="img" aria-label="自车三条候选轨迹与同一行人的俯视图"></canvas></div>
+      <div class="caption"><span>实线已行驶 · 虚线后续</span><span class="legend"><span class="ped">行人</span>灰色为周车</span></div>
+    </article>
+  </section>
+  <section class="tools" aria-label="时间轴">
+    <div class="group">
+      <button id="play" aria-label="播放" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path id="playPath" d="M7 4L21 12L7 20Z"/></svg></button>
+      <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M5 5H7V19H5ZM18 5L8 12L18 19Z"/></svg></button>
+      <button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M19 5H17V19H19ZM6 5L16 12L6 19Z"/></svg></button>
+    </div>
+    <div class="clock"><b id="time"></b><span id="raw"></span></div>
+    <div class="track"><div id="mark"></div><input id="step" type="range" aria-label="选择时刻" min="0" value="0" step="1"><div class="tracktext"><button id="begin">0 s</button><button id="end"></button></div></div>
+    <button id="hit" title="定位保持起始速度时的首次预测相交"></button>
+  </section>
+  <div class="resultsHead"><h2>车身与行人的平面框间距</h2><span>点击下方轨迹可单独查看，再次点击恢复全部</span></div>
+  <section class="results" aria-label="三种自车运动的当前与最小间距"></section>
+  <section id="stopTest" class="idea" hidden>
+    <h2>在 STOP 标志前停稳后，何时可以起步？</h2>
+    <p>两组自车都先停稳，排除停车标志对制动判断的影响。从 raw115 的实测位置起步，沿原朝向以 2 m/s² 加速至 3 m/s。表内为 8.2 秒内的最小框间距或首次相交时间。</p>
+    <table>
+      <thead><tr><th>行人过街</th><th>立即起步</th><th>多等 1 秒</th></tr></thead>
+      <tbody id="stopRows"></tbody>
+    </table>
+    <p>推迟 3 秒时，行人与其他对象的最小间距为 0.42 米。推迟 5.5–6.5 秒的早期方案与对向车辆发生额外相交，已剔除。</p>
+  </section>
+  <section class="idea">
+    <h2>自车规划模型如何接入 <small>后续验证方案</small></h2>
+    <div class="flow">
+      <div><b>世界状态</b><span>行人、周车与自车位姿</span></div><i>→</i>
+      <div><b>自车传感器</b><span>按新位姿渲染相机观测</span></div><i>→</i>
+      <div><b>UniAD 规划</b><span>感知、预测与自车路径</span></div><i>→</i>
+      <div><b>执行控制</b><span>更新自车运动与下一帧</span></div><i>→</i>
+      <div><b>独立评估</b><span>相交、间距与停车位置</span></div>
+    </div>
+    <ul id="notes" hidden></ul>
+    <div id="links" hidden></div>
+    <details><summary>数据与校验</summary><pre id="provenance"></pre></details>
+  </section>
+  <footer id="disclaimer"></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

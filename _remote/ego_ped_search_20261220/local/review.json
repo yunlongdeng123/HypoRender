@@ -1,0 +1,218 @@
+{
+  "frame": "raw index, 10 Hz, 960x640 FRONT pixels",
+  "axes": "Reference ego position and yaw, x forward, y left, z up",
+  "measurements": "Exported ego poses, FRONT image poses and calibration. Export includes vehicle boxes only.",
+  "assumptions": "Manual pixels. Multiray least-squares triangulation of presumed static features. Moving feet intersect assumed road height from interpolated ego z minus 0.05 m. No original pedestrian labels or collision claims.",
+  "scenes": [
+    {
+      "scene_key": "waymo-val-079",
+      "context": "16229547658178627464_380_000_400_000",
+      "source_sha256": "d12f657efc0393db1464d84794793c2fea50567a69fca6fdf7b009194c616e9d",
+      "measured_ego_origin_xy_m": {
+        "69": [
+          -21.437,
+          -0.034
+        ],
+        "75": [
+          -15.519,
+          -0.024
+        ],
+        "78": [
+          -12.483,
+          -0.018
+        ],
+        "81": [
+          -9.414,
+          -0.012
+        ],
+        "85": [
+          -5.267,
+          -0.001
+        ],
+        "88": [
+          -2.116,
+          0.003
+        ],
+        "90": [
+          -0.0,
+          0.0
+        ],
+        "95": [
+          5.353,
+          -0.004
+        ],
+        "196": [
+          120.313,
+          0.35
+        ]
+      },
+      "axis_reference_raw": 90,
+      "manually_selected_static_raw_uv": [
+        [
+          69,
+          471,
+          374
+        ],
+        [
+          75,
+          470,
+          379
+        ],
+        [
+          78,
+          472,
+          395
+        ],
+        [
+          81,
+          468,
+          408
+        ],
+        [
+          85,
+          465,
+          430
+        ],
+        [
+          88,
+          462,
+          460
+        ],
+        [
+          90,
+          462,
+          481
+        ],
+        [
+          95,
+          452,
+          597
+        ]
+      ],
+      "estimated_static_xyz_m": [
+        14.43,
+        0.18,
+        0.25
+      ],
+      "manual_walking_feet": [
+        {
+          "raw_uv": [
+            78,
+            180,
+            376
+          ],
+          "estimated_xyz_m": [
+            23.52,
+            10.0,
+            0.35
+          ]
+        },
+        {
+          "raw_uv": [
+            81,
+            150,
+            387
+          ],
+          "estimated_xyz_m": [
+            22.49,
+            9.69,
+            0.35
+          ]
+        },
+        {
+          "raw_uv": [
+            85,
+            90,
+            398
+          ],
+          "estimated_xyz_m": [
+            22.55,
+            9.92,
+            0.35
+          ]
+        },
+        {
+          "raw_uv": [
+            88,
+            24,
+            416
+          ],
+          "estimated_xyz_m": [
+            21.41,
+            9.72,
+            0.35
+          ]
+        }
+      ],
+      "static_target": "Approximate middle of one white stripe on near crosswalk",
+      "interpretation": "Rightmost walker in group at image left appears to approach the near corner, not the ego lane. The four estimated footpoints remain well left of the ego trajectory."
+    },
+    {
+      "scene_key": "waymo-val-140",
+      "context": "4575389405178805994_4900_000_4920_000",
+      "source_sha256": "bba61ae8c76821b40cad8d4512d62099d3fe3a6d7865044c9eb2c6650d8761c9",
+      "measured_ego_origin_xy_m": {
+        "171": [
+          -3.245,
+          -0.002
+        ],
+        "178": [
+          -0.596,
+          -0.0
+        ],
+        "187": [
+          1.739,
+          0.003
+        ],
+        "190": [
+          2.39,
+          0.004
+        ],
+        "196": [
+          3.586,
+          0.007
+        ],
+        "198": [
+          3.958,
+          0.006
+        ]
+      },
+      "axis_reference_raw": 180,
+      "manually_selected_static_raw_uv": [
+        [
+          171,
+          718,
+          444
+        ],
+        [
+          178,
+          751,
+          452
+        ],
+        [
+          187,
+          781,
+          462
+        ],
+        [
+          190,
+          782,
+          464
+        ],
+        [
+          196,
+          800,
+          464
+        ]
+      ],
+      "estimated_static_xyz_m": [
+        25.99,
+        -6.58,
+        0.54
+      ],
+      "manual_walking_feet": [],
+      "static_target": "Estimated feet of waiting pedestrian at right, assumed stationary",
+      "interpretation": "At the end of the sequence ego is still about 22 m short of the longitudinal station of this person. A crossing at this station alone would not create contact."
+    }
+  ]
+}

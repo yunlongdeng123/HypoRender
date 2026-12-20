@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>自车会给过街行人让行吗？ · HypoRender</title>
+<style>:root{color-scheme:dark;--bg:#080f18;--panel:#0d1926;--border:#26394b;--fg:#f0f6ff;--dim:#a7bbcf;--log:#68b3ff;--ped:#ffda83;--coast:#ff8a79;--brake:#5ce2bd;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;background:transparent;border:1px solid var(--border);border-radius:7px;padding:5px 10px;white-space:nowrap}
+button:hover,button[aria-pressed=true]{background:#21394d;color:white}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--log);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+a{color:#8ac6ff;text-decoration:none}a:hover{text-decoration:underline}
+main{width:min(95%,1740px);margin:auto;padding:26px 0 32px}
+header,.scene,.bar,.group,.set,.caption,.legend,.resultsHead,.tools,.clock,.flow,.tracktext{display:flex;align-items:center}
+header,.bar,.caption,.resultsHead,.tracktext{justify-content:space-between}
+header{gap:18px;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,2.35vw,40px);line-height:1.35;margin:7px 0 4px}h2{font-size:16px}
+.kicker{font:600 12px var(--mono);letter-spacing:.13em;color:var(--brake)}.kicker i{font-style:normal;color:#537484;padding:0 4px}
+p,small,.scene,.caption,.resultsHead>span,.idea span,footer{color:var(--dim)}
+.scene,.clock{flex-direction:column;align-items:flex-end;font:14px/1.45 var(--mono)}
+.scene b{font-size:18px;color:var(--fg)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px}
+article,.results button{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+article{display:grid;grid-template-rows:52px 1fr 34px}
+.bar,.caption{padding:0 15px;gap:8px}
+.group,.legend{gap:8px}
+.set{background:#07121e;border-radius:7px;padding:2px}
+.set button{border:none;color:var(--dim);padding:4px 10px;font-size:13px}
+.set button[aria-pressed=true]{color:var(--fg)}
+#annotate{font-size:13px;padding:4px 9px}
+#annotate[aria-pressed=true]{border-color:#7b6439;color:var(--ped);background:#342a19}
+.ped{color:var(--ped)}
+.dot{display:inline-block;width:8px;height:8px;margin-right:9px;background:currentColor;border-radius:50%;vertical-align:2px}
+.caption,.resultsHead>span,footer,details{font-size:13px}
+.imageField,.map{position:relative;overflow:hidden;background:#0a1420}
+.imageField{aspect-ratio:3/2;width:100%;align-self:center}
+.imageField img,.map canvas,#box,.fallback{position:absolute;user-select:none}
+.imageField img{max-width:none;pointer-events:none}
+.imageField.zoomed{cursor:crosshair}
+.map{min-height:240px;background:#101e2c}
+.map canvas,.fallback{inset:0;width:100%;height:100%}
+#box{pointer-events:none;border:2px solid var(--ped);box-shadow:0 0 0 1px #39290080}
+#box span{position:absolute;top:-24px;left:-2px;padding:1px 6px;font-size:12px;color:#2d230a;background:var(--ped);white-space:nowrap}
+.fallback{display:grid;place-items:center;color:var(--dim)}
+.trajectory .workspace{grid-template-columns:1fr}
+.trajectory .map{height:clamp(310px,38vw,520px)}
+.tools{gap:16px;margin:14px 0 20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 15px}
+.tools .group button{width:34px;height:34px;padding:0;border-radius:50%}
+.tools svg{fill:currentColor;width:19px;height:19px}
+#play{background:var(--brake);color:#042c29;border:none}#play:hover{background:#a2ffe0}
+.clock{line-height:1.2;align-items:flex-start;min-width:71px}
+.clock b{font-size:18px}.clock span{color:var(--dim)}
+.track{position:relative;flex:1;min-width:90px}
+input[type=range]{appearance:none;display:block;width:100%;height:20px;margin:0;background:linear-gradient(90deg,var(--brake) var(--played),#2b4053 var(--played)) 0 center/100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--brake);width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px #07101d}
+input[type=range]::-moz-range-thumb{background:var(--brake);border:0;border-radius:50%}
+.tracktext button{padding:0;border:none;font:12px var(--mono);color:var(--dim)}
+#mark{position:absolute;top:0;width:2px;height:20px;border-radius:2px;background:var(--coast);pointer-events:none}
+#hit{color:var(--coast);background:#301e22;border-color:#62363a;padding:7px 13px}
+#hit:hover{background:#542c2e}
+.resultsHead{gap:10px;margin-bottom:9px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.results button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:12px 16px;text-align:left;color:var(--tone)}
+.results button[aria-pressed=true],.results button:hover{border-color:var(--tone);background:#102334}
+.results button>span,.results button>small{color:var(--dim);font-size:13px}
+.results b{font-size:15px}.results strong{font:600 clamp(20px,2vw,30px) var(--mono)}
+.results strong,.results button>small{text-align:right}
+.idea{border-top:1px solid var(--border);margin-top:26px;padding-top:20px}
+#stopTest p{font-size:14px;color:var(--dim);line-height:1.7}
+#stopTest table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--panel);font-variant-numeric:tabular-nums;font-size:clamp(12px,1.1vw,15px)}
+#stopTest td,#stopTest th{text-align:center;padding:10px 4px;border:1px solid var(--border)}
+.idea h2 small{font-size:13px;font-weight:400;margin-left:10px}
+.flow{gap:10px;margin:14px 0}
+.flow>div{flex:1;display:flex;flex-direction:column;padding:11px 14px;border:1px solid var(--border);border-radius:9px;background:var(--panel)}
+.flow span{font-size:13px}.flow i{font:18px var(--mono);color:var(--brake)}
+ul{padding-left:1.25em}li{padding:3px 0;color:#c7d7e6}
+#links{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13px;margin-bottom:14px}
+summary{cursor:pointer;color:var(--dim)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+footer{border-top:1px solid var(--border);padding-top:16px;margin-top:18px}
+@media(max-width:1120px){
+.bar,.caption{padding:0 10px}.workspace,.results{gap:9px}.results button{padding:10px}
+.results button>span,.results button>small{font-size:12px}.results button>span{white-space:normal}
+.flow{gap:5px}.flow>div{padding:9px}
+}
+@media(max-width:850px){
+main{width:94%;padding-top:16px}
+.workspace{grid-template-columns:1fr}
+.map{height:clamp(240px,55vw,440px)}
+article{grid-template-rows:44px 1fr 32px}
+header{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:12px}
+.scene{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.scene,.scene b{font-size:13px}
+.tools{gap:10px;flex-wrap:wrap;padding:10px}
+.results{grid-template-columns:1fr}
+.results button{padding:9px 14px}
+.flow{flex-direction:column;gap:2px}.flow>div{width:100%;flex-direction:row;justify-content:space-between}.flow i{transform:rotate(90deg)}
+}
+@media(max-width:650px){
+.track{order:4;flex-basis:100%}
+.tools{justify-content:space-between}
+.resultsHead{display:block}.resultsHead>span{font-size:12px}
+.group{gap:4px}.tools .group button{width:28px;height:28px}.clock{min-width:0;font-size:12px}.clock b{font-size:14px}
+#hit{padding:6px 8px;font-size:12px}.set button{padding:4px 8px}
+.caption,.legend{font-size:12px}h2{font-size:14px}
+}
+@media(max-width:380px){
+h2{font-size:13px}.bar,.caption{padding:0 7px}.group{gap:2px}.set button,#annotate{padding:4px 5px;font-size:12px}.tools{gap:5px;padding:7px}
+.results button>span,.results button>small,.caption{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="kicker">HYPORENDER <i>/</i> EGO &amp; PEDESTRIAN</div>
+      <h1>自车会给过街行人让行吗？</h1>
+      <p>沿用行人与周车的实测轨迹，只改变自车的速度。</p>
+    </div>
+    <div class="scene">
+      <b id="scene"></b>
+      <span id="range"></span>
+    </div>
+  </header>
+  <section class="workspace" aria-label="自车与行人同步对照">
+    <article class="photo">
+      <div class="bar">
+        <h2><i class="dot ped"></i>实拍 · 正前视</h2>
+        <div class="group">
+          <button id="annotate" aria-pressed="true">行人框</button>
+          <div id="zoom" class="set" aria-label="图像缩放">
+            <button data-z="1" aria-pressed="true">1×</button><button data-z="2">2×</button><button data-z="4">4×</button>
+          </div>
+        </div>
+      </div>
+      <div class="imageField" id="viewport">
+        <div id="imageLayer"></div>
+        <div id="box" hidden><span>行人</span></div>
+        <div class="fallback" id="fallback" hidden></div>
+      </div>
+      <div class="caption"><span>实拍画面仅对应原轨迹</span><span id="imageTag"></span></div>
+    </article>
+    <article class="plan">
+      <div class="bar">
+        <h2>同帧俯视 · 几何推演</h2>
+        <div class="set" id="view"><button data-focus="all" aria-pressed="true">全程</button><button data-focus="near">局部</button></div>
+      </div>
+      <div class="map"><canvas id="bev" role="img" aria-label="自车三条候选轨迹与同一行人的俯视图"></canvas></div>
+      <div class="caption"><span>实线已行驶 · 虚线后续</span><span class="legend"><span class="ped">行人</span>灰色为周车</span></div>
+    </article>
+  </section>
+  <section class="tools" aria-label="时间轴">
+    <div class="group">
+      <button id="play" aria-label="播放" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path id="playPath" d="M7 4L21 12L7 20Z"/></svg></button>
+      <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M5 5H7V19H5ZM18 5L8 12L18 19Z"/></svg></button>
+      <button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M19 5H17V19H19ZM6 5L16 12L6 19Z"/></svg></button>
+    </div>
+    <div class="clock"><b id="time"></b><span id="raw"></span></div>
+    <div class="track"><div id="mark"></div><input id="step" type="range" aria-label="选择时刻" min="0" value="0" step="1"><div class="tracktext"><button id="begin">0 s</button><button id="end"></button></div></div>
+    <button id="hit" title="定位保持起始速度时的首次预测相交"></button>
+  </section>
+  <div class="resultsHead"><h2>车身与行人的平面框间距</h2><span>点击下方轨迹可单独查看，再次点击恢复全部</span></div>
+  <section class="results" aria-label="三种自车运动的当前与最小间距"></section>
+  <section id="stopTest" class="idea" hidden>
+    <h2>在 STOP 标志前停稳后，何时可以起步？</h2>
+    <p>两组自车都先停稳，排除停车标志对制动判断的影响。从 raw115 的实测位置起步，沿原朝向以 2 m/s² 加速至 3 m/s。表内为 8.2 秒内的最小框间距或首次相交时间。</p>
+    <table>
+      <thead><tr><th>行人过街</th><th>立即起步</th><th>多等 1 秒</th></tr></thead>
+      <tbody id="stopRows"></tbody>
+    </table>
+    <p>推迟 3 秒时，行人与其他对象的最小间距为 0.42 米。推迟 5.5–6.5 秒的早期方案与对向车辆发生额外相交，已剔除。</p>
+  </section>
+  <section class="idea">
+    <h2>自车规划模型如何接入 <small>后续验证方案</small></h2>
+    <div class="flow">
+      <div><b>世界状态</b><span>行人、周车与自车位姿</span></div><i>→</i>
+      <div><b>自车传感器</b><span>按新位姿渲染相机观测</span></div><i>→</i>
+      <div><b>UniAD 规划</b><span>感知、预测与自车路径</span></div><i>→</i>
+      <div><b>执行控制</b><span>更新自车运动与下一帧</span></div><i>→</i>
+      <div><b>独立评估</b><span>相交、间距与停车位置</span></div>
+    </div>
+    <ul id="notes" hidden></ul>
+    <div id="links" hidden></div>
+    <details><summary>数据与校验</summary><pre id="provenance"></pre></details>
+  </section>
+  <footer id="disclaimer"></footer>
+</main>
+<script type="application/json" id="data">{"scene":"waymo-train-692","context":"7458568461947999548_700_000_720_000","actor":"9tWcSOmR5vZDNsHHEMTrJA","raw0":70,"hit_s":2.555,"hit_raw":96,"speed":5.1309118985382245,"brake":2.0,"delay":0.7,"gaps":{"log":3.62167,"coast":0.0,"brake":3.18101},"frames":[{"raw":70,"t":0.0,"log":[1.458,-0.0,0.0,5.224,2.05],"coast":[1.458,-0.0,0.0,5.224,2.05],"brake":[1.458,-0.0,0.0,5.224,2.05],"ped":[16.13485,-2.39351,0.97199,0.99924,0.89061],"peers":[],"others":[[-6.92619,-2.85904,0.01966,4.71031,2.05733],[7.91848,-2.61217,0.05596,4.47008,2.06473],[3.92423,5.65926,-3.10613,4.39722,1.99841],[9.25577,5.60421,-3.13769,4.61874,2.05391],[-0.58593,-2.66317,0.05596,4.6335,2.08549],[4.41374,2.79314,-3.11059,4.6405,2.09176],[-0.62496,5.7397,-3.13485,4.48457,2.16754]],"bbox":[1219.9160849999998,709.591365,1332.970695,955.279875],"image":null,"gaps":{"log":11.51751,"coast":11.51751,"brake":11.51751}},{"raw":71,"t":0.099993,"log":[1.9334,-0.00112,-0.00029,5.224,2.05],"coast":[1.97105,-0.00108,-0.00026,5.224,2.05],"brake":[1.97105,-0.00108,-0.00026,5.224,2.05],"ped":[16.17806,-2.30512,0.97493,0.99924,0.89061],"peers":[],"others":[[-6.92526,-2.86194,0.01972,4.71031,2.05733],[7.92331,-2.61208,0.05601,4.47008,2.06473],[3.93545,5.65908,-3.10607,4.39722,1.99841],[9.25592,5.60418,-3.13763,4.61874,2.05391],[-0.5859,-2.66383,0.05601,4.6335,2.08549],[3.1516,2.75535,-3.10627,4.6405,2.09176],[-0.61959,5.73925,-3.13479,4.48457,2.16754]],"bbox":[1228.7583449999997,714.3282899999999,1341.8129549999999,961.91157],"image":null,"gaps":{"log":11.07822,"coast":11.04088,"brake":11.04088}},{"raw":72,"t":0.200019,"log":[2.39661,-0.00059,9e-05,5.224,2.05],"coast":[2.48428,-0.00053,0.00031,5.224,2.05],"brake":[2.48428,-0.00053,0.00031,5.224,2.05],"ped":[16.2217,-2.21677,0.97791,0.99924,0.89061],"peers":[],"others":[[-6.92433,-2.86484,0.01982,4.71031,2.05733],[7.92814,-2.612,0.05611,4.47008,2.06473],[3.94667,5.6589,-3.10597,4.39722,1.99841],[9.25607,5.60416,-3.13753,4.61874,2.05391],[-0.58586,-2.66449,0.05611,4.6335,2.08549],[1.88904,2.71755,-3.10191,4.6405,2.09176],[-0.61422,5.73881,-3.13469,4.48457,2.16754]],"bbox":[1231.6005,716.2230599999998,1346.54988,975.1749599999998],"image":null,"gaps":{"log":10.65131,"coast":10.56422,"brake":10.56422}},{"raw":73,"t":0.299993,"log":[2.84775,-0.00029,0.00124,5.224,2.05],"coast":[2.99723,0.00071,0.00176,5.224,2.05],"brake":[2.99723,0.00071,0.00176,5.224,2.05],"ped":[16.26532,-2.12846,0.9808,0.99924,0.89061],"peers":[],"others":[[-6.92339,-2.86774,0.01983,4.71031,2.05733],[7.93297,-2.61191,0.05612,4.47008,2.06473],[3.95788,5.65871,-3.10596,4.39722,1.99841],[9.25622,5.60413,-3.13753,4.61874,2.05391],[-0.58583,-2.66515,0.05612,4.6335,2.08549],[0.79383,2.66407,-3.08751,4.6405,2.09176],[-0.60885,5.73836,-3.13468,4.48457,2.16754]],"bbox":[1229.07414,712.7493149999998,1331.3917199999999,978.6487049999998],"image":null,"gaps":{"log":10.23587,"coast":10.08735,"brake":10.08735}},{"raw":74,"t":0.399971,"log":[3.28684,0.00266,0.00277,5.224,2.05],"coast":[3.5102,0.00408,0.00312,5.224,2.05],"brake":[3.5102,0.00408,0.00312,5.224,2.05],"ped":[16.30893,-2.04016,0.98365,0.99924,0.89061],"peers":[],"others":[[-6.92246,-2.87064,0.01979,4.71031,2.05733],[7.9378,-2.61183,0.05609,4.47008,2.06473],[3.9691,5.65853,-3.106,4.39722,1.99841],[9.25636,5.60411,-3.13756,4.61874,2.05391],[-0.5858,-2.6658,0.05609,4.6335,2.08549],[-0.49022,2.59928,-3.08624,4.6405,2.09176],[-0.60347,5.73792,-3.13472,4.48457,2.16754]],"bbox":[1227.8109599999998,715.9072649999999,1309.91766,989.385735],"image":null,"gaps":{"log":9.83256,"coast":9.61082,"brake":9.61082}},{"raw":75,"t":0.49996,"log":[3.71409,0.00539,0.00343,5.224,2.05],"coast":[4.02323,0.00556,0.0035,5.224,2.05],"brake":[4.02323,0.00556,0.0035,5.224,2.05],"ped":[16.38468,-1.94716,0.98648,0.99924,0.89061],"peers":[],"others":[[-6.92153,-2.87354,0.01974,4.71031,2.05733],[7.94263,-2.61174,0.05603,4.47008,2.06473],[3.98032,5.65835,-3.10605,4.39722,1.99841],[9.259,5.60417,-3.13762,4.61874,2.05391],[-0.58577,-2.66646,0.05603,4.6335,2.08549],[-1.77442,2.53448,-3.085,4.6405,2.09176],[-0.5981,5.73747,-3.13478,4.48457,2.16754]],"bbox":[1223.3898299999996,718.1178299999999,1321.9178699999998,1002.3333299999999],"image":null,"gaps":{"log":9.47304,"coast":9.16606,"brake":9.16606}},{"raw":76,"t":0.599976,"log":[4.12827,0.00561,0.00352,5.224,2.05],"coast":[4.5364,0.00803,0.00351,5.224,2.05],"brake":[4.5364,0.00803,0.00351,5.224,2.05],"ped":[16.46046,-1.85413,0.98928,0.99924,0.89061],"peers":[],"others":[[-6.9206,-2.87644,0.01965,4.71031,2.05733],[7.94746,-2.61166,0.05595,4.47008,2.06473],[3.99153,5.65817,-3.10614,4.39722,1.99841],[9.26164,5.60422,-3.1377,4.61874,2.05391],[-0.58574,-2.66712,0.05595,4.6335,2.08549],[-3.15159,2.45451,-3.08378,4.6405,2.09176],[-0.59273,5.73702,-3.13486,4.48457,2.16754]],"bbox":[1203.17895,725.0653199999999,1334.5496699999999,1013.0703599999999],"image":null,"gaps":{"log":9.12686,"coast":8.72168,"brake":8.72168}},{"raw":77,"t":0.699996,"log":[4.52988,0.00803,0.00351,5.224,2.05],"coast":[5.04959,0.00858,0.00356,5.224,2.05],"brake":[5.04959,0.00858,0.00356,5.224,2.05],"ped":[16.53623,-1.7611,0.99223,0.99924,0.89061],"peers":[],"others":[[-6.91966,-2.87934,0.01971,4.71031,2.05733],[7.95229,-2.61158,0.05601,4.47008,2.06473],[4.00275,5.65799,-3.10608,4.39722,1.99841],[9.26427,5.60428,-3.13764,4.61874,2.05391],[-0.58571,-2.66778,0.05601,4.6335,2.08549],[-4.52881,2.37453,-3.08242,4.6405,2.09176],[-0.58736,5.73658,-3.1348,4.48457,2.16754]],"bbox":[1203.494745,718.7494199999999,1341.8129549999999,1019.38626],"image":null,"gaps":{"log":8.79385,"coast":8.27724,"brake":8.27724}},{"raw":78,"t":0.799984,"log":[4.91712,0.00824,0.0036,5.224,2.05],"coast":[5.56262,0.01098,0.00365,5.224,2.05],"brake":[5.55262,0.01091,0.00364,5.224,2.05],"ped":[16.61199,-1.6681,0.99516,0.99924,0.89061],"peers":[],"others":[[-6.91873,-2.88223,0.01976,4.71031,2.05733],[7.95712,-2.61149,0.05606,4.47008,2.06473],[4.01397,5.6578,-3.10603,4.39722,1.99841],[9.26691,5.60434,-3.13759,4.61874,2.05391],[-0.58568,-2.66843,0.05606,4.6335,2.08549],[-5.9056,2.29458,-3.08107,4.6405,2.09176],[-0.58736,5.73658,-3.13475,4.48457,2.16754]],"bbox":[1196.86305,719.696805,1340.86557,1026.017955],"image":null,"gaps":{"log":8.47515,"coast":7.83333,"brake":7.84327}},{"raw":79,"t":0.900003,"log":[5.29052,0.00919,0.0035,5.224,2.05],"coast":[6.0758,0.01226,0.00402,5.224,2.05],"brake":[6.0358,0.01204,0.004,5.224,2.05],"ped":[16.67422,-1.56947,0.99785,0.99924,0.89061],"peers":[],"others":[[-6.9178,-2.88513,0.01979,4.71031,2.05733],[7.96195,-2.61141,0.05608,4.47008,2.06473],[4.014,5.6578,-3.106,4.39722,1.99841],[9.26955,5.6044,-3.13756,4.61874,2.05391],[-0.58565,-2.66909,0.05608,4.6335,2.08549],[-7.3254,2.20714,-3.08218,4.6405,2.09176],[-0.58736,5.73658,-3.13472,4.48457,2.16754]],"bbox":[1185.49443,719.696805,1309.2860699999999,1026.017955],"image":null,"gaps":{"log":8.15683,"coast":7.37507,"brake":7.41486}},{"raw":80,"t":0.999991,"log":[5.6515,0.01156,0.00369,5.224,2.05],"coast":[6.58882,0.01568,0.00453,5.224,2.05],"brake":[6.49883,0.01497,0.0044,5.224,2.05],"ped":[16.73643,-1.47087,1.0005,0.99924,0.89061],"peers":[],"others":[[-6.91802,-2.88471,0.01978,4.71031,2.05733],[7.96678,-2.61132,0.05607,4.47008,2.06473],[4.01403,5.65779,-3.10601,4.39722,1.99841],[9.27218,5.60446,-3.13757,4.61874,2.05391],[-0.58562,-2.66975,0.05607,4.6335,2.08549],[-0.58736,5.73658,-3.13473,4.48457,2.16754]],"bbox":[1176.3363749999999,721.2757799999999,1289.390985,1042.1235],"image":null,"gaps":{"log":7.85132,"coast":6.91737,"brake":7.007}},{"raw":81,"t":1.099978,"log":[6.00127,0.01186,0.00398,5.224,2.05],"coast":[7.10183,0.01727,0.00488,5.224,2.05],"brake":[6.94186,0.01621,0.0049,5.224,2.05],"ped":[16.79865,-1.37228,1.00305,0.99924,0.89061],"peers":[],"others":[[-6.91823,-2.88429,0.01966,4.71031,2.05733],[7.97161,-2.61124,0.05596,4.47008,2.06473],[4.01406,5.65779,-3.10613,4.39722,1.99841],[9.27482,5.60452,3.1455,4.61874,2.05391],[-0.58559,-2.67041,0.05596,4.6335,2.08549],[-0.58736,5.73658,-3.13485,4.48457,2.16754]],"bbox":[1153.28334,724.43373,1297.28586,1054.1237099999998],"image":null,"gaps":{"log":7.55734,"coast":6.45997,"brake":6.61926}},{"raw":82,"t":1.199956,"log":[6.34103,0.0137,0.00417,5.224,2.05],"coast":[7.6148,0.02125,0.00489,5.224,2.05],"brake":[7.36485,0.01964,0.00479,5.224,2.05],"ped":[16.86085,-1.27369,1.00563,0.99924,0.89061],"peers":[],"others":[[-6.91845,-2.88387,0.01958,4.71031,2.05733],[7.97644,-2.61115,0.05588,4.47008,2.06473],[4.01409,5.65778,-3.10621,4.39722,1.99841],[9.27745,5.60458,3.14542,4.61874,2.05391],[-0.58556,-2.67106,0.05588,4.6335,2.08549],[-0.58736,5.73658,-3.13493,4.48457,2.16754]],"bbox":[1132.44087,726.0127050000001,1318.12833,1070.2292550000002],"image":null,"gaps":{"log":7.27429,"coast":6.00356,"brake":6.25276}},{"raw":83,"t":1.29994,"log":[6.67096,0.01634,0.00465,5.224,2.05],"coast":[8.12779,0.02414,0.00532,5.224,2.05],"brake":[7.76788,0.02181,0.00515,5.224,2.05],"ped":[16.92307,-1.17509,1.00832,0.99924,0.89061],"peers":[],"others":[[-6.91867,-2.88345,0.0196,4.71031,2.05733],[7.98127,-2.61107,0.0559,4.47008,2.06473],[4.01412,5.65778,-3.10619,4.39722,1.99841],[9.28009,5.60464,3.14544,4.61874,2.05391],[-0.58553,-2.67172,0.0559,4.6335,2.08549],[-0.58736,5.73658,-3.13491,4.48457,2.16754]],"bbox":[1130.230305,731.697015,1312.7598150000003,1079.703105],"image":null,"gaps":{"log":7.00168,"coast":5.54729,"brake":5.90644}},{"raw":84,"t":1.399926,"log":[6.99121,0.01618,0.00495,5.224,2.05],"coast":[8.64081,0.02513,0.00524,5.224,2.05],"brake":[8.15092,0.02428,0.00532,5.224,2.05],"ped":[16.98528,-1.0765,1.01097,0.99924,0.89061],"peers":[],"others":[[-6.91889,-2.88302,0.01959,4.71031,2.05733],[7.9861,-2.61098,0.05589,4.47008,2.06473],[4.01415,5.65777,-3.1062,4.39722,1.99841],[9.28272,5.6047,3.14543,4.61874,2.05391],[-0.5855,-2.67238,0.05589,4.6335,2.08549],[-0.58736,5.73658,-3.13492,4.48457,2.16754]],"bbox":[1110.651015,736.1181449999999,1281.811905,1092.9664950000001],"image":null,"gaps":{"log":6.7397,"coast":5.09204,"brake":5.58115}},{"raw":85,"t":1.499918,"log":[7.29913,0.0192,0.00476,5.224,2.05],"coast":[9.15384,0.02941,0.00571,5.224,2.05],"brake":[8.51399,0.02522,0.00523,5.224,2.05],"ped":[17.0475,-0.97789,1.01368,0.99924,0.89061],"peers":[],"others":[[-6.9191,-2.8826,0.01964,4.71031,2.05733],[7.99093,-2.6109,0.05594,4.47008,2.06473],[4.01418,5.65777,-3.10615,4.39722,1.99841],[9.28536,5.60475,3.14548,4.61874,2.05391],[-0.58547,-2.67304,0.05594,4.6335,2.08549],[-0.58736,5.73658,-3.13487,4.48457,2.16754]],"bbox":[1099.5981899999997,738.012915,1227.1793699999998,1098.650805],"image":null,"gaps":{"log":6.49168,"coast":4.63743,"brake":5.27712}},{"raw":86,"t":1.599902,"log":[7.59367,0.02118,0.00486,5.224,2.05],"coast":[9.66684,0.03105,0.00571,5.224,2.05],"brake":[8.85703,0.02782,0.00542,5.224,2.05],"ped":[17.10971,-0.8793,1.0164,0.99924,0.89061],"peers":[],"others":[[-6.91932,-2.88218,0.0197,4.71031,2.05733],[7.99576,-2.61081,0.05599,4.47008,2.06473],[4.01421,5.65776,-3.10609,4.39722,1.99841],[9.28799,5.60481,3.14553,4.61874,2.05391],[-0.58544,-2.67369,0.05599,4.6335,2.08549],[-0.58736,5.73658,-3.13481,4.48457,2.16754]],"bbox":[1080.65049,742.11825,1224.65301,1108.44045],"image":null,"gaps":{"log":6.25795,"coast":4.18441,"brake":4.99429}},{"raw":87,"t":1.699925,"log":[7.87416,0.0222,0.00533,5.224,2.05],"coast":[10.18003,0.03428,0.00578,5.224,2.05],"brake":[9.18021,0.02945,0.0057,5.224,2.05],"ped":[17.17194,-0.78066,1.01917,0.99924,0.89061],"peers":[],"others":[[-6.91954,-2.88176,0.01981,4.71031,2.05733],[8.00059,-2.61073,0.0561,4.47008,2.06473],[4.01424,5.65776,-3.10598,4.39722,1.99841],[9.29063,5.60487,3.14564,4.61874,2.05391],[-0.58541,-2.67435,0.0561,4.6335,2.08549],[-0.58736,5.73658,-3.1347,4.48457,2.16754]],"bbox":[1047.492015,746.223585,1235.074245,1127.072355],"image":null,"gaps":{"log":6.03929,"coast":3.73294,"brake":4.73284}},{"raw":88,"t":1.79991,"log":[8.14224,0.02425,0.00532,5.224,2.05],"coast":[10.69303,0.03703,0.00693,5.224,2.05],"brake":[9.48327,0.03073,0.00556,5.224,2.05],"ped":[17.23415,-0.68207,1.02201,0.99924,0.89061],"peers":[],"others":[[-6.91976,-2.88134,0.01998,4.71031,2.05733],[8.00542,-2.61065,0.05628,4.47008,2.06473],[4.01427,5.65775,-3.10581,4.39722,1.99841],[9.29327,5.60493,3.14581,4.61874,2.05391],[-0.58538,-2.67501,0.05628,4.6335,2.08549],[-0.58736,5.73658,-3.13453,4.48457,2.16754]],"bbox":[1034.8602150000002,740.8550700000001,1226.231985,1132.44087],"image":null,"gaps":{"log":5.83446,"coast":3.2821,"brake":4.49319}},{"raw":89,"t":1.89993,"log":[8.39844,0.02531,0.00523,5.224,2.05],"coast":[11.20621,0.0417,0.00739,5.224,2.05],"brake":[9.76642,0.03085,0.00588,5.224,2.05],"ped":[17.31538,-0.55309,1.03543,0.99924,0.89061],"peers":[],"others":[[-6.91997,-2.88091,0.0201,4.71031,2.05733],[8.01025,-2.61056,0.0564,4.47008,2.06473],[4.0143,5.65775,-3.10569,4.39722,1.99841],[9.2959,5.60499,3.14594,4.61874,2.05391],[-0.58535,-2.67567,0.0564,4.6335,2.08549],[-0.58736,5.73658,-3.13441,4.48457,2.16754]],"bbox":[1014.0177449999999,739.9076849999999,1192.757715,1133.388255],"image":null,"gaps":{"log":5.66286,"coast":2.85325,"brake":4.29433}},{"raw":90,"t":1.999915,"log":[8.64448,0.02513,0.00524,5.224,2.05],"coast":[11.7192,0.04438,0.00723,5.224,2.05],"brake":[10.02948,0.03333,0.00585,5.224,2.05],"ped":[17.39658,-0.42415,1.04865,0.99924,0.89061],"peers":[],"others":[[-6.92019,-2.88049,0.02003,4.71031,2.05733],[8.03479,-2.60388,0.05632,4.47008,2.06473],[4.01432,5.65774,-3.10576,4.39722,1.99841],[9.29854,5.60505,3.14586,4.61874,2.05391],[-0.58531,-2.67632,0.05632,4.6335,2.08549],[-0.58736,5.73658,-3.13448,4.48457,2.16754]],"bbox":[985.2803999999999,739.5918900000001,1136.8619999999999,1143.80949],"image":null,"gaps":{"log":5.50138,"coast":2.42519,"brake":4.11592}},{"raw":91,"t":2.09993,"log":[8.88166,0.02814,0.00544,5.224,2.05],"coast":[12.19463,0.04405,0.00775,5.224,2.05],"brake":[10.27262,0.03487,0.00596,5.224,2.05],"ped":[17.47781,-0.29518,1.06185,0.99924,0.89061],"peers":[],"others":[[-6.92041,-2.88007,0.01992,4.71031,2.05733],[8.05933,-2.5972,0.05622,4.47008,2.06473],[4.01435,5.65774,-3.10587,4.39722,1.99841],[9.30118,5.60511,3.14576,4.61874,2.05391],[-0.58528,-2.67698,0.05622,4.6335,2.08549],[-0.58736,5.73658,-3.13459,4.48457,2.16754]],"bbox":[959.7010049999999,748.1183549999998,1125.8091749999999,1158.0202649999999],"image":null,"gaps":{"log":5.34876,"coast":2.03439,"brake":3.95749}},{"raw":92,"t":2.199915,"log":[9.1118,0.02936,0.00573,5.224,2.05],"coast":[12.70764,0.04604,0.00763,5.224,2.05],"brake":[10.49568,0.03622,0.00647,5.224,2.05],"ped":[17.55901,-0.16624,1.07503,0.99924,0.89061],"peers":[],"others":[[-6.92063,-2.87965,0.01982,4.71031,2.05733],[8.08387,-2.59053,0.05611,4.47008,2.06473],[4.01438,5.65773,-3.10597,4.39722,1.99841],[9.30381,5.60517,3.14565,4.61874,2.05391],[-0.58525,-2.67764,0.05611,4.6335,2.08549],[-0.58736,5.73658,-3.1347,4.48457,2.16754]],"bbox":[903.489495,756.960615,1127.703945,1174.441605],"image":null,"gaps":{"log":5.20328,"coast":1.60652,"brake":3.81904}},{"raw":93,"t":2.299901,"log":[9.33726,0.02964,0.00563,5.224,2.05],"coast":[13.22064,0.04956,0.00774,5.224,2.05],"brake":[10.69876,0.03705,0.00694,5.224,2.05],"ped":[17.61632,-0.05313,1.08829,0.99924,0.89061],"peers":[],"others":[[-6.92085,-2.87923,0.01978,4.71031,2.05733],[8.10841,-2.58385,0.05608,4.47008,2.06473],[4.01441,5.65773,-3.10601,4.39722,1.99841],[9.30645,5.60523,3.14561,4.61874,2.05391],[-0.58522,-2.6783,0.05608,4.6335,2.08549],[-0.58736,5.73658,-3.13473,4.48457,2.16754]],"bbox":[898.7525699999999,762.3291300000001,1128.65133,1182.96807],"image":null,"gaps":{"log":5.03885,"coast":1.15465,"brake":3.67685}},{"raw":94,"t":2.39992,"log":[9.55673,0.03128,0.00552,5.224,2.05],"coast":[13.73382,0.05261,0.00831,5.224,2.05],"brake":[10.88189,0.03896,0.0071,5.224,2.05],"ped":[17.67365,0.06002,1.10167,0.99924,0.89061],"peers":[],"others":[[-6.92106,-2.8788,0.01986,4.71031,2.05733],[8.13295,-2.57717,0.05616,4.47008,2.06473],[4.01444,5.65772,-3.10593,4.39722,1.99841],[9.30908,5.60529,3.1457,4.61874,2.05391],[-0.58519,-2.67895,0.05616,4.6335,2.08549],[-0.58736,5.73658,-3.13465,4.48457,2.16754]],"bbox":[876.9627150000001,752.539485,1088.545365,1182.652275],"image":null,"gaps":{"log":4.88054,"coast":0.70267,"brake":3.55494}},{"raw":95,"t":2.49991,"log":[9.77044,0.03085,0.00589,5.224,2.05],"coast":[14.24684,0.05523,0.00791,5.224,2.05],"brake":[11.04498,0.04003,0.00711,5.224,2.05],"ped":[17.73097,0.17313,1.11501,0.99924,0.89061],"peers":[],"others":[[-6.92128,-2.87838,0.0199,4.71031,2.05733],[8.15749,-2.57049,0.0562,4.47008,2.06473],[4.01447,5.65772,-3.10589,4.39722,1.99841],[9.31172,5.60534,3.14574,4.61874,2.05391],[-0.58516,-2.67961,0.0562,4.6335,2.08549],[-0.58736,5.73658,-3.13461,4.48457,2.16754]],"bbox":[842.225265,744.3288149999998,1024.7547749999999,1187.073405],"image":null,"gaps":{"log":4.72798,"coast":0.25121,"brake":3.45322}},{"raw":96,"t":2.599935,"log":[9.9789,0.03302,0.00588,5.224,2.05],"coast":[14.76004,0.05899,0.00799,5.224,2.05],"brake":[11.18812,0.04156,0.00739,5.224,2.05],"ped":[17.77829,0.26835,1.12737,0.99924,0.89061],"peers":[],"others":[[-6.9215,-2.87796,0.0199,4.71031,2.05733],[8.15716,-2.57179,0.0562,4.47008,2.06473],[4.0145,5.65771,-3.10589,4.39722,1.99841],[9.31436,5.6054,3.14574,4.61874,2.05391],[-0.58513,-2.68027,0.0562,4.6335,2.08549],[-0.58736,5.73658,-3.13461,4.48457,2.16754]],"bbox":[816.6458700000001,749.381535,977.0697299999999,1199.705205],"image":null,"gaps":{"log":4.57052,"coast":0.0,"brake":3.36117}},{"raw":97,"t":2.699921,"log":[10.18026,0.03428,0.00578,5.224,2.05],"coast":[15.27305,0.06192,0.00822,5.224,2.05],"brake":[11.3112,0.04246,0.00738,5.224,2.05],"ped":[17.82559,0.36353,1.13963,0.99924,0.89061],"peers":[],"others":[[-6.92172,-2.87754,0.01981,4.71031,2.05733],[8.15683,-2.57308,0.0561,4.47008,2.06473],[4.01453,5.65771,-3.10598,4.39722,1.99841],[9.31699,5.60546,3.14564,4.61874,2.05391],[-0.5851,-2.68093,0.0561,4.6335,2.08549],[-0.58736,5.73658,-3.1347,4.48457,2.16754]],"bbox":[764.8554899999999,751.5920999999998,978.3329100000001,1212.6527999999998],"image":null,"gaps":{"log":4.42021,"coast":0.0,"brake":3.28926}},{"raw":98,"t":2.799939,"log":[10.3736,0.03552,0.00616,5.224,2.05],"coast":[15.78622,0.06537,0.00827,5.224,2.05],"brake":[11.41433,0.04284,0.0072,5.224,2.05],"ped":[17.87291,0.45873,1.15192,0.99924,0.89061],"peers":[],"others":[[-6.92193,-2.87711,0.01973,4.71031,2.05733],[8.15649,-2.57438,0.05603,4.47008,2.06473],[4.01456,5.6577,-3.10606,4.39722,1.99841],[9.31963,5.60552,3.14557,4.61874,2.05391],[-0.58507,-2.68158,0.05603,4.6335,2.08549],[-0.58736,5.73658,-3.13478,4.48457,2.16754]],"bbox":[733.5917850000001,750.9605099999999,965.385315,1220.8634699999998],"image":null,"gaps":{"log":4.27807,"coast":0.0,"brake":3.23742}},{"raw":99,"t":2.899926,"log":[10.5578,0.03657,0.00663,5.224,2.05],"coast":[16.29922,0.06939,0.00823,5.224,2.05],"brake":[11.49742,0.04316,0.00711,5.224,2.05],"ped":[17.91411,0.58371,1.16426,0.99924,0.89061],"peers":[],"others":[[-6.92215,-2.87669,0.01972,4.71031,2.05733],[8.15616,-2.57567,0.05601,4.47008,2.06473],[4.01459,5.6577,-3.10607,4.39722,1.99841],[9.32226,5.60558,3.14555,4.61874,2.05391],[-0.58504,-2.68224,0.05601,4.6335,2.08549],[-0.58736,5.73658,-3.13479,4.48457,2.16754]],"bbox":[708.328185,744.6446099999998,928.7530949999999,1230.96891],"image":null,"gaps":{"log":4.13933,"coast":0.0,"brake":3.1998}},{"raw":100,"t":2.999909,"log":[10.73072,0.03715,0.00702,5.224,2.05],"coast":[16.81221,0.07303,0.00849,5.224,2.05],"brake":[11.56051,0.04325,0.00728,5.224,2.05],"ped":[17.95531,0.70868,1.17667,0.99924,0.89061],"peers":[],"others":[[-6.92237,-2.87627,0.01977,4.71031,2.05733],[8.15583,-2.57697,0.05607,4.47008,2.06473],[4.01462,5.65769,-3.10602,4.39722,1.99841],[9.3249,5.60564,3.1456,4.61874,2.05391],[-0.58501,-2.6829,0.05607,4.6335,2.08549],[-0.58736,5.73658,3.14845,4.48457,2.16754]],"bbox":[664.748475,750.3289199999999,856.120245,1227.8109599999998],"image":null,"gaps":{"log":4.01208,"coast":0.0,"brake":3.18235}},{"raw":101,"t":3.099896,"log":[10.89141,0.03907,0.00711,5.224,2.05],"coast":[17.32521,0.07697,0.00858,5.224,2.05],"brake":[11.60362,0.04329,0.0074,5.224,2.05],"ped":[17.9965,0.83366,1.18917,0.99924,0.89061],"peers":[],"others":[[-6.92259,-2.87585,0.01991,4.71031,2.05733],[8.1555,-2.57826,0.05621,4.47008,2.06473],[4.01465,5.65769,-3.10588,4.39722,1.99841],[9.32754,5.6057,3.14574,4.61874,2.05391],[-0.58498,-2.68356,0.05621,4.6335,2.08549],[-0.58736,5.73658,3.14859,4.48457,2.16754]],"bbox":[622.1161500000001,740.8550700000001,807.8036100000002,1234.7584499999998],"image":null,"gaps":{"log":3.89711,"coast":0.0,"brake":3.18503}},{"raw":102,"t":3.199873,"log":[11.04116,0.03999,0.0071,5.224,2.05],"coast":[17.83817,0.08035,0.00914,5.224,2.05],"brake":[11.62673,0.04331,0.00744,5.224,2.05],"ped":[18.0377,0.95862,1.20164,0.99924,0.89061],"peers":[],"others":[[-6.9228,-2.87543,0.02002,4.71031,2.05733],[8.15517,-2.57955,0.05632,4.47008,2.06473],[4.01468,5.65768,-3.10577,4.39722,1.99841],[9.33017,5.60576,3.14586,4.61874,2.05391],[-0.58495,-2.68421,0.05632,4.6335,2.08549],[-0.58736,5.73658,-3.13449,4.48457,2.16754]],"bbox":[553.2728400000001,757.2764099999999,799.59294,1251.17979],"image":null,"gaps":{"log":3.79315,"coast":0.0,"brake":3.20776}},{"raw":103,"t":3.299899,"log":[11.17912,0.04149,0.00739,5.224,2.05],"coast":[18.35138,0.08345,0.00884,5.224,2.05],"brake":[11.63103,0.04331,0.00744,5.224,2.05],"ped":[18.07891,1.08365,1.21407,0.99924,0.89061],"peers":[],"others":[[-6.92316,-2.87498,0.0201,4.71031,2.05733],[8.15484,-2.58085,0.05639,4.47008,2.06473],[4.01471,5.65768,-3.10569,4.39722,1.99841],[9.33281,5.60582,3.14593,4.61874,2.05391],[-0.58492,-2.68487,0.05639,4.6335,2.08549],[-0.58736,5.73658,3.14877,4.48457,2.16754]],"bbox":[517.588005,760.43436,794.856015,1254.33774],"image":null,"gaps":{"log":3.70127,"coast":0.0,"brake":3.2494}},{"raw":104,"t":3.399887,"log":[11.30469,0.04244,0.00739,5.224,2.05],"coast":[18.86439,0.08791,0.00904,5.224,2.05],"brake":[11.63103,0.04331,0.00744,5.224,2.05],"ped":[18.12011,1.20862,1.22643,0.99924,0.89061],"peers":[],"others":[[-6.92351,-2.87454,0.0201,4.71031,2.05733],[8.15451,-2.58214,0.0564,4.47008,2.06473],[4.01474,5.65767,-3.10569,4.39722,1.99841],[9.33544,5.60588,3.14593,4.61874,2.05391],[-0.58489,-2.68553,0.0564,4.6335,2.08549],[-0.58736,5.73658,3.14878,4.48457,2.16754]],"bbox":[494.8507649999999,759.80277,759.486975,1262.5484099999999],"image":null,"gaps":{"log":3.62167,"coast":0.0,"brake":3.29538}}],"stop":{"context":"7458568461947999548_700_000_720_000","target":"9tWcSOmR5vZDNsHHEMTrJA","raw_stop":115,"raw_end":197,"reference":"start from rest at raw115, optionally wait, accelerate straight at 2 m/s^2 to 3 m/s then coast","pedestrian":"logged trajectory and 3D pose at t minus delay, other actors unchanged, original sensor views do not show this change","standstill_max_displacement_m":0.0052033233981082505,"max_dt_s":0.010000000000001563,"trials":[{"ped_delay":0.0,"extra_wait":0.0,"hit_after_stop_s":null,"min_gap_m":3.5411,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":2.667,"ego_other_contacts":[],"max_axis_penetration_m":0,"end_travel_m":22.3501},{"ped_delay":0.0,"extra_wait":1.0,"hit_after_stop_s":null,"min_gap_m":3.7656,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":2.667,"ego_other_contacts":[],"max_axis_penetration_m":0,"end_travel_m":19.3501},{"ped_delay":3.0,"extra_wait":0.0,"hit_after_stop_s":1.79,"min_gap_m":0.0,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":0.4224,"ego_other_contacts":[],"max_axis_penetration_m":0.3068,"end_travel_m":22.3501},{"ped_delay":3.0,"extra_wait":1.0,"hit_after_stop_s":null,"min_gap_m":0.9658,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":0.4224,"ego_other_contacts":[],"max_axis_penetration_m":0,"end_travel_m":19.3501},{"ped_delay":3.1,"extra_wait":0.0,"hit_after_stop_s":1.77,"min_gap_m":0.0,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":0.3283,"ego_other_contacts":[],"max_axis_penetration_m":0.4286,"end_travel_m":22.3501},{"ped_delay":3.1,"extra_wait":1.0,"hit_after_stop_s":null,"min_gap_m":0.8342,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":0.3283,"ego_other_contacts":[],"max_axis_penetration_m":0,"end_travel_m":19.3501},{"ped_delay":3.2,"extra_wait":0.0,"hit_after_stop_s":1.76,"min_gap_m":0.0,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":0.2316,"ego_other_contacts":[],"max_axis_penetration_m":0.5518,"end_travel_m":22.3501},{"ped_delay":3.2,"extra_wait":1.0,"hit_after_stop_s":null,"min_gap_m":0.7026,"min_vehicle_gap_m":0.4479,"ped_other_gap_m":0.2316,"ego_other_contacts":[],"max_axis_penetration_m":0,"end_travel_m":19.3501}]},"notes":["从 WaymoQA 的 762 段训练记录中选出 12 段，复核原始传感器标签。在 692 和 766 中，自车从部分时刻保持原速行驶，最先接触的是行人。692 是直行单人过街，766 涉及转弯和两人并行。","692 共 198 个实测时刻。raw070–104 的 35 帧均有同一行人的正前视标注和激光雷达关联。框高 246–503 像素，每帧至少 250 个框内激光点，行人框与标注车辆框重叠面积均为零。","初速取前 5 个时间间隔的平均速度。沿实测路线推演，每 10 毫秒及每个实测时刻核对有向框和高度，首次相交按 1 毫秒复核。初速上下浮动 10% 仍会相交。实测后续路线只供离线复核。","下游用同一停车起点、周车与导航指令，对比两种过街时机。给 UniAD 的观测只来自自车相机和自车状态。另行记录行人首次识别、制动时刻、最小间距与通过时间。"],"sources":[{"label":"Waymo Perception","url":"https://waymo.com/intl/en-ca/open/data/perception/"},{"label":"WaymoQA","url":"https://github.com/heesangh/D3VL-and-WaymoQA"},{"label":"NavHumans · 可避性","url":"https://arxiv.org/html/2612.24126v1"},{"label":"ControlPed · 行人运动与多视角","url":"https://arxiv.org/abs/2610.06171"},{"label":"HUGSIM · 闭环","url":"https://xdimlab.github.io/HUGSIM/"},{"label":"UniAD · 自车规划","url":"https://github.com/OpenDriveLab/UniAD"}],"input_sha256":"87c9ce76b6c24f42e70562c4f788961a6f40479a76d3abf4b2ba9986778a172a","available":0}</script>
+<script>(() => {
+'use strict';
+const $=s=>document.getElementById(s), D=JSON.parse($('data').textContent), F=D.frames;
+const h=F.findIndex(f=>f.raw===D.hit_raw), last=F.length-1;
+const labels={log:'原轨迹',coast:'保持起始速度',brake:'自车制动'};
+const colors={log:'#68b3ff',coast:'#ff8a79',brake:'#5ce2bd',ped:'#ffda83'};
+const modes=Object.keys(labels), pad=r=>'raw'+String(r).padStart(3,'0');
+const fmt=n=>n.toFixed(2), gap=n=>n<=0?'相交':n<.01?'<0.01 m':fmt(n)+' m';
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+let i=h, running=false, timer, focus='all', solo=null, z=1, mark=true, anchor=null, current=null;
+$('scene').textContent=D.scene;
+$('range').textContent=pad(F[0].raw)+' – '+pad(F[last].raw)+' · '+F.length+' 帧';
+$('step').max=last;
+$('end').textContent=fmt(F[last].t)+' s';
+$('hit').textContent=D.hit_s.toFixed(3)+' s · 匀速首次相交';
+if(D.stop){
+  $('stopTest').hidden=false;
+  const trials=D.stop.trials;
+  for(const dt of [...new Set(trials.map(t=>t.ped_delay))]){
+    const tr=$('stopRows').insertRow();
+    tr.insertCell().textContent=dt===0?'原时序':'推迟 '+dt.toFixed(1)+' 秒';
+    for(const w of [0,1]){
+      const row=tr.insertCell(),v=trials.find(r=>r.ped_delay===dt&&r.extra_wait===w);
+      const hit=v.hit_after_stop_s!==null;
+      row.textContent=hit?fmt(v.hit_after_stop_s)+' 秒相交':fmt(v.min_gap_m)+' m';
+      row.style.color=hit?colors.coast:colors.brake;
+    }
+  }
+}
+$('mark').style.left='calc('+(100*h/last)+'% + '+(7.5-15*h/last)+'px)';
+const noMedia=!D.available;
+document.body.classList.toggle('trajectory',noMedia);
+document.querySelector('.photo').hidden=noMedia;
+if(noMedia)document.querySelector('.plan h2').textContent='俯视轨迹 · 几何推演';
+$('provenance').textContent=[
+  'Waymo  '+D.context,'行人轨迹 ID  '+D.actor,
+  '首个相交显示帧  '+pad(D.hit_raw)+' · '+fmt(F[h].t)+' s',
+  '实拍图片  '+D.available+' / '+F.length,
+  '输入 JSON SHA-256  '+D.input_sha256
+].join('\n');
+$('disclaimer').textContent='免责声明　'+(noMedia?'轻量版只展示俯视轨迹，实拍图单独保留。':'正前视来自 Waymo 实拍。')+
+  '实拍日志未发生碰撞。匀速、制动与停车后起步均为几何推演，相交指有向框重叠。标注框不代表完整轮廓。过街延迟和起步参数由本场景探索得到，未运行 UniAD 或生成反事实相机图像。';
+for(const text of D.notes||[]){
+  const item=document.createElement('li');item.textContent=text;
+  $('notes').hidden=false;$('notes').append(item);
+}
+for(const s of D.sources||[]){
+  const a=document.createElement('a');a.textContent=s.label+' ↗';a.href=s.url;
+  a.target='_blank';a.rel='noopener noreferrer';
+  $('links').hidden=false;$('links').append(a);
+}
+const legend=document.querySelector('.legend');
+if(F.some(f=>f.peers?.length)){
+  const tag=document.createElement('span');
+  tag.style.color='#a2d7b4';tag.textContent='其他行人';legend.insertBefore(tag,legend.lastChild);
+}
+const variants={
+  log:'实测自车位姿',
+  coast:'初速 '+fmt(D.speed)+' m/s',
+  brake:'延迟 '+fmt(D.delay)+' s · 减速度 '+fmt(D.brake)+' m/s²'
+};
+const cards={};
+for(const k of modes){
+  const card=document.createElement('button');
+  card.style.setProperty('--tone',colors[k]);
+  card.dataset.key=k;
+  card.innerHTML='<b><i class="dot"></i>'+labels[k]+'</b><strong></strong><span>'+variants[k]+'</span><small>全程最小 '+gap(D.gaps[k])+'</small>';
+  card.onclick=()=>{solo=solo===k?null:k;render()};
+  cards[k]=card;document.querySelector('.results').append(card);
+}
+
+function camera(f){
+  if(noMedia)return;
+  const b=f.bbox;
+  const box=$('box'),error=$('fallback');
+  $('imageTag').textContent=b?'原图框高 '+Math.round(b[3]-b[1])+' px':'无行人标注框';
+  if(current?.name!==f.image){
+    $('imageLayer').replaceChildren();
+    current={name:f.image,img:null};
+    error.hidden=!!f.image;
+    if(!f.image)error.textContent='该帧未提供实拍图';
+    else{
+      const img=new Image();current.img=img;
+      img.alt='Waymo 正前视 '+pad(f.raw);
+      img.onerror=()=>{
+        if(img===current.img){
+          box.hidden=true;img.hidden=true;error.textContent='实拍图读取失败';error.hidden=false;
+        }
+      };
+      $('imageLayer').append(img);img.src=f.image;
+    }
+  }
+  box.hidden=!mark||!b||!f.image||!error.hidden;
+  if(!current.img)return;
+  const [cx,cy]=anchor||(b?[(b[0]+b[2])/3840,(b[1]+b[3])/2560]:[.5,.5]);
+  const x=clamp(.5-cx*z,1-z,0),y=clamp(.5-cy*z,1-z,0);
+  const pct=v=>(100*v)+'%';
+  Object.assign(current.img.style,{width:pct(z),height:pct(z),left:pct(x),top:pct(y)});
+  if(!box.hidden)Object.assign(box.style,{left:pct(x+b[0]/1920*z),top:pct(y+b[1]/1280*z),
+    width:pct((b[2]-b[0])/1920*z),height:pct((b[3]-b[1])/1280*z)});
+  current.offset=[x,y];
+}
+$('viewport').onclick=e=>{
+  if(!current?.img)return;
+  const [x,y]=current.offset, r=$('viewport').getBoundingClientRect();
+  anchor=[((e.clientX-r.left)/r.width-x)/z,((e.clientY-r.top)/r.height-y)/z];
+  zoom(z===1?2:z);
+};
+function zoom(value){
+  z=value;
+  for(const b of $('zoom').children)b.setAttribute('aria-pressed',Number(b.dataset.z)===z);
+  $('viewport').classList.toggle('zoomed',z>1);
+  camera(F[i]);
+}
+for(const b of $('zoom').children)b.onclick=()=>{anchor=null;zoom(Number(b.dataset.z))};
+$('annotate').onclick=()=>{mark=!mark;$('annotate').setAttribute('aria-pressed',mark);camera(F[i])};
+for(const b of $('view').children)b.onclick=()=>{
+  focus=b.dataset.focus;
+  for(const t of $('view').children)t.setAttribute('aria-pressed',t===b);
+  map();
+};
+
+const canvas=$('bev'), c=canvas.getContext('2d');
+const tracks=[...modes,'ped'];
+function bounds(points){
+  const values=axis=>points.map(p=>p[axis]);
+  const xs=values(0),ys=values(1);
+  return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+}
+const all=bounds(F.flatMap(f=>tracks.map(k=>f[k])));
+function map(){
+  const frame=F[i], w=canvas.clientWidth, height=canvas.clientHeight;
+  if(!w||!height)return;
+  const ratio=Math.max(1,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(height*ratio)){
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(height*ratio);
+  }
+  c.setTransform(ratio,0,0,ratio,0,0);
+  c.clearRect(0,0,w,height);
+  const selected=solo?[solo]:modes;
+  const [x0,x1,y0,y1]=focus==='all'?all:bounds([frame.ped,...selected.map(k=>frame[k])]);
+  const m=Math.min((w-28)/(x1-x0+10),(height-48)/(y1-y0+7));
+  const ox=w/2-(x0+x1)*.5*m, oy=height/2+(y0+y1)*.5*m;
+  const X=x=>ox+x*m,Y=y=>oy-y*m;
+  c.lineCap='round';c.lineJoin='round';
+  function path(points,color,width,dash=[]){
+    if(points.length<2)return;
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();
+    points.forEach(([x,y],j)=>j?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));
+    c.stroke();c.setLineDash([]);
+  }
+  const unit=m>23?1:m>11?2:m>4?5:10;
+  c.strokeStyle='#263c4e';c.lineWidth=.75;
+  c.beginPath();
+  for(let x=ox%(m*unit);x<w;x+=m*unit){c.moveTo(x,0);c.lineTo(x,height)}
+  for(let y=oy%(m*unit);y<height;y+=m*unit){c.moveTo(0,y);c.lineTo(w,y)}
+  c.stroke();
+  function body([x,y,yaw,l,b],color,fill,weight=1,pattern=[]){
+    c.save();c.translate(X(x),Y(y));c.rotate(-yaw);
+    c.strokeStyle=color;c.fillStyle=fill;c.lineWidth=weight;c.setLineDash(pattern);
+    c.fillRect(-l*m/2,-b*m/2,l*m,b*m);
+    c.strokeRect(-l*m/2,-b*m/2,l*m,b*m);
+    c.setLineDash([]);c.fillStyle=color;
+    if(l>2)c.fillRect(.27*l*m,-.34*b*m,Math.max(1.25,.06*l*m),.68*b*m);
+    c.restore();
+  }
+  for(const a of frame.others)body(a,'#5d7385','#354c5f9e');
+  for(const p of frame.peers||[])body(p,'#a2d7b4','#84c99b9b');
+  for(const k of [...selected,'ped']){
+    const line=F.map(f=>f[k]);
+    path(line.slice(i),colors[k]+'be',1.6,[5,5]);
+    path(line.slice(0,i+1),colors[k],k==='ped'?2:2.4);
+  }
+  // Identical poses may belong to several policies. Never shift the footprint.
+  for(const k of selected){
+    body(frame[k],colors[k],colors[k]+'3d',2);
+  }
+  const p=frame.ped, px=X(p[0]),py=Y(p[1]);
+  const hit=selected.includes('coast')&&frame.gaps.coast<=0;
+  const radius=Math.max(7,.68*m);
+  c.strokeStyle=hit?colors.coast:colors.ped+'8f';c.lineWidth=2;
+  c.beginPath();c.arc(px,py,radius,0,2*Math.PI);c.stroke();
+  body(p,colors.ped,colors.ped+'b9',1.5);
+  function label(x,y,text,color){
+    c.font='600 12px "Segoe UI","Microsoft YaHei UI",sans-serif';
+    const l=c.measureText(text).width+14;
+    const left=clamp(x-l/2,5,w-l-5),top=clamp(y-11,4,height-26);
+    c.fillStyle='#07121ef2';c.fillRect(left,top,l,22);
+    c.textAlign='left';c.textBaseline='middle';c.fillStyle=color;
+    c.fillText(text,left+7,top+11);
+  }
+  label(px,py-radius-18,hit?'匀速 · 相交':'目标行人',hit?colors.coast:colors.ped);
+  // The origin can fall outside the frame in local mode.
+  if(X(0)>16&&X(0)<w-10&&Y(0)>8&&Y(0)<height-50){
+    label(X(0),Y(0)+1.25*m+17,'起点','#b6cada');
+  }
+  label(w-56,20,'起始前方 →','#bcd3e6');
+  const scale=[1,2,5,10,20,50].filter(n=>n*m<=w*.19).pop()||1;
+  const y=height-19;
+  c.strokeStyle='#c4d6e7';c.lineWidth=1.5;c.beginPath();
+  for(const x of [16,16+scale*m]){c.moveTo(x,y-4);c.lineTo(x,y+4)}
+  c.moveTo(16,y);c.lineTo(16+scale*m,y);c.stroke();
+  c.textAlign='left';c.fillStyle='#c4d6e7';c.fillText(scale+' m',24+scale*m,y);
+}
+function render(){
+  const f=F[i];
+  $('time').textContent=fmt(f.t)+' s';
+  $('raw').textContent=pad(f.raw);
+  $('step').value=i;
+  $('step').style.setProperty('--played',(100*i/last)+'%');
+  $('step').setAttribute('aria-valuetext',fmt(f.t)+' 秒 · '+pad(f.raw));
+  $('prev').disabled=i===0;$('next').disabled=i===last;
+  for(const k of modes){
+    cards[k].setAttribute('aria-pressed',solo===k);
+    cards[k].querySelector('strong').textContent=gap(f.gaps[k]);
+  }
+  camera(f);map();
+}
+function play(value){
+  clearTimeout(timer);running=value;
+  $('play').setAttribute('aria-label',running?'暂停':'播放');
+  $('playPath').setAttribute('d',running?'M6 4H10V20H6ZM14 4H18V20H14Z':'M7 4L21 12L7 20Z');
+  if(!running)return;
+  if(i===last){i=0;render()}
+  const step=()=>{
+    if(i>=last)return play(false);
+    timer=setTimeout(()=>{i++;render();step()},(F[i+1].t-F[i].t)*1000);
+  };
+  step();
+}
+function seek(value){play(false);i=clamp(value,0,last);render()}
+$('play').onclick=()=>play(!running);
+$('step').oninput=e=>seek(Number(e.target.value));
+$('prev').onclick=()=>seek(i-1);$('next').onclick=()=>seek(i+1);
+$('begin').onclick=()=>seek(0);$('end').onclick=()=>seek(last);
+$('hit').onclick=()=>{solo=null;anchor=null;seek(h)};
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(i+(e.key==='ArrowLeft'?-1:1))}
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat)play(!running)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+new ResizeObserver(map).observe(canvas);
+render();
+})();
+</script>
+</body>
+</html>
