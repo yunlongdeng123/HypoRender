@@ -41,13 +41,16 @@ free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0)
 exec 9>"$F/.gpu_slot.lock"
 flock -n 9
 cap=7.5
+if ((free>=22800)); then cap=21; fi
 receipt=/root/autodl-tmp/models/Qwen/Qwen-Image-2.1-Turbo/download_receipt_20261215.json
 sample(){
     local path="$1"
     export TRI_RESIDENT_LOG="$path/memory.jsonl"
     local args=(--run "$path" --model "$F/model" --model-receipt "$receipt" --group C --cap-gib "$cap" --limit 100)
-    "$QPY" -Bu fresh.py "${args[@]}" --dry-run
-    "$QPY" -Bu fresh.py "${args[@]}"
+    local engine=fresh.py
+    if [[ ${CUTGATE_UNIQUE:-0} == 1 ]]; then engine=patch_unique.py; fi
+    "$QPY" -Bu "$engine" "${args[@]}" --dry-run
+    "$QPY" -Bu "$engine" "${args[@]}"
 }
 if [[ "$stage" == policy ]]; then
     "$PY" -Bu downstream.py --bind

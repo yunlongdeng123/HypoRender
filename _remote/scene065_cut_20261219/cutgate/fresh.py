@@ -2,8 +2,9 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'fullq'))
-from stream import Streaming,official
-class Fresh(Streaming):
+from stream import Projection,Streaming,official
+Base=Projection if '--cap-gib' in sys.argv and float(sys.argv[sys.argv.index('--cap-gib')+1])>=20 else Streaming
+class Fresh(Base):
     def attach(self,pipe,cuda,torch):
         super().attach(pipe,cuda,torch)
         def clear(module,inputs):

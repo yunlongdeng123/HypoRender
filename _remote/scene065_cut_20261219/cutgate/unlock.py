@@ -16,6 +16,15 @@ def handoff(target):
     approved(prev)
     rec=J/'recamguard/runs/v1'
     p=rec/prev/'summary.json'
+    if target=='short' and not read(p)['ready']:
+        # A separate, bounded chroma-only diagnostic. Never unlock the long experiment.
+        cp=rec.parent/'chroma1/probe/review.json'
+        z=read(cp)
+        need(z['review_only'] and z['code']==sha(J/'recamguard/chroma.py') and z['parent']==sha(p),'wrong color protocol')
+        need([r['raw'] for r in z['rows']]==STAGES['probe'] and z['passes']==len(STAGES['probe']),'color probe')
+        for r in z['rows']:
+            need(not r['reject'] and not r['uses_future'] and r['after']==sha(cp.parent/(stem(r['raw'])+'.png')),'invalid correction')
+        return
     need(read(p)['ready'] is True,'ReCam predecessor')
     # Require the full independent cold replay before the long Qwen batch.
     if target=='episode':

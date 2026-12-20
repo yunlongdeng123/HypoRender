@@ -18,10 +18,12 @@ td .good,.good{background:#163e39;color:#89e8cf}td .lost,.lost{background:#42283
 .steps{color:#80dccc;margin:13px 0}.steps span{background:#152c3a;border:1px solid #2b485b;border-radius:7px;padding:9px 13px;flex-grow:1;text-align:center;color:#e4eff9}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}#sample{display:block;width:100%;margin:auto;border-radius:7px}figure{max-width:1170px;margin:8px auto}summary{cursor:pointer}#cropview{overflow:hidden}#cropview img{width:100%;display:block}.cap{margin:5px 0 0}.ctrl{margin:9px 0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.facts p{margin-bottom:0}
 @media(max-width:900px){.top,.facts{grid-template-columns:1fr}.top{gap:9px}.facts{gap:8px}section{padding:11px}h2{font-size:18px}#keys button{min-width:21%}body{font-size:14px}td:first-child button{font-size:12px}tr td:first-child,th:first-child{min-width:142px}.cols{font-size:12px}select{max-width:100%}}
+.smalltab{min-width:0;font-size:clamp(12px,1vw,15px);border-spacing:2px 5px}.smalltab td:first-child,.smalltab th:first-child{min-width:0;position:static}.smalltab td{border-bottom:1px solid #2b4054;padding:6px 0}.gpuimg{width:100%;display:block;border-radius:6px}.stages{display:grid;grid-template-columns:repeat(var(--n),1fr);text-align:center;margin-top:10px;font-weight:600;color:#9cd9ed;font-size:clamp(11px,1.25vw,16px)}.newrow{max-width:1260px;margin:auto}.newrow img{background:#0b1017}@media(max-width:520px){.smalltab th{font-size:11px}.facts>*{min-width:0}}
+.clipgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.clipgrid figure{margin:0}.clipgrid canvas{display:block;width:100%;background:#0a1119;border-radius:6px}.clipgrid figcaption{display:none;text-align:center;color:#92c2cc;font-size:12px}@media(max-width:760px){.clipgrid{grid-template-columns:1fr 1fr}.shortgrid{display:none}.clipgrid figcaption{display:block}}
 </style></head>
 <body><main>
 <header><h1>a17 加塞时，跟踪在哪一步中断？</h1><div class="bar"><b>15 组 · 318 次决策</b><a href="../../../_remote/scene065_cut_20261219/trackwhy/audit.json" target="_blank">逐帧核查 ↗</a></div></header>
-<p>固定加塞的正前 ReCam 组从 raw075 起连续 5 次没有近邻框。当时车身仍距图底 31 像素。原生组早两次决策失配，意图加塞组则保留了高分框。</p>
+<p>正前 ReCam 组在 raw075 仍有 a17 的跟踪查询。分数由 0.413 降至 0.255，低于输出阈值 0.35。连续 5 次低分后，raw095 才删除 ID 0。</p>
 <section>
 <div class="title"><select aria-label="对照工况" id="case"></select><div class="bar"><button id="prev">←</button><b id="tick"></b><button id="next">→</button></div></div>
 <div class="top" style="margin-top:12px">
@@ -31,11 +33,37 @@ td .good,.good{background:#163e39;color:#89e8cf}td .lost,.lost{background:#42283
 <div id="metrics" class="metrics"></div><div class="bar" id="keys"></div>
 <p id="detail"></p><small>“最近框”统计任意类别的输出。跟踪 ID、分数与占据来自模型，框距与匹配结果由仿真端计算。</small>
 </div></div></section>
+<section>
+<div class="title"><h2>raw075 · 同位姿重放</h2><a href="../../../_remote/scene065_cut_20261219/trackwhy/gpu_summary.json" target="_blank">阈值与历史对照 ↗</a></div>
+<div class="steps"><span>三前视图像与自车状态</span>→<span>ID 0 · 0.255</span>→<span style="color:#ffb09a">0.35 筛选 · 未通过</span>→<span>运动预测缺少 a17</span>→<span>框内占据 0 / 50</span>→<span>规划与控制</span></div>
+<div class="facts"><div><b>只改变当前正前视</b><p>固定此前 15 个决策输入。三前视机位、左右图和后摄黑图不变。四组都未达到 0.35，框内占据均为 0 / 50。</p>
+<table class="smalltab"><thead><tr><th>正前输入</th><th>分数</th><th>偏差</th><th>首指令 m/s²</th></tr></thead><tbody>
+<tr><td>清理后 35K</td><td>0.232</td><td>1.58 m</td><td>−0.105</td></tr>
+<tr><td><a href="../../../_remote/scene065_cut_20261219/trackwhy/isolated075_qwen.json">Qwen</a></td><td>0.234</td><td>1.57 m</td><td>−0.115</td></tr>
+<tr><td><a href="../../../_remote/scene065_cut_20261219/trackwhy/isolated075_qwen_clean.json">Qwen + 单帧 ReCam</a></td><td>0.241</td><td>1.33 m</td><td>−0.152</td></tr>
+<tr><td>原 17 帧 ReCam</td><td>0.255</td><td>1.16 m</td><td>−0.177</td></tr></tbody></table>
+</div><div><b>只改变阈值</b><p>单降保活阈值，规划与占据不变。保活与输出同时改为 0.12 时，raw075 仅新增 ID 0，框内占据恢复到 36 / 50。</p>
+<p>首个纵向指令由 −0.1769 变为 −0.1781 m/s²。前三个规划点最大变化 1.45 毫米，第六点变化 1.63 米。远期规划变化更大，近期制动变化很小。</p>
+<small>阈值对所有目标生效。raw080 起还有其他车辆进入预测。固定轨迹重放不执行指令。</small></div></div>
+<details><summary>改变历史图像的对照</summary><p>raw060、065、070 作为历史，raw075 为当前。两者都用清理图得 0.226，只有当前用 ReCam 得 0.274，只有历史用 ReCam 得 0.232，两者都用 ReCam 得 0.255。</p></details></section>
+<section>
+<div class="title"><h2>raw075 · 相同 17 帧历史下的 Qwen 引导</h2><a href="../../../_remote/scene065_cut_20261219/trackwhy/matched075.json" target="_blank">UniAD 复核 ↗</a></div>
+<p>ReCam 均使用 raw059–075，条件为同机位清理后的 35K，改变源视频中连续使用 Qwen 的帧数。UniAD 只替换最后时刻的正前视，前 15 次决策逐项一致。</p>
+<div class="scroll"><table><thead><tr><th>源视频</th><th>筛选前分数</th><th>中心偏差</th><th>框内占据</th><th>首指令 m/s²</th><th>前三点最大变化</th></tr></thead><tbody><tr><td>不替换</td><td>0.2550</td><td>1.16 m</td><td>0/50</td><td>-0.1769</td><td>0.0 mm</td></tr><tr><td>只替换 raw075</td><td>0.2530</td><td>1.16 m</td><td>0/50</td><td>-0.1636</td><td>15.5 mm</td></tr><tr><td>替换 raw067–075</td><td>0.2614</td><td>1.19 m</td><td>0/50</td><td>-0.1763</td><td>3.4 mm</td></tr></tbody></table></div>
+<p>本组复现了原回合的输入与跟踪输出。所有已评分组均低于 0.35。 <a href="../../../_remote/scene065_cut_20261219/recamguard/paired075.json" target="_blank">查看同帧核验</a></p></section>
+<section id="clip">
+<div class="title"><h2>持续加塞 · raw067–083</h2><b>Qwen 17/17　视频复检 17/17</b></div>
+<div class="bar" style="margin:10px 0"><button id="clipPlay">播放</button><input id="clipTime" type="range" min="67" max="83" value="75" aria-label="连续帧复核" style="min-width:110px;flex:1;accent-color:#77dfc9"><b id="clipNum"></b><span id="clipStatus"></span></div>
+<div class="stages shortgrid" style="--n:4"><span>清理后 35K</span><span>逐帧 Qwen</span><span>普通 ReCam</span><span>Qwen 引导与颜色保护</span></div>
+<div class="clipgrid"><figure><canvas width="480" height="320" data-slice="0"></canvas><figcaption>清理后 35K</figcaption></figure><figure><canvas width="480" height="320" data-slice="1"></canvas><figcaption>逐帧 Qwen</figcaption></figure><figure><canvas width="480" height="320" data-slice="2"></canvas><figcaption>普通 ReCam</figcaption></figure><figure><canvas width="480" height="320" data-slice="3"></canvas><figcaption>引导与颜色保护</figcaption></figure>
+</div>
+<div class="bar" style="margin:10px 0"><button id="clipZoom">放大 a17</button><small>10 Hz · 前 16 帧含后续画面，只用于时序复核</small><a href="../../../_remote/scene065_cut_20261219/recamguard/clip_chroma.json" target="_blank">逐帧结果 ↗</a></div>
+</section>
 <section><div class="title"><h2>相同时间，不同工况</h2><label class="bar">事后匹配半径<select id="radius"><option value="2.5">2.5 m · 原口径</option><option value="3">3.0 m · 敏感性</option></select></label></div>
 <p>选择单元格查看该帧。命中统计从 raw065 算起，共 7 次。改变匹配半径只影响评测，不改变 UniAD 的输入与动作。</p>
 <div class="scroll"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
 <details style="padding:7px 0;margin:0;border:0"><summary id="expand">显示全部工况</summary></details>
-<div class="facts"><div><b>跟踪查询何时退出？</b><p>原生 L1 的 ID 0 在 raw065 得分 0.285，低于 0.35 后退出运动预测，累计 5 次低分到 raw085 才删除。ReCam 组 raw070 仍有 0.413，raw075 的筛选前分数待重放。</p></div>
+<div class="facts"><div><b>跟踪查询何时退出？</b><p>原生 L1 的 ID 0 在 raw065 得分 0.285，低于 0.35 后退出运动预测，累计 5 次低分到 raw085 才删除。正前 ReCam 组在 raw040、045 也曾低分，raw050 恢复，raw075 开始持续失配，raw082 才触及画面底部。无加塞组在 raw085 也跌至 0.239。</p></div>
 <div><b>降低阈值能避免碰撞吗？</b><p>原生组把保活和输出阈值均调至 0.12 后，7 次都能把 ID 0 送入运动预测，仍在 9.690 秒接触。与只调保活相比，固定输入下前三个规划点最大变化约 1.5 厘米。</p></div></div>
 </section>
 <section><div class="title"><h2>固定实拍外观，随当前机位校正</h2><select id="guide" aria-label="参考图组"><option value="refs">闭环轨迹 · 四帧</option><option value="aux">辅助轨迹 · 斜视</option></select></div>
@@ -43,12 +71,17 @@ td .good,.good{background:#163e39;color:#89e8cf}td .lost,.lost{background:#42283
 <figure><div class="cols"><b>当前 35K 车辆层</b><b>原始实拍参考</b><b>校正后的参考</b></div>
 <a target="_blank" id="sheet"><img id="sample" alt="当前目标与新旧外观参考，按时刻排列"></a><figcaption id="sampletext" class="note"></figcaption></figure>
 </section>
-<section><div class="title"><h2>逐帧修复与退回重试</h2><b>CPU 预检通过 · 新推理待运行</b></div>
+<section><div class="title"><h2>逐帧修复与退回重试</h2><b>四帧独立验证 · 8 次生图 · 16 次视频扩散</b></div>
 <div class="steps"><span>三目 35K 与可见归属</span>→<span>视角校正与逐帧 PE</span>→<span>Qwen 8 步</span>→<span>单帧与相邻帧检查</span>→<span>ReCam</span>→<span>输出复核</span>→<span>UniAD 重放</span></div>
-<div class="facts"><div><b>扩散前拦截 · raw060</b><p>旧单帧 Qwen 使车牌区域亮度 P95 从 158 降至 83，视频扩散后仍偏暗。新检查退回此帧，保留已通过帧。未通过帧无法进入 ReCam。</p></div>
-<div><b>扩散后复核 · raw095</b><p>单帧重复输入的普通 ReCam 新增 435 个红色像素，后窗引导组和 17 帧实际历史组为 0。视频输出单独检验灯组、亮区、残影和跳变。</p></div></div>
-<p>raw075 的决策使用 raw059–075。原回合的源视频和条件视频都是路面清理后的 35K，未使用 Qwen。计划分别替换外观源与几何条件，四帧通过后再看 raw067–083，最后覆盖 raw010–098。raw098 仅用于接触展示。</p>
+<div class="newrow"><p>每组从上至下为 raw045、060、075、095。点击图片放大。</p>
+<div class="stages" style="--n:4"><span>35K 当前层</span><span>姿态校正参考</span><span>沿用旧 PE 文本</span><span>新 PE 与可见约束</span></div>
+<a href="media/gpu_arms.jpg" target="_blank"><img class="gpuimg" src="media/gpu_arms.jpg" alt="四个时刻的参考图与两组 Qwen 输出"></a>
+<p>旧 PE 保持原文仅更换图二，3 / 4 通过，raw095 补出了完整车尾。新 PE 逐帧读两张图，保留材质词，按几何指定可见部位，4 / 4 通过。车体轮廓 IoU 为 0.967–0.994。raw060 车牌区亮度 P95 从旧方案的 83 恢复至 172。</p>
+<div class="stages" style="--n:5"><span>清理后 35K</span><span>Qwen</span><span>普通 ReCam</span><span>Qwen 引导</span><span>限制新增红色</span></div>
+<a href="media/gpu_video.jpg" target="_blank"><img class="gpuimg" src="media/gpu_video.jpg" alt="三种 ReCam 输出与原始画面对照"></a>
+<p>同帧重复输入，121 帧网格，12 步。raw095 两个清理图源的输出新增 435、452 个红色像素，两个 Qwen 图源均为 0。raw060 的四种输入组合都增强了后窗中央红色。限定 a17 内新增红色色度后，原 11 像素报警消失，4 / 4 复检通过。</p></div>
+<div class="bar"><a href="../../../_remote/scene065_cut_20261219/cutgate/probe_gpu.json">新 PE 与 Qwen ↗</a><a href="../../../_remote/scene065_cut_20261219/recamguard/probe_gpu.json">ReCam 配对 ↗</a><a href="../../../_remote/scene065_cut_20261219/recamguard/probe_chroma.json">颜色保护 ↗</a></div>
 <div class="bar"><a href="../../../_remote/scene065_cut_20261219/poseguide/axis_check.json" target="_blank">朝向复核 ↗</a><a href="../../../_remote/scene065_cut_20261219/cutgate/regression.json" target="_blank">Qwen 退回记录 ↗</a><a href="../../../_remote/scene065_cut_20261219/recamguard/archived.json" target="_blank">ReCam 复核 ↗</a></div>
 </section>
-<p class="note">免责声明　页面复核已有 GPU 回合及离线对照。新参考图仅通过 CPU 几何检查，尚未用于新的扩散或驾驶实验。各独立闭环的自车轨迹可能不同，图像因果效应需要同一历史和位姿的配对重放。媒体保存在本机回放目录。</p>
+<p class="note">免责声明　新实验为固定轨迹离线重放。单帧扩散和短片不代表在线闭环。颜色检查不能确定刹车灯真实状态。原车位姿、三前视和后摄黑图限制仍在。原始媒体留在实验服务器，回放素材在本机。</p>
 </main><script src="track_data.js"></script><script src="tracking.js"></script></body></html>

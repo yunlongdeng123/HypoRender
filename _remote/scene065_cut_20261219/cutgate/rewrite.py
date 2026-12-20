@@ -34,15 +34,18 @@ def call(stage):
     torch.manual_seed(42)
     free,total=torch.cuda.mem_get_info()
     need(free>9600*1024**2,'memory')
-    # Retain previous numerical settings and batching, including CPU offload.
-    torch.cuda.set_per_process_memory_fraction(7.5*2**30/total)
+    # Place PE on the idle card when it fits. Keep the same model, precision and batching.
+    resident=free>=22.5*2**30
+    print('PE resident',resident,flush=True)
+    torch.cuda.set_per_process_memory_fraction((22.4 if resident else 7.5)*2**30/total)
     model=AutoModelForImageTextToText.from_pretrained(ROOT,dtype=torch.bfloat16,local_files_only=True,
-                  device_map='auto',max_memory={0:'4GiB','cpu':'30GiB'}).eval()
+                  device_map='auto',max_memory={0:('20GiB' if resident else '4GiB'),'cpu':'30GiB'}).eval()
     processor=AutoProcessor.from_pretrained(ROOT,local_files_only=True)
     processor.tokenizer.padding_side='left'
     system=(ROOT/'system_prompt.txt').read_text().strip()
-    for offset in range(0,len(work),4):
-        batch=work[offset:offset+4]
+    size=1 if resident else 4
+    for offset in range(0,len(work),size):
+        batch=work[offset:offset+size]
         messages=[]
         for j,_,_ in batch:
             user=[dict(type='image',image=Image.open(j[k]).convert('RGB')) for k in ('target','reference')]
@@ -62,8 +65,9 @@ def call(stage):
             need(isinstance(a['rewritten_prompt'],str) and len(a['rewritten_prompt'])>20,'invalid rewrite')
             save(p,dict(raw=j['raw'],inputs=j['inputs'],request=j['request'],request_sha256=h,model=MODEL,
                       system_sha256=SYS,revision=REV,answer=a,batch_seconds=dt,batch_size=len(batch),
-                      do_sample=False,thinking=False,max_new_tokens=384,seed=42))
-            print('PE complete',j['raw'],flush=True)
+                      do_sample=False,thinking=False,max_new_tokens=384,seed=42,prefer_resident=resident))
+            print('PE complete',j['raw'],dt,flush=True)
+        del x,y,tokens
 if __name__=='__main__':
     need(len(sys.argv)==3 and sys.argv[2]=='--gpu','manual GPU step')
     call(sys.argv[1])
