@@ -1,0 +1,109 @@
+{
+  "launcher": "fcf47b3922b55de9f5b1c9a1d01e3bcfa0f92d95",
+  "model": "5fb279e39912a5ac7f58e00d56b065cadcd0a749",
+  "version": "UniAD Stage 2 v1.0.1",
+  "checkpoint_sha256": "0ad0c2f5dc9788a41c313305779ea49346aeb742d1f6bb5ad25c46f9beffc990",
+  "checkpoint_bytes": 996345538,
+  "checkpoint_cloud": "/cloud/cloud-s3fs/HypoRender-065-20261219/models/streetworld/uniad/uniad_base_e2e-0ad0c2f5.pth",
+  "parser": "StreetWorld RGB direct, CPU allocation",
+  "packages": {
+    "torch": "2.1.0+cu118",
+    "mmcv-full": "1.7.2",
+    "mmdet": "2.28.2",
+    "mmsegmentation": "0.30.0"
+  },
+  "python": "3.9.25",
+  "mmdet3d": "1.0.0rc6 (mmcv patch-level admission)",
+  "poses": "signed temporal delta with BEV cache synchronization",
+  "camera_order": [
+    "FRONT",
+    "FRONT_RIGHT",
+    "FRONT_LEFT",
+    "BACK",
+    "BACK_LEFT",
+    "BACK_RIGHT"
+  ],
+  "black_rear": [
+    "BACK",
+    "BACK_LEFT",
+    "BACK_RIGHT"
+  ],
+  "raw_origin_xy": [
+    0.943713,
+    0.0
+  ],
+  "unit_LiDAR_plan_to_FL": [
+    [
+      9.357452368519148e-09,
+      0.0
+    ],
+    [
+      0.9997040722961426,
+      0.0021756570786237717
+    ],
+    [
+      0.002033302604675269,
+      -0.9999805092811584
+    ]
+  ],
+  "source_sha256": {
+    "policy_launcher/uniad/dataparser.py": "c736349aa724e477f202d1730e8c404cd54b5c8de19153d6df77c21a4ed1f0ab",
+    "policy_launcher/uniad/loader.py": "5682f33e72e898d3ebd991948aa37a2a7637a817a3bce634320e5244bcd3fdd2",
+    "policy_launcher/uniad/native_agent.py": "cedcd2de0d30e288097c7cf2617cbe9ec0f50b3fcba3826d2ff5b9810e9f9339",
+    "UniAD_SIM/projects/mmdet3d_plugin/uniad/detectors/uniad_e2e.py": "e037a95c8e4e27a1ac20b04e120b5615f9b196ca088cab8eac2446b1d0fe865b",
+    "UniAD_SIM/projects/mmdet3d_plugin/uniad/detectors/uniad_track.py": "514eae2645e44625097b02c9c13353a30f5ec1d234983e990cffc5b6a648f23b",
+    "UniAD_SIM/projects/mmdet3d_plugin/uniad/dense_heads/planning_head.py": "dfe18db4cd8c89808f22d3bfc3db4d2dd544c465bfb8d71b10c489459041b459",
+    "UniAD_SIM/projects/configs/stage2_e2e/base_e2e.py": "da05b3fe7d929fbd7e48dd85dbda9fa2278181a52cfbe411b60e570bae2b9d2c"
+  },
+  "packets": [
+    {
+      "raw": 70,
+      "max_projection_error_px": 0.00014601656039303634,
+      "shape": [
+        1,
+        6,
+        3,
+        900,
+        1600
+      ],
+      "packet_sha256": "209d846aaf75f6b6d3b9c97dc5334ff6b2a53b997df0b64fe9cd7e017ec0ac42"
+    },
+    {
+      "raw": 80,
+      "max_projection_error_px": 0.00014601656039303634,
+      "shape": [
+        1,
+        6,
+        3,
+        900,
+        1600
+      ],
+      "packet_sha256": "ca033547875984455345d9f0ecc78cd1e1c0523da4eefc147a321e2758fcdb77"
+    },
+    {
+      "raw": 90,
+      "max_projection_error_px": 0.0002584318208391778,
+      "shape": [
+        1,
+        6,
+        3,
+        900,
+        1600
+      ],
+      "packet_sha256": "2f344d9f7b00a83b03989aad1f073aa955eec9d2a59d6a977b5ade130cf80f81"
+    },
+    {
+      "raw": 96,
+      "max_projection_error_px": 0.00014601656039303634,
+      "shape": [
+        1,
+        6,
+        3,
+        900,
+        1600
+      ],
+      "packet_sha256": "77baf4a5c8e4a17b0e5e9765bebbff7742ce00cab0dbcb31b7aacba688c4bccd"
+    }
+  ],
+  "adapter_sha256": "0006b9a286e9fb1c19195679a01c8358c99cffed3b5bdffdbbb5b567ecc46d91"
+}

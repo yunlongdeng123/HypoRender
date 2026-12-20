@@ -1,0 +1,50 @@
+{
+  "mode": "cpu-only",
+  "anchors": [
+    70,
+    80,
+    90,
+    96
+  ],
+  "packets": 96,
+  "rgb_files": 288,
+  "common": {
+    "policy.py": "106cbb603a497d42c7b13d38afba54cd6a414f3cb10738fcfbf0a702b51c745a",
+    "score.py": "b82dbb9bc44f08af6384deebe74622dfbdfa89b04b1ffb9827b227fd7c63d197",
+    "batch.py": "6f8bbc073c1b2b3d245b827b6e45db6cd53abb383574c757f5ff2081243e5e63",
+    "observation.py": "448c7d9c70999fa0f317f720c48fd4e896d4de037c2ffb044880ffc56de646d3",
+    "clocks.json": "77eb1d4536ad809edd58ae56ae2133623ba6c853b3f1156dc5e24296e84f4506",
+    "prepare.py": "e539932a729a5a91a44d8dc366bede0c6e94775ad4dcef96655d2c4ba12e2bb5",
+    "calibration.json": "c41fb417b8ac10c8eea402ca12a45896853b62b25dfe49ef00e51c1c52a308fe",
+    "history_probe.py": "8dbc0888149398964d3bb0eb0706ab3c443709981399b7acc72d66a8dd275f6f",
+    "crop_probe.py": "0ddad6bd4ad829e42027dfaf1c3750c9127642302bc659161fdbdd0a6ca1251c"
+  },
+  "models": {
+    "stp3": {
+      "executable": "/root/autodl-tmp/_wsjob/ego692_e2e_20261220/stp3/venv/bin/python",
+      "adapter_files": {
+        "adapter.py": "ba9000a627820ba2799a47f3019d4afb2cbdee4892e929bdc6440f57b9b96427"
+      }
+    },
+    "uniad": {
+      "executable": "/root/autodl-tmp/_wsjob/scene065_cut_20261219/uniad/venv/bin/python",
+      "adapter_files": {
+        "adapter.py": "0006b9a286e9fb1c19195679a01c8358c99cffed3b5bdffdbbb5b567ecc46d91"
+      }
+    },
+    "vad": {
+      "executable": "/root/autodl-tmp/_wsjob/scene065_cut_20261219/uniad/venv/bin/python",
+      "adapter_files": {
+        "adapter.py": "384dd76cef12d83a6faabb46245eeadd3165f7fac763ca59b472ece8d39223cf"
+      }
+    },
+    "sparsedrive": {
+      "executable": "/root/autodl-tmp/_wsjob/scene065_cut_20261219/uniad/venv/bin/python",
+      "adapter_files": {
+        "adapter.py": "2ca1586d7c40b18fade0de3e340fc98bb068a1dfc4fb3b6785b30d2ac8e0ad4f",
+        "model_runtime.py": "6a59a262eec01b70f7c3d3bb403ca7bd125ea8b385faa96630d0f787ffe8e321"
+      }
+    }
+  },
+  "packet_digest": "bfa858437be4f2396837bd042c41455739da1f268840c77c6b7e2f4692df40c1"
+}

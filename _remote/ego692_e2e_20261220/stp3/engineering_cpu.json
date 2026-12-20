@@ -1,0 +1,74 @@
+{
+  "stage": "engineering_probe_only",
+  "exclude_from_model_comparison": true,
+  "device": "cpu",
+  "seed_numpy": 692,
+  "inputs": "packets",
+  "packets": [
+    {
+      "raw": 60,
+      "sha256": "03ebe1aa3445a63ebae8eb288438fba4ee6d9ae67ed981514e4714282e2e666d"
+    },
+    {
+      "raw": 65,
+      "sha256": "41e32532c0a3e3ae180d516e400d2e9a054eb8b80b0a6c21304d0b4ec3e9a3ad"
+    },
+    {
+      "raw": 70,
+      "sha256": "f65ccad7f4a52614d8ce1cebf94ff77afba14e173635821749c2a135d4cf683f"
+    }
+  ],
+  "loaded": {
+    "sha256": "62de2739211dd0d591d125440db7969488b2304ae58531594f60fa47f7e424bd",
+    "bytes": 129125136,
+    "tensors": 1117,
+    "strict": true,
+    "finite": true,
+    "epoch": 18,
+    "global_step": 49536
+  },
+  "warmup": [
+    60,
+    65
+  ],
+  "decision": 70,
+  "dt_seconds": 0.5,
+  "native_ego_forward_left_m": [
+    [
+      2.0696318,
+      0.0174258
+    ],
+    [
+      3.3121221,
+      -0.0041161864
+    ],
+    [
+      4.1028528,
+      -0.0099027921
+    ],
+    [
+      4.6516447,
+      -0.01279119
+    ],
+    [
+      5.1929016,
+      -0.032938536
+    ],
+    [
+      5.8845968,
+      -0.05002562
+    ]
+  ],
+  "native_origin_m": [
+    0.943713,
+    0.0
+  ],
+  "load_seconds": 17.374436099000377,
+  "decision_seconds": 45.165530020000006,
+  "rss_peak_kiB": 3469092,
+  "sha256": {
+    "probe.py": "35671f431327ad4af369c36094fe9859d99a9e8282fdc02d2775c0ddbd01e2d2",
+    "probe.log": "6dbaed61041e519cb71b9529338ee8f88e5db0a32044b1e2e50c79f7eef36458",
+    "adapter.py": "ba9000a627820ba2799a47f3019d4afb2cbdee4892e929bdc6440f57b9b96427"
+  }
+}
