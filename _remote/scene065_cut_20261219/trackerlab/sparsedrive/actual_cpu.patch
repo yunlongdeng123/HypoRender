@@ -1,0 +1,92 @@
+--- model.py
++++ model.py
+@@ -38,17 +38,6 @@
+             y.add_(samples.sum(2))
+     return y.reshape(b,n,d)
+ 
+-def sdpa(self,q,kv,causal=False,key_padding_mask=None):
+-    assert not self.training
+-    k,v = kv.unbind(dim=2)
+-    mask = None if key_padding_mask is None else key_padding_mask[:,None,None,:].bool()
+-    tensors = [t.transpose(1,2) for t in (q,k,v)]
+-    if q.is_cuda:
+-        tensors = [t.half() for t in tensors]
+-    out = torch.nn.functional.scaled_dot_product_attention(*tensors,attn_mask=mask,
+-         dropout_p=0.,is_causal=causal,scale=self.softmax_scale)
+-    return out.transpose(1,2).to(q.dtype),None
+-
+ def build(device):
+     from mmcv import Config
+     from mmdet.models import build_detector
+@@ -60,27 +49,30 @@
+         pkg.__path__=[str(SRC.joinpath(*name.split('.')))]
+         sys.modules[name] = pkg
+         setattr(sys.modules[name.rsplit('.',1)[0]],name.rsplit('.',1)[1],pkg)
+-    if device == 'cpu':
+-        # Upstream formatter and inverse stay intact. Only the forward CUDA kernel is translated.
+-        kernel = types.ModuleType(plugin+'.ops.deformable_aggregation')
+-        class TorchOp:
+-            apply = staticmethod(torch_daf)
+-        kernel.DeformableAggregationFunction = TorchOp
+-        sys.modules[kernel.__name__] = kernel
+-        # Replace only the unavailable external FlashAttention inner kernel.
+-        path = SRC/'projects/mmdet3d_plugin/models/attention.py'
+-        assert sha(path)=='d3b9fdf870b0b684721507510b69d0b46d025f5583e5d543923ddc6517fcdd0e'
+-        source = path.read_text()
+-        source = source[:source.index("try:\n    from flash_attn")] + source[source.index("def _in_projection_packed"):]
+-        attention = types.ModuleType(plugin+'.models.attention')
+-        sys.modules[attention.__name__] = attention
+-        exec(compile(source,str(path),'exec'),attention.__dict__)
+-        attention.FlashAttention.forward = sdpa 
+-    else:
+-        # GPU uses the untouched CUDA and FlashAttention operators only.
+-        from projects.mmdet3d_plugin.ops import deformable_aggregation_ext
+-        import flash_attn
+-        assert flash_attn.__version__=='2.5.8'
++    # Upstream formatter and inverse stay intact. Only the forward CUDA kernel is translated.
++    kernel = types.ModuleType(plugin+'.ops.deformable_aggregation')
++    class TorchOp:
++        apply = staticmethod(torch_daf)
++    kernel.DeformableAggregationFunction = TorchOp
++    sys.modules[kernel.__name__] = kernel
++    # Replace only the unavailable external FlashAttention inner kernel.
++    path = SRC/'projects/mmdet3d_plugin/models/attention.py'
++    source = path.read_text()
++    source = source[:source.index("try:\n    from flash_attn")] + source[source.index("def _in_projection_packed"):]
++    attention = types.ModuleType(plugin+'.models.attention')
++    sys.modules[attention.__name__] = attention
++    exec(compile(source,str(path),'exec'),attention.__dict__)
++    def sdpa(self,q,kv,causal=False,key_padding_mask=None):
++        assert not self.training
++        k,v = kv.unbind(dim=2)
++        mask = None if key_padding_mask is None else key_padding_mask[:,None,None,:].bool()
++        tensors = [t.transpose(1,2) for t in (q,k,v)]
++        if q.is_cuda:
++            tensors = [t.half() for t in tensors]
++        out = torch.nn.functional.scaled_dot_product_attention(*tensors,attn_mask=mask,
++             dropout_p=0.,is_causal=causal,scale=self.softmax_scale)
++        return out.transpose(1,2).to(q.dtype),None
++    attention.FlashAttention.forward = sdpa
+     import projects.mmdet3d_plugin.models
+     cfg = Config.fromfile(str(SRC/'projects/configs/sparsedrive_small_stage2.py'))
+     cfg.model.img_backbone.pretrained=None
+@@ -105,7 +97,7 @@
+     model.load_state_dict(sd,strict=True)
+     count = len(sd)
+     del sd
+-    model.eval().to('cpu' if device=='cuda_import_only' else device)
++    model.eval().to(device)
+     for k,v in model.state_dict().items():
+         if not torch.isfinite(v).all():
+             raise FloatingPointError(k)
+--- run.sh
++++ run.sh
+@@ -4,8 +4,6 @@
+ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+ export PYTHONPATH="$PWD/src"
+ if [[ "${1:-}" == gpu ]]; then
+-  export PYTHONPATH="$PWD/overlay:$PYTHONPATH"
+-  export LD_LIBRARY_PATH="$PWD/cuda/lib64:$PWD/../../uniad/venv/lib/python3.9/site-packages/torch/lib:${LD_LIBRARY_PATH:-}"
+   [[ -c /dev/nvidia0 ]] || { echo 'GPU is not attached' >&2; exit 2; }
+ else
+   export CUDA_VISIBLE_DEVICES=''

@@ -1,0 +1,126 @@
+{
+  "checkpoint": "62de2739211dd0d591d125440db7969488b2304ae58531594f60fa47f7e424bd",
+  "revision": "69aabefd2610951d9e34238142776ed2228673be",
+  "torch": "2.7.1+cu126",
+  "model_state_entries": 1117,
+  "parameters": 10828816,
+  "non_model_entries": 2,
+  "strict": true,
+  "image": {
+    "FINAL_DIM": [
+      224,
+      480
+    ],
+    "RESIZE_SCALE": 0.3,
+    "TOP_CROP": 46,
+    "ORIGINAL_HEIGHT": 900,
+    "ORIGINAL_WIDTH": 1600,
+    "NAMES": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK_LEFT",
+      "CAM_BACK",
+      "CAM_BACK_RIGHT"
+    ]
+  },
+  "lift": {
+    "X_BOUND": [
+      -50.0,
+      50.0,
+      0.5
+    ],
+    "Y_BOUND": [
+      -50.0,
+      50.0,
+      0.5
+    ],
+    "Z_BOUND": [
+      -10.0,
+      10.0,
+      20.0
+    ],
+    "D_BOUND": [
+      2.0,
+      50.0,
+      1.0
+    ],
+    "GT_DEPTH": true,
+    "DISCOUNT": 0.5
+  },
+  "rss_MiB": 750.2,
+  "args": {
+    "arm": "actual",
+    "device": "cpu",
+    "cams": 3,
+    "phase": "probe",
+    "batch": "stream"
+  },
+  "cameras": [
+    "front_left",
+    "front",
+    "front_right"
+  ],
+  "raw_history": [
+    -10,
+    -5,
+    0
+  ],
+  "rear": "omitted",
+  "bev": "row increases forward, column increases left, origin rear axle, cell centers -49.75 + 0.5 * index",
+  "inputs": "879c80b20c3ecc0cf12c76525837d31c08deb16b083154cb096070454c261791",
+  "rear_calibration": "ab5722847e21a69b600dd7f3de1428d19643606b480dec96c54bc26ce3e3a8b2",
+  "code": {
+    "net.py": "0ce9efc38e5b350f8181a9af91adfc28b75836376d2d921aa97150659b695f1b",
+    "views.py": "53b21ae7ceca0aeea7f73accedf2a54370ea77f3b845faff54c0d9ced4d2a002",
+    "run.py": "2e703cc8872681125a6843aef86b29161dcaa49e4b977526e569a11340a15865"
+  },
+  "steps": [
+    {
+      "raw": 45,
+      "input": "c150576f91507a27be9ebe99e7553f841f219dd0f0cefff047606564faef366b",
+      "vehicle": 287,
+      "pedestrian": 0,
+      "occupied": 287,
+      "path": "arrays/cpu_stream_actual_3_probe_045.npz",
+      "sha256": "675dd9aa3431ca31235147b2064b36482757598a59f270defd33a79a4cfe34d8",
+      "seconds": 43.314,
+      "rss_MiB": 1455.7
+    },
+    {
+      "raw": 60,
+      "input": "1146cea4e20aa6161e6ac6fcb0f94ab244fe43c6cfd6f39b13d611591aac8752",
+      "vehicle": 277,
+      "pedestrian": 8,
+      "occupied": 285,
+      "path": "arrays/cpu_stream_actual_3_probe_060.npz",
+      "sha256": "4db72b5ce59e498cd3a8bfa752cfc720980447d296278810e8aedb67b20ed5fc",
+      "seconds": 73.014,
+      "rss_MiB": 1474.2
+    },
+    {
+      "raw": 75,
+      "input": "e9015bc3a95aff15e373e9a1ba618c8155037be2962b4b23fabca7476e9ba2b2",
+      "vehicle": 279,
+      "pedestrian": 0,
+      "occupied": 279,
+      "path": "arrays/cpu_stream_actual_3_probe_075.npz",
+      "sha256": "802970256e632eb64f78d5fbfc638aa655d708ac574d441ae7e4896bff194237",
+      "seconds": 65.892,
+      "rss_MiB": 1474.2
+    },
+    {
+      "raw": 95,
+      "input": "b60fbfa82bbc59a8b6895f7456776ab24e10829a8891206ee7b7ea1c43376427",
+      "vehicle": 343,
+      "pedestrian": 13,
+      "occupied": 356,
+      "path": "arrays/cpu_stream_actual_3_probe_095.npz",
+      "sha256": "2e86d3bc892af3c25e101bcf1b6b36c7ec3657dcbe4d5a78c31ca98a238fb4a6",
+      "seconds": 70.688,
+      "rss_MiB": 1474.2
+    }
+  ],
+  "ok": true,
+  "peak_MiB": 1474.2
+}

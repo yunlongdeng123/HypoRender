@@ -1,0 +1,129 @@
+{
+  "checkpoint": "62de2739211dd0d591d125440db7969488b2304ae58531594f60fa47f7e424bd",
+  "revision": "69aabefd2610951d9e34238142776ed2228673be",
+  "torch": "2.7.1+cu126",
+  "model_state_entries": 1117,
+  "parameters": 10828816,
+  "non_model_entries": 2,
+  "strict": true,
+  "image": {
+    "FINAL_DIM": [
+      224,
+      480
+    ],
+    "RESIZE_SCALE": 0.3,
+    "TOP_CROP": 46,
+    "ORIGINAL_HEIGHT": 900,
+    "ORIGINAL_WIDTH": 1600,
+    "NAMES": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK_LEFT",
+      "CAM_BACK",
+      "CAM_BACK_RIGHT"
+    ]
+  },
+  "lift": {
+    "X_BOUND": [
+      -50.0,
+      50.0,
+      0.5
+    ],
+    "Y_BOUND": [
+      -50.0,
+      50.0,
+      0.5
+    ],
+    "Z_BOUND": [
+      -10.0,
+      10.0,
+      20.0
+    ],
+    "D_BOUND": [
+      2.0,
+      50.0,
+      1.0
+    ],
+    "GT_DEPTH": true,
+    "DISCOUNT": 0.5
+  },
+  "rss_MiB": 748.4,
+  "args": {
+    "arm": "actual",
+    "device": "cpu",
+    "cams": 6,
+    "phase": "probe",
+    "batch": "stream"
+  },
+  "cameras": [
+    "front_left",
+    "front",
+    "front_right",
+    "back_left",
+    "back",
+    "back_right"
+  ],
+  "raw_history": [
+    -10,
+    -5,
+    0
+  ],
+  "rear": "black",
+  "bev": "row increases forward, column increases left, origin rear axle, cell centers -49.75 + 0.5 * index",
+  "inputs": "879c80b20c3ecc0cf12c76525837d31c08deb16b083154cb096070454c261791",
+  "rear_calibration": "ab5722847e21a69b600dd7f3de1428d19643606b480dec96c54bc26ce3e3a8b2",
+  "code": {
+    "net.py": "0ce9efc38e5b350f8181a9af91adfc28b75836376d2d921aa97150659b695f1b",
+    "views.py": "53b21ae7ceca0aeea7f73accedf2a54370ea77f3b845faff54c0d9ced4d2a002",
+    "run.py": "2e703cc8872681125a6843aef86b29161dcaa49e4b977526e569a11340a15865"
+  },
+  "steps": [
+    {
+      "raw": 45,
+      "input": "89bb788213756d66e84d9e5bdfaae1827773b71a6ce12db5f8cc66cd58efe9b4",
+      "vehicle": 691,
+      "pedestrian": 15,
+      "occupied": 706,
+      "path": "arrays/cpu_stream_actual_6_probe_045.npz",
+      "sha256": "212aefeabc1024458d2963ab45198baa68a275a32b9c7d8ce997c7af80a5c65a",
+      "seconds": 123.138,
+      "rss_MiB": 1487.3
+    },
+    {
+      "raw": 60,
+      "input": "43ac4ab88ecd759602a3a3fb01883187476573c76b8bfff9da591f4f48a82048",
+      "vehicle": 685,
+      "pedestrian": 10,
+      "occupied": 695,
+      "path": "arrays/cpu_stream_actual_6_probe_060.npz",
+      "sha256": "985ee59c9fb8d1916965496176f1ed96e8e3a57d1ae6e94173bf24ebbda764a4",
+      "seconds": 65.11,
+      "rss_MiB": 1487.3
+    },
+    {
+      "raw": 75,
+      "input": "32466f7ca71459dc85f6ef7614fd374612951f0de99f9657ec944244827cc0eb",
+      "vehicle": 723,
+      "pedestrian": 0,
+      "occupied": 723,
+      "path": "arrays/cpu_stream_actual_6_probe_075.npz",
+      "sha256": "f4f2a3f9bd5420e9dc6e4993777476415afe50e336f0f8624bd32c6d6894b0d4",
+      "seconds": 77.17,
+      "rss_MiB": 1487.3
+    },
+    {
+      "raw": 95,
+      "input": "bbb3e48188aa995a6421a9b29fe7ac21c2012a4b64dbdf86002045197e5dc364",
+      "vehicle": 778,
+      "pedestrian": 9,
+      "occupied": 787,
+      "path": "arrays/cpu_stream_actual_6_probe_095.npz",
+      "sha256": "5d47c8215e8c420e1b534e61b07c4e694089aeb3657b17a6a07eaf2936f2945b",
+      "seconds": 66.193,
+      "rss_MiB": 1487.3
+    }
+  ],
+  "ok": true,
+  "peak_MiB": 1487.3
+}

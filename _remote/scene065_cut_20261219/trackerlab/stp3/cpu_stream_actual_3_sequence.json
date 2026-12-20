@@ -1,0 +1,280 @@
+{
+  "checkpoint": "62de2739211dd0d591d125440db7969488b2304ae58531594f60fa47f7e424bd",
+  "revision": "69aabefd2610951d9e34238142776ed2228673be",
+  "torch": "2.7.1+cu126",
+  "model_state_entries": 1117,
+  "parameters": 10828816,
+  "non_model_entries": 2,
+  "strict": true,
+  "image": {
+    "FINAL_DIM": [
+      224,
+      480
+    ],
+    "RESIZE_SCALE": 0.3,
+    "TOP_CROP": 46,
+    "ORIGINAL_HEIGHT": 900,
+    "ORIGINAL_WIDTH": 1600,
+    "NAMES": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK_LEFT",
+      "CAM_BACK",
+      "CAM_BACK_RIGHT"
+    ]
+  },
+  "lift": {
+    "X_BOUND": [
+      -50.0,
+      50.0,
+      0.5
+    ],
+    "Y_BOUND": [
+      -50.0,
+      50.0,
+      0.5
+    ],
+    "Z_BOUND": [
+      -10.0,
+      10.0,
+      20.0
+    ],
+    "D_BOUND": [
+      2.0,
+      50.0,
+      1.0
+    ],
+    "GT_DEPTH": true,
+    "DISCOUNT": 0.5
+  },
+  "rss_MiB": 751.3,
+  "args": {
+    "arm": "actual",
+    "device": "cpu",
+    "cams": 3,
+    "phase": "sequence",
+    "batch": "stream"
+  },
+  "cameras": [
+    "front_left",
+    "front",
+    "front_right"
+  ],
+  "raw_history": [
+    -10,
+    -5,
+    0
+  ],
+  "rear": "omitted",
+  "bev": "row increases forward, column increases left, origin rear axle, cell centers -49.75 + 0.5 * index",
+  "inputs": "879c80b20c3ecc0cf12c76525837d31c08deb16b083154cb096070454c261791",
+  "rear_calibration": "ab5722847e21a69b600dd7f3de1428d19643606b480dec96c54bc26ce3e3a8b2",
+  "code": {
+    "net.py": "0ce9efc38e5b350f8181a9af91adfc28b75836376d2d921aa97150659b695f1b",
+    "views.py": "53b21ae7ceca0aeea7f73accedf2a54370ea77f3b845faff54c0d9ced4d2a002",
+    "run.py": "2e703cc8872681125a6843aef86b29161dcaa49e4b977526e569a11340a15865"
+  },
+  "steps": [
+    {
+      "raw": 10,
+      "input": "020c6106fd7e6e5d794076f4c46e90df198d573dfe0cb3fad876d67813888ddc",
+      "vehicle": 262,
+      "pedestrian": 0,
+      "occupied": 262,
+      "path": "arrays/cpu_stream_actual_3_sequence_010.npz",
+      "sha256": "6ef8486d17ab06ab4328b3c64bc1edba13b25076369aada03ccdd73fd058d976",
+      "seconds": 53.754,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 15,
+      "input": "4b4e3aaa5f538edeb6dd032cba23bfd752beba29f4f0f802afcd891cf5264c0d",
+      "vehicle": 345,
+      "pedestrian": 11,
+      "occupied": 356,
+      "path": "arrays/cpu_stream_actual_3_sequence_015.npz",
+      "sha256": "8b126c3bc983dffb56d40a7862a47fac12ec538de9533cf8a6fc5eb1c10ea94f",
+      "seconds": 54.409,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 20,
+      "input": "c64d138cfe52ace985224f78f0b9ccb8c5c660a4619cfae8a401c465e22521c0",
+      "vehicle": 319,
+      "pedestrian": 5,
+      "occupied": 324,
+      "path": "arrays/cpu_stream_actual_3_sequence_020.npz",
+      "sha256": "23667b09ddbd2eb18a444f9bf2338fd0e1c520161c17af60776f38773682818d",
+      "seconds": 62.569,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 25,
+      "input": "6bdbae40a2a40387b30241183d15b6e74e0c8af72e425c0c6b35be08ddc38069",
+      "vehicle": 326,
+      "pedestrian": 0,
+      "occupied": 326,
+      "path": "arrays/cpu_stream_actual_3_sequence_025.npz",
+      "sha256": "bff037e8737e570f0ca73e35e6dd65508b01de75ff96f17ff7299b56c5472d94",
+      "seconds": 68.958,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 30,
+      "input": "ac9683b20803f16cdb2d9d95598be00eed481c862b1e6cff7b810de7bf0f130b",
+      "vehicle": 346,
+      "pedestrian": 0,
+      "occupied": 346,
+      "path": "arrays/cpu_stream_actual_3_sequence_030.npz",
+      "sha256": "ed5a859427ab2c58b1ff5785d5fe434d080cf9699db2eaead41afa5129082aef",
+      "seconds": 60.752,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 35,
+      "input": "abc84314948ee7ac6a936d2cdae416ce7aa30f3a3276b35ddf893c8405f604f4",
+      "vehicle": 315,
+      "pedestrian": 0,
+      "occupied": 315,
+      "path": "arrays/cpu_stream_actual_3_sequence_035.npz",
+      "sha256": "ab2cfd18a40b4d756b047eabab315846494431824ce18d01d429469c702a4858",
+      "seconds": 68.619,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 40,
+      "input": "93c401f2a6260773058f4fb2613ebcff6f9018292dbf45cb032df7a57189e3b5",
+      "vehicle": 361,
+      "pedestrian": 0,
+      "occupied": 361,
+      "path": "arrays/cpu_stream_actual_3_sequence_040.npz",
+      "sha256": "49bd97844a554271f79eb523f137a7bc35ef0c241f24252782416ef5b2b7b60d",
+      "seconds": 69.089,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 45,
+      "input": "c150576f91507a27be9ebe99e7553f841f219dd0f0cefff047606564faef366b",
+      "vehicle": 287,
+      "pedestrian": 0,
+      "occupied": 287,
+      "path": "arrays/cpu_stream_actual_3_sequence_045.npz",
+      "sha256": "675dd9aa3431ca31235147b2064b36482757598a59f270defd33a79a4cfe34d8",
+      "seconds": 61.26,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 50,
+      "input": "9af13ff866943b9f690e8c15c76e60165ed3dbfb72c9172f8e98c0e4086e851d",
+      "vehicle": 247,
+      "pedestrian": 0,
+      "occupied": 247,
+      "path": "arrays/cpu_stream_actual_3_sequence_050.npz",
+      "sha256": "6667d092b3da503d07d4daf9c70fdd9f686c91c2622bdea5b614cae623039b1c",
+      "seconds": 56.805,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 55,
+      "input": "d9481e779feb6288218d68c9140458a600f6a73f0b6fdd80e275b4c3b13a8bd8",
+      "vehicle": 303,
+      "pedestrian": 0,
+      "occupied": 303,
+      "path": "arrays/cpu_stream_actual_3_sequence_055.npz",
+      "sha256": "42e4b67afe26e22bb4078f9e6354bb25db60a0e25b0760edcfb0ff05bd398d6b",
+      "seconds": 74.284,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 60,
+      "input": "1146cea4e20aa6161e6ac6fcb0f94ab244fe43c6cfd6f39b13d611591aac8752",
+      "vehicle": 277,
+      "pedestrian": 8,
+      "occupied": 285,
+      "path": "arrays/cpu_stream_actual_3_sequence_060.npz",
+      "sha256": "4db72b5ce59e498cd3a8bfa752cfc720980447d296278810e8aedb67b20ed5fc",
+      "seconds": 74.981,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 65,
+      "input": "8e973c5328b433a5d97c899a8708efec261f1a505bf52b23e03f3adce2b355f4",
+      "vehicle": 259,
+      "pedestrian": 11,
+      "occupied": 270,
+      "path": "arrays/cpu_stream_actual_3_sequence_065.npz",
+      "sha256": "5628886ec1b81322722dc222ec04d6fecbfc3f2fe06db81937e5b1dc0684da56",
+      "seconds": 63.183,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 70,
+      "input": "7d10df14f8a968b20b9c42dd0e82dc7aab36a485a752f107ed24b77cd5131745",
+      "vehicle": 204,
+      "pedestrian": 0,
+      "occupied": 204,
+      "path": "arrays/cpu_stream_actual_3_sequence_070.npz",
+      "sha256": "6100f4c1bb11a2a4e14f71db408c4574265c919a43637ddba8526ceea2713c72",
+      "seconds": 67.338,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 75,
+      "input": "e9015bc3a95aff15e373e9a1ba618c8155037be2962b4b23fabca7476e9ba2b2",
+      "vehicle": 279,
+      "pedestrian": 0,
+      "occupied": 279,
+      "path": "arrays/cpu_stream_actual_3_sequence_075.npz",
+      "sha256": "802970256e632eb64f78d5fbfc638aa655d708ac574d441ae7e4896bff194237",
+      "seconds": 73.078,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 80,
+      "input": "2addc539808f5cc164bd1b14f0aa4ad481e667dfc2843dd18031ea5393c5d2d0",
+      "vehicle": 303,
+      "pedestrian": 0,
+      "occupied": 303,
+      "path": "arrays/cpu_stream_actual_3_sequence_080.npz",
+      "sha256": "594dd72408a223e7554210cbd23b9d99c37cda72739e442b348774a8a2cae1ad",
+      "seconds": 81.706,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 85,
+      "input": "ad330553cf95c48e1c168bca02596c0f2349ffe77ca202f759badd506fc5878c",
+      "vehicle": 392,
+      "pedestrian": 12,
+      "occupied": 404,
+      "path": "arrays/cpu_stream_actual_3_sequence_085.npz",
+      "sha256": "c6ac34e05d2ec74ab93a4a8d4604690bdcc9b777fcf14776bacad957e734ff70",
+      "seconds": 69.372,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 90,
+      "input": "e750543bc1e1fae0927fc800dc9ede49db6fc335a120da7a48fcf83045d60747",
+      "vehicle": 337,
+      "pedestrian": 10,
+      "occupied": 347,
+      "path": "arrays/cpu_stream_actual_3_sequence_090.npz",
+      "sha256": "8b23fe1717d5afdc7a075fcd31e1d31115503c6965b7cd9c278907dfcabd7135",
+      "seconds": 67.61,
+      "rss_MiB": 1451.2
+    },
+    {
+      "raw": 95,
+      "input": "b60fbfa82bbc59a8b6895f7456776ab24e10829a8891206ee7b7ea1c43376427",
+      "vehicle": 343,
+      "pedestrian": 13,
+      "occupied": 356,
+      "path": "arrays/cpu_stream_actual_3_sequence_095.npz",
+      "sha256": "2e86d3bc892af3c25e101bcf1b6b36c7ec3657dcbe4d5a78c31ca98a238fb4a6",
+      "seconds": 70.864,
+      "rss_MiB": 1451.2
+    }
+  ],
+  "ok": true,
+  "peak_MiB": 1451.2
+}

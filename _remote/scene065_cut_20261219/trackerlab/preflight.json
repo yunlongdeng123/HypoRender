@@ -1,0 +1,61 @@
+{
+ "protocol": 1,
+ "ticks": 20,
+ "paired_ticks": 16,
+ "verified_arms": 4,
+ "source": "f06d636b67a9dc8108ebc369e43fe2526e21cbfebb33e42ea4e07ade4a8c0069",
+ "weights": {
+  "uniad": {
+   "path": "uniad/u101.pth",
+   "size": 996345538,
+   "sha256": "0ad0c2f5dc9788a41c313305779ea49346aeb742d1f6bb5ad25c46f9beffc990"
+  },
+  "sparsedrive": {
+   "path": "trackerlab/sparsedrive/stage2.pth",
+   "size": 1033678905,
+   "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+  },
+  "vad": {
+   "path": "trackerlab/vad/VAD/ckpts/VAD_base.pth",
+   "size": 707221363,
+   "sha256": "4086547b921fee23139b09f0b79fd53a8b66dd02dd791ea80454d8237cefe4c4"
+  },
+  "stp3": {
+   "path": "trackerlab/stp3/STP3_plan.ckpt",
+   "size": 129125136,
+   "sha256": "62de2739211dd0d591d125440db7969488b2304ae58531594f60fa47f7e424bd"
+  }
+ },
+ "code": {
+  "trackerlab/preflight.py": "84fde2869640f6d1e233d7b8418363883d5a8892e75c9e5a473485b740b8a8ca",
+  "trackerlab/benchmark.py": "e503458999596a9ea00bf51dd089c6a02992b59a9ed06ea31b333dec884e3b22",
+  "trackerlab/inputs.py": "c128bd429750b22c356079067a320b623f848c6e266d94769d849294cba2cfa0",
+  "trackerlab/inputs.json": "879c80b20c3ecc0cf12c76525837d31c08deb16b083154cb096070454c261791",
+  "trackerlab/rear_attention.py": "7f6ee72110bf7a1ad8cc1de2e8cb95f2375c64b523a6496defaa24d69e3eed3b",
+  "trackerlab/rear_attention_test.json": "8529daccb1f8058ca2a82d6c0f1c674777e3d80ec05e070df28673cb76966639",
+  "trackerlab/review_data.py": "3578252f590756550f290e2a1304c58d29200749cfb9e2a6c244285e9a4515ab",
+  "uniad/rear.json": "ab5722847e21a69b600dd7f3de1428d19643606b480dec96c54bc26ce3e3a8b2",
+  "uniad/pose.py": "e57d07baf95c91784b2d05aa82d16d38af5b89c58ec49f15759417c78eed1adf",
+  "uniad/pose101.py": "33b52ca33371136cba1d7a18bbc4743f5bc8412f4af48261bae0cf7e919219ce",
+  "uniad/serve.py": "88ad385f2f7c1d7cce2d314c0aae52327410f10b2895a89c9b32a6578ba01e10",
+  "trackerlab/vad/views.py": "18d7e1fa790352e896efaac07d422c7df82acf1f09d55b599afaaa3679bfd18f",
+  "trackerlab/vad/run.sh": "1a2c6f555171566c5849eee88e475b44ee3c5af9ca96332ce813aef807bd8060",
+  "trackerlab/vad/bridge.py": "fa5e10d48b68623a1f3d1237b4a956be37b049cf85d656ce287bbdfbf50181d7",
+  "trackerlab/vad/input_check.json": "fb8330fe9b69698d9179defdf91fed20230f94ca5b9e717c938d76ac7fdc5153",
+  "trackerlab/vad/cpu_check.json": "1f33f75dbd4407753a9522a513f447723790a82f01791763c897080c8711272e",
+  "trackerlab/vad/cpu_stream.py": "5c8813ac612a9cb23a2dc76b8d88617f311dc4331ce493db5061a18184603b38",
+  "trackerlab/sparsedrive/adapter.py": "bf0e27f7386b5a51a091a42933168ab7b2793c17bd320fd3e602e98da583cdb2",
+  "trackerlab/sparsedrive/run.sh": "f10c4b6f415ea7763a756e9009d3999c02aef58fef830b6112ee5f0b35f7da33",
+  "trackerlab/sparsedrive/model.py": "006ebac61f1661ea98c8a48b7f580fe2e12fb7c36bae716632e317bdf89cfe96",
+  "trackerlab/sparsedrive/parser_vendor.py": "fb027e9afa2f0c6f5925cf58c42df4df60a908002523da8dee5fc788ca3e871d",
+  "trackerlab/sparsedrive/native_import.json": "92542ce1372a7f71d8466088b5bf780c675d079ea44df396cf8f08bc0610dde7",
+  "trackerlab/stp3/views.py": "53b21ae7ceca0aeea7f73accedf2a54370ea77f3b845faff54c0d9ced4d2a002",
+  "trackerlab/stp3/run.sh": "3db1035ad62e29b67332cf4af1510f872cdeadfc3006e690ed67a2e6735c068b",
+  "trackerlab/stp3/net.py": "0ce9efc38e5b350f8181a9af91adfc28b75836376d2d921aa97150659b695f1b",
+  "trackerlab/stp3/run.py": "2e703cc8872681125a6843aef86b29161dcaa49e4b977526e569a11340a15865",
+  "trackerlab/stp3/score.py": "e155b16d6906acbd995bc651b7e061a4ac6b46ac670f8bbd1a24c80b91c1229b"
+ },
+ "association": "6d764bc68b3d46beed9e964f6d6b12d4b5bd44bc36de5f405530e2821b13c6ed",
+ "gpu_tested_here": false,
+ "feedback": false
+}

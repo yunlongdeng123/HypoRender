@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a17 加塞 · 四模型感知对照</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0a1017;color:#edf4fb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,p,figure{margin:0}main{max-width:1490px;margin:auto;padding:21px clamp(12px,2.5vw,38px) 40px}
+:root{--base:#111c28;--line:#2b4054;--f:#95abc3;--a:#67e6d0;--b:#ffc077;--c:#97bfff;--d:#e2a5fa}
+a{color:#94caff;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(22px,2.4vw,33px);letter-spacing:-.6px}h2{font-size:19px}small,.muted,figcaption{color:var(--f);font-size:13px}
+nav,.line,.head,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.line,.head{justify-content:space-between}nav{font-size:13px;margin-bottom:16px;color:var(--f)}
+button,input{cursor:pointer;accent-color:var(--a);font:inherit}button{border:1px solid #37516a;color:inherit;border-radius:7px;background:#122234;padding:4px 10px}button:hover,button:focus-visible,.active{background:#203d47;border-color:var(--a);color:var(--a)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}.tag{border:1px solid #365066;border-radius:6px;padding:1px 8px;font-size:13px;color:#a9c1da}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 14px}
+article,section,figure{border:1px solid var(--line);border-radius:12px;background:var(--base);min-width:0;overflow:hidden}article{padding:12px 16px;box-shadow:inset 0 2px var(--ink)}article b{color:var(--ink);font:600 24px/1.4 system-ui}article span,article small{display:block}
+section{padding:17px 20px;margin-top:16px}.a{color:var(--a)}.b{color:var(--b)}.c{color:var(--c)}.d{color:var(--d)}
+.viewer{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,.69fr) minmax(0,.75fr);gap:12px;align-items:stretch}
+figure>div:first-child,.bottom{padding:8px 12px;border-bottom:1px solid var(--line)}.bottom{border-top:1px solid var(--line);border-bottom:0;color:var(--f);font-size:13px}
+.pic{position:relative;aspect-ratio:1.5;background:#080f17;overflow:hidden}.pic video{width:300%;transform:translateX(-33.33333333%);display:block}
+#overlay{position:absolute;inset:0;width:100%;height:100%}#fallback{position:absolute;inset:0;display:grid;place-items:center;background:#0f1b29}#fallback[hidden]{display:none}
+#bev{display:block;width:100%;height:100%;position:absolute;inset:0}.map{position:relative;min-height:230px;flex:1}.flex{display:flex;flex-direction:column}
+#facts{padding:0 14px}.fact{padding:11px 0;border-bottom:1px solid var(--line)}.fact:last-child{border:0}.fact strong{font-size:16px}.fact p{color:#abc0d6;font-size:13px}
+.seek{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px}.seek input{min-width:110px;flex:1}.mono{font:600 17px ui-monospace,Consolas,monospace}
+input[type=checkbox]{margin:0 4px 0 0;vertical-align:middle}.legend{font-size:13px;display:flex;gap:6px 15px;flex-wrap:wrap;padding:10px 12px}label{cursor:pointer}
+.scroll{overflow:auto;margin-top:9px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{white-space:nowrap;padding:8px 12px;border-bottom:1px solid var(--line)}th{font-weight:500;color:#9eb6cd}td:first-child,th:first-child{padding-left:2px}td:last-child{padding-right:2px}tr:last-child td{border-bottom:none}
+#bars{display:grid;grid-template-columns:112px repeat(20,minmax(26px,1fr));gap:4px 3px;align-items:center;min-width:725px;font-size:13px;padding:4px 2px 10px}
+#bars button{color:#9db2c9;background:#1e2e40;border-color:transparent;padding:3px 0;border-radius:4px;font-size:12px;height:28px}
+#bars button.on{background:#17534e;color:#9dfce3}#bars button.off{background:#4b3328;color:#ffd5ad}#bars button[data-here]{outline:1px solid white;outline-offset:-1px}
+.pipeline{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:15px 0;color:var(--f)}.pipeline>div{display:grid;gap:6px;flex:1}.pipeline span{background:#182a3e;padding:10px 6px;border-radius:7px;text-align:center;line-height:1.55;color:#d9e9f8;border:1px solid #334e68}.pipeline span small{display:block}
+footer{margin-top:16px;font-size:13px;color:var(--f)}summary{cursor:pointer}details{margin-top:14px;color:#adc1d6}
+@media(max-width:1070px){.cards{grid-template-columns:1fr 1fr}.viewer{grid-template-columns:1.6fr 1fr}.viewer>figure:last-child{grid-column:1/-1}#facts{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.fact{border:none}.pipeline{font-size:13px}}
+@media(max-width:680px){.viewer{grid-template-columns:1fr}.cards{gap:8px}article{padding:9px 10px}article b{font-size:20px}section{padding:13px 12px}.map{height:320px;flex:auto}#facts{display:block}.pipeline{flex-direction:column}.pipeline>div{width:100%}.pipeline i{transform:rotate(90deg)}.seek input{order:3;flex-basis:100%}.head{gap:6px}article small{font-size:12px}}
+</style></head>
+<body><main>
+<nav><span>SCENE 065　/　a17 固定加塞　/　2 Hz</span><div class="tools"><a href="tracking.html">UniAD 原始诊断</a><a href="https://zju3dv.github.io/StreetWorld/#leaderboard" target="_blank" rel="noopener">StreetWorld 榜单 ↗</a></div></nav>
+<div class="head"><h1>同一段加塞，哪些模型还能看到 a17？</h1><span class="tag">固定自车轨迹 · 离线重放</span></div>
+<p class="muted">raw000–095 共 20 次决策。右侧车辆 a17 向左切入，raw075 起 UniAD 连续五次没有输出匹配框。</p>
+<div class="cards" id="cards"></div>
+<div class="seek">
+<button id="prev" aria-label="上一时刻">←</button><button id="play">播放</button><button id="next" aria-label="下一时刻">→</button><input type="range" id="tick" min="0" max="19" value="15" aria-label="决策时刻">
+<span id="stamp" class="mono a"></span><span id="speed" class="muted"></span>
+</div>
+<div class="viewer">
+<figure><div class="line"><strong>正前视 · 输入回放</strong><small id="source"></small></div>
+<div class="pic"><video id="vid" muted playsinline preload="metadata" src="media/diff115_L1.mp4"></video><div id="fallback" hidden>视频仅在实验工作台本地可用</div><svg id="overlay" viewBox="0 0 480 320"></svg></div>
+<div class="legend"><label class="a"><input type="checkbox" id="cube" checked>SparseDrive 三维框</label><label class="c"><input type="checkbox" id="anno" checked>评估区域</label><label><input type="checkbox" id="det">二维关联</label><select id="algo" aria-label="二维跟踪器"><option value="iou">IoU</option><option value="sort">SORT</option><option value="byte">ByteTrack</option></select></div></figure>
+<figure class="flex"><div class="line"><strong>鸟瞰位置</strong><small>自车后轴原点 · 米</small></div><div class="map"><svg id="bev" viewBox="0 0 272 365"></svg></div><div class="bottom"><span class="c">虚线为 a17 真值</span>　<span class="d">紫色为车辆占据凸包</span><br><label><input id="rear" type="checkbox">叠加黑图后摄对照</label><small id="rearHint"></small></div></figure>
+<figure><div class="line"><strong>模型读数</strong><small id="step"></small></div><div id="facts"></div></figure>
+</div>
+<section><div class="line"><h2>逐时刻匹配</h2><small>点选任意格跳转　<span class="a">有匹配</span>　<span class="b">未匹配</span>　灰色为未测</small></div>
+<div class="scroll"><div id="bars"></div></div>
+<p class="muted">三维匹配要求车类分数 ≥ 0.30、中心误差 ≤ 2.5 米，且最近的真实车辆为 a17。UniAD 先经过自身的跟踪筛选。二维匹配要求与 a17 正前视评估框的 IoU ≥ 0.30。跟踪行的数字代表各自模型内的 ID，ST-P3 行的数字代表覆盖车身的车辆格数。VAD 在 raw075 的最近候选分数为 0.324，中心误差 2.80 米，距离门槛放宽至 3 米时可匹配。</p>
+</section>
+<section><div class="line"><h2>后三摄补黑，会影响前方吗？</h2><a href="../../../_remote/scene065_cut_20261219/trackerlab/stp3/paired.json">ST-P3 配对记录 ↗</a></div>
+<p>raw075 的前方区域有 <strong class="d">124 格</strong>车辆占据发生变化，a17 车身内的 50 格逐格一致。选择下表时刻可在鸟瞰图中叠加后摄补黑的结果。</p>
+<div class="scroll"><table><thead><tr><th>时刻</th><th>三前摄 · 前方格数</th><th>补黑 · 前方格数</th><th>前方变化</th><th>a17 内变化</th><th>区域中心纵向偏差 · 三前摄 → 补黑</th></tr></thead><tbody id="rearPairs"></tbody></table></div>
+<p class="muted">前方区域取纵向 0 至 30 米、左右各 6 米，共 1,440 格。纵向偏差取与 a17 相交的单个连通区域质心减去车身中心，负值表示偏近。raw095 补黑后，该区域扩大至 332 格，可能包含多个物体。</p></section>
+<section><div class="line"><h2>固定检测框，单独更换关联算法</h2><div class="tools"><select id="arm" aria-label="关联输入"><option value="actual">原回合输入</option><option value="native">35K 原生</option><option value="clean">35K 清路面</option><option value="nine">仅 raw075 换 Qwen 引导</option></select><a href="../../../_remote/scene065_cut_20261219/trackerlab/assoc.json">记录 ↗</a></div></div>
+<div class="scroll"><table><thead><tr><th>算法</th><th>全段匹配</th><th>raw060–095</th><th>后段同一 ID</th><th>后段平均 IoU</th><th>未匹配时刻</th></tr></thead><tbody id="assoc"></tbody></table></div>
+<p class="muted">SSDLite320 · MobileNetV3 Large · 正前视。输入先缩放到 1600 × 900，每种算法共享检测结果。<a href="https://github.com/abewley/sort">SORT</a> 与 <a href="https://github.com/FoundationVision/ByteTrack">ByteTrack</a> 使用上游实现，保活上限设为 2 次决策。ByteTrack 保留低分二次关联，并另测只给高分框的对照。</p></section>
+<section><div class="line"><h2>同一历史下，只替换 raw075 的正前视</h2><a href="../../../_remote/scene065_cut_20261219/trackerlab/scores_cpu.json">三维结果 ↗</a></div>
+<div class="scroll"><table><thead><tr><th>观测指标</th><th>原回合</th><th>Qwen 引导</th><th>输入控制</th></tr></thead><tbody id="paired"></tbody></table></div>
+<p class="muted">ReCam 条件保持清理后的 35K。17 帧因果窗口仅将源视频最后 9 帧改为通过检查的 Qwen 修复图，驾驶模型只在 raw075 收到替换图。</p></section>
+<section><div class="line"><h2>输入与评估流程</h2><a href="../../../_remote/scene065_cut_20261219/trackerlab/preflight.json">开卡前核验 ↗</a></div>
+<div class="pipeline" aria-label="感知实验架构"><div><span>固定世界状态<small>历史自车位姿与三前视</small></span></div><i>→</i><div><span>图像与标定核验<small>2 Hz · 按时间顺序</small></span></div><i>→</i><div><span>SSDLite → 三种关联</span><span>UniAD / SparseDrive</span><span>VAD / ST-P3</span></div><i>→</i><div><span>模型输出<small>二维框 · 三维框 · 占据</small></span></div><i>→</i><div><span>与世界真值匹配<small>身份 · 定位 · 覆盖率</small></span></div></div>
+<div class="scroll"><table><thead><tr><th>模型</th><th>榜单排名 · RC</th><th>本轮读数</th><th>验证范围</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p class="muted">选型依据为 <a href="https://zju3dv.github.io/StreetWorld/assets/project-page-dist/leaderboard/nuscenes.json">StreetWorld · nuScenes 全部 650 场景 · 2 Hz</a> 的路线完成率 RC。上表最后两列为 Waymo scene-065 实验。原回合前 12 次使用清理后 35K，后 8 次正前视使用 ReCam。左右前视保持 35K。UniAD、SparseDrive、VAD 后三摄为黑图，ST-P3 单列有无黑图的结果。</p>
+<details><summary>复现配置与证据</summary><div id="refs"></div></details></section>
+<footer><strong>免责声明</strong>　固定的是原 UniAD 回合的自车运动。新模型的预测没有写回车辆动力学，不能据此判断是否会刹车或避免碰撞。各模型的分数未经跨模型校准。二维关联、三维定位和车辆占据分别评估，ST-P3 的连通区域可能包含邻车。CPU 分块或替代算子的数值仍需与原版 GPU 对照。</footer>
+</main><script src="tracker_view.js"></script><script src="trackers.js"></script></body></html>
