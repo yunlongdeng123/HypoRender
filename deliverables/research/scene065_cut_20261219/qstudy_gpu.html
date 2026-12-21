@@ -121,6 +121,11 @@ footer{margin:16px 0}
 <p>raw075 的 VAD 分数从九帧引导的 0.296 升到 17 帧引导的 0.488，候选中心距 a17 为 1.18 米。raw080 在 17 帧引导下为 0.120，仍低于 0.30。</p>
 <p>UniAD 在两个时刻均低于 0.35。SparseDrive 仍匹配 ID 7，但 raw075 的规划与原 ReCam 相差最多 3.64 米。</p>
 </section>
+<section id="q-range-findings" hidden>
+<h2>6 米与 12 米的完整配对</h2>
+<p>冷启动的 UniAD 在 6 米下四种输入均为 0/4，在 12 米下为 3/4 或 4/4。保留历史后，VAD 在 6 米下从原生 0/4 升到 Qwen + ReCam 3/4，SparseDrive 从 3/4 升到 4/4。</p>
+<p>VAD 冷启动在两档均为 0/4。距近、图像输入和历史状态对三种模型的影响各不相同。</p>
+</section>
 <div class="tabs" id="phases" aria-label="实验组"></div>
 <section id="pending" hidden><h2>等待 GPU 核验回执</h2>
 <p class="caption">图像实验使用 5 个决策时刻。距离实验在 4 个时刻分别将净距设为 6 米和 12 米。核验完成后显示各模型的逐项结果。</p></section>
@@ -173,6 +178,7 @@ if(!data) {document.getElementById('pending').hidden=false;return;}
 const records=data.records;
 const $=id=>document.getElementById(id);
 if (!data.fixture && records.window) $('q-window-findings').hidden=false;
+if (!data.fixture && records.distance) $('q-range-findings').hidden=false;
 const names={uniad:'UniAD',vad:'VAD',sd:'SparseDrive'};
 const arms={native_front:'原生 35K',clean:'清理后 35K',qwen:'直接 Qwen',actual:'原 ReCam',last:'1 帧引导',four:'4 帧引导',nine:'9 帧引导',seventeen:'17 帧引导'};
 const rangeArms={native:'原生 35K',qwen:'直接 Qwen',native_recam:'原生 + ReCam',qwen_recam:'Qwen + ReCam'};
