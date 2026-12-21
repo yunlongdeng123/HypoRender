@@ -19,7 +19,7 @@ tr.choice{background:#173b3b}#choices button{padding:2px 9px;font-size:14px}.tag
 @media(max-width:600px){body{font-size:14px}section,details,.card{padding:12px}h2{font-size:18px}canvas{aspect-ratio:3.3/1}td,th{padding:5px 7px}.bar{gap:6px}button,select{padding:5px 8px}.inner .row{gap:3px 10px;padding:6px 8px}#ticks button{min-width:65px}}
 </style></head>
 <body><main>
-<header><span>SCENE 065　/　SparseDrive-S　/　仿真可信度</span><nav><a href="bev.html">物体级回放 ↗</a><a href="#decision">a17 预测</a><a href="#input">实拍与 35K</a><a href="#method">复核记录</a></nav></header>
+<header><span>SCENE 065　/　SparseDrive-S　/　仿真可信度</span><nav><a href="trust.html">无编辑闭环复核 ↗</a><a href="bev.html">物体级回放 ↗</a><a href="#decision">a17 预测</a><a href="#input">实拍与 35K</a><a href="#method">复核记录</a></nav></header>
 <h1>车头向右偏 2.61°，六条规划会怎样？</h1>
 <p>未加塞的 raw025，固定实拍产生的六条相对规划和 a17 原轨。单独换成闭环自车的朝向，未来 3 秒内避开 a17 的候选从 <strong>6 条</strong>降到 <b class="bad">0 条</b>。35K 原轨输入得到相同结果。</p>
 <section><div class="row"><h2><span class="tag">01</span>只改变自车起始朝向</h2><select id="src" aria-label="候选轨迹来源"><option value="real0">实拍 · 原轨</option><option value="native0">35K · 原轨</option><option value="base0">35K · 未加塞闭环存档</option></select></div>

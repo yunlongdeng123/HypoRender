@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无编辑闭环 · SparseDrive 与仿真器复核</title>
+<style>
+:root{color-scheme:dark;--line:#2b4050;--ink:#e7f2fa;--light:#a9bece;--mint:#75e6cf;--red:#ffa38d;--blue:#87c9ff;--gold:#ffc172}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#080f17;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:20px 3vw 42px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header,nav,.bar,.row,.legend{display:flex;gap:9px 15px;flex-wrap:wrap;align-items:center}header,.row{justify-content:space-between}header,small,footer,.legend,th{color:var(--light);font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.6vw,37px);margin:20px 0 6px;line-height:1.25}h2{font-size:21px}h3{font-size:16px}p{color:#c2d4e0}strong,.ok{color:var(--mint)}.bad{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+section,.card,details{background:#101d29;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:16px 0}.inner{background:#0b1621;border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}.inner .row{padding:8px 12px}
+.two,.top{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:13px 0}.top{grid-template-columns:minmax(0,1.95fr) minmax(354px,1fr)}.top>div,.two>div{min-width:0}.two .card{margin:0}
+button,select{font:inherit;color:var(--ink);background:#112332;border:1px solid #365267;border-radius:7px;padding:5px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{color:var(--mint);background:#153630;border-color:#60bbaa}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue)}
+#ticks{gap:6px;margin-top:13px}#ticks button{flex:1;font:14px ui-monospace,monospace;padding:7px 6px}.legend{margin-top:10px}.row+.bar,.bar+.bar,.inner+.inner{margin-top:9px}
+input{flex:1;min-width:95px;accent-color:var(--mint);cursor:pointer}output{font:600 16px ui-monospace,monospace;color:var(--mint)}canvas{width:100%;display:block;aspect-ratio:5.9/1}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin:9px 0}td,th{padding:6px 9px;border-bottom:1px solid #263a4a;text-align:right}th{font-weight:500}td:first-child,th:first-child{text-align:left}td:first-child,th:first-child{padding-left:3px}
+tr.choice{background:#173b3b}#choices button{padding:2px 9px;font-size:14px}.tag{font:600 13px ui-monospace,monospace;color:var(--blue);margin-right:9px}
+.stat{background:#0d1924;border-left:3px solid #548ca9;padding:9px 12px;margin-top:12px;border-radius:4px}section p,.card p{margin:7px 0 0}summary{cursor:pointer;font-weight:600}
+.flow{display:flex;align-items:center;gap:9px;margin:14px 0;justify-content:space-between;color:var(--mint)}.flow b{flex:1;padding:10px 5px;text-align:center;color:var(--ink);background:#112939;border:1px solid #315366;border-radius:8px}.flow small{display:block;font-weight:400}
+@media(max-width:1000px){.top,.two{grid-template-columns:1fr}.flow{flex-direction:column}.flow b{width:100%}.flow i{transform:rotate(90deg);line-height:1}.top{gap:4px}}
+@media(max-width:600px){body{font-size:14px}section,details,.card{padding:12px}h2{font-size:18px}canvas{aspect-ratio:3.3/1}td,th{padding:5px 7px}.bar{gap:6px}button,select{padding:5px 8px}.inner .row{gap:3px 10px;padding:6px 8px}#ticks button{min-width:65px}}
+
+canvas{aspect-ratio:4.6/1;min-height:208px;cursor:crosshair}
+#keys,#hints{margin:12px 0}#keys button{font-size:14px;padding:4px 10px}
+#cases{margin:12px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#cases div{background:#0b1722;border-radius:8px;padding:10px 14px;border-top:2px solid var(--accent)}#cases b{display:block;color:var(--accent)}#cases em{font:600 21px system-ui}
+#cases small{display:block}.diagram{border:1px solid var(--line);margin-top:10px;border-radius:9px;background:#0b1722;overflow:hidden}#rank td,#rank th{padding-top:9px;padding-bottom:9px}
+@media(max-width:760px){#cases{grid-template-columns:1fr 1fr}#cases div{padding:8px}#cases em{font-size:18px}canvas{aspect-ratio:1.55/1}}
+</style></head>
+<body><main>
+<header><span>SCENE 065　/　SparseDrive-S　/　无编辑闭环</span><nav><a href="bev.html">物体级回放 ↗</a><a href="sdvalid.html">冻结规划对照 ↗</a><a href="#drive">动力学</a><a href="#adapter">接口核验</a></nav></header>
+<h1>没有加塞，自车仍然右偏并接触 a17</h1>
+<p>四组都从 raw010 接管，a17 沿原始日志行驶。每 0.5 秒用当前车身位姿重渲染 35K 三前视，SparseDrive 重新规划，车辆动力学按 10 Hz 推进。</p>
+<section><div class="row"><h2>右偏从哪里开始？</h2><select id="axis" aria-label="曲线指标"><option value="1">相对日志右移 · 米</option><option value="2">相对车道中心右移 · 米</option><option value="3">相对日志右偏航向 · 度</option><option value="4">自车速度 · 米/秒</option><option value="5">前轮右转角 · 度</option></select></div>
+<div id="cases"></div>
+<div class="diagram"><canvas id="curves" aria-label="四组无编辑闭环同帧曲线"></canvas></div>
+<div class="bar" id="hints"><button id="play">播放</button><input id="scrub" type="range" min="10" max="55" value="50" aria-label="原始帧号"><output id="at"></output></div>
+<div class="bar" id="keys"></div>
+<p class="stat" id="note"></p>
+</section>
+<section><div class="row"><h2>同一场景的四次独立闭环</h2><a href="checks/trust_live.json">逐步核验 ↗</a></div>
+<div class="scroll"><table id="rank"><thead><tr><th>实验</th><th>车身首次越线</th><th>车心首次越线</th><th>raw050 右移</th><th>首次接触</th><th>相对时间</th></tr></thead><tbody id="outcome"></tbody></table></div>
+<small>右移相对同时刻的日志车心，右侧车道分界使用地图线 46。接触时刻由独立多边形扫掠求出，从 raw000 起按 10 Hz 计时。</small>
+<p>原接口与等比裁剪使用相同标定和输出尺寸，等比组同步调整裁剪后的内参。继承控制组用接管前的速度差与偏航角速度估计加速度和转向。四组均保持原权重与控制器。</p>
+<div class="two"><div class="inner" style="padding:12px"><h3>raw010 · 第一次交给控制器的目标</h3>
+<div class="scroll"><table><thead><tr><th>未来 1 秒</th><th>向右</th><th>向前</th></tr></thead><tbody id="start"></tbody></table></div>
+<p>原接口首个转向指令向右 0.456°。raw013 航向相对日志向右偏超过 0.5°，raw018 车心右移超过 10 厘米。</p></div>
+<div class="inner" style="padding:12px"><h3>raw054 · 同一时刻的车道位置</h3>
+<div class="scroll"><table><thead><tr><th>自车控制</th><th>相对车道中心</th><th>与 a17 接触</th></tr></thead><tbody id="controls"></tbody></table></div>
+<p>采用日志未来路径时，同一控制器到 raw054 的最大横向误差是 1.39 厘米。真值跟驰组直接读取物体状态和地图车道。</p></div></div>
+</section>
+<section id="drive"><div class="row"><h2>动力学能否复现日志运动？</h2><a href="checks/trust_dynamics.json">199 帧日志核验 ↗</a></div>
+<p>相机记录包含位姿、速度与角速度，缺少油门、制动和车轮转角。用前 10 帧估计时间偏移，后续 32 个起点分别检查车心终点误差。</p>
+<div class="scroll"><table><thead><tr><th>控制来源</th><th>0.5 秒</th><th>1 秒</th><th>3 秒</th></tr></thead><tbody id="dynamic"></tbody></table></div>
+<small>单位为米。逐步反推使用每步新到达的传感器测量。冻结控制仅使用起点及之前的观测，五个不重叠窗口的三秒平均误差为 0.791 米。延迟为人工注入值。</small>
+</section>
+<section id="adapter"><div class="row"><h2>相机输入、历史缓存与规划输出</h2><nav><a href="checks/trust_official.json">108 对 CPU 输入 ↗</a><a href="checks/trust_history.json">GPU 分层记录 ↗</a></nav></div>
+<p>同一套 Waymo 三前视、三路黑图与直行指令下，官方验证预处理和项目接口的 108 对图像张量逐字节一致。16 次连续决策的骨干网络、特征金字塔输出也一致。时序检测和规划层出现数值差异。</p>
+<div class="two"><div><h3>独立历史 · 16 个时刻</h3><div class="scroll"><table><thead><tr><th>相对原接口</th><th>六点平均差</th><th>1 秒横向差</th></tr></thead><tbody id="history"></tbody></table></div>
+<small>各组从 raw000 清空缓存并独立运行。同步曝光组保留图像，改用帧参考时刻的相机外参。<a href="checks/trust_time.json">曝光对照 ↗</a></small></div>
+<div><h3>固定历史 · 四个独立探针</h3><div class="scroll"><table><thead><tr><th>当次决策的单项干预</th><th>六点平均差</th></tr></thead><tbody id="probe"></tbody></table></div>
+<small>raw010、025、040、050。在相同历史快照上改变单个输入。清空历史组单独重置缓存。<a href="checks/trust_probe.json">探针记录 ↗</a></small></div></div>
+<p>外部自车状态置零的影响接近重复推理波动。内部缓存使用上一时刻的模型估速。后摄占位方式会改变规划，当前数据无法提供同一场景的真实后三摄对照。</p>
+</section>
+<section><h2>实验结构</h2>
+<div class="flow"><b>世界状态<small>原轨周车与自车</small></b><i>→</i><b>35K 三目重渲染<small>当次相机位姿</small></b><i>→</i><b>SparseDrive-S<small>每秒 2 次规划</small></b><i>→</i><b>轨迹跟踪与动力学<small>每秒 10 次更新</small></b><i>→</i><b>车框接触检查<small>回写下一世界状态</small></b></div>
+<p>225 次有效 GPU 推理，其中 44 次用于四组闭环。48 组三目输入与终止观测共 144 张，178 步控制与状态转移复核一致。未运行新增扩散任务。</p>
+<details><summary>记录与复现</summary><nav>
+<a href="checks/trust_ready.json">独立渲染校验 ↗</a><a href="checks/trust_reference.json">相同历史下的接口比较 ↗</a><a href="checks/trust_cpu.json">CPU 后端核对 ↗</a><a href="checks/trust_baseline.json">物体级参照 ↗</a></nav>
+<p>正式闭环使用原生 CUDA 算子，独立 CPU 后端核对不参与控制。三摄各自使用曝光姿态。首轮加载触及进程显存上限后，改为复用等尺寸像素网格并在合成后释放独立层缓存。四个时刻、三路相机的 RGB、深度与实例归属全部匹配存档。</p></details>
+</section>
+<footer>免责声明　仅验证 scene-065 的四组无加塞闭环，每组一次。测得的轨迹差异不能单独归因于渲染、模型或控制器。曝光与后摄替代属于输入敏感性实验。反推控制无法确定实车执行器延迟。未进行新的加塞、扩散或驾驶模型训练。</footer>
+</main><script src="trust_data.js"></script><script src="trust.js"></script></body></html>
