@@ -15,7 +15,7 @@ figure,section{background:var(--panel);border:1px solid var(--line);border-radiu
 .distrow button:focus-visible{outline-offset:-3px}#cause{min-height:26px}#brakeMode{margin:12px 0}
 </style></head>
 <body><main>
-<header><span class="mono">SCENE 065　/　a17　/　SparseDrive-S</span><nav><a href="#rollouts">六组结果</a><a href="#sweep">制动与后车</a><a href="#models">四模型复验</a><a href="trackers.html">固定轨迹回放</a><a href="tracking.html">UniAD 诊断</a></nav></header>
+<header><span class="mono">SCENE 065　/　a17　/　SparseDrive-S</span><nav><a href="bev.html">物体级碰撞复核 ↗</a><a href="#rollouts">六组结果</a><a href="#sweep">制动与后车</a><a href="#models">四模型复验</a><a href="trackers.html">固定轨迹回放</a><a href="tracking.html">UniAD 诊断</a></nav></header>
 <div class="row"><h1>跟住了 a17，为什么仍会碰撞？</h1><span class="pill">6 个闭环 · 378 帧 · 76 次推理</span></div>
 <p>原生加塞组在 11 次模型输入中都保持同一 ID。最后一次决策时，纵向净距只剩 1.54 米，车速仍为 7.53 m/s。</p>
 <nav class="actions" id="pairs" aria-label="对照实验"></nav>

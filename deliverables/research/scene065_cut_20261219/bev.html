@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SparseDrive · 物体级碰撞复核</title>
+<style>
+:root{color-scheme:dark;--bg:#080f17;--box:#101d29;--line:#263c4c;--fg:#e3eef7;--dim:#a3b9cb;--mint:#6ee5cd;--blue:#8ccaff;--red:#ff927f;--amber:#ffbb69}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1560px;margin:auto;padding:20px 3vw 34px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header,nav,.bar,.title,.cap,.metrics,.keys,.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+header,.title,.cap,.metrics{justify-content:space-between}
+header,small,.sub,footer,th,.legend,.metrics{color:var(--dim);font-size:14px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.3vw,34px);line-height:1.35;margin:17px 0 8px}h2{font-size:21px}
+p{color:#c2d3e1}b{color:var(--fg)}strong,.good{color:var(--mint)}.bad{color:var(--red)}.gold{color:var(--amber)}.blue{color:var(--blue)}
+button,select{font:inherit;color:var(--fg);background:#122334;border:1px solid #355166;border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:#60bba9;color:var(--mint);background:#14362f}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue)}
+#groups{gap:6px;margin:18px 0 10px}
+.bar{gap:7px;margin-bottom:10px}
+output{font:600 18px ui-monospace,monospace;color:var(--mint);min-width:76px;text-align:center}
+input{accent-color:var(--mint);flex:1;min-width:95px;cursor:pointer}
+.keys{gap:6px}.keys button{font:14px ui-monospace,monospace;padding:7px 10px}
+.pair,.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article,section{background:var(--box);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.cap{padding:10px 14px;gap:5px}.cap b{font-size:17px}.cap small{font-size:13px}
+.metrics{padding:8px 14px;gap:4px 12px;border-top:1px solid var(--line)}
+canvas{display:block;width:100%;height:clamp(320px,42vh,460px);background:#0a1520}
+.legend{margin-top:8px;gap:5px 16px}
+#desc{border-left:3px solid var(--mint);padding:3px 13px;margin-top:12px;color:#c7dbe8}
+section{padding:16px 19px;margin-top:16px}
+section p{font-size:14px;margin:5px 0 9px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:2px}th{font-weight:500}
+td button{padding:2px 7px;font-size:14px}tr:last-child td{border-bottom:none}
+#matrix{text-align:center}#matrix td:not(:first-child){padding:8px 3px}#matrix th{text-align:center}
+#matrix th:first-child{text-align:left}#matrix .heat{border-radius:5px;display:block;padding:7px 5px;min-width:57px;cursor:pointer}
+.hit{background:#402a2b;color:#ffbbab}.ok{background:#133631;color:#86e5d4}
+.flow{margin:12px 0;display:flex;gap:10px;align-items:center;justify-content:center;color:var(--blue)}
+.flow b{background:#142d40;padding:11px 8px;text-align:center;border:1px solid #31516a;border-radius:8px;flex:1;font-size:14px;font-weight:600}
+.flow small{font-weight:400;display:block;margin-top:4px}
+footer{margin-top:18px}summary{color:var(--blue);cursor:pointer;padding:8px 0}
+@media(max-width:990px){.split{grid-template-columns:1fr;gap:0}.keys{width:100%}.cap b{font-size:15px}.metrics{font-size:13px}}
+@media(max-width:720px){main{padding:13px}.pair{grid-template-columns:1fr}.flow{flex-direction:column;gap:5px}.flow i{transform:rotate(90deg)}.flow b{width:100%}body{font-size:14px}section{padding:12px}nav{gap:5px 10px}canvas{height:300px}.keys button{padding:6px}.cap small{font-size:12px}}
+</style></head>
+<body><main>
+<header><span>SCENE 065　/　SparseDrive-S　/　物体级仿真</span><nav><a href="#risk">规划预警</a><a href="#switch">接管时刻</a><a href="#audit">核验方法</a><a href="gpu_live.html">原始闭环 ↗</a></nav></header>
+<h1>没有加塞，为什么也撞上了 a17？</h1>
+<p>同一套动力学重放 SparseDrive 的规划，正常行驶在 <b>raw054</b> 接触，加塞在 <b>raw053</b> 接触。两组从 <b>raw025</b> 起，连续六次规划都与 a17 的后续位置相交。</p>
+<nav id="groups" aria-label="实验组"></nav>
+<div class="bar"><button id="play">播放</button><button id="prev" aria-label="上一帧">←</button><input id="seek" aria-label="同步时刻" type="range" min="0" max="54" value="50"><button id="next" aria-label="下一帧">→</button><output id="stamp"></output><div class="keys" id="keys"></div></div>
+<div class="pair" id="panes"></div>
+<div class="legend"><span style="color:#6ee5cd">■ 自车</span><span class="gold">■ a17</span><span class="blue">■ 后车 a0 / a4</span><span style="color:#c1a6ff">┄ SparseDrive 当前三秒规划</span><span>白色虚线为车道分界</span><span class="bad">虚线红框为预计相交位置 · 实线红框为实际接触</span></div>
+<p id="desc"></p>
+<section id="risk"><div class="title"><h2>逐条检查三秒规划</h2><small>与 a17 首次相交的预计时间 · 秒</small></div>
+<p>将存档中的六个规划点变换到地图坐标，按 10 Hz 插值，与同一时刻的 a17 车框比较。点击任一格可回到该次决策。</p>
+<div class="scroll"><table id="matrix"></table></div>
+<p>自车使用 5.224 × 2.050 米物理框。改用 4.488 × 1.903 米小框、固定航向、补偿传感器旋转位移，或仅检查六个时刻，两组仍各有 6/9 次相交。</p>
+</section>
+<div class="split">
+<section><h2>控制器与轨迹对照</h2><p>点击行首切换回放。无接触时标注观察终点。</p><div class="scroll"><table id="compare"></table></div>
+<p>原控制器跟踪日志后轴路径时，未加塞组至 raw170 的横向误差最大为 1.39 厘米。接管首个 0.5 秒，SparseDrive 计划约 4.29 米，按当前变化率限制直线最大制动仍会走约 5.37 米。</p></section>
+<section id="switch"><h2>什么时候切换到物体级控制？</h2><p>先复现原动作，再切换为真值跟驰和车道控制。两辆后车响应至首次接触或 raw198。表中为与 a17 的最小车框间距。</p><div class="scroll"><table id="response"></table></div><p>纵向决策分别以 2 Hz 和 10 Hz 更新。两种频率在 9 个测试时刻上的接触结论一致。车辆执行均为 10 Hz。</p></section>
+</div>
+<section id="audit"><div class="title"><h2>从物体轨迹到碰撞判定</h2><a href="checks/bev065.json">88 个配置与复核记录 ↗</a></div>
+<div class="flow"><b>日志与固定加塞<small>原始姿态 · 车身长宽</small></b><i>→</i><b>自车轨迹输入<small>存档规划 / 物体跟驰</small></b><i>→</i><b>世界状态更新<small>自车动力学 · 周车响应</small></b><i>→</i><b>车框扫掠检查<small>分离轴 · 多边形复核</small></b><i>→</i><b>逐帧评测<small>对象 · 时间 · 间距</small></b></div>
+<p>原始两个回合的 109 个状态与 87 条执行动作精确复现。两次独立 CPU 重放的汇总和回放数据逐字节相同。88 个配置包含重复对照。两种几何算法对首次接触的判定一致。</p>
+<details><summary>实验参数、判定范围与背景重叠</summary>
+<p>raw010 接管。每 0.5 秒更新六点规划，按原时间戳推进后轴运动学。原控制器使用前 1.5 秒计划，替代控制器采用 StreetWorld iLQR，使用后轴参考并取消墙钟截断。控制器只跟踪冻结计划。日志标定组可使用原轨未来路径作为参照。</p>
+<p>智能驾驶员模型（IDM）从当前物体位置、历史位移和车框选择前车，自车沿地图车道跟踪，纵向加速度范围 −6 至 2.5 m/s²，变化率上限 6 m/s³。后车在各自入场后使用延迟 5 帧的观测，沿已观测路径推进，超出路径时沿切线延伸。a3 及其他周车本轮沿日志运动。</p>
+<p>对 ego、a17、a3、a0、a4、a28、a9、a20 中任一对象与当帧所有在场物体进行配对。用车框中心线性插值与最短角度插值求首次相交。原日志中另有 a19 与 a23、a15 与行人 15 的背景框重叠，已单列。图中仅画关键车辆，回放在各组首次相关接触处停住。</p>
+</details></section>
+<footer>免责声明　SparseDrive 使用已有视觉输入产生的规划，本轮没有重新推理。物体跟驰是独立参照。使用未来 a17 轨迹的相交检查只用于事后评分。结果来自单个场景，车框接触与真实碰撞损伤、实车制动能力分别评价。</footer>
+</main><script src="bev_data.js"></script><script src="bev.js"></script></body></html>
