@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparseDrive · 航向、规划与接触</title><style>
+:root{color-scheme:dark;--line:#2b4050;--ink:#e7f2fa;--light:#a9bece;--mint:#75e6cf;--red:#ffa38d;--blue:#87c9ff;--gold:#ffc172}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#080f17;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:20px 3vw 42px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header,nav,.bar,.row,.legend{display:flex;gap:9px 15px;flex-wrap:wrap;align-items:center}header,.row{justify-content:space-between}header,small,footer,.legend,th{color:var(--light);font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.6vw,37px);margin:20px 0 6px;line-height:1.25}h2{font-size:21px}h3{font-size:16px}p{color:#c2d4e0}strong,.ok{color:var(--mint)}.bad{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+section,.card,details{background:#101d29;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:16px 0}.inner{background:#0b1621;border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}.inner .row{padding:8px 12px}
+.two,.top{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:13px 0}.top{grid-template-columns:minmax(0,1.95fr) minmax(354px,1fr)}.top>div,.two>div{min-width:0}.two .card{margin:0}
+button,select{font:inherit;color:var(--ink);background:#112332;border:1px solid #365267;border-radius:7px;padding:5px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{color:var(--mint);background:#153630;border-color:#60bbaa}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue)}
+#ticks{gap:6px;margin-top:13px}#ticks button{flex:1;font:14px ui-monospace,monospace;padding:7px 6px}.legend{margin-top:10px}.row+.bar,.bar+.bar,.inner+.inner{margin-top:9px}
+input{flex:1;min-width:95px;accent-color:var(--mint);cursor:pointer}output{font:600 16px ui-monospace,monospace;color:var(--mint)}canvas{width:100%;display:block;aspect-ratio:5.9/1}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin:9px 0}td,th{padding:6px 9px;border-bottom:1px solid #263a4a;text-align:right}th{font-weight:500}td:first-child,th:first-child{text-align:left}td:first-child,th:first-child{padding-left:3px}
+tr.choice{background:#173b3b}#choices button{padding:2px 9px;font-size:14px}.tag{font:600 13px ui-monospace,monospace;color:var(--blue);margin-right:9px}
+.stat{background:#0d1924;border-left:3px solid #548ca9;padding:9px 12px;margin-top:12px;border-radius:4px}section p,.card p{margin:7px 0 0}summary{cursor:pointer;font-weight:600}
+.flow{display:flex;align-items:center;gap:9px;margin:14px 0;justify-content:space-between;color:var(--mint)}.flow b{flex:1;padding:10px 5px;text-align:center;color:var(--ink);background:#112939;border:1px solid #315366;border-radius:8px}.flow small{display:block;font-weight:400}
+@media(max-width:1000px){.top,.two{grid-template-columns:1fr}.flow{flex-direction:column}.flow b{width:100%}.flow i{transform:rotate(90deg);line-height:1}.top{gap:4px}}
+@media(max-width:600px){body{font-size:14px}section,details,.card{padding:12px}h2{font-size:18px}canvas{aspect-ratio:3.3/1}td,th{padding:5px 7px}.bar{gap:6px}button,select{padding:5px 8px}.inner .row{gap:3px 10px;padding:6px 8px}#ticks button{min-width:65px}}
+</style></head>
+<body><main>
+<header><span>SCENE 065　/　SparseDrive-S　/　仿真可信度</span><nav><a href="bev.html">物体级回放 ↗</a><a href="#decision">a17 预测</a><a href="#input">实拍与 35K</a><a href="#method">复核记录</a></nav></header>
+<h1>车头向右偏 2.61°，六条规划会怎样？</h1>
+<p>未加塞的 raw025，固定实拍产生的六条相对规划和 a17 原轨。单独换成闭环自车的朝向，未来 3 秒内避开 a17 的候选从 <strong>6 条</strong>降到 <b class="bad">0 条</b>。35K 原轨输入得到相同结果。</p>
+<section><div class="row"><h2><span class="tag">01</span>只改变自车起始朝向</h2><select id="src" aria-label="候选轨迹来源"><option value="real0">实拍 · 原轨</option><option value="native0">35K · 原轨</option><option value="base0">35K · 未加塞闭环存档</option></select></div>
+<nav id="ticks" aria-label="决策时刻"></nav>
+<div class="top"><div>
+<div class="inner"><div class="row"><b>日志位置与朝向</b><span id="s0"></span></div><canvas id="g0" aria-label="日志航向下的自车和 a17"></canvas></div>
+<div class="inner"><div class="row"><b id="heading"></b><span id="s1"></span></div><canvas id="g1" aria-label="替换航向后的自车和 a17"></canvas></div>
+<div class="legend"><span class="ok">■ 自车</span><span class="gold">■ a17</span><span class="bad">■ 接触后</span><span>虚线为其他候选</span><span>前进 →　右侧 ↓</span></div>
+<div class="bar"><button id="play">播放</button><input type="range" min="0" max="30" step="1" value="28" id="horizon" aria-label="未来时刻"><output id="time"></output></div>
+</div>
+<div><h3 id="which"></h3><div class="scroll"><table><thead><tr><th>候选</th><th>原朝向</th><th>替换朝向</th></tr></thead><tbody id="choices"></tbody></table></div>
+<small>数值为距首次接触的秒数。★ 为原模型选中项。</small>
+<div class="stat" id="pose"></div>
+</div></div>
+<p>两幅图都从日志车身中心出发。下表逐项替换闭环相对日志的偏差，统计六条轨迹中未与 a17 接触的数量。</p>
+<div class="scroll"><table><thead><tr><th>规划输入</th><th>日志起点</th><th>只换横向</th><th>只换纵向</th><th>只换位置</th><th>只换朝向</th><th>位置与朝向</th></tr></thead><tbody id="split"></tbody></table></div>
+</section>
+<section id="decision"><div class="row"><h2><span class="tag">02</span>修正 a17 信息，能改变选择吗？</h2><div class="bar"><select id="live" aria-label="闭环存档"><option value="L10">a17 固定加塞</option><option value="base0">未加塞</option></select><select id="tick2" aria-label="重排时刻"></select></div></div>
+<div class="two"><div><div class="scroll"><table><thead><tr><th>交给重排器的信息</th><th>选中</th><th>物理结果</th><th>回退</th></tr></thead><tbody id="rerank"></tbody></table></div>
+<small>先将目标置信度置 1，再分别替换框或运动。六条都被判有风险时，重排器回退到原始分数。</small></div>
+<div><p id="forecast"></p><p class="stat" id="branch"></p>
+<p>固定加塞组 raw025 改选后，原控制器只执行 0.5 秒就收到下一次规划。raw030 起连续五次决策，六条候选都将与 a17 相交。</p></div></div>
+<h3>用同一控制器重放至首次接触或 raw055</h3>
+<div class="scroll"><table><thead><tr><th>替换项</th><th>未加塞</th><th>固定加塞</th><th>加塞组 raw025 加速度</th></tr></thead><tbody id="roll"></tbody></table></div>
+<small>接触时间从 raw000 起算。每次将冻结的局部规划接到当前后轴上，其他车辆按场景轨迹运动。</small>
+</section>
+<section id="input"><h2><span class="tag">03</span>实拍与 35K 的规划差异</h2>
+<p>同一原轨、同一时钟与标定，按 2 Hz 独立积累历史。每次取 9 个决策、每个决策 6 个未来点，表中为三次推理的平均欧氏距离，单位为米。</p>
+<div class="scroll"><table><thead><tr><th>决策范围</th><th>输入处理</th><th>实拍 ↔ 35K</th><th>实拍 ↔ 日志轨迹</th><th>35K ↔ 日志轨迹</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p>保持长宽比、上下居中裁剪并同步更新内参后，两组的实拍与渲染规划差均缩小约一半。raw014–054 使用 35K 拟合时留出的时刻。该处理同时改变了视场和重采样。</p>
+<div class="two"><div class="inner" style="padding:12px"><h3>接管时的半秒前移 · raw010</h3>
+<div class="scroll"><table><thead><tr><th>输入</th><th>原规划</th><th>替换上次估速</th><th>连续替换</th></tr></thead><tbody id="speed"></tbody></table></div>
+<p>当时车速 11.08 m/s。实拍和 35K 下模型内部估速分别为 8.35、8.43 m/s。只改上一次自车估速，半秒目标增大约 0.7 米。</p></div>
+<div class="inner" style="padding:12px"><h3>接管时的执行器状态</h3><p>实车半秒前移 5.304 米。仿真从零加速度开始，按当前直线制动与变化率约束，最短前移 5.373 米。</p><p>用接管前车速差估计制动 −1.53 m/s²，按偏航角速度初始化转向，最短前移降为 5.182 米。原规划仍低于这个值。</p></div></div>
+</section>
+<section id="method"><div class="row"><h2>实验结构与复核</h2><nav><a href="checks/sd_coordinates.json">坐标与时钟 ↗</a><a href="checks/sd_analysis.json">三次实验 ↗</a></nav></div>
+<div class="flow"><b>三前视图像<small>实拍 / 35K</small></b><i>→</i><b>SparseDrive-S<small>冻结权重 · 2 Hz</small></b><i>→</i><b>六条候选轨迹<small>位姿替换 / 重排</small></b><i>→</i><b>控制与运动学<small>10 Hz · 后轴</small></b><i>→</i><b>车框接触<small>连续扫掠复核</small></b></div>
+<p>三次独立加载共 582 次 GPU 推理，262 个决策在 CPU 复算原重排分数并核对选中项。54 组原轨输入中，首个规划点的坐标换算差最大 9.1 毫米。另计 16 次 GPU 和 7 次 CPU 接线测试。</p>
+<details><summary>实验范围与配对方法</summary>
+<p>主实验原轨从 raw000 和 raw004 开始，每组 27 次决策，独立重放取前 11 次。未加塞和加塞存档各 11 次决策。首两帧积累历史，raw010 接管。实拍与 35K 的相机预处理共用标定，非图像输入摘要逐项核对。重放有浮点差异，页面的轨迹与接触明细使用首轮数据。</p>
+<p>a17 按车类、距真值中心不超过 2.5 米、比其他对象更近、分数至少 0.05 的候选中最高分进行关联。每条规划按 0.5 秒采样，使用切线估计车头方向，按后轴偏移还原物理车框。每 0.1 秒插值并在相邻时刻间连续检查车框。预计接触从该次规划开始计时。</p>
+</details></section>
+<footer>免责声明　单场景诊断使用三前视和三路黑图占位。换朝向、替换真值、继承制动均为离线对照，分叉后未重渲染或刷新模型历史。未来轨迹仅用于事后分析。未接触仅指对应窗口内与指定对象的车框关系。</footer>
+</main><script src="sdvalid_data.js"></script><script src="sdvalid.js"></script></body></html>
