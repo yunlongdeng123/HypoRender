@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scene-065 · a17 加塞的图像修复与感知</title>
+<style>
+:root{color-scheme:dark;--bg:#08121c;--panel:#101e2b;--line:#294254;--text:#ebf4fa;--dim:#a8bed0;--mint:#72e1c7;--blue:#94c7ff;--orange:#ffc190}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--text)}
+main{width:min(1360px,95%);margin:0 auto;padding:23px 0 48px}
+nav,.row,.spread,.options,.tabs{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+.spread,nav{justify-content:space-between}
+nav,small,.minor,.sub,footer{font-size:13px;color:var(--dim)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+p,h1,h2,figure{margin:0}
+h1{font-size:clamp(22px,3vw,36px);line-height:1.35;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:18px}
+header{margin:22px 0 14px}
+header p{color:var(--dim);margin-top:8px}
+section,details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:19px}
+button,select{margin:0;font:inherit;font-size:14px;color:var(--text);background:#13273a;border:1px solid #345069;border-radius:7px;padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button[aria-pressed=true]{background:#183d3e;border-color:#5abdaa;color:var(--mint)}
+button[aria-pressed=true]:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;vertical-align:middle;margin-right:7px}
+.tabs{gap:8px;margin:22px 0 12px}
+.tabs:empty,[hidden]{display:none!important}
+.tabs button{font-size:15px;font-weight:600}
+.options{gap:7px}
+.good{color:var(--mint)}
+.warn{color:var(--orange)}
+.sub{display:block;font-weight:400;line-height:1.6}
+.caption{margin:8px 0 0;color:var(--dim);font-size:14px}
+.kicker{display:flex;gap:9px;flex-wrap:wrap;color:var(--dim)}
+.kicker span{padding:3px 9px;border:1px solid var(--line);border-radius:5px}
+.flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1.1fr 24px 1fr 24px 1.3fr 24px 1.1fr;align-items:center;text-align:center;gap:5px;margin:18px 0 8px}
+.flow b,.flow em{font-size:14px;font-weight:500;font-style:normal;color:#d7e9f6;background:#13283a;border:1px solid #2d4a61;border-radius:9px;padding:8px 4px}
+.flow em{color:var(--mint);background:#133333;border-color:#2a625c}
+.flow i{color:#80adc9;font-style:normal;font-size:18px}
+.flow small{display:block;font-size:12px}
+.flow .merge{display:flex;flex-direction:column;gap:5px}
+.over{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:9px;max-width:100%}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}
+th,td{padding:10px 14px;vertical-align:middle}
+th{color:var(--dim);font-size:13px;font-weight:500;background:#0b1926}
+td{border-top:1px solid #263b4c}
+tbody tr:nth-child(2n){background:#112332}
+tbody tr:hover{background:#163044}
+tbody tr.reference{background:#19313c}
+td:first-child{font-weight:600}
+td .value{display:inline-block;min-width:76px;font-size:16px;font-weight:600}
+td .mark{font-size:13px}
+td .track{display:block;height:3px;border-radius:4px;background:#294052;margin:5px 0;width:142px}
+.track i{display:block;height:100%;border-radius:4px;background:currentColor}
+.blank{padding:20px 12px;color:var(--dim);text-align:center}
+.notice{border-left:3px solid var(--orange);padding:6px 12px;margin-top:10px;background:#332b27;color:#ffd1ab}
+#distanceMetrics{margin-top:9px}
+#plans{margin-bottom:0;padding:12px;background:#0c1927}
+.cohort{color:var(--mint);font-weight:600}
+.sep{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+#summary{display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#summary b{font-size:19px;font-weight:600}
+#summary>div{min-width:122px}
+#figures .pictures{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+figure{overflow:hidden;padding:10px;background:#0c1722;border-radius:9px;border:1px solid var(--line)}
+figure img{display:block;width:100%;aspect-ratio:3/2;margin-top:10px;border-radius:5px}
+figure label{color:var(--dim)}
+label select{margin-left:6px}
+details summary{cursor:pointer;font-weight:600}
+code{overflow-wrap:anywhere;color:#b9d8f2}
+details .minor{margin-top:8px}
+footer{margin:16px 0}
+@media(max-width:900px){
+ .flow{grid-template-columns:1fr 24px 1fr 24px 1fr}
+ .flow>i:nth-child(6){display:none}
+ .flow b,.flow em{font-size:13px}
+ .flow .dest{display:contents}
+ td,th{padding:9px 11px}
+}
+@media(max-width:620px){
+ main{width:94%;padding-top:14px}
+ #figures .pictures{grid-template-columns:1fr}
+ section,details{padding:13px}
+ h2{font-size:17px}
+ .row,.spread{gap:10px}
+ .tabs button,button,select{font-size:13px;padding:7px 9px}
+ .flow{grid-template-columns:1fr;gap:1px}
+ .flow>i,.flow>i:nth-child(6){display:block;font-size:16px;line-height:1.3;transform:rotate(90deg)}
+ .flow b,.flow em{padding:5px 7px}
+ .flow small{display:inline;margin-left:6px}
+ .flow .merge{flex-direction:row;justify-content:center}
+ .flow .merge b,.flow .merge em{flex:1}
+ th:first-child,td:first-child{position:sticky;left:0;background:#102232;box-shadow:1px 0 var(--line);z-index:1}
+ td .track{width:126px}
+ #summary{gap:9px}
+ #summary b{font-size:17px}
+ .kicker{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="architecture.html#qstudy">← 返回近距感知诊断</a><span>SCENE 065　/　L1 固定加塞　/　GPU 输入对照</span></nav>
+<header>
+<h1>修复图像后，模型能重新识别 a17 吗？</h1>
+<p>固定历史和左右前视，只换当前正前视。逐项比较候选分数、最终命中和定位误差。</p>
+</header>
+<div class="kicker" id="status"></div>
+<div class="flow" role="img" aria-label="世界状态经 35K 渲染，可选 Qwen 逐帧修复和 ReCam，再供驾驶模型推理，按三维真值评分">
+ <b>世界状态<small>原轨迹或指定净距</small></b><i>→</i>
+ <b>35K 三目<small>固定相机标定</small></b><i>→</i>
+ <div class="merge"><b>保留源图</b><em>Qwen 8 步</em></div><i>→</i>
+ <div class="merge"><b>直接输入</b><em>ReCam 12 步</em></div><i>→</i>
+ <b>三种驾驶模型<small>同一段观测历史</small></b><i>→</i>
+ <b>三维真值评分<small>匹配与定位</small></b>
+</div>
+<section id="q-window-findings" hidden>
+<h2>完整窗口在 raw075 恢复了 VAD 匹配</h2>
+<p>raw075 的 VAD 分数从九帧引导的 0.296 升到 17 帧引导的 0.488，候选中心距 a17 为 1.18 米。raw080 在 17 帧引导下为 0.120，仍低于 0.30。</p>
+<p>UniAD 在两个时刻均低于 0.35。SparseDrive 仍匹配 ID 7，但 raw075 的规划与原 ReCam 相差最多 3.64 米。</p>
+</section>
+<div class="tabs" id="phases" aria-label="实验组"></div>
+<section id="pending" hidden><h2>等待 GPU 核验回执</h2>
+<p class="caption">图像实验使用 5 个决策时刻。距离实验在 4 个时刻分别将净距设为 6 米和 12 米。核验完成后显示各模型的逐项结果。</p></section>
+<section id="summary" hidden></section>
+<div id="main" hidden>
+<section id="imageBox" hidden>
+ <div class="spread"><h2>同帧匹配</h2><div class="options" id="imageTicks" aria-label="观测时刻"></div></div>
+ <p class="caption" id="imageMeta"></p>
+ <div class="spread sep"><div class="options" id="imageMetrics"></div><small>✓ 最终命中　× 未命中　— 无合格候选</small></div>
+ <div class="over" id="matrix"></div><p class="caption" id="matrixNote"></p>
+ <p class="minor" id="unavailable"></p>
+ <div class="spread sep"><h2>共同帧配对</h2><div class="row">
+ <label>A<select id="from" aria-label="对照 A"></select></label>→<label>B<select id="to" aria-label="对照 B"></select></label></div></div>
+ <p id="pairNote" class="caption"></p>
+ <div class="over" id="paired"></div>
+ <p class="caption">命中数涵盖所有共同帧。分数和定位只比较两组均有候选的时刻。差值为 B 减 A，中心误差减少表示定位更接近真值。</p>
+ <details id="plans"><summary>配对帧的平均规划偏移</summary>
+ <p class="caption">在共同帧上分别计算 A 和 B 相对原 ReCam 规划的距离。首点对应 0.5 秒，最大偏移先取每帧 6 个点中的最大值，再对帧取平均。</p>
+ <div class="over" id="planTable"></div></details>
+</section>
+<section id="distanceBox" hidden>
+ <div class="spread"><h2>净距缩短后的命中数</h2><div class="options" id="history"></div></div>
+ <p id="distanceNote" class="caption"></p>
+ <p id="matched" class="cohort"></p>
+ <div class="over" id="counts"></div>
+ <div class="spread sep"><h2>两档净距逐项核对</h2><div class="options" id="distanceTicks"></div></div>
+ <div class="spread"><p id="distanceMeta" class="caption"></p><div class="options" id="distanceMetrics"></div></div>
+ <div class="over" id="detail"></div>
+ <p id="reasons" class="caption"></p>
+</section>
+<p class="minor">匹配要求车辆中心距 a17 不超过 2.5 米、归属正确且输出分数至少 0.30。UniAD 展示过滤前的候选分数，已有轨迹的输出门限为 0.35。VAD 没有持久跟踪 ID。各模型分数适合在同一模型内比较。</p>
+</div>
+<section id="figures" hidden>
+<div class="spread"><h2>raw075 · 固定加塞的正前视输入</h2><small>已归档输入　·　480 × 320　·　点击图片查看原图</small></div>
+<div class="pictures">
+<figure><label>A<select id="photoA"></select></label><a id="linkA" target="_blank" rel="noopener"><img id="pictureA" alt=""></a></figure>
+<figure><label>B<select id="photoB"></select></label><a id="linkB" target="_blank" rel="noopener"><img id="pictureB" alt=""></a></figure>
+</div>
+<p class="caption">Qwen 只在 a17 的可见区域内合成。引导帧数表示 17 帧 ReCam 窗口末尾使用 Qwen 合成图的连续时刻数。</p>
+</section>
+<details id="evidence" hidden><summary>核验回执与复现信息</summary><div id="hashes"></div></details>
+<footer><strong>免责声明</strong>　仅重放固定轨迹，模型规划未执行。三后摄以黑图补位。带历史的距离实验只在当前时刻改变 a17 的位置，距离组单张图重复填充 121 个位置。以上对照不能单独证明实际制动反应或普遍的架构局限。</footer>
+</main>
+<script src="qstudy_gpu_data.js"></script>
+<script>
+'use strict';
+(()=> {
+const data=window.qstudyGPU;
+if(!data) {document.getElementById('pending').hidden=false;return;}
+const records=data.records;
+const $=id=>document.getElementById(id);
+if (!data.fixture && records.window) $('q-window-findings').hidden=false;
+const names={uniad:'UniAD',vad:'VAD',sd:'SparseDrive'};
+const arms={native_front:'原生 35K',clean:'清理后 35K',qwen:'直接 Qwen',actual:'原 ReCam',last:'1 帧引导',four:'4 帧引导',nine:'9 帧引导',seventeen:'17 帧引导'};
+const rangeArms={native:'原生 35K',qwen:'直接 Qwen',native_recam:'原生 + ReCam',qwen_recam:'Qwen + ReCam'};
+const metrics={score:'候选分数',error_m:'中心误差 · 米',first_delta_m:'规划首点 · 厘米',max_delta_m:'规划最大偏移 · 厘米'};
+const titles={window:'完整窗口',image:'图像对照',distance:'净距对照'};
+const images=[60,70,75,80,95], distances=[60,70,75,85];
+const keys=Object.keys, order=['uniad','vad','sd'];
+const num=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):'—';
+const fmt=i=>'raw'+String(i).padStart(3,'0');
+const signed=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(4):'—';
+const avg=x=>x.length?x.reduce((s,v)=>s+v,0)/x.length:null;
+const esc=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const span=(s,c)=>'<span class="'+c+'">'+s+'</span>';
+const note=s=>span(s,'sub');
+const blank=s=>'<div class="blank">'+s+'</div>';
+const table=(id,cols,rows)=>{$(id).innerHTML='<table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+
+ '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';};
+const buttons=(id,choices,current,attr,apply)=>{
+ const panel=$(id);panel.replaceChildren();
+ for(const [key,title] of Object.entries(choices)){
+   const b=document.createElement('button');b.dataset[attr]=key;b.textContent=title;
+   b.setAttribute('aria-pressed',String(key===String(current)));
+   b.onclick=()=>{for(const x of panel.children)x.setAttribute('aria-pressed',String(b===x));apply(key);};
+   panel.appendChild(b);
+ }
+};
+const choose=(id,labels,selected,change)=>{
+ const el=$(id);el.replaceChildren();
+ for(const [k,v] of Object.entries(labels))el.add(new Option(v,k));
+ el.value=Object.hasOwn(labels,selected)?selected:keys(labels)[0];el.onchange=change;
+};
+const value=(a,k)=>{
+ if(!a)return span('未通过','warn');
+ let n=k==='score'?num(a.score,4):k==='error_m'?num(a.error_m):num(a[k]*100,2);
+ let detail=a.candidate!=null?'候选 ID '+a.candidate:'';
+ if(a.id!=null)detail+='　输出 ID '+a.id;
+ const bar=k==='score'&&a.score!=null?'<span class="track"><i style="width:'+Math.min(100,a.score*100)+'%"></i></span>':'';
+ return span(span(n,'value')+span(a.hit?'✓ 命中':'× 未命中','mark')+bar,a.hit?'good':'warn')+(detail?note(detail):'');
+};
+const state={phase:['window','image','distance'].find(k=>records[k]),i:75,m:'score',r:75,h:'cold',d:'score'};
+function renderMatrix(){
+ const g=records[state.phase],t=state.i,k=state.m;
+ const list=keys(arms).filter(a=>g.approved[t].includes(a));
+ $('imageMeta').textContent=fmt(t)+'　·　共享前 '+t/5+' 次 2 Hz 观测　·　ReCam 读取 '+fmt(t-16)+'–'+fmt(t)+' 的 17 帧，输出位置 68。';
+ const desc={native_front:'清理前',clean:'去除原位残影',qwen:'可见车身合成',actual:'清理后 35K 作源图'};
+ const sizes={last:1,four:4,nine:9,seventeen:17};
+ table('matrix',['正前视输入',...order.map(m=>names[m])],list.map(a=>[arms[a]+note(desc[a]||'Qwen '+(a==='last'?'':fmt(t-sizes[a]+1)+'–')+fmt(t)),...order.map(m=>value(g.models[m][t][a],k))]));
+ $('matrixNote').textContent=k==='score'?'分数条表示候选置信度。低分候选仍可用于检查定位。':k==='error_m'?'中心误差取候选框中心与 a17 真值的平面距离。':
+  '相对同模型、同帧原 ReCam 规划的平面距离。首点对应 0.5 秒，最大偏移取 6 个规划点中最大的距离。';
+ const lengths={last:images,four:[70],nine:[75,80],seventeen:state.phase==='window'?[75,80]:[]};
+ const absent=keys(sizes).filter(a=>lengths[a].includes(t)&&!list.includes(a));
+ $('unavailable').textContent=absent.length?'未纳入当前对照的计划分支　'+absent.map(k=>arms[k]).join('、'):'';
+}
+function renderPairs(){
+ const g=records[state.phase],a=$('from').value,b=$('to').value;
+ const both=images.filter(t=>g.approved[t].includes(a)&&g.approved[t].includes(b));
+ $('pairNote').textContent=arms[a]+' → '+arms[b]+'　·　'+(both.length?both.length+' 个共同决策点　'+both.map(fmt).join('、'):'');
+ $('plans').hidden=!both.length||a===b;
+ if($('plans').hidden){$('paired').innerHTML=blank(a===b?'请选择两种不同的输入':'无共同决策点，无法成对比较');return;}
+ table('paired',['模型','命中数 A → B','恢复 / 丢失','候选配对','分数变化均值','中心误差变化均值 · 米'],order.map(m=>{
+  const pairs=both.map(t=>[g.models[m][t][a],g.models[m][t][b]]);
+  const same=pairs.filter(([x,y])=>x.within&&y.within);
+  const sum=pred=>pairs.filter(([x,y])=>pred(x,y)).length;
+  const delta=k=>signed(avg(same.map(([x,y])=>y[k]-x[k])));
+  return [names[m],sum(x=>x.hit)+' / '+both.length+' → '+sum((_,y)=>y.hit)+' / '+both.length,
+   span(sum((x,y)=>!x.hit&&y.hit),'good')+' / '+span(sum((x,y)=>x.hit&&!y.hit),'warn'),same.length+' / '+both.length,delta('score'),delta('error_m')];
+ }));
+ table('planTable',['模型','首点 A → B · 厘米','最大偏移 A → B · 厘米'],order.map(m=>[
+  names[m],...['first_delta_m','max_delta_m'].map(k=>[a,b].map(arm=>
+   num(avg(both.map(t=>g.models[m][t][arm][k]))*100,2)).join('　→　'))]));
+}
+
+const reasons={novel_red:'新增红色亮点',invented_pair:'新增成对灯组',missing_lamp_pair:'成对灯组缺失',
+ lamp_geometry:'灯组几何异常',lost_bright_plate_cue:'车牌亮区缺失',scene_mismatch:'场景相关性过低',
+ visible_rgb_drift:'可见区域颜色偏差过大',vehicle_contrast_drift:'车身明暗结构异常',excessive_correction:'修正范围过大'};
+const gapName={gap12:'12 米',gap06:'6 米'};
+const states={cold:'无历史',warm:'原轨历史 + 当前跳变'};
+const rawChoices=arr=>Object.fromEntries(arr.map(t=>[t,fmt(t)]));
+function renderRangeDetail(){
+ const g=records.distance,t=state.r,h=state.h;
+ const excluded=g.rejected.filter(f=>f.raw===t);
+ $('distanceMeta').textContent=fmt(t)+'　·　'+(h==='cold'?'单次观测':'共享前 '+t/5+' 次 2 Hz 观测')+'　·　'+(g.common.includes(t)?'纳入共同统计':'未纳入共同统计');
+ table('detail',['输入','净距',...order.map(m=>names[m])],keys(rangeArms).flatMap(k=>keys(gapName).map(n=>
+  [rangeArms[k],gapName[n],...order.map(m=>value(g.models[m][n+'/'+t+'/'+h+'/'+k],state.d))])));
+ $('reasons').classList.toggle('notice',!!excluded.length);
+ $('reasons').textContent=excluded.length?'图像门控未通过　'+excluded.map(r=>gapName[r.name]+' '+rangeArms[r.arm]+'（'+r.reasons.map(k=>reasons[k]||k).join('、')+'）').join('　'):'本时刻两档净距下的四组输入均可用于对照。';
+}
+function renderDistance(){
+ const g=records.distance,h=state.h,n=g.common.length;
+ $('distanceNote').textContent=(h==='cold'?'当前观测从空状态开始。':'先重放原轨历史，只在当前步把 a17 移至指定净距。')+'ReCam 分支将单张输入重复至 121 帧，读取位置 60。';
+ $('matched').textContent=n?'共同样本 '+n+' / '+distances.length+'　·　'+g.common.map(fmt).join('、')+'　·　每格从 12 米到 6 米':'无共同样本，两档净距下均通过四组输入门控的时刻为零。';
+ if(n) table('counts',['正前视输入',...order.map(m=>names[m]+' · 12 m → 6 m')],keys(rangeArms).map(a=>[rangeArms[a],...order.map(m=>{
+  const pair=keys(gapName).map(k=>g.hits[m][k+'/'+h+'/'+a]);
+  return pair[0]+' / '+n+'　→　'+span(pair[1]+' / '+n,pair[1]===pair[0]?'':pair[1]<pair[0]?'warn':'good');
+ })]));
+ else $('counts').innerHTML=blank('不计算命中率，仍可单独核对通过门控的输入。');
+ renderRangeDetail();
+}
+function render(phase){
+ state.phase=phase;
+ const g=records[phase],range=phase==='distance';
+ $('pending').hidden=!!g;
+ $('main').hidden=$('summary').hidden=$('evidence').hidden=!g;
+ $('imageBox').hidden=range;
+ $('distanceBox').hidden=!range;
+ if(!g)return;
+ const stats=range?
+  [['实验时刻','4 × 2 档净距'],['两档共同样本',g.common.length+' / 4'],['ReCam 通过门控',(16-g.rejected.length)+' / 16']]:
+  [['决策时刻',images.length+' 帧'],['通过核验的输入',Object.values(g.approved).reduce((s,x)=>s+x.length,0)+' 组'],['ReCam 上下文','17 帧 · 10 Hz']];
+ stats.push(['三模型前向总数（含历史与复验）',g.forwards+' 次']);
+ $('summary').innerHTML=stats.map(([k,v])=>'<div>'+note(k)+'<b>'+v+'</b></div>').join('');
+ const hashes=[['核验文件',g.sha256],['因果窗口清单',g.causal],['完整引导清单',g.window],...order.map(m=>[names[m],g.sources[m]])];
+ $('hashes').innerHTML='<p class="caption">'+titles[phase]+'　·　'+
+  'trackerlab/qstudy　·　<code>python -B audit.py '+phase+' &lt;label&gt;</code></p>'+
+  hashes.filter(x=>x[1]).map(([k,v])=>'<div class="minor">'+k+'　SHA-256　<code>'+esc(v)+'</code></div>').join('');
+ if(range){
+  $('imageTicks').replaceChildren();$('imageMetrics').replaceChildren();
+  buttons('history',states,state.h,'history',h=>{state.h=h;renderDistance();});
+  buttons('distanceTicks',rawChoices(distances),state.r,'raw',t=>{state.r=Number(t);renderRangeDetail();});
+  buttons('distanceMetrics',{score:metrics.score,error_m:metrics.error_m},state.d,'metric',k=>{state.d=k;renderRangeDetail();});
+  renderDistance();
+ }else{
+  $('distanceTicks').replaceChildren();$('distanceMetrics').replaceChildren();
+  buttons('imageTicks',rawChoices(images),state.i,'raw',t=>{state.i=Number(t);renderMatrix();});
+  buttons('imageMetrics',metrics,state.m,'metric',k=>{state.m=k;renderMatrix();});
+  const available=Object.fromEntries(Object.entries(arms).filter(([k])=>images.some(t=>g.approved[t].includes(k))));
+  choose('from',available,'qwen',renderPairs);
+  choose('to',available,available.seventeen?'seventeen':available.nine?'nine':available.last?'last':'actual',renderPairs);
+  renderMatrix();renderPairs();
+ }
+}
+const phases=Object.fromEntries(Object.entries(titles).filter(([k])=>records[k]));
+$('status').innerHTML=(data.fixture?span('模拟数据 · 仅界面测试','warn'):'')+keys(titles).map(k=>span(titles[k]+(records[k]?' · 已核验':' · 待核验'),records[k]?'good':'minor')).join('');
+buttons('phases',phases,state.phase,'phase',render);
+render(state.phase);
+const photos=Object.fromEntries(Object.entries(arms).filter(([k])=>data.figures.includes(k)));
+if(keys(photos).length>=2){
+ $('figures').hidden=false;
+ for(const side of ['A','B']){
+  const update=()=>{
+   const k=$('photo'+side).value,src='media/qstudy/'+k+'.png';
+   $('link'+side).href=src;
+   $('picture'+side).alt='raw075 · '+arms[k];$('picture'+side).src=src;
+  };
+  choose('photo'+side,photos,side==='A'?'qwen':(photos.nine?'nine':keys(photos).at(-1)),update);
+  update();
+ }
+}
+})();
+</script>
+</body>
+</html>

@@ -51,7 +51,7 @@ summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:1
 </div>
 <div class="flow" aria-label="实验组件与数据流"><span>轨迹与三目标定</span> → <span>实拍 / 35K / ReCam</span> → <strong>替换画面或历史</strong> → <span>UniAD · VAD · SparseDrive</span> → <span>候选框与坐标</span> → <strong>用世界真值评分</strong></div>
 <section id="qstudy" hidden>
-<div class="line"><h2>raw075　修复 a17 后，模型能重新匹配吗？</h2><a href="checks/qstudy.json">逐项核验 ↗</a></div>
+<div class="line"><h2>raw075　修复 a17 后，模型能重新匹配吗？</h2><div class="row"><a href="qstudy_gpu.html">GPU 配对复测 ↗</a><a href="checks/qstudy.json">CPU 与归档回执 ↗</a></div></div>
 <div class="flow" aria-label="图像修复与模型评估流程"><span>35K 路面清理</span> → <strong>PE + Qwen 8 步</strong> → <span>门控合成</span> → <strong>可选 ReCam</strong> → <span>固定历史，仅换正前图</span> → <span>三模型评分</span></div>
 <p class="label" id="q-finding"></p>
 <div class="line"><div class="seg" id="q-metrics" aria-label="对照读数"></div><div class="muted" id="q-count"></div></div>

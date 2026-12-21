@@ -2,9 +2,16 @@
 from pathlib import Path
 import io
 import os
+import sys
 import tempfile
 import contextlib
+entry = sys.modules["__main__"]
+paired_path = Path(__file__).with_name("paired.py").resolve()
+if Path(getattr(entry, "__file__", "")).resolve() == paired_path:
+    # The ReCam directory also has a paired.py. Bind the running entry point.
+    sys.modules["paired"] = entry
 import paired as p
+assert Path(p.__file__).resolve() == paired_path
 import causal
 
 
