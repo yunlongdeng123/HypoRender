@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waymo 692 · 过街行人重建准备</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091019;color:#e7f1fa;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;--a:#6ce7ca;--b:#86bdff;--t:#a3b7cb;--o:#ffb570;--l:#28394c;font-variant-numeric:tabular-nums}
+main{width:min(1420px,94%);margin:30px auto 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,36px)}h2{font-size:21px}h3{font-size:16px}
+header,.row,nav,.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid var(--l);padding-bottom:20px}small,p,footer{color:var(--t);font-size:14px}a{color:var(--b);text-decoration:none}a:hover{text-decoration:underline}.tag{font:600 14px Consolas,monospace;letter-spacing:1.6px;color:var(--a)}
+section{margin-top:25px}.cards,.pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.box,details{border:1px solid var(--l);border-radius:11px;background:#101c29;overflow:hidden}.pad,summary{padding:14px 18px}.cards b{font-size:26px;line-height:1.5;display:block}.mint{color:var(--a)}.blue{color:var(--b)}.orange{color:var(--o)}
+button{color:#d7e4f5;background:#142335;border:1px solid #354861;border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit}button.on,button:hover{border-color:var(--a);color:var(--a);background:#153332}button:focus-visible{outline:2px solid white}summary{cursor:pointer;font-weight:600}nav{gap:7px}.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:10px 0;font-size:14px}
+img{max-width:100%;display:block;margin:auto}#shots img{width:100%}#shots a{display:block;position:relative;border-top:1px solid var(--l)}#shots span{position:absolute;left:8px;top:6px;background:#06101bd9;border-radius:5px;padding:2px 8px;color:white;font-size:12px}
+#summary{padding:10px 16px;color:#b4cce0}#support{height:25px;display:flex;gap:1px;cursor:crosshair}#support i{flex:1;min-width:0}#support .current{outline:white solid 2px}input{accent-color:var(--a);width:100%;margin:10px 0 0}.plot{margin:14px 0 0}.label{margin:4px 0;color:var(--t)}.flow{gap:8px;margin:15px 0}.flow div{flex:1;padding:13px 6px;text-align:center;border-radius:8px;background:#132131;border:1px solid var(--l);min-width:130px}.flow b{color:var(--a)}.pair h3{margin-bottom:9px}.caption{padding:8px 16px;text-align:center;color:var(--t)}.sep{height:1px;background:var(--l);margin:14px 0}.stage{margin-top:11px}.stage b{font-size:20px}.stage p{margin-top:5px}footer{border-top:1px solid var(--l);padding:18px 0;margin-top:25px}.note{padding:12px 16px;border-left:3px solid var(--a);background:#112634;margin-top:13px}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}.pair{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr 16px 1fr}.flow b:nth-child(4n){display:none}#support{gap:0}.pad{padding:12px}.bar{font-size:12px}main{margin-top:20px}nav{font-size:13px}button{padding:6px 8px}.cards b{font-size:22px}.cards{gap:8px}.photos{overflow:auto}.strip{min-width:720px}small,p{font-size:13px}}
+</style>
+<main>
+<header><div><div class="tag">WAYMO　/　TRAIN 692　　 CPU 核验</div><h1>过街行人 · 三目高斯重建</h1><p>固定同一条行人轨迹，观察从正前到左前的姿态与遮挡变化。</p></div><nav><a href="../ego692_e2e_20261220/index.html">四模型规划 ↗</a><a href="BASE/README.md">方法与复现 ↗</a><a href="BASE/cpu.json">核验记录 ↗</a></nav></header>
+<div class="cards"><div class="box pad">三目输入<b>198 × 3</b><small>159 训练时刻 · 39 留出</small></div><div class="box pad">行人姿态支持<b class="mint">177 / 198</b><small>135 次拟合 · 42 次短时补齐</small></div><div class="box pad">可变形人体<b>457 个高斯</b><small>24 关节 · 1.70 米</small></div><div class="box pad">训练进度<b class="orange">0 步</b><small>已验证 CPU 反向与恢复</small></div></div>
+<section id="media"><div class="row"><h2>初始化画面</h2><nav id="mode"><button class="on">激光 + 多帧补点</button><button>仅激光背景</button></nav></div>
+<nav style="margin:12px 0" id="controls"></nav>
+<div class="box"><div class="photos"><div class="strip"><div class="bar"><strong>实拍 · 曝光校正</strong><strong>初始高斯 · 未训练</strong><strong>行人可见贡献与激光点</strong></div><div id="shots"></div></div></div><div id="summary"></div></div>
+<p class="label">绿色表示行人高斯贡献，橙色表示三维框内的实测点。CPU 预览使用黑色环境，点击图像放大。</p></section>
+<section class="box pad"><div class="row"><h2>姿态支持范围</h2><nav><span class="mint">■ 正前拟合 70</span><span class="blue">■ 左前拟合 65</span><span>■ 短时补齐 42</span><span class="orange">■ 低置信 21</span></nav></div>
+<div class="plot"><div id="support"></div><input id="frame" type="range" min="0" max="197" value="120" aria-label="逐帧查看姿态来源"></div>
+<div class="row"><b id="label"></b><small id="hits"></small></div>
+<p class="label">低置信区间为 raw000–002、004、029–030、044、046–059。保留位置及背景排除，暂停人体参数更新。</p>
+<details id="pose"><summary>查看四帧和 17 个连续时刻的骨架拟合</summary><nav class="pad" id="fits"><button class="on">四个独立时刻</button><button>raw080–096</button></nav><a id="fitlink" target="_blank"><img id="fit" alt="训练图、关键点与骨架投影"></a><div class="caption">从左至右为训练图、检测关键点、骨架投影。连续段内的留出时刻仅做插值。</div></details></section>
+<section><h2>从观测到独立行人</h2><div class="flow"><div>三路实拍和 LiDAR</div><b>→</b><div>逐路曝光校正</div><b>→</b><div>背景与运动实例分离</div><b>→</b><div>关节蒙皮与时变形变</div><b>→</b><div>高斯渲染与删人复核</div></div>
+<div class="pair">
+<div class="box pad"><h3>相机与场景几何</h3><p>594 个视图的逐图 P95 投影误差中位数从 1.82 降到 1.01 像素。激光初始化得到 49 万个静态点和 14 个其他刚体实例。多帧三角化再补 34,960 个高处静态点。</p><div class="stage"><a href="BASE/rolling.json">相机回执 ↗</a>　<a href="BASE/facade_all.json">高处补点 ↗</a></div></div>
+<div class="box pad"><h3>行人身份与遮挡</h3><p>53,601 条训练观测用于筛选人体颜色证据，扫过区域额外剔除 3,920 个静态候选点。直接拟合的关键点加权误差从 23.91 降至 8.46 像素，按原图分辨率统计。CPU 简化渲染中，28 个含目标的视图删除后恢复，像素差均为零。</p><div class="stage"><a href="BASE/pose/verified.json">姿态回执 ↗</a>　<a href="BASE/init_all.json">点云划分 ↗</a>　<a href="BASE/gallery.json">删除与恢复 ↗</a></div></div>
+</div></section>
+<section><div class="row"><h2>UniAD · 首个航点为什么跟不上？</h2><a href="UNI/README.md">物理核验与复验入口 ↗</a></div>
+<div class="pair"><div class="box pad"><h3>同一控制器 · 首点误差超过 0.50 米</h3><div class="stage row"><span>实测自车轨迹超限</span><b class="mint">0 / 15</b></div><div class="stage row"><span>模型碰撞优化前超限</span><b>5 / 15</b></div><div class="stage row"><span>模型碰撞优化后超限</span><b class="orange">7 / 15</b></div>
+<div class="sep"></div><p>在当前车辆约束下，7 次首点误差下界都超过 0.50 米。raw080 的首点从前移 1.624 米变为后移 0.721 米。raw110、115、120 在优化前已经超限。</p></div>
+<div class="box pad"><h3>占用坐标 · CPU 镜像障碍实验</h3><p>原生实现把半米格中心写回整数数组，40,000 个格中心只剩 9,801 个位置。对称障碍下，原生首点横向响应均为零，保留浮点坐标时恢复为 ±0.173 米。</p><div class="note">开卡后先用四个独立起点做同一占用预测的配对复验，保留原生分支作为对照。</div><div class="stage"><a href="UNI/audit.json">轨迹证据 ↗</a>　<a href="UNI/synthetic.json">合成对照 ↗</a></div></div></div></section>
+<section><h2>开卡后按阶段验收</h2><p class="note">至少 600 秒真实 GPU 短跑与冷恢复 → 从零训练 5K → 四帧外观和删除恢复 → 连续 17 帧与跨摄交接 → 留出评价。</p></section>
+<footer><b>免责声明</b>　当前只完成 CPU 初始化与接线检查。骨架采用 065 的手工 24 关节先验。楼体高处仍有空洞，包袋、脚部、长遮挡和删除残影需在训练后核验。UniAD 的浮点修复仅验证了合成输入，真实场景影响待复测。</footer></main>
+<script>
+const data=EMBED,$=x=>document.getElementById(x);
+const names=['正前拟合','左前拟合','短时补齐','低置信占位'],colors=['#6ce7ca','#86bdff','#ccd6e4','#ffb570'];
+function frame(n){$('frame').value=n;$('label').textContent='raw'+('00'+n).slice(-3)+'　·　'+names[data.flags[n]]+'　·　'+(n%5===4?'留出':'训练');$('hits').textContent='框内激光点　左前 '+data.hits[n][1]+'　正前 '+data.hits[n][0]+'　右前 '+data.hits[n][2];Array.from($('support').children).forEach((e,i)=>e.classList.toggle('current',n===i))}
+$('support').innerHTML=data.flags.map((t,i)=>'<i style="background:'+colors[t]+'" title="raw'+i+' '+names[t]+'" onclick="frame('+i+')"></i>').join('');
+$('frame').oninput=e=>frame(+e.target.value);frame(120);
+function highlight(k,j){Array.from($(k).children).forEach((a,i)=>a.classList.toggle('on',i===j))}
+let group=4,mode=0;
+const groups=[[70],[80],[90],[96],[120,120],[150]];
+function show(i){group=i;let n=groups[i][0];frame(n);highlight('controls',i);highlight('mode',mode);
+$('shots').innerHTML=groups[i].map((k,j)=>{const c=n===150?1:j,src=data.photos[mode][('00'+n).slice(-3)+'_'+c];return '<a target="_blank" href="'+src+'"><img alt="初始几何投影" src="'+src+'"><span>'+(c?'左前视':'正前视')+'</span></a>'}).join('');
+$('summary').textContent=(n===120?'同一时刻，目标位于正前视左缘、左前视右缘。':n===150?'行人已转入左前视。':'目标在正前视内。')+'　'+(mode?'49 万个静态点':'524,960 个静态点，含高处三角化补点')}
+function fit(j){highlight('fits',j);$('fit').src=$('fitlink').href=data.fit[j]}
+if(!data.photos){$('media').hidden=true;$('pose').hidden=true}else{
+$('controls').innerHTML=groups.map((a,i)=>'<button onclick="show('+i+')">raw'+('00'+a[0]).slice(-3)+(i===4?' · 跨摄交接':'')+'</button>').join('');
+['mode','fits'].forEach(k=>Array.from($(k).children).forEach((e,i)=>e.onclick=()=>{if(k==='mode'){mode=i;show(group)}else fit(i)}));show(group);fit(0)}
+</script></html>

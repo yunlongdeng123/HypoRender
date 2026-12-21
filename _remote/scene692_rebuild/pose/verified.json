@@ -1,0 +1,1367 @@
+{
+  "source": "91bf81400a984c1c9379e9991026699aca99659d51550e95ecc8a2851ad00be8",
+  "target": "9tWcSOmR5vZDNsHHEMTrJA",
+  "device": "cpu",
+  "frames": 198,
+  "anchors": [
+    70,
+    80,
+    90,
+    96
+  ],
+  "phases": {
+    "four": {
+      "sha": "e915916742ea8b609fa37980370921bb44a884d81e0fbbde2f65d69345559f35",
+      "measured": 4,
+      "supported": 4,
+      "inputs": 4,
+      "interpolated": [],
+      "held": [],
+      "rejected": [],
+      "metrics": {
+        "iterations": 164,
+        "initial_objective": 5.827301025390625,
+        "final_objective": 1.9871158599853516,
+        "initial_weighted_px": 23.72319984436035,
+        "weighted_px": 8.39686393737793,
+        "weighted_fraction_height": 0.02375938557088375,
+        "max_local_shift_m": 0.06508660316467285
+      },
+      "measured_by_camera": {
+        "FRONT": 4,
+        "FRONT_LEFT": 0,
+        "FRONT_RIGHT": 0
+      }
+    },
+    "clip": {
+      "sha": "bf165adbe66a531a7e305282f863f4baabaf73fb20f34ec5a9aed8309b6380aa",
+      "measured": 14,
+      "supported": 17,
+      "inputs": 14,
+      "interpolated": [
+        84,
+        89,
+        94
+      ],
+      "held": [],
+      "rejected": [],
+      "metrics": {
+        "iterations": 164,
+        "initial_objective": 23.630577087402344,
+        "final_objective": 8.00210952758789,
+        "initial_weighted_px": 30.2727108001709,
+        "weighted_px": 10.002671241760254,
+        "weighted_fraction_height": 0.02598358877003193,
+        "max_local_shift_m": 0.09419839829206467,
+        "adjacent_pairs": 16,
+        "max_joint_delta_rad": 0.5867196321487427,
+        "max_offset_delta_m": 0.02906051278114319
+      },
+      "measured_by_camera": {
+        "FRONT": 14,
+        "FRONT_LEFT": 0,
+        "FRONT_RIGHT": 0
+      }
+    },
+    "all": {
+      "sha": "62bba79f5e41b0f2f4f839f4555ecb5b58809ac1a4fe3cd8f6acf778040c35ea",
+      "measured": 135,
+      "supported": 177,
+      "inputs": 147,
+      "interpolated": [
+        6,
+        9,
+        14,
+        19,
+        20,
+        24,
+        34,
+        39,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134,
+        139,
+        144,
+        149,
+        154,
+        159,
+        164,
+        169,
+        174,
+        179,
+        184,
+        189,
+        194
+      ],
+      "held": [
+        3,
+        27,
+        28,
+        31,
+        32,
+        45,
+        60
+      ],
+      "rejected": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        20,
+        27,
+        30,
+        31,
+        32,
+        45,
+        60
+      ],
+      "metrics": {
+        "iterations": 164,
+        "initial_objective": 172.0035858154297,
+        "final_objective": 63.670291900634766,
+        "initial_weighted_px": 23.905899047851562,
+        "weighted_px": 8.463520050048828,
+        "weighted_fraction_height": 0.024632727727293968,
+        "max_local_shift_m": 0.1566086709499359,
+        "adjacent_pairs": 172,
+        "max_joint_delta_rad": 0.5825812816619873,
+        "max_offset_delta_m": 0.06005227938294411
+      },
+      "measured_by_camera": {
+        "FRONT": 70,
+        "FRONT_LEFT": 65,
+        "FRONT_RIGHT": 0
+      }
+    }
+  },
+  "origin": "Waymo world double, x forward y left z up, yaw projected onto gravity plane",
+  "support": "Train annotations only. Validation world pose interpolated. Person loss restricted to supported training timestamps; filled poses only for display.",
+  "model": "manual 24-joint rig and linear blend skinning, 1.70 m height, matched to a single Waymo ID",
+  "track_max_abs_delta": 2.2737367544323206e-13,
+  "supported_ranges": [
+    [
+      3,
+      3
+    ],
+    [
+      5,
+      28
+    ],
+    [
+      31,
+      43
+    ],
+    [
+      45,
+      45
+    ],
+    [
+      60,
+      197
+    ]
+  ],
+  "filled_ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      44,
+      44
+    ],
+    [
+      46,
+      59
+    ]
+  ],
+  "supported_count": 177,
+  "filled_count": 21,
+  "heldout_from_two_training_neighbors": 39,
+  "filled_training": 15,
+  "supported_validation_pose_interpolations": 33,
+  "train_pose_measurements": 135,
+  "validation_pose_measurements": 0,
+  "kinematic_checks": {
+    "probe": "manual_24_joint_skeleton",
+    "zero_pose": true,
+    "arm": true,
+    "root": true,
+    "blended": true,
+    "shoulder_grad": 0.45999999999999996,
+    "template_tested": false
+  },
+  "checks": "Reproject fitted joints in 480x320 using training camera packets and common scene motion, COCO quality >1",
+  "center_counts": {
+    "FRONT": {
+      "projected": 97,
+      "linked": 99,
+      "crops": 82
+    },
+    "FRONT_LEFT": {
+      "projected": 66,
+      "linked": 68,
+      "crops": 65
+    },
+    "FRONT_RIGHT": {
+      "projected": 0,
+      "linked": 0,
+      "crops": 0
+    }
+  },
+  "projection": {
+    "FRONT": {
+      "association": {
+        "min": 0.309268,
+        "median": 0.836562,
+        "p95": 0.931403,
+        "max": 0.942409
+      },
+      "median_distance_px": {
+        "min": 0.256746,
+        "median": 1.357198,
+        "p95": 3.16733,
+        "max": 4.535373
+      },
+      "median_camera_sync_delta_px": {
+        "min": 0.0,
+        "median": 0.14624,
+        "p95": 1.129129,
+        "max": 1.373282
+      }
+    },
+    "FRONT_LEFT": {
+      "association": {
+        "min": 0.659436,
+        "median": 0.861588,
+        "p95": 0.951538,
+        "max": 0.978434
+      },
+      "median_distance_px": {
+        "min": 1.516974,
+        "median": 2.243215,
+        "p95": 3.51554,
+        "max": 4.670884
+      },
+      "median_camera_sync_delta_px": {
+        "min": 0.0,
+        "median": 1.504392,
+        "p95": 2.880029,
+        "max": 4.483932
+      }
+    }
+  },
+  "sha256": {
+    "fit_pose.py": "fb64cc5af1b868d117aac687f0683d5495fa34a32e39b4177ab980526844871d",
+    "rig.py": "03fe22ae1a0cc4c5985416cb9d6abeeb2c66fd3e19ef88ad9d6b8add6aea70d6",
+    "prepare_actor.py": "2b9acef9564df8c59b9642255617ff7e1989b6f067e00cdfe92d9069dd01f0ed",
+    "detect.py": "69984e105657e3c951454d5437695fe4b56ad777539495cbf21a9cd2c4e7e277",
+    "audit.py": "232d70bfdf93fd96affc6201fc4f145bb4eaf85193957ede6959ad7977e9ddc6",
+    "poses.npz": "b709ef909c2b23708c337372f79938750973cc4fee78252b033c2228050faac2",
+    "cameras.json": "f66390e62e3079df998105655a7a69a7b7a56beaaae8047e2729672a695f24da",
+    "inputs.json": "0f745f7f0ae71d2f5e2afa5fa242a6f63711ab6ea9e1e3a3658b2d5dc47d72f9",
+    "rig.npz": "ab26e607012e8696906d581c32a6305a8d19b93186af8f1957bffb8150d238f5"
+  },
+  "projection_samples": [
+    {
+      "raw": 5,
+      "camera": "FRONT",
+      "observed": 9,
+      "association": 0.309267635610946,
+      "median_distance_px": 0.7207841656586708,
+      "median_camera_sync_delta_px": 0.00770501743688902
+    },
+    {
+      "raw": 7,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.6385470086363992,
+      "median_distance_px": 0.5049385130084629,
+      "median_camera_sync_delta_px": 0.007358727811262193
+    },
+    {
+      "raw": 8,
+      "camera": "FRONT",
+      "observed": 9,
+      "association": 0.6503352406566142,
+      "median_distance_px": 0.4608053280349361,
+      "median_camera_sync_delta_px": 0.011510833918251997
+    },
+    {
+      "raw": 10,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.7156683940861027,
+      "median_distance_px": 0.36956242685353535,
+      "median_camera_sync_delta_px": 0.009797508664304299
+    },
+    {
+      "raw": 11,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.6802010630462527,
+      "median_distance_px": 0.43823360165808745,
+      "median_camera_sync_delta_px": 0.028733987921433266
+    },
+    {
+      "raw": 12,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.6169773857487734,
+      "median_distance_px": 0.5104763859213914,
+      "median_camera_sync_delta_px": 0.015451172751544229
+    },
+    {
+      "raw": 13,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.5344579048297694,
+      "median_distance_px": 0.9511073258242716,
+      "median_camera_sync_delta_px": 0.011825138153618627
+    },
+    {
+      "raw": 15,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.6969813653352455,
+      "median_distance_px": 0.3549796924955658,
+      "median_camera_sync_delta_px": 0.018204477645461195
+    },
+    {
+      "raw": 16,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.7112593391202373,
+      "median_distance_px": 0.25674552683273955,
+      "median_camera_sync_delta_px": 0.008712635989004576
+    },
+    {
+      "raw": 17,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.7844368126994736,
+      "median_distance_px": 0.41447402127385097,
+      "median_camera_sync_delta_px": 0.017909257032463134
+    },
+    {
+      "raw": 18,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.7509285823601619,
+      "median_distance_px": 0.29011019631251095,
+      "median_camera_sync_delta_px": 0.027466321482042644
+    },
+    {
+      "raw": 21,
+      "camera": "FRONT",
+      "observed": 9,
+      "association": 0.7419538512771241,
+      "median_distance_px": 0.5645834706195754,
+      "median_camera_sync_delta_px": 0.011625895641570148
+    },
+    {
+      "raw": 22,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.7445128001390142,
+      "median_distance_px": 1.2532041088193275,
+      "median_camera_sync_delta_px": 0.009447842072230542
+    },
+    {
+      "raw": 23,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.6852318964080295,
+      "median_distance_px": 0.5784919566245553,
+      "median_camera_sync_delta_px": 0.015271539191211232
+    },
+    {
+      "raw": 25,
+      "camera": "FRONT",
+      "observed": 9,
+      "association": 0.8104233754634742,
+      "median_distance_px": 0.5447990846934456,
+      "median_camera_sync_delta_px": 0.04099988821840384
+    },
+    {
+      "raw": 26,
+      "camera": "FRONT",
+      "observed": 8,
+      "association": 0.8997100202857244,
+      "median_distance_px": 1.0212473040622236,
+      "median_camera_sync_delta_px": 0.05348533507081154
+    },
+    {
+      "raw": 33,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.336755770132095,
+      "median_distance_px": 2.1051806681525393,
+      "median_camera_sync_delta_px": 0.08497188221578073
+    },
+    {
+      "raw": 35,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.4250090657202903,
+      "median_distance_px": 0.7979953718896655,
+      "median_camera_sync_delta_px": 0.0741333372018938
+    },
+    {
+      "raw": 36,
+      "camera": "FRONT",
+      "observed": 9,
+      "association": 0.591807436180891,
+      "median_distance_px": 1.0472362913274664,
+      "median_camera_sync_delta_px": 0.15954993962630953
+    },
+    {
+      "raw": 37,
+      "camera": "FRONT",
+      "observed": 8,
+      "association": 0.8171197288997868,
+      "median_distance_px": 0.8016016500766956,
+      "median_camera_sync_delta_px": 0.1628239360326394
+    },
+    {
+      "raw": 38,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.6551533393124752,
+      "median_distance_px": 0.6723260107881183,
+      "median_camera_sync_delta_px": 0.17623861806569885
+    },
+    {
+      "raw": 40,
+      "camera": "FRONT",
+      "observed": 5,
+      "association": 0.6702939394971544,
+      "median_distance_px": 1.7860227955314036,
+      "median_camera_sync_delta_px": 0.14551826513814975
+    },
+    {
+      "raw": 41,
+      "camera": "FRONT",
+      "observed": 8,
+      "association": 0.9215316575544416,
+      "median_distance_px": 0.8199151745832218,
+      "median_camera_sync_delta_px": 0.11854421537152007
+    },
+    {
+      "raw": 42,
+      "camera": "FRONT",
+      "observed": 8,
+      "association": 0.8111543033738744,
+      "median_distance_px": 0.9540435596576605,
+      "median_camera_sync_delta_px": 0.09379390481239565
+    },
+    {
+      "raw": 43,
+      "camera": "FRONT",
+      "observed": 6,
+      "association": 0.676426976731702,
+      "median_distance_px": 0.4310700189454284,
+      "median_camera_sync_delta_px": 0.07804176800699031
+    },
+    {
+      "raw": 61,
+      "camera": "FRONT",
+      "observed": 8,
+      "association": 0.7643333241048926,
+      "median_distance_px": 0.915799123240856,
+      "median_camera_sync_delta_px": 0.10974492888821698
+    },
+    {
+      "raw": 62,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.771248038609019,
+      "median_distance_px": 1.0634984423015983,
+      "median_camera_sync_delta_px": 0.09611550633164723
+    },
+    {
+      "raw": 63,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8261674888093927,
+      "median_distance_px": 1.629316643672026,
+      "median_camera_sync_delta_px": 0.07581990393923121
+    },
+    {
+      "raw": 65,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.7970191886811512,
+      "median_distance_px": 1.2815035800094303,
+      "median_camera_sync_delta_px": 0.08141535104205333
+    },
+    {
+      "raw": 66,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9095792956827073,
+      "median_distance_px": 1.2916752178119535,
+      "median_camera_sync_delta_px": 0.09323228162072131
+    },
+    {
+      "raw": 67,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9424090001537199,
+      "median_distance_px": 0.9593119060994519,
+      "median_camera_sync_delta_px": 0.1150230401814645
+    },
+    {
+      "raw": 68,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.7849257835358276,
+      "median_distance_px": 1.0224002302456423,
+      "median_camera_sync_delta_px": 0.12276372024878784
+    },
+    {
+      "raw": 70,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.7987252731974226,
+      "median_distance_px": 0.7988961764057785,
+      "median_camera_sync_delta_px": 0.2827025569377213
+    },
+    {
+      "raw": 71,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8356623402892098,
+      "median_distance_px": 0.7795489293184361,
+      "median_camera_sync_delta_px": 0.2699472638296395
+    },
+    {
+      "raw": 72,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8678610986712022,
+      "median_distance_px": 0.8111169413058001,
+      "median_camera_sync_delta_px": 0.16679697662728787
+    },
+    {
+      "raw": 73,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9073410017289534,
+      "median_distance_px": 1.0283824824105128,
+      "median_camera_sync_delta_px": 0.1773908468734186
+    },
+    {
+      "raw": 75,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8609859666884204,
+      "median_distance_px": 1.659883111886483,
+      "median_camera_sync_delta_px": 0.09406860930478035
+    },
+    {
+      "raw": 76,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8292462585646849,
+      "median_distance_px": 1.4131121465264491,
+      "median_camera_sync_delta_px": 0.10243316228815355
+    },
+    {
+      "raw": 77,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8740208459218397,
+      "median_distance_px": 1.6123159141538534,
+      "median_camera_sync_delta_px": 0.14696128263592584
+    },
+    {
+      "raw": 78,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8406223865477083,
+      "median_distance_px": 1.101524918335981,
+      "median_camera_sync_delta_px": 0.17115528389864673
+    },
+    {
+      "raw": 80,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8521164345559462,
+      "median_distance_px": 1.3334271603781493,
+      "median_camera_sync_delta_px": 0.12620940055962748
+    },
+    {
+      "raw": 81,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8978661592244821,
+      "median_distance_px": 1.734864809295309,
+      "median_camera_sync_delta_px": 0.15760636281368343
+    },
+    {
+      "raw": 82,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8145663737305803,
+      "median_distance_px": 1.3809689155841818,
+      "median_camera_sync_delta_px": 0.20319228900845435
+    },
+    {
+      "raw": 83,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8343755493777477,
+      "median_distance_px": 1.6738060546059281,
+      "median_camera_sync_delta_px": 0.26083585076081006
+    },
+    {
+      "raw": 85,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9246381393774913,
+      "median_distance_px": 2.3242415789926607,
+      "median_camera_sync_delta_px": 0.3854987216763188
+    },
+    {
+      "raw": 86,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8803437490100069,
+      "median_distance_px": 3.0359889350310736,
+      "median_camera_sync_delta_px": 0.44474729451135325
+    },
+    {
+      "raw": 87,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8457318591713235,
+      "median_distance_px": 2.901481809870717,
+      "median_camera_sync_delta_px": 0.49344489255403945
+    },
+    {
+      "raw": 88,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8233167348880385,
+      "median_distance_px": 1.8217451714327817,
+      "median_camera_sync_delta_px": 0.5267472367171022
+    },
+    {
+      "raw": 90,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9077924994079288,
+      "median_distance_px": 1.9216678787067294,
+      "median_camera_sync_delta_px": 0.45219578774301405
+    },
+    {
+      "raw": 91,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9069772990491315,
+      "median_distance_px": 1.6597679642253453,
+      "median_camera_sync_delta_px": 0.4686954574367662
+    },
+    {
+      "raw": 92,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8861762182018941,
+      "median_distance_px": 1.8533308367219772,
+      "median_camera_sync_delta_px": 0.48932226596247475
+    },
+    {
+      "raw": 93,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8789308326916894,
+      "median_distance_px": 1.8260921352656865,
+      "median_camera_sync_delta_px": 0.053741342207318576
+    },
+    {
+      "raw": 95,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.915643268841381,
+      "median_distance_px": 3.01860131931796,
+      "median_camera_sync_delta_px": 0.05645403709501498
+    },
+    {
+      "raw": 96,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9397795908531977,
+      "median_distance_px": 2.925255922010909,
+      "median_camera_sync_delta_px": 0.5736673800046728
+    },
+    {
+      "raw": 97,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9227197883502314,
+      "median_distance_px": 2.50126142123045,
+      "median_camera_sync_delta_px": 0.5690720279746128
+    },
+    {
+      "raw": 98,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9294910863833703,
+      "median_distance_px": 2.3827329199451235,
+      "median_camera_sync_delta_px": 0.5237862299311806
+    },
+    {
+      "raw": 100,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.888411782608823,
+      "median_distance_px": 1.8943333935396178,
+      "median_camera_sync_delta_px": 0.6845561165654246
+    },
+    {
+      "raw": 101,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9130853464926246,
+      "median_distance_px": 2.187365709523258,
+      "median_camera_sync_delta_px": 0.7814000587324543
+    },
+    {
+      "raw": 102,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9369178211888438,
+      "median_distance_px": 2.3201570416569117,
+      "median_camera_sync_delta_px": 0.7936658551903513
+    },
+    {
+      "raw": 103,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.926905734999339,
+      "median_distance_px": 2.6467355865661952,
+      "median_camera_sync_delta_px": 0.8241499251991176
+    },
+    {
+      "raw": 105,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.9329675354070925,
+      "median_distance_px": 2.598204209637446,
+      "median_camera_sync_delta_px": 0.8625721992797326
+    },
+    {
+      "raw": 106,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.8761380779525556,
+      "median_distance_px": 3.8873955862214227,
+      "median_camera_sync_delta_px": 0.8667018740815581
+    },
+    {
+      "raw": 107,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8374613002393664,
+      "median_distance_px": 4.535373410314829,
+      "median_camera_sync_delta_px": 0.8410377021665307
+    },
+    {
+      "raw": 108,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8709161505432196,
+      "median_distance_px": 3.5304216086727913,
+      "median_camera_sync_delta_px": 0.8583490502606532
+    },
+    {
+      "raw": 110,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8842421715760841,
+      "median_distance_px": 2.41380358283177,
+      "median_camera_sync_delta_px": 1.2159716497027748
+    },
+    {
+      "raw": 111,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8595041390116936,
+      "median_distance_px": 2.1393286114682137,
+      "median_camera_sync_delta_px": 1.1242082063720038
+    },
+    {
+      "raw": 112,
+      "camera": "FRONT",
+      "observed": 12,
+      "association": 0.8880564493440134,
+      "median_distance_px": 2.7066423869725975,
+      "median_camera_sync_delta_px": 1.1331554220919098
+    },
+    {
+      "raw": 113,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.8867552961024676,
+      "median_distance_px": 2.1330331129370146,
+      "median_camera_sync_delta_px": 1.194918444580094
+    },
+    {
+      "raw": 115,
+      "camera": "FRONT",
+      "observed": 11,
+      "association": 0.8411981796123451,
+      "median_distance_px": 3.2239880382751243,
+      "median_camera_sync_delta_px": 1.373282293194014
+    },
+    {
+      "raw": 116,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.6594359440105451,
+      "median_distance_px": 3.5336307943353127,
+      "median_camera_sync_delta_px": 1.5111854813450174e-11
+    },
+    {
+      "raw": 117,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.7816882551708387,
+      "median_distance_px": 2.667622153683039,
+      "median_camera_sync_delta_px": 2.4106435441861664e-11
+    },
+    {
+      "raw": 118,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.851005538707954,
+      "median_distance_px": 2.0299302184350307,
+      "median_camera_sync_delta_px": 0.7310782151798584
+    },
+    {
+      "raw": 120,
+      "camera": "FRONT",
+      "observed": 10,
+      "association": 0.7365248450370296,
+      "median_distance_px": 3.0980804322599593,
+      "median_camera_sync_delta_px": 1.3076089490158754e-11
+    },
+    {
+      "raw": 121,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9384339778563207,
+      "median_distance_px": 2.1279725643324516,
+      "median_camera_sync_delta_px": 0.9271186218791954
+    },
+    {
+      "raw": 122,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9430330431086801,
+      "median_distance_px": 1.7502430325103442,
+      "median_camera_sync_delta_px": 0.8089196619111064
+    },
+    {
+      "raw": 123,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9784343573668784,
+      "median_distance_px": 2.4679170879395116,
+      "median_camera_sync_delta_px": 0.7825967884428988
+    },
+    {
+      "raw": 125,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9559753983883087,
+      "median_distance_px": 2.3644029138522464,
+      "median_camera_sync_delta_px": 0.541461996142538
+    },
+    {
+      "raw": 126,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8425850437866439,
+      "median_distance_px": 2.568158801187008,
+      "median_camera_sync_delta_px": 0.5297276645366934
+    },
+    {
+      "raw": 127,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8960328826107198,
+      "median_distance_px": 2.752458665009538,
+      "median_camera_sync_delta_px": 0.3580044976093121
+    },
+    {
+      "raw": 128,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.7769431059943975,
+      "median_distance_px": 2.507568377919919,
+      "median_camera_sync_delta_px": 0.22274826733883848
+    },
+    {
+      "raw": 130,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.7575401579418026,
+      "median_distance_px": 2.078809920730504,
+      "median_camera_sync_delta_px": 0.5244376663090934
+    },
+    {
+      "raw": 131,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.7977781659805302,
+      "median_distance_px": 2.41437531424287,
+      "median_camera_sync_delta_px": 0.3829610951476684
+    },
+    {
+      "raw": 132,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8591033721575833,
+      "median_distance_px": 1.615310942070223,
+      "median_camera_sync_delta_px": 0.30716794621813537
+    },
+    {
+      "raw": 133,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8761289950695846,
+      "median_distance_px": 2.7053936066462967,
+      "median_camera_sync_delta_px": 0.18937754120763928
+    },
+    {
+      "raw": 135,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9388724438753947,
+      "median_distance_px": 2.5467988737444243,
+      "median_camera_sync_delta_px": 0.3143281052437332
+    },
+    {
+      "raw": 136,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8478445358374121,
+      "median_distance_px": 2.683640688146597,
+      "median_camera_sync_delta_px": 0.31876803334932946
+    },
+    {
+      "raw": 137,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8356435008562474,
+      "median_distance_px": 2.4662256546394126,
+      "median_camera_sync_delta_px": 0.596877588126441
+    },
+    {
+      "raw": 138,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.7662430647061208,
+      "median_distance_px": 2.5022182232829775,
+      "median_camera_sync_delta_px": 0.6704077204997692
+    },
+    {
+      "raw": 140,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8615875705992231,
+      "median_distance_px": 1.5169742409191658,
+      "median_camera_sync_delta_px": 0.5131182903109298
+    },
+    {
+      "raw": 141,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.7979630622553203,
+      "median_distance_px": 1.9895663613998908,
+      "median_camera_sync_delta_px": 0.6826360324897818
+    },
+    {
+      "raw": 142,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8183996170502021,
+      "median_distance_px": 1.6527978391597153,
+      "median_camera_sync_delta_px": 0.9559383031367412
+    },
+    {
+      "raw": 143,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8690140235262445,
+      "median_distance_px": 1.9524765318707928,
+      "median_camera_sync_delta_px": 1.1830250901706025
+    },
+    {
+      "raw": 145,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8585064614626502,
+      "median_distance_px": 2.388170644405286,
+      "median_camera_sync_delta_px": 1.4678321127909344
+    },
+    {
+      "raw": 146,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9482192423030299,
+      "median_distance_px": 1.890825901078944,
+      "median_camera_sync_delta_px": 1.6339729496900004
+    },
+    {
+      "raw": 147,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.8544127575399271,
+      "median_distance_px": 2.120265808310486,
+      "median_camera_sync_delta_px": 1.7759955384615416
+    },
+    {
+      "raw": 148,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.9156428213579891,
+      "median_distance_px": 2.3557316554562906,
+      "median_camera_sync_delta_px": 1.9915684013628812
+    },
+    {
+      "raw": 150,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.8144235077602254,
+      "median_distance_px": 1.767612620777841,
+      "median_camera_sync_delta_px": 1.6806500788089052
+    },
+    {
+      "raw": 151,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.8512540243990545,
+      "median_distance_px": 2.3089136794710843,
+      "median_camera_sync_delta_px": 1.8063555691373345
+    },
+    {
+      "raw": 152,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9381121739163334,
+      "median_distance_px": 2.5618386663720822,
+      "median_camera_sync_delta_px": 1.9462140276560522
+    },
+    {
+      "raw": 153,
+      "camera": "FRONT_LEFT",
+      "observed": 9,
+      "association": 0.9062177859023269,
+      "median_distance_px": 2.2552733421400704,
+      "median_camera_sync_delta_px": 1.97743758307711
+    },
+    {
+      "raw": 155,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8996546539630769,
+      "median_distance_px": 2.757031687180786,
+      "median_camera_sync_delta_px": 2.0517302727622
+    },
+    {
+      "raw": 156,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.8165392099121532,
+      "median_distance_px": 2.395413396614865,
+      "median_camera_sync_delta_px": 2.06847474975526
+    },
+    {
+      "raw": 157,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9569755686223159,
+      "median_distance_px": 2.4283322215208627,
+      "median_camera_sync_delta_px": 2.179467903910839
+    },
+    {
+      "raw": 158,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9082812042537581,
+      "median_distance_px": 2.7318355580076794,
+      "median_camera_sync_delta_px": 1.9081814881286194
+    },
+    {
+      "raw": 160,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8005997444848068,
+      "median_distance_px": 1.958419554434931,
+      "median_camera_sync_delta_px": 1.6824907634971509
+    },
+    {
+      "raw": 161,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8656839084776595,
+      "median_distance_px": 2.025966240487116,
+      "median_camera_sync_delta_px": 1.6802834878001773
+    },
+    {
+      "raw": 162,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9292454004632945,
+      "median_distance_px": 2.1671447307330975,
+      "median_camera_sync_delta_px": 1.701624078000685
+    },
+    {
+      "raw": 163,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9158225493462485,
+      "median_distance_px": 2.022382950732715,
+      "median_camera_sync_delta_px": 1.8270102408924114
+    },
+    {
+      "raw": 165,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8589380101194336,
+      "median_distance_px": 1.9474704494994288,
+      "median_camera_sync_delta_px": 1.646043277077495
+    },
+    {
+      "raw": 166,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8835169693726724,
+      "median_distance_px": 2.2005041774747816,
+      "median_camera_sync_delta_px": 1.5363884175357498
+    },
+    {
+      "raw": 167,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.7478904732481682,
+      "median_distance_px": 2.023930018860876,
+      "median_camera_sync_delta_px": 1.6352321387099953
+    },
+    {
+      "raw": 168,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9171033877533662,
+      "median_distance_px": 2.410918059253514,
+      "median_camera_sync_delta_px": 1.5725398471179008
+    },
+    {
+      "raw": 170,
+      "camera": "FRONT_LEFT",
+      "observed": 10,
+      "association": 0.7769906046241167,
+      "median_distance_px": 2.042281914779947,
+      "median_camera_sync_delta_px": 1.5165908685685054
+    },
+    {
+      "raw": 171,
+      "camera": "FRONT_LEFT",
+      "observed": 7,
+      "association": 0.7739260042113262,
+      "median_distance_px": 1.649876809975393,
+      "median_camera_sync_delta_px": 1.487448575095284
+    },
+    {
+      "raw": 172,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8419496177822843,
+      "median_distance_px": 2.6938822624984815,
+      "median_camera_sync_delta_px": 1.4132738089905694
+    },
+    {
+      "raw": 173,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8677656202505056,
+      "median_distance_px": 1.9637975916453136,
+      "median_camera_sync_delta_px": 1.5169584492028714
+    },
+    {
+      "raw": 175,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8392117206431522,
+      "median_distance_px": 1.9732803234138867,
+      "median_camera_sync_delta_px": 1.5043923301009798
+    },
+    {
+      "raw": 176,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.8076268177561762,
+      "median_distance_px": 1.6576896967517551,
+      "median_camera_sync_delta_px": 1.5205149145359969
+    },
+    {
+      "raw": 177,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.7895654363282731,
+      "median_distance_px": 2.243214557230954,
+      "median_camera_sync_delta_px": 1.5650411248303735
+    },
+    {
+      "raw": 178,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9216333951746912,
+      "median_distance_px": 2.20476196499291,
+      "median_camera_sync_delta_px": 1.5759095620142354
+    },
+    {
+      "raw": 180,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8548603207517806,
+      "median_distance_px": 1.8126114787044019,
+      "median_camera_sync_delta_px": 0.8710085648074293
+    },
+    {
+      "raw": 181,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.7787966425981496,
+      "median_distance_px": 1.934646979536105,
+      "median_camera_sync_delta_px": 0.9194623227737074
+    },
+    {
+      "raw": 182,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9099468761249352,
+      "median_distance_px": 1.986580983893397,
+      "median_camera_sync_delta_px": 1.027065135125039
+    },
+    {
+      "raw": 183,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8253927524435948,
+      "median_distance_px": 2.029811627282448,
+      "median_camera_sync_delta_px": 0.9530805853853339
+    },
+    {
+      "raw": 185,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9087586905323778,
+      "median_distance_px": 1.889422784786786,
+      "median_camera_sync_delta_px": 1.2817776748348022
+    },
+    {
+      "raw": 186,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.922633865204616,
+      "median_distance_px": 1.9259772324952835,
+      "median_camera_sync_delta_px": 1.3063479066000885
+    },
+    {
+      "raw": 187,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8966188764154442,
+      "median_distance_px": 2.061919373454584,
+      "median_camera_sync_delta_px": 1.4678839390508884
+    },
+    {
+      "raw": 188,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9261784225271006,
+      "median_distance_px": 2.2498487698068628,
+      "median_camera_sync_delta_px": 1.6073216933542611
+    },
+    {
+      "raw": 190,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9155912749956675,
+      "median_distance_px": 2.595519434466947,
+      "median_camera_sync_delta_px": 2.079433039220069
+    },
+    {
+      "raw": 191,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9154357352983591,
+      "median_distance_px": 3.3011951303957785,
+      "median_camera_sync_delta_px": 2.34926736417695
+    },
+    {
+      "raw": 192,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.946237048863122,
+      "median_distance_px": 3.206625475148306,
+      "median_camera_sync_delta_px": 2.601916773693564
+    },
+    {
+      "raw": 193,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.9027174166931409,
+      "median_distance_px": 3.443178822964922,
+      "median_camera_sync_delta_px": 2.9495570256568837
+    },
+    {
+      "raw": 195,
+      "camera": "FRONT_LEFT",
+      "observed": 11,
+      "association": 0.9523679690497849,
+      "median_distance_px": 3.6244392187405783,
+      "median_camera_sync_delta_px": 3.6280932794204492
+    },
+    {
+      "raw": 196,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8553527923905012,
+      "median_distance_px": 4.292399771976779,
+      "median_camera_sync_delta_px": 3.999133046395494
+    },
+    {
+      "raw": 197,
+      "camera": "FRONT_LEFT",
+      "observed": 12,
+      "association": 0.8015471456040263,
+      "median_distance_px": 4.67088432506997,
+      "median_camera_sync_delta_px": 4.483932107068768
+    }
+  ]
+}
