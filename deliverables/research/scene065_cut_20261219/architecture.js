@@ -48,7 +48,7 @@ pictures('paired',[['44_real','044 实拍 · 正前'],['44_native','044 原生 �
 function display(mode){
  for(const b of $('modes').children)press(b,b.dataset.mode===mode);
  $('explain').textContent='raw075 · CPU · '+(mode==='short'?'逐组恢复 raw060、065、070 的同一模型状态。':'各自重置模型后单帧推理。')+'候选框超出 2.5 米时，分数只供定位排查。';
- $('outcome').textContent=mode==='short'?'两个同能量扰动下，VAD 的分数相差 0.0933，SparseDrive 相差 0.0027。Qwen 提高了两者分数。':'清空历史后 VAD 四组均未通过定位门限。SparseDrive 四组均匹配，不能把历史效应归入画质差异。';
+ $('outcome').textContent=mode==='short'?'两个同能量扰动下，VAD 的分数相差 0.0933，SparseDrive 相差 0.0027。九帧 Qwen 引导的 ReCam 提高了两者分数。':'清空历史后 VAD 四组均未通过定位门限。SparseDrive 四组均匹配，不能把历史效应归入画质差异。';
  table('obs',['正前输入','像素 RMS','VAD 分数','误差','匹配','SparseDrive 分数','误差','匹配'],variants.map(([key,title])=>{
    const row=[title,fmt(d.pixels[key].rms,2)];
    for(const k of ['vad','sd']){
@@ -60,7 +60,7 @@ function display(mode){
 }
 for(const el of $('modes').children)el.onclick=()=>display(el.dataset.mode);
 display('short');
-table('qwen',['GPU · raw075','原分数','Qwen 分数','原误差','Qwen 误差'],keys.map((k,j)=>{
+table('qwen',['GPU · raw075','原分数','引导后分数','原误差','引导后误差'],keys.map((k,j)=>{
  const r=d.prior[k][15], q=d.prior_nine[k];
  const [e,s]=j===2?d.fork.actual.mean:[j?r.error_m:r.query_error,j?r.score:r.query_score];
  const [e2,s2]=j===2?d.fork.nine.mean:[q.error_m,q.score];

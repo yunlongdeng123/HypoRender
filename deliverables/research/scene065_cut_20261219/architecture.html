@@ -28,6 +28,18 @@ dialog{padding:6px;border:1px solid #416789;border-radius:10px;background:var(--
 summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:10px}.key{font-family:Consolas,monospace}.label{font-size:13px;letter-spacing:.04em;color:var(--mint)}footer{margin-top:16px}
 @media(max-width:950px){.cols,.cards{grid-template-columns:1fr}.cards{gap:6px}.cards b{font-size:18px}.gallery{grid-template-columns:1fr 1fr}}
 @media(max-width:660px){.chart{grid-template-columns:repeat(4,minmax(0,1fr))}.pair{grid-template-columns:1fr}section{padding:12px}body{font-size:14px}.row{gap:6px 14px}.gallery{gap:10px}nav{font-size:12px}}
+#qstudy{scroll-margin-top:12px;border-color:#396b6a}
+#qstudy .seg{margin-top:12px}#qstudy .flow{margin:10px 0}
+#qstudy td{font:15px/1.6 Consolas,monospace}#qstudy td:first-child{font-size:14px;font-family:inherit}
+#qstudy .pick{color:#e4f6ff;background:#172e42}
+#qstudy .quiet{color:#7e9ab2}
+#qstudy .figs{max-width:1060px;margin:10px auto 0}
+#qstudy th:first-child{min-width:142px}
+#qstudy td:first-child,#qstudy th:first-child{position:sticky;left:0;background:var(--panel);padding-right:8px}
+#qstudy .flow small{margin-left:auto}
+#qstudy caption{text-align:left;padding:8px 0;font-size:13px;color:var(--sub)}
+#qstudy .figs img{max-width:100%;border:1px solid var(--line)}
+#qstudy .figs figure{min-width:0}
 </style></head>
 <body><main>
 <nav><span class="label">SCENE 065　/　a17 固定加塞　/　2 Hz</span><div class="row"><a href="trackers.html">固定轨迹回放 ↗</a><a href="tracking.html">UniAD 跟踪 ↗</a><a href="gpu_live.html">闭环对照 ↗</a></div></nav>
@@ -38,6 +50,25 @@ summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:1
 <div><b>45 / 45　·　243 / 243</b>两种 BEV 编码器的车身范围内，每个网格柱都至少有一个参考点投进正前画面。</div>
 </div>
 <div class="flow" aria-label="实验组件与数据流"><span>轨迹与三目标定</span> → <span>实拍 / 35K / ReCam</span> → <strong>替换画面或历史</strong> → <span>UniAD · VAD · SparseDrive</span> → <span>候选框与坐标</span> → <strong>用世界真值评分</strong></div>
+<section id="qstudy" hidden>
+<div class="line"><h2>raw075　修复 a17 后，模型能重新匹配吗？</h2><a href="checks/qstudy.json">逐项核验 ↗</a></div>
+<div class="flow" aria-label="图像修复与模型评估流程"><span>35K 路面清理</span> → <strong>PE + Qwen 8 步</strong> → <span>门控合成</span> → <strong>可选 ReCam</strong> → <span>固定历史，仅换正前图</span> → <span>三模型评分</span></div>
+<p class="label" id="q-finding"></p>
+<div class="line"><div class="seg" id="q-metrics" aria-label="对照读数"></div><div class="muted" id="q-count"></div></div>
+<div class="over" id="q-matrix"></div>
+<p id="q-note"></p>
+<div class="seg" id="q-switch" aria-label="正前视图像对照"></div>
+<div class="pair figs" id="q-frames"></div>
+<p id="q-pixels"></p>
+<details><summary>SparseDrive 的 5 个时刻与同一候选身份</summary><div class="over" id="q-multi"></div><p id="q-sd"></p></details>
+<details><summary>核对历史、门限及下一轮输入</summary>
+<p>完整历史使用 raw000–070 的 15 次决策输入，短历史只使用 raw060、065、070。各分支从相同模型状态开始，评分结束后恢复原状态。ReCam 在 10 Hz 下只读取 raw059–075。单帧引导仅改 raw075 的源图，九帧引导改 raw067–075，条件图始终为同位姿的清理版 35K。</p>
+<p>PE 根据当前输入和固定外观参考改写提示词。Qwen Image 2.1 Turbo 使用 8 步生成，参考来自 raw010 并按姿态和可见范围对齐。合成区域受 a17 可见图层限制。左右前视沿用回合输入，三后摄沿用黑图。</p>
+<p>候选中心距 a17 至多 2.5 米、最近真值车为 a17、分数至少 0.30 才计匹配。UniAD 先执行自身 0.35 输出门限，表中显示的是过滤前分数。VAD 无持久身份编号。</p>
+<div class="over" id="q-repeats"></div>
+<p>待开卡补齐 6 个因果窗口输出，另做 raw075、080 的完整 17 帧引导。净距 6 米和 12 米各 4 个独立状态另行测量，单帧重复输入 ReCam 只检查空间修复，冷启动和带历史的结果分开统计。</p>
+</details>
+</section>
 <div id="gpu-diagnostics" hidden>
 <section id="gpu-image" hidden>
 <div class="line"><h2>GPU 配对复验</h2><div class="seg" aria-label="干预时刻"></div></div>
@@ -73,7 +104,7 @@ summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:1
 <p id="explain"></p><div class="over" id="obs"></div><p class="label" id="outcome"></p>
 <div class="gallery" id="pictures"></div>
 <p>两种微扰均取自清理版 35K 与实际 ReCam 的高频差。第一种保留空间位置，第二种打乱相位。正前整图像素均方根变化均约 2 / 255，左右前视逐字节不变。Qwen 组仅替换本次决策的正前图，ReCam 最近 9 帧使用 Qwen 引导。</p>
-<details><summary>对照原回合的 Qwen 结果</summary><div class="over" id="qwen"></div><p>归档的完整历史从 raw000 开始。SparseDrive 使用同一份缓存重复六次的均值。</p></details>
+<details><summary>对照原回合的九帧 Qwen 引导 ReCam 结果</summary><div class="over" id="qwen"></div><p>归档的完整历史从 raw000 开始。SparseDrive 使用同一份缓存重复六次的均值。</p></details>
 </section>
 <div class="cols">
 <section><h2>03　时序参考点　/　VAD</h2><p>raw075 的自车前移量是 1.635 米。原代码会同时平移当前和历史的参考点。将这两组坐标分开，再交叉测试是否读取历史 BEV。</p>
@@ -93,4 +124,6 @@ summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:1
 <script src="architecture_gpu_data.js"></script>
 <script src="architecture_gpu_range.js"></script>
 <script src="architecture_gpu.js"></script>
-<script src="architecture.js"></script></body></html>
+<script src="architecture.js"></script>
+<script src="qstudy_data.js"></script>
+<script src="qstudy.js"></script></body></html>
