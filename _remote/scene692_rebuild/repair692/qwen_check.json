@@ -1,0 +1,99 @@
+{
+  "verified": true,
+  "contract": {
+    "scene": "7458568461947999548_700_000_720_000",
+    "checkpoint": "77235fc9a48599c3686f8d3eb419332bf300a66df710a458d2080b4c21b3ca63",
+    "step": 40000,
+    "size": [
+      960,
+      640
+    ],
+    "times": 198,
+    "views": 594,
+    "source": "dense_40k",
+    "rgb_reference": false,
+    "cameras": [
+      "front",
+      "front_left",
+      "front_right"
+    ]
+  },
+  "code": {
+    "qbind692.py": "8ac604507a369da5bc2966e4a2cf25803357ae4dcb753371dd7c85abbc74468e",
+    "qengine692.py": "e2e55893a126fef4c1060eb3dc86f8ac274d132f252af9385a1498f04c54e673",
+    "qhandoff692.py": "fb8b7084bda226f0b36d7e9c740ed7f2ae4e9ecff2a54e5faab07aeabc217c24",
+    "qwen692.py": "0ba64238b6b82c61244ff60e54d339d4313fc39347dcd3efed316c0d9381c680"
+  },
+  "recipe": {
+    "model": "Qwen/Qwen-Image-2.1-Turbo",
+    "asset_sha256": "933f4df9fbc17fc1a1cef1bdacbd43f7087e52bd9740c1cc3b51c0f6146c3bab",
+    "pipeline_sha256": "e75e4ce38d38e194edaac818bba99b2115b4bb2bfdbd15ce03a2813b0fe8856c",
+    "steps": 8,
+    "seed": 42,
+    "sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568
+    ],
+    "prompt": "Restore photographic clarity in this driving image. Reduce reconstruction blur, speckle, ghosting and broken textures. Keep the exact camera, perspective, framing, illumination, road, lane and crosswalk markings, signals, signs, shadows and occlusions. Preserve every person and vehicle exactly, including pose, clothing, shoes, carried items, color, silhouette, visibility, position and size. Do not add, remove, relocate, duplicate or complete cropped objects. Return a fully opaque photograph.",
+    "width": 960,
+    "height": 640,
+    "output_resolution": 784,
+    "guidance": 1.0,
+    "kv_cache_per_image": true,
+    "history": false,
+    "photo": false,
+    "optimizer_updates": 0
+  },
+  "assets": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "files": 17,
+  "preprocess": {
+    "versions": [
+      "2.9.1+cu128",
+      "0.43.0",
+      "5.17.0",
+      "1.13.0"
+    ],
+    "vae_sha256": "3494de36ba96cac87ff7d7bc6e3ad5b56c237dad5ed0c2ffafe67f48432c6875",
+    "vision_sha256": "cab83e4d36153a6e1c06c2d87768a2949986f31f289f2a148614b375bdb013dc",
+    "grid": [
+      [
+        1,
+        40,
+        60
+      ]
+    ],
+    "timesteps": [
+      1000.0,
+      978.4530029296875,
+      954.1799926757812,
+      926.6260375976562,
+      895.0799560546875,
+      845.1480102539062,
+      704.5339965820312,
+      414.5679931640625
+    ],
+    "pixel_shape": [
+      1,
+      4,
+      1,
+      640,
+      960
+    ],
+    "model_calls": 0
+  },
+  "recam": {
+    "preprocess_sha256": "1dc7f317918f47fc880909c770333a839f6954ddc79772991f260bf3fbafd64a",
+    "preprocessed": "68e1a16a83d09d516e4dcd6366f979c60e315188a2b0fc40ca2815343adb84d5",
+    "real_pixels": true,
+    "recam_calls": 0
+  },
+  "planned_frames": 594,
+  "source": "dense_40k reconstruction for CPU preprocessing only",
+  "cuda_calls": 0
+}

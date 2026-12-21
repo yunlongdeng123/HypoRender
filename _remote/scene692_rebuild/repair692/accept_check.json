@@ -1,0 +1,36 @@
+{
+  "verified": true,
+  "script": "7a8db048ae48842b456077c1e2e5f493f0792889e4475f0f31841134acaaaa9f",
+  "geometry": "d8f71140fbf3016bb4fd89cdcfb3a70944be5e196ca67a8893820aa7669cdce2",
+  "tests": [
+    "pass",
+    "no_gain",
+    "camera_overlap",
+    "person_mae",
+    "structure",
+    "handoff",
+    "temporal",
+    "seam"
+  ],
+  "thresholds": {
+    "min_delta_psnr": 0.05,
+    "min_delta_ssim": 0.001,
+    "max_psnr_drop": 0.35,
+    "max_ssim_drop": 0.005,
+    "max_camera_psnr_drop": 0.65,
+    "max_camera_ssim_drop": 0.012,
+    "min_improved_views": 59,
+    "person_mae_allowance": 0.005,
+    "person_roi_allowance": 0.006,
+    "person_structural_drop": 0.06,
+    "individual_roi_allowance": 0.055,
+    "cross_mae_allowance": 0.008,
+    "temporal_mae_allowance": 0.004,
+    "temporal_p95_allowance": 0.01,
+    "seam_excess": 0.012,
+    "handoff_roi_allowance": 0.01,
+    "missing_or_duplicate": 0
+  },
+  "reference_panels": 24,
+  "mode": "CPU score integrity only"
+}

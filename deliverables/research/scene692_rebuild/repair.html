@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waymo 692 · 三目修复与规划对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a111a;color:#dce9f6;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}main{margin:auto;max-width:1250px;padding:clamp(15px,3vw,42px)}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#9acffd;text-decoration:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.6vw,34px);margin:8px 0 4px}h2{font-size:19px}h3{font-size:15px}small,.sub,footer{font-size:13px;color:#9fb4ca}strong,.ok,.kicker{color:#77e4cd}.kicker{font:600 13px Consolas,monospace;letter-spacing:.14em} .warn{color:#ffc78a}
+section{margin:21px 0;background:#101d2b;border:1px solid #2b4054;border-radius:12px;padding:clamp(13px,2vw,23px)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin:20px 0 10px}
+.box{position:relative;padding:14px 12px;background:#152638;border-radius:8px;border:1px solid #314a60;min-width:0}
+.box+div:before{content:'→';position:absolute;left:-22px;color:#7ab3d3;top:36%;font-size:18px}
+.active{background:#193538;border-color:#6fcfbb} .value{margin:8px 0 4px;font:600 clamp(16px,1.5vw,22px) Consolas,"Microsoft YaHei",monospace}
+progress{appearance:none;width:100%;height:6px;border:0;display:block;background:#304254;border-radius:4px;overflow:hidden;margin:12px 0}
+progress::-webkit-progress-bar{background:#304254}progress::-webkit-progress-value{background:#75dfca}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;margin:12px 0}
+td,th{text-align:right;border-bottom:1px solid #284055;padding:10px 12px}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:400;color:#9db6cf}
+.scroll{overflow-x:auto}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{border:1px solid #385167;border-radius:7px;padding:4px 9px;font-size:13px}.tag.ok{background:#123834;border-color:#397b72}.tag.warn{border-color:#954f34}
+#epoch{font:13px Consolas,monospace}.info{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin-top:16px}.info p{color:#b3c8db;font-size:14px}footer{margin-top:18px;overflow-wrap:anywhere}
+@media(max-width:850px){.flow{grid-template-columns:1fr;gap:19px}.box{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;align-items:center;padding:10px}.box+div:before{content:'↓';top:-23px;left:48%}.value{font-size:16px;margin:0;text-align:right}.box small{text-align:right}progress{margin:4px 0}.info{grid-template-columns:1fr} td,th{font-size:13px;padding:8px}}
+</style>
+<main>
+<header><div><span class="kicker">WAYMO　/　692　·　RAW 000–197</span><h1>三目修复与规划对照</h1></div><a href="hires.html">高分辨率重建对照 ↗</a></header>
+<section><div class="row"><h2 id="head">读取优云回执</h2><span id="epoch"></span></div>
+<div class="flow" id="flow"></div>
+<p id="note" class="sub"></p>
+<div class="info"><div><h3>三目外观修复</h3><p>左前、正前、右前分别生成。Qwen 逐帧修复，ReCam 使用修复图和原生几何条件，保留完整视场。</p></div>
+<div><h3>双窗时序处理</h3><p>每路处理 raw000–120 和 raw077–197。检查 44 帧重叠区，三路均从 raw099 切换到第二窗。</p></div></div>
+</section>
+<section><div class="row"><h2>全序列验收</h2><span class="sub">117 张留出图 · 664,727 对共视点</span></div>
+<div class="tags" id="tags"></div>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>PSNR ↑</th><th>SSIM ↑</th><th>行人误差 ↓</th><th>跨视角误差 ↓</th><th>帧间误差 ↓</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="sub">画质比较使用留出集。行人误差按采样像素加权，跨视角与帧间误差比较重建和实拍的变化量。</p>
+</section>
+<section><div class="row"><h2>自车规划回放</h2><span class="sub">2 Hz　·　39 次输入　·　37 次决策</span></div>
+<div id="drive" class="scroll"></div><p class="sub">采用原轨迹曝光位姿，三路后视置黑。每组有 31 个时刻具备完整的 3 秒未来轨迹。ADE 和 FDE 分别表示平均与终点位移误差。</p></section>
+<footer>实拍仅用于修复评价与规划对照。ReCam 离线生成使用双窗上下文，驾驶模型的规划结果不回写到相机位姿。<br>任务 <span id="job"></span></footer>
+</main>
+<script src="repair_state.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const key={quality:'画质收益',fidelity:'整体保真度',cameras:'分相机画质',person:'行人颜色',guard:'行人周边',structure:'行人结构',handoff:'行人跨镜头',multiview:'多视角',temporal:'时序',seam:'切窗'};
+const labels={native:'40K 原生',qwen:'Qwen Turbo',recam:'ReCam',accept:'全量验收',drive:'驾驶模型'};
+const fmt=(n,k=4)=>Number.isFinite(n)?n.toFixed(k):'—';
+function show(s){
+ if(!s){el('head').textContent='等待优云状态文件';return}
+ const t=new Date(s.updated),stale=(Date.now()-t)>450000;
+ const a=s.acceptance,qa=a?(a.passed?'通过':'未通过'):'待验收', name=labels[s.stage]||'队列';
+ const state={waiting:'等待共享 GPU · '+name,running:name+' · '+(s.mode==='smoke'?'工程验证':'执行中'),failed:'任务异常',quality_rejected:'修复未通过 · 驾驶回放已阻止',archiving:'云端校验中',complete:'全流程完成 · 已归档',retry:'准备恢复',stage_complete:'阶段完成',acquired:'已获得 GPU'};
+ const end=['failed','quality_rejected','complete'].includes(s.phase);
+ el('head').textContent=(!end&&(stale||!s.live)?'上次记录 · ':'')+(state[s.phase]||name);
+ el('epoch').textContent='更新于 '+t.toLocaleString('zh-CN',{hour12:false});
+ el('job').textContent=s.job;
+ const list=[['native',s.native+' / 594',s.native/594,'198 帧 × 3 路'],['qwen',s.qwen+' / 594',s.qwen/594,'8 步 · seed 42'],['recam',s.formal_windows+' / 6 窗',s.formal_windows/6,s.recam+' / 594 帧'],['accept',qa,a?1:0,'10 项自动检查'],['drive',s.policies?'已完成':a&&!a.passed?'未放行':s.stage==='drive'?'执行中':'待放行',s.policies?1:0,'UniAD · SparseDrive']];
+ el('flow').innerHTML=list.map(([k,v,z,b])=>'<div class="box '+(s.stage===k?'active':'')+'"><h3>'+labels[k]+'</h3><div class="value">'+v+'</div><progress max="1" value="'+z+'"></progress><small>'+b+'</small></div>').join('');
+ el('note').textContent=(s.stage==='recam'&&s.window?'当前窗口 '+s.window[0]+'　'+s.window[1]+' / '+s.window[2]+' 步　':'')+'Qwen 工程验证 '+(s.q_smoke?fmt(s.q_smoke,1)+' 秒':'待完成')+'　·　ReCam 工程验证 '+(s.r_smoke?fmt(s.r_smoke,1)+' 秒':'待完成')+'　·　归档 '+s.archives.length+' / 4';
+ el('tags').innerHTML=Object.entries(key).map(([k,n])=>'<span class="tag '+(a?(a.checks[k]?'ok':'warn'):'')+'">'+n+(a?(a.checks[k]?' ✓':' ×'):'')+'</span>').join('');
+ el('metrics').innerHTML=['native','qwen','recam'].map(k=>{const d=a?.summary[k];return '<tr><td>'+labels[k]+'</td>'+[fmt(d?.psnr,3),fmt(d?.ssim),fmt(d?.person),d?d.paired.map(x=>fmt(x)).join(' / '):'—',fmt(d?.temporal)].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
+ let box='<p style="margin:14px 0">'+(a&&!a.passed?'未通过视觉验收，保留修复结果供排查。':s.stage==='drive'?'正在依次执行双模型回放。':'修复验收通过后，自动比较实拍、原生、修复三组。')+'</p>';
+ if(s.policies){box='<table><tr><th>驾驶模型</th><th>输入</th><th>ADE (m)</th><th>FDE (m)</th></tr>';for(const [m,title] of [['uniad','UniAD'],['sparsedrive','SparseDrive']])for(const [k,label] of [['camera','实拍'],['native','原生'],['recam','修复']]){const v=s.policies[m][k];box+='<tr><td>'+title+'</td><td>'+label+'</td><td>'+fmt(v.log_ade_m,3)+'</td><td>'+fmt(v.log_fde_m,3)+'</td></tr>'}box+='</table>'}
+ el('drive').innerHTML=box;
+}
+show(window.S692);
+setInterval(()=>{let js=document.createElement('script');js.src='repair_state.js?t='+Date.now();js.onload=()=>{show(window.S692);js.remove()};document.body.appendChild(js)},60000);
+</script></html>

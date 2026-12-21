@@ -1,0 +1,102 @@
+{
+  "contract": "scene692.dense40k.all.v1",
+  "source": "77235fc9a48599c3686f8d3eb419332bf300a66df710a458d2080b4c21b3ca63",
+  "commands": [
+    {
+      "stage": "native",
+      "mode": "formal",
+      "limit_s": 1800
+    },
+    {
+      "stage": "qwen",
+      "mode": "smoke",
+      "limit_s": 7200
+    },
+    {
+      "stage": "qwen",
+      "mode": "formal",
+      "limit_s": 43200
+    },
+    {
+      "stage": "recam",
+      "mode": "smoke",
+      "limit_s": 7200
+    },
+    {
+      "stage": "recam",
+      "mode": "formal",
+      "limit_s": 21600
+    },
+    {
+      "stage": "accept",
+      "mode": "formal",
+      "limit_s": 3600
+    },
+    {
+      "stage": "drive",
+      "mode": "smoke",
+      "limit_s": 3600
+    },
+    {
+      "stage": "drive",
+      "mode": "formal",
+      "limit_s": 5400
+    }
+  ],
+  "files": {
+    "accept692.py": "7a8db048ae48842b456077c1e2e5f493f0792889e4475f0f31841134acaaaa9f",
+    "archive692.py": "83866d216c2f99a8d1147da7d666a0b15cb8b6496d91e4478f28f5346f9762d7",
+    "drive692.py": "b9c1f0dabffd80e5fc07249cc109ac2122a62516e3e70a7ac6d7c3e1f7426637",
+    "drive_policy.py": "d4e53138843365daae3b541e2c6b560b02327e3ad4522d2ac921705a8ac873bd",
+    "drive_probe.py": "c353bddbe8173cc5228d5341585aa3da80b726e7ac7f76f864d69b940bf3542c",
+    "drive_score.py": "ba23fa0838c611227edd8bdca1462e0c59d6dfc0e9a4bf7d5e9f3d67f3739af3",
+    "drive_sensor.py": "a69bf64ae71fd236fc548434150834eb512ccd73c113ec92a33a93541dc8b3bf",
+    "matched692.py": "f481f4de1433c477edeb9143aa12787cf3382767fbb472f88c648a170790d855",
+    "native692.py": "b5c18fd9118ba875f30981bd7f7c0e532c842216af147e047b94445ec8dd6538",
+    "qbind692.py": "8ac604507a369da5bc2966e4a2cf25803357ae4dcb753371dd7c85abbc74468e",
+    "qengine692.py": "e2e55893a126fef4c1060eb3dc86f8ac274d132f252af9385a1498f04c54e673",
+    "qhandoff692.py": "fb8b7084bda226f0b36d7e9c740ed7f2ae4e9ecff2a54e5faab07aeabc217c24",
+    "queue692.py": "6b2721796c5427dc9770271870f7c2f5f0633cb23bd7b4a9db76814669143a7a",
+    "qwen692.py": "0ba64238b6b82c61244ff60e54d339d4313fc39347dcd3efed316c0d9381c680",
+    "recam692.py": "33d590838e88a9471c388e785ae43d6cbd3fc05cec8a162cac78f25d56d588ad",
+    "native_check.json": "f6c2f91016feb494d535f2e06babe738d905a163bf6301ffb73ba7955dc071af",
+    "qwen_check.json": "7aac63635f79cfbe0a2cc4ba186551ac4b46433209d84cd0c87c02149a848d2a",
+    "recam_check.json": "1b0b5587eed50d70fde6e8652343e81bb546872b3321c14589d8b8329f4be656",
+    "accept_check.json": "54b8f9c31ab439b99c5c8afa9df7a3568cd31406815bc8b86010bdb60492d161",
+    "drive/check.json": "acce4fb9bd0af4599454ba00d07432c415c7a3a5b42f06eef17543a0ebea0e85",
+    "qwen_assets692.json": "933f4df9fbc17fc1a1cef1bdacbd43f7087e52bd9740c1cc3b51c0f6146c3bab",
+    "geometry692.json": "d8f71140fbf3016bb4fd89cdcfb3a70944be5e196ca67a8893820aa7669cdce2"
+  },
+  "counts": {
+    "cameras": 3,
+    "times": 198,
+    "views": 594,
+    "qwen_forwards": 4752,
+    "recam_windows": 6
+  },
+  "conditions": {
+    "min_delta_psnr": 0.05,
+    "min_delta_ssim": 0.001,
+    "max_psnr_drop": 0.35,
+    "max_ssim_drop": 0.005,
+    "max_camera_psnr_drop": 0.65,
+    "max_camera_ssim_drop": 0.012,
+    "min_improved_views": 59,
+    "person_mae_allowance": 0.005,
+    "person_roi_allowance": 0.006,
+    "person_structural_drop": 0.06,
+    "individual_roi_allowance": 0.055,
+    "cross_mae_allowance": 0.008,
+    "temporal_mae_allowance": 0.004,
+    "temporal_p95_allowance": 0.01,
+    "seam_excess": 0.012,
+    "handoff_roi_allowance": 0.01,
+    "missing_or_duplicate": 0
+  },
+  "drivers": [
+    "uniad",
+    "sparsedrive"
+  ],
+  "requires": "acceptance.passed",
+  "protocol": "2Hz causal open-loop replay, camera ego inputs, no online pose updates"
+}

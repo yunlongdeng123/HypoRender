@@ -1,0 +1,77 @@
+{
+  "test": "CPU scheduler control flow only",
+  "verified": true,
+  "plan": "079bced7ea3f07f6552a300a668bc20e998e22d3d251e9e4da5a2e3d2d42261d",
+  "tests": [
+    {
+      "passed": false,
+      "events": [
+        [
+          "native",
+          "formal"
+        ],
+        [
+          "qwen",
+          "smoke"
+        ],
+        [
+          "qwen",
+          "formal"
+        ],
+        [
+          "recam",
+          "smoke"
+        ],
+        [
+          "recam",
+          "formal"
+        ],
+        [
+          "accept",
+          "formal"
+        ]
+      ],
+      "final_state": "quality_rejected"
+    },
+    {
+      "passed": true,
+      "events": [
+        [
+          "native",
+          "formal"
+        ],
+        [
+          "qwen",
+          "smoke"
+        ],
+        [
+          "qwen",
+          "formal"
+        ],
+        [
+          "recam",
+          "smoke"
+        ],
+        [
+          "recam",
+          "formal"
+        ],
+        [
+          "accept",
+          "formal"
+        ],
+        [
+          "drive",
+          "smoke"
+        ],
+        [
+          "drive",
+          "formal"
+        ]
+      ],
+      "final_state": "complete"
+    },
+    "changed ReCam receipt denied"
+  ],
+  "gpu_calls": 0
+}
