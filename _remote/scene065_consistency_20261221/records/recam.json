@@ -1,0 +1,400 @@
+{
+ "scene": "waymo-val-065",
+ "routes": [
+  "real",
+  "native",
+  "recam",
+  "recon_recam"
+ ],
+ "units": "equal weight per raw, camera pair and group",
+ "min_points": 30,
+ "mae": "RGB MAE at fixed common beams, 8-bit",
+ "real_delta_error": "MAE of signed front-minus-side RGB residual relative to real",
+ "position": "bidirectional local image displacement at 832x480, confident estimates only",
+ "block_delta_95": "blocks of 10 raw frames, 5000 draws, seed 65021, descriptive only",
+ "baseline_rows_verified": 702,
+ "comparisons": {
+  "recam": {
+   "vehicle_all": {
+    "units": 263,
+    "frames": 152,
+    "points": 46892,
+    "mae": {
+     "mean": {
+      "real": 26.48477430683397,
+      "native": 26.8851810634577,
+      "recam": 28.275778689187025
+     },
+     "change_vs_native": 1.390597625729327,
+     "change_pct": 5.17235730139613,
+     "lower": 91,
+     "block_delta_95": [
+      0.4495234494995854,
+      2.3628100622598915
+     ]
+    },
+    "real_delta_error": {
+     "mean": {
+      "real": 0.0,
+      "native": 19.230737102195793,
+      "recam": 15.579057243198465
+     },
+     "change_vs_native": -3.6516798589973174,
+     "change_pct": -18.988766991049832,
+     "lower": 187,
+     "block_delta_95": [
+      -5.318668497634817,
+      -1.9339558336455263
+     ]
+    },
+    "position": {
+     "eligible": 242,
+     "valid": {
+      "real": 236,
+      "native": 193,
+      "recam": 226
+     },
+     "with_native": {
+      "common": 191,
+      "frames": 148,
+      "px": {
+       "mean": {
+        "native": 2.368962253391918,
+        "recam": 1.878814472682051
+       },
+       "change_vs_native": -0.4901477807098681,
+       "change_pct": -20.690400617741606,
+       "lower": 106,
+       "block_delta_95": [
+        -0.9669705962645428,
+        0.005091429358606355
+       ]
+      }
+     },
+     "with_real_native": {
+      "common": 191,
+      "frames": 148,
+      "px": {
+       "mean": {
+        "real": 1.0094185826011153,
+        "native": 2.368962253391918,
+        "recam": 1.878814472682051
+       },
+       "change_vs_native": -0.4901477807098681,
+       "change_pct": -20.690400617741606,
+       "lower": 106,
+       "block_delta_95": [
+        -0.9669705962645428,
+        0.005091429358606355
+       ]
+      }
+     }
+    }
+   },
+   "static_all": {
+    "units": 372,
+    "frames": 199,
+    "points": 235306,
+    "mae": {
+     "mean": {
+      "real": 15.526516794283628,
+      "native": 14.627734262503738,
+      "recam": 16.837349382545856
+     },
+     "change_vs_native": 2.2096151200421223,
+     "change_pct": 15.105655328359184,
+     "lower": 90,
+     "block_delta_95": [
+      1.3554419394518022,
+      2.9186153072753087
+     ]
+    },
+    "real_delta_error": {
+     "mean": {
+      "real": 0.0,
+      "native": 6.5482918947948745,
+      "recam": 6.792357772011527
+     },
+     "change_vs_native": 0.2440658772166549,
+     "change_pct": 3.7271685675871593,
+     "lower": 162,
+     "block_delta_95": [
+      -0.35099816682749424,
+      0.7935792842076859
+     ]
+    }
+   },
+   "without_a19": {
+    "units": 196,
+    "frames": 148,
+    "points": 34453,
+    "mae": {
+     "mean": {
+      "real": 25.67771482138884,
+      "native": 26.79691394691275,
+      "recam": 28.480980832286804
+     },
+     "change_vs_native": 1.684066885374055,
+     "change_pct": 6.284555336149349,
+     "lower": 59,
+     "block_delta_95": [
+      0.6197503344055704,
+      2.904854293361154
+     ]
+    },
+    "real_delta_error": {
+     "mean": {
+      "real": 0.0,
+      "native": 15.918129543599456,
+      "recam": 14.281463546045952
+     },
+     "change_vs_native": -1.636665997553505,
+     "change_pct": -10.28177332688936,
+     "lower": 130,
+     "block_delta_95": [
+      -2.920371867214593,
+      -0.2460265699517646
+     ]
+    },
+    "position": {
+     "eligible": 180,
+     "valid": {
+      "real": 175,
+      "native": 136,
+      "recam": 166
+     },
+     "with_native": {
+      "common": 135,
+      "frames": 122,
+      "px": {
+       "mean": {
+        "native": 2.0862994880511976,
+        "recam": 2.2007872027447815
+       },
+       "change_vs_native": 0.11448771469358487,
+       "change_pct": 5.4875973152122235,
+       "lower": 52,
+       "block_delta_95": [
+        -0.3281070804580808,
+        0.6139970410179907
+       ]
+      }
+     },
+     "with_real_native": {
+      "common": 135,
+      "frames": 122,
+      "px": {
+       "mean": {
+        "real": 0.9808066085832767,
+        "native": 2.0862994880511976,
+        "recam": 2.2007872027447815
+       },
+       "change_vs_native": 0.11448771469358487,
+       "change_pct": 5.4875973152122235,
+       "lower": 52,
+       "block_delta_95": [
+        -0.3281070804580808,
+        0.6139970410179907
+       ]
+      }
+     }
+    }
+   }
+  },
+  "recon_recam": {
+   "vehicle_all": {
+    "units": 263,
+    "frames": 152,
+    "points": 46892,
+    "mae": {
+     "mean": {
+      "real": 26.48477430683397,
+      "native": 26.8851810634577,
+      "recon_recam": 35.048890166227025
+     },
+     "change_vs_native": 8.163709102769348,
+     "change_pct": 30.36508879557232,
+     "lower": 6,
+     "block_delta_95": [
+      6.0914549351333855,
+      10.53914064909068
+     ]
+    },
+    "real_delta_error": {
+     "mean": {
+      "real": 0.0,
+      "native": 19.230737102195793,
+      "recon_recam": 29.540098352765447
+     },
+     "change_vs_native": 10.309361250569669,
+     "change_pct": 53.60876806637077,
+     "lower": 12,
+     "block_delta_95": [
+      8.309557004512733,
+      12.488441858101607
+     ]
+    },
+    "position": {
+     "eligible": 242,
+     "valid": {
+      "real": 236,
+      "native": 193,
+      "recon_recam": 157
+     },
+     "with_native": {
+      "common": 145,
+      "frames": 125,
+      "px": {
+       "mean": {
+        "native": 2.065674350201398,
+        "recon_recam": 4.369711965173053
+       },
+       "change_vs_native": 2.3040376149716537,
+       "change_pct": 111.53924696538044,
+       "lower": 9,
+       "block_delta_95": [
+        1.8421525410303095,
+        2.8239629403693463
+       ]
+      }
+     },
+     "with_real_native": {
+      "common": 145,
+      "frames": 125,
+      "px": {
+       "mean": {
+        "real": 0.9881367005205436,
+        "native": 2.065674350201398,
+        "recon_recam": 4.369711965173053
+       },
+       "change_vs_native": 2.3040376149716537,
+       "change_pct": 111.53924696538044,
+       "lower": 9,
+       "block_delta_95": [
+        1.8421525410303095,
+        2.8239629403693463
+       ]
+      }
+     }
+    }
+   },
+   "static_all": {
+    "units": 372,
+    "frames": 199,
+    "points": 235306,
+    "mae": {
+     "mean": {
+      "real": 15.526516794283628,
+      "native": 14.627734262503738,
+      "recon_recam": 15.33664037682067
+     },
+     "change_vs_native": 0.7089061143169366,
+     "change_pct": 4.846315236489624,
+     "lower": 162,
+     "block_delta_95": [
+      -0.12390994203997438,
+      1.5277283942294124
+     ]
+    },
+    "real_delta_error": {
+     "mean": {
+      "real": 0.0,
+      "native": 6.5482918947948745,
+      "recon_recam": 7.680889409193629
+     },
+     "change_vs_native": 1.1325975143987583,
+     "change_pct": 17.296075565889737,
+     "lower": 71,
+     "block_delta_95": [
+      0.7742579383662789,
+      1.4860289959271822
+     ]
+    }
+   },
+   "without_a19": {
+    "units": 196,
+    "frames": 148,
+    "points": 34453,
+    "mae": {
+     "mean": {
+      "real": 25.67771482138884,
+      "native": 26.79691394691275,
+      "recon_recam": 34.81834485595898
+     },
+     "change_vs_native": 8.02143090904626,
+     "change_pct": 29.934159302587815,
+     "lower": 5,
+     "block_delta_95": [
+      5.873432835362723,
+      10.742156654713561
+     ]
+    },
+    "real_delta_error": {
+     "mean": {
+      "real": 0.0,
+      "native": 15.918129543599456,
+      "recon_recam": 26.37108642517511
+     },
+     "change_vs_native": 10.452956881575643,
+     "change_pct": 65.66699217357922,
+     "lower": 6,
+     "block_delta_95": [
+      7.610122156912146,
+      13.571347664572059
+     ]
+    },
+    "position": {
+     "eligible": 180,
+     "valid": {
+      "real": 175,
+      "native": 136,
+      "recon_recam": 126
+     },
+     "with_native": {
+      "common": 117,
+      "frames": 110,
+      "px": {
+       "mean": {
+        "native": 1.9844211951702244,
+        "recon_recam": 4.401991553020484
+       },
+       "change_vs_native": 2.4175703578502605,
+       "change_pct": 121.82748116852682,
+       "lower": 9,
+       "block_delta_95": [
+        1.9377988524698522,
+        3.0006130126452746
+       ]
+      }
+     },
+     "with_real_native": {
+      "common": 117,
+      "frames": 110,
+      "px": {
+       "mean": {
+        "real": 0.9587544921948089,
+        "native": 1.9844211951702244,
+        "recon_recam": 4.401991553020484
+       },
+       "change_vs_native": 2.4175703578502605,
+       "change_pct": 121.82748116852682,
+       "lower": 9,
+       "block_delta_95": [
+        1.9377988524698522,
+        3.0006130126452746
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "result_sha256": "49c6bc51ddbbf1492d6088a4d3548dc51089bab4daba58c2c1c55da42371ce43",
+ "summary_sha256": "f5bd60fea4376c57970efe42913a550b26db6121e3400ab19c718110eb349724",
+ "controls_sha256": "e1303f09cdfaef18bf3db86d926ae76223b74b8c1c87bc11ed0abd76678cea51",
+ "geometry_sha256": "f96e8ad24707aa235c7d98c477b20a4c50347eae0b0ba2aaf52e27f800e7d4eb",
+ "manifests": {
+  "/root/autodl-tmp/_wsjob/scene065_consistency_20261221/generation/recon_recam/6371c443fb134b065b3f21cdf684e98930377c69988efbed0ba8e3d75bddb038/manifest.json": "468ff291169cc57eac09e8c7de4f02ac37526c379cb5946e9ac4596474fbf946"
+ },
+ "baseline_summary_sha256": "e12f13201d2688abdc04325c8f011b178193f3e1a37b0d36313d3c06918e3c29"
+}
