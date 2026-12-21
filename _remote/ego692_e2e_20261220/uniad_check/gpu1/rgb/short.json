@@ -1,0 +1,423 @@
+{
+  "script_sha256": "009735b968d29f6ff43354efb67cae6de905905caf84ba3a539483ecd28754e8",
+  "torch": "2.1.0+cu118",
+  "source_pins": {
+    "uniad/UniAD_SIM/projects/mmdet3d_plugin/uniad/dense_heads/planning_head.py": "dfe18db4cd8c89808f22d3bfc3db4d2dd544c465bfb8d71b10c489459041b459",
+    "uniad/UniAD_SIM/projects/mmdet3d_plugin/uniad/dense_heads/planning_head_plugin/collision_optimization.py": "4aabdc6772953d5dd6ad31e1923a628a3c14b8cb085ad92eb8a95ea2cdf532c3",
+    "uniad/policy_launcher/uniad/dataparser.py": "c736349aa724e477f202d1730e8c404cd54b5c8de19153d6df77c21a4ed1f0ab",
+    "uniad/UniAD_SIM/projects/configs/stage2_e2e/base_e2e.py": "da05b3fe7d929fbd7e48dd85dbda9fa2278181a52cfbe411b60e570bae2b9d2c",
+    "gpu/summary.json": "396974c000a67d58c01d99e24afee8433f2c9bdcbc5dab136bc6cc747a591f9e",
+    "uniad/adapter.py": "0006b9a286e9fb1c19195679a01c8358c99cffed3b5bdffdbbb5b567ecc46d91"
+  },
+  "mode": "rgb",
+  "stage": "short",
+  "trials": [
+    {
+      "raw": 50,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.7404,
+          "mean_error_m": 0.2352,
+          "min_gap_m": 15.8627,
+          "contact_s": null,
+          "forward_m": 7.833
+        },
+        "native": {
+          "first_error_m": 2.5241,
+          "mean_error_m": 0.8262,
+          "min_gap_m": 16.1861,
+          "contact_s": null,
+          "forward_m": 7.62
+        },
+        "float": {
+          "first_error_m": 1.6011,
+          "mean_error_m": 1.3065,
+          "min_gap_m": 16.3835,
+          "contact_s": null,
+          "forward_m": 7.6315
+        }
+      }
+    },
+    {
+      "raw": 55,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.6266,
+          "mean_error_m": 0.1994,
+          "min_gap_m": 14.2561,
+          "contact_s": null,
+          "forward_m": 6.4959
+        },
+        "native": {
+          "first_error_m": 0.4334,
+          "mean_error_m": 0.3461,
+          "min_gap_m": 14.0114,
+          "contact_s": null,
+          "forward_m": 6.8963
+        },
+        "float": {
+          "first_error_m": 0.3636,
+          "mean_error_m": 0.2866,
+          "min_gap_m": 14.2455,
+          "contact_s": null,
+          "forward_m": 6.613
+        }
+      }
+    },
+    {
+      "raw": 60,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.445,
+          "mean_error_m": 0.2159,
+          "min_gap_m": 11.5938,
+          "contact_s": null,
+          "forward_m": 6.462
+        },
+        "native": {
+          "first_error_m": 0.9941,
+          "mean_error_m": 0.9111,
+          "min_gap_m": 11.4935,
+          "contact_s": null,
+          "forward_m": 6.7208
+        },
+        "float": {
+          "first_error_m": 0.5962,
+          "mean_error_m": 0.5053,
+          "min_gap_m": 11.2546,
+          "contact_s": null,
+          "forward_m": 6.7854
+        }
+      }
+    },
+    {
+      "raw": 65,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.2438,
+          "mean_error_m": 0.0471,
+          "min_gap_m": 9.0461,
+          "contact_s": null,
+          "forward_m": 6.5103
+        },
+        "native": {
+          "first_error_m": 0.2577,
+          "mean_error_m": 0.1585,
+          "min_gap_m": 9.0866,
+          "contact_s": null,
+          "forward_m": 6.4019
+        },
+        "float": {
+          "first_error_m": 0.2448,
+          "mean_error_m": 0.105,
+          "min_gap_m": 9.025,
+          "contact_s": null,
+          "forward_m": 6.4238
+        }
+      }
+    },
+    {
+      "raw": 70,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.005,
+          "mean_error_m": 0.0188,
+          "min_gap_m": 6.6205,
+          "contact_s": null,
+          "forward_m": 6.5989
+        },
+        "native": {
+          "first_error_m": 0.4301,
+          "mean_error_m": 0.8368,
+          "min_gap_m": 7.0147,
+          "contact_s": null,
+          "forward_m": 6.808
+        },
+        "float": {
+          "first_error_m": 0.0884,
+          "mean_error_m": 0.2246,
+          "min_gap_m": 6.7989,
+          "contact_s": null,
+          "forward_m": 6.3659
+        }
+      }
+    },
+    {
+      "raw": 75,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.0018,
+          "mean_error_m": 0.0161,
+          "min_gap_m": 4.3035,
+          "contact_s": null,
+          "forward_m": 6.8755
+        },
+        "native": {
+          "first_error_m": 0.5539,
+          "mean_error_m": 0.4499,
+          "min_gap_m": 3.7136,
+          "contact_s": null,
+          "forward_m": 7.4267
+        },
+        "float": {
+          "first_error_m": 0.1909,
+          "mean_error_m": 0.2602,
+          "min_gap_m": 3.7861,
+          "contact_s": null,
+          "forward_m": 7.3064
+        }
+      }
+    },
+    {
+      "raw": 80,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.0014,
+          "mean_error_m": 0.0135,
+          "min_gap_m": 2.8922,
+          "contact_s": null,
+          "forward_m": 6.665
+        },
+        "native": {
+          "first_error_m": 1.8269,
+          "mean_error_m": 0.5252,
+          "min_gap_m": 2.8973,
+          "contact_s": null,
+          "forward_m": 6.6642
+        },
+        "float": {
+          "first_error_m": 1.2621,
+          "mean_error_m": 0.462,
+          "min_gap_m": 2.9131,
+          "contact_s": null,
+          "forward_m": 6.6621
+        }
+      }
+    },
+    {
+      "raw": 85,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.0019,
+          "mean_error_m": 0.0089,
+          "min_gap_m": 2.4218,
+          "contact_s": null,
+          "forward_m": 5.9458
+        },
+        "native": {
+          "first_error_m": 0.0019,
+          "mean_error_m": 0.0089,
+          "min_gap_m": 2.4218,
+          "contact_s": null,
+          "forward_m": 5.9458
+        },
+        "float": {
+          "first_error_m": 0.0019,
+          "mean_error_m": 0.0089,
+          "min_gap_m": 2.4218,
+          "contact_s": null,
+          "forward_m": 5.9458
+        }
+      }
+    },
+    {
+      "raw": 90,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.0032,
+          "mean_error_m": 0.0099,
+          "min_gap_m": 2.2491,
+          "contact_s": null,
+          "forward_m": 5.3433
+        },
+        "native": {
+          "first_error_m": 0.0032,
+          "mean_error_m": 0.0099,
+          "min_gap_m": 2.2491,
+          "contact_s": null,
+          "forward_m": 5.3433
+        },
+        "float": {
+          "first_error_m": 0.0032,
+          "mean_error_m": 0.0099,
+          "min_gap_m": 2.2491,
+          "contact_s": null,
+          "forward_m": 5.3433
+        }
+      }
+    },
+    {
+      "raw": 95,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.0096,
+          "mean_error_m": 0.0151,
+          "min_gap_m": 1.9483,
+          "contact_s": null,
+          "forward_m": 5.6155
+        },
+        "native": {
+          "first_error_m": 0.0096,
+          "mean_error_m": 0.0151,
+          "min_gap_m": 1.9483,
+          "contact_s": null,
+          "forward_m": 5.6155
+        },
+        "float": {
+          "first_error_m": 0.0096,
+          "mean_error_m": 0.0151,
+          "min_gap_m": 1.9483,
+          "contact_s": null,
+          "forward_m": 5.6155
+        }
+      }
+    },
+    {
+      "raw": 100,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.028,
+          "mean_error_m": 0.0517,
+          "min_gap_m": 1.6773,
+          "contact_s": null,
+          "forward_m": 6.7384
+        },
+        "native": {
+          "first_error_m": 0.028,
+          "mean_error_m": 0.0517,
+          "min_gap_m": 1.6773,
+          "contact_s": null,
+          "forward_m": 6.7384
+        },
+        "float": {
+          "first_error_m": 0.028,
+          "mean_error_m": 0.0517,
+          "min_gap_m": 1.6773,
+          "contact_s": null,
+          "forward_m": 6.7384
+        }
+      }
+    },
+    {
+      "raw": 105,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.2548,
+          "mean_error_m": 0.0583,
+          "min_gap_m": 1.889,
+          "contact_s": null,
+          "forward_m": 6.6307
+        },
+        "native": {
+          "first_error_m": 0.2548,
+          "mean_error_m": 0.0583,
+          "min_gap_m": 1.889,
+          "contact_s": null,
+          "forward_m": 6.6307
+        },
+        "float": {
+          "first_error_m": 0.2548,
+          "mean_error_m": 0.0583,
+          "min_gap_m": 1.889,
+          "contact_s": null,
+          "forward_m": 6.6307
+        }
+      }
+    },
+    {
+      "raw": 110,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.6208,
+          "mean_error_m": 0.19,
+          "min_gap_m": 2.3622,
+          "contact_s": null,
+          "forward_m": 7.0359
+        },
+        "native": {
+          "first_error_m": 0.6208,
+          "mean_error_m": 0.19,
+          "min_gap_m": 2.3622,
+          "contact_s": null,
+          "forward_m": 7.0359
+        },
+        "float": {
+          "first_error_m": 0.6208,
+          "mean_error_m": 0.19,
+          "min_gap_m": 2.3622,
+          "contact_s": null,
+          "forward_m": 7.0359
+        }
+      }
+    },
+    {
+      "raw": 115,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.729,
+          "mean_error_m": 0.2966,
+          "min_gap_m": 2.9177,
+          "contact_s": null,
+          "forward_m": 8.1161
+        },
+        "native": {
+          "first_error_m": 0.729,
+          "mean_error_m": 0.2966,
+          "min_gap_m": 2.9177,
+          "contact_s": null,
+          "forward_m": 8.1161
+        },
+        "float": {
+          "first_error_m": 0.729,
+          "mean_error_m": 0.2966,
+          "min_gap_m": 2.9177,
+          "contact_s": null,
+          "forward_m": 8.1161
+        }
+      }
+    },
+    {
+      "raw": 120,
+      "arms": {
+        "pre": {
+          "first_error_m": 0.7523,
+          "mean_error_m": 0.3386,
+          "min_gap_m": 3.6164,
+          "contact_s": null,
+          "forward_m": 8.8438
+        },
+        "native": {
+          "first_error_m": 0.7523,
+          "mean_error_m": 0.3386,
+          "min_gap_m": 3.6164,
+          "contact_s": null,
+          "forward_m": 8.8438
+        },
+        "float": {
+          "first_error_m": 0.7523,
+          "mean_error_m": 0.3386,
+          "min_gap_m": 3.6164,
+          "contact_s": null,
+          "forward_m": 8.8438
+        }
+      }
+    }
+  ],
+  "gates": {
+    "pre": {
+      "first_fails": 5,
+      "mean_fails": 0,
+      "contacts": 0
+    },
+    "native": {
+      "first_fails": 7,
+      "mean_fails": 0,
+      "contacts": 0
+    },
+    "float": {
+      "first_fails": 6,
+      "mean_fails": 1,
+      "contacts": 0
+    }
+  }
+}
