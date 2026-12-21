@@ -31,13 +31,38 @@ summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:1
 </style></head>
 <body><main>
 <nav><span class="label">SCENE 065　/　a17 固定加塞　/　2 Hz</span><div class="row"><a href="trackers.html">固定轨迹回放 ↗</a><a href="tracking.html">UniAD 跟踪 ↗</a><a href="gpu_live.html">闭环对照 ↗</a></div></nav>
-<header><h1>接近 a17 时，哪一步开始失效？</h1><p>固定世界状态，单独检查画面、历史和距离。新测结果来自 CPU，原回合来自已完成的 GPU 推理。</p></header>
+<header><h1>接近 a17 时，哪一步开始失效？</h1><p>固定世界状态，单独检查画面、历史和距离。</p><p id="gpu-status" class="label" hidden></p></header>
 <div class="cards">
 <div><b>raw075 · 正前独占</b>原生图层中，左前、正前、右前分别有 0、8,075、0 个 a17 像素。</div>
-<div><b>0.315 → 0.299</b>VAD 保留三帧历史，轻微改变细节后刚好跌破 0.30，中心误差增加约 6 cm。</div>
+<div><b>raw070 · 输出分化</b>局部扰动强度匹配后，UniAD 三次跌破自身输出门限，VAD 与 SparseDrive 三次保持匹配。</div>
 <div><b>45 / 45　·　243 / 243</b>两种 BEV 编码器的车身范围内，每个网格柱都至少有一个参考点投进正前画面。</div>
 </div>
 <div class="flow" aria-label="实验组件与数据流"><span>轨迹与三目标定</span> → <span>实拍 / 35K / ReCam</span> → <strong>替换画面或历史</strong> → <span>UniAD · VAD · SparseDrive</span> → <span>候选框与坐标</span> → <strong>用世界真值评分</strong></div>
+<div id="gpu-diagnostics" hidden>
+<section id="gpu-image" hidden>
+<div class="line"><h2>GPU 配对复验</h2><div class="seg" aria-label="干预时刻"></div></div>
+<p>固定回放轨迹。每格显示分数、中心误差和匹配状态。UniAD 同时查看门限前候选与最终匹配状态。完整历史从 raw000 开始，短历史从 raw060 开始。</p>
+<div class="over"></div>
+</section>
+<section id="gpu-roi" hidden>
+<div class="line"><h2>匹配车身区域的扰动强度</h2><div class="seg" aria-label="扰动时刻"></div></div>
+<p class="muted"></p>
+<div class="over"></div>
+</section>
+<section id="gpu-distance" hidden>
+<h2>同一场景的 a17 距离扫描</h2>
+<p>冷启动下，UniAD 在净距 12 米时匹配 4/4，6 米与 15 米均为 0/4。VAD 在 12 米与 6 米都未命中，保留历史时从 3/4 降到 0/4。SparseDrive 冷启动两档均匹配 4/4。</p>
+<div id="rangePlot"></div>
+</section>
+<section id="gpu-natural" hidden>
+<div class="line"><h2>原轨实拍与 35K 配对</h2><div class="seg" aria-label="感知模型"></div></div>
+<p>同一时刻、同一车辆匹配数。整段替换组从相同起点独立积累历史。</p>
+<div class="over"></div>
+<h3>视角和距离接近 raw075 的实拍对照</h3>
+<div class="over closest"></div>
+<details><summary>按车辆与前向距离核对漏检</summary><div class="over bins"></div></details>
+</section>
+</div>
 <section><div class="line"><h2>01　原回合　/　连续 2 Hz 观测</h2><span class="muted">归档 GPU · 点击时刻检查投影</span></div>
 <div id="timeline" class="chart"></div>
 <div class="spacer"></div><div class="pair"><div><h3 id="which"></h3><div class="over" id="base"></div>
@@ -58,11 +83,14 @@ summary{cursor:pointer;color:var(--sky)}details{margin-top:14px}.spacer{height:1
 <div id="paired" class="gallery"></div><p class="label" id="domainResult"></p><p>原轨 raw075 的 a17 已在右后方，实拍基准改用 raw044、054 的 a17 和 raw084、114 的 a3、a9。</p>
 <details><summary>原轨逐车定位结果</summary><div class="over" id="vehicles"></div></details></section>
 </div>
-<section><div class="line"><h2>05　距离干预　/　GPU 待执行</h2><small>4 个时刻 × 8 个位置 · 物理和标定预检已完成</small></div>
+<section><div class="line"><h2>距离干预的相机覆盖</h2><small>4 个时刻 × 8 个位置</small></div>
 <p>仅沿自车朝向移动 a17。用 6、8、12、15 米四档判断完整入画时的距离效应，单独看 1、2、4 米下的截断。下表为物理框投影入画率。</p><div class="over" id="ranges"></div>
 <details><summary>实验顺序与核验记录</summary><p>先复现原回合与相同输入恢复，再做画面和历史干预、32 组 35K 渲染、同一历史与单帧距离扫描、原轨实拍和渲染对照。前后端使用同一轨迹，所有预测只用于评分。</p>
-<div class="row"><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/README.md">复现步骤</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/evidence.json">结果数据</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/precheck.json">开卡前预检</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/encoder.json">柱投影</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/shift.json">时序坐标</a></div></details></section>
-<footer><b>免责声明</b>　同一场景的少量探针用于定位原因。模型输入分辨率、裁剪、训练和置信度标定不同。三后摄补黑，画面微扰覆盖整张正前图。单帧结果与短历史结果均不能证明 BEVFormer 普遍存在近距缺陷，也不能预测闭环碰撞变化。抽帧保留在本机，仓库只含轻量记录。</footer>
+<div class="row"><a href="../../../_remote/scene065_cut_20261219/trackerlab/report_tools/README.md">GPU 复现步骤</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/report_tools/gpu_receipt.json">GPU 核验回执</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/evidence.json">CPU 探针数据</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/encoder.json">柱投影</a><a href="../../../_remote/scene065_cut_20261219/trackerlab/diag/shift.json">时序坐标</a></div></details></section>
+<footer><b>免责声明</b>　实验覆盖同一场景的冻结轨迹，三后摄补黑。带历史的距离组同时引入本帧位置突变。SparseDrive 跨进程复跑有少量规划数值波动，匹配与归属一致，图像对照在同进程配对。架构固有近距缺陷和闭环碰撞变化仍需单独验证。抽帧保留在本机，仓库只含轻量记录。</footer>
 </main><dialog id="zoom"><img alt="放大查看"><div class="line"><span></span><button onclick="this.closest('dialog').close()">关闭</button></div></dialog>
 <script src="architecture_data.js"></script>
+<script src="architecture_gpu_data.js"></script>
+<script src="architecture_gpu_range.js"></script>
+<script src="architecture_gpu.js"></script>
 <script src="architecture.js"></script></body></html>
