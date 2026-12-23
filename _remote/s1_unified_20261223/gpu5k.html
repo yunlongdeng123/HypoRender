@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 三目重建 · 5K 配对评测</title><style>
+:root{color-scheme:dark;--dark:#0a1018;--fg:#e8eef6;--muted:#a6b5c5;--line:#273647;--card:#111c29;--green:#61dfbe;--red:#ffab84;--blue:#90c6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:34px 42px 66px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:15px}header span,.small,.note,footer,p,figcaption{color:var(--muted)}header span,.small,.note,footer,figcaption{font-size:14px}header strong{color:var(--green);letter-spacing:.1em;font-size:13px}h1{font-size:clamp(30px,4vw,46px);line-height:1.34;margin:36px 0 12px;letter-spacing:-.03em}h2{font-size:clamp(21px,3vw,27px);margin:0 0 17px;line-height:1.42}h2 i{font-size:15px;font-style:normal;color:var(--green);margin-right:16px;letter-spacing:.1em}h3{font-size:17px;margin:20px 0 10px}b,strong{color:var(--fg)}p{margin:9px 0 13px}p.lead{font-size:18px;max-width:990px;line-height:1.75}.card b{font-size:clamp(22px,2.4vw,30px);font-weight:620;margin-top:6px}.good{color:var(--green)!important}.bad{color:var(--red)!important}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}.card{background:var(--card);padding:20px;border-radius:11px;border:1px solid var(--line)}.card span,.card b{display:block}.card span{font-size:14px;color:var(--muted)}section{margin-top:35px;padding-top:29px;border-top:1px solid var(--line)}
+a{color:var(--blue);text-decoration:none}a:hover,summary:hover{text-decoration:underline}nav{justify-content:flex-start;gap:12px 23px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:14px;font-weight:500;background:#13202e}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#152130}.scroll{overflow:auto;max-width:100%;border-radius:8px}select,button{background:#152333;border:1px solid #32455d;color:var(--fg);font:inherit;font-size:14px;padding:7px 12px;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#163533;color:var(--green);border-color:#418779}button:focus-visible,select:focus-visible{outline:2px solid var(--blue)}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}.flow{display:grid;grid-template-columns:1fr 25px 1fr 25px 1fr 25px 1fr;gap:4px;align-items:stretch;margin:18px 0}.flow div{padding:15px 8px;display:flex;flex-direction:column;text-align:center;justify-content:center;background:#111f2d;border:1px solid #263c50;border-radius:9px;font-size:14px;color:var(--muted)}.flow b{font-size:16px}.flow em{font-size:21px;font-style:normal;align-self:center;text-align:center;color:var(--green)}.flow div:nth-child(3){border-color:#367669;background:#102827}
+details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#0d1621}summary{cursor:pointer;color:var(--blue);font-size:15px}details[open] summary{margin-bottom:12px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}.twocol>*{min-width:0}.callout{border-left:3px solid var(--green);padding:7px 0 7px 16px;margin-top:15px}figure{margin:0}.shot{aspect-ratio:584/192;overflow:hidden;border-radius:6px;background:var(--card);margin:4px 0 12px}.shot img{width:100%;display:block}figure label,.side{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:5px;color:var(--muted);font-size:13px}figure h3{color:var(--fg);margin:7px 0}.choice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.featured td{color:var(--green);background:#102624}.mono{font-family:Consolas,monospace}footer{border-top:1px solid var(--line);padding-top:22px;margin-top:32px}code{overflow-wrap:anywhere}
+@media(max-width:760px){main{padding:20px 15px 38px}.cards,.twocol,.flow{grid-template-columns:1fr;gap:8px}.flow em{transform:rotate(90deg);line-height:22px}.flow div{padding:10px}.card{padding:14px 16px}.card b{font-size:25px;margin-top:0}h1{margin-top:20px}p.lead{font-size:16px}th,td{padding:8px;font-size:14px}section{margin-top:23px;padding-top:22px}details{padding:10px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:#112031}.shot{margin-bottom:6px}.buttons{gap:5px}button{padding:6px 9px}}
+</style></head><body><main>
+<header><strong>HYPORENDER / SCENE 065</strong><span>2026.12.23　原轨三目 · 5,000 步</span></header>
+<h1>新版 S1 在 5K 时画质回退</h1>
+<p class="lead">同样训练 5,000 步，117 张留出图中有 88 张 LPIPS 上升。正前视角退步最大。车身色差残差的整体下降主要来自 a7，另外 7 辆车合计退步。<b>建议先拆分相机与运动校正的影响，暂缓 35K–40K 长训。</b></p>
+<div class="cards">
+<div class="card"><span>留出集 LPIPS ↓</span><b class="bad">0.3126 → 0.3486</b><span>上升 11.5% · 39 时刻 × 3 机位</span></div>
+<div class="card"><span>车身色差残差 ↓</span><b class="good">28.22 → 24.64</b><span>下降 12.7% · 54 组</span></div>
+<div class="card"><span>静态色差残差 ↓</span><b class="bad">9.18 → 14.33</b><span>上升 56.1% · 73 组</span></div></div>
+<nav><a href="#paired">同预算对照</a><a href="#pairs">相机对与车辆</a><a href="#visual">局部对照</a><a href="#exposure">色差诊断</a><a href="#benchmark">OmniRe 对照</a><a href="#run">训练记录</a></nav>
+<section id="paired"><h2><i>01</i>旧版与新版各训练 5K，用同一批留出图评测</h2>
+<div class="flow" role="img" aria-label="实拍、标定、激光雷达和轨迹经相机与动态时钟校正，接入 S1 原生重建和三目评测">
+<div><b>三目实拍与标定</b>激光雷达 · 车辆轨迹<br>480 幅训练图</div><em>→</em>
+<div><b>统一物理相机</b>去畸变 · 像素中心<br>曝光位姿 · 逐列校正</div><em>→</em>
+<div><b>S1 高斯重建</b>静态场景 · 可编辑车辆<br>曝光时刻车位 · 阴影</div><em>→</em>
+<div><b>留出集 117 幅</b>实拍保真度 · 共视色差<br>双向局部配准</div></div>
+<p>两版共用初始化点云、训练与留出划分、训练分辨率 480 × 320 和学习率计划。每 5 个时刻留出第 5 个。主评测复用历史 832 × 480 画布、相机标定、运动补偿与激光雷达共视点。</p>
+<div class="scroll"><table><thead><tr><th>指标</th><th>样本</th><th>旧版 5K</th><th>新版 5K</th><th>新版 − 旧版</th><th>配对差值 95% 区间</th></tr></thead><tbody><tr><td>LPIPS ↓</td><td>117</td><td>0.3126</td><td>0.3486</td><td>0.0360</td><td>[0.0157, 0.0545]</td></tr><tr><td>PSNR ↑ · dB</td><td>117</td><td>23.79</td><td>22.45</td><td>−1.35</td><td>[−2.10, −0.53]</td></tr><tr><td>SSIM ↑</td><td>117</td><td>0.8126</td><td>0.7932</td><td>−0.0195</td><td>[−0.0304, −0.0061]</td></tr><tr><td>车身色差残差 ↓</td><td>54</td><td>28.22</td><td>24.64</td><td>−3.59</td><td>[−8.25, 1.50]</td></tr><tr><td>车身 RGB MAE ↓</td><td>54</td><td>20.85</td><td>18.46</td><td>−2.39</td><td>[−6.36, 1.74]</td></tr><tr><td>静态色差残差 ↓</td><td>73</td><td>9.18</td><td>14.33</td><td>5.15</td><td>[3.07, 7.14]</td></tr><tr><td>静态 RGB MAE ↓</td><td>73</td><td>11.43</td><td>3.60</td><td>−7.83</td><td>[−9.34, −6.27]</td></tr><tr><td>车身二维偏移 ↓ · px</td><td>11</td><td>2.883</td><td>2.649</td><td>−0.234</td><td>[−0.577, 0.291]</td></tr><tr><td>车身偏移 P95 ↓ · px</td><td>11</td><td>6.668</td><td>6.365</td><td>−0.303</td><td>—</td></tr><tr><td>配准成功率 ↑</td><td>48</td><td>14/48 · 29.2%</td><td>13/48 · 27.1%</td><td>−2.08 pp</td><td>[−10.91, 7.27] pp</td></tr></tbody></table></div>
+<p class="note">色差单位为 0–255 RGB 灰阶。每个时刻、相机对、目标组合等权。偏移均值与 P95 仅看实拍与两个 5K 版本同时成功的 11 组。pp 为百分点。每 10 个原始时刻为一块，配对重采样 5,000 次，取差值的 2.5% 与 97.5% 分位。</p>
+<h3>正前视角的 PSNR 降低了 2.63 dB</h3>
+<div class="scroll"><table><thead><tr><th>相机</th><th>图数</th><th>LPIPS ↓</th><th>PSNR ↑ · dB</th><th>SSIM ↑</th><th>LPIPS 变差</th></tr></thead><tbody><tr><td>三目</td><td>117</td><td>0.3126 → 0.3486</td><td>23.79 → 22.45</td><td>0.8126 → 0.7932</td><td>88</td></tr><tr><td>左前</td><td>39</td><td>0.2814 → 0.2914</td><td>25.91 → 25.84</td><td>0.8481 → 0.8421</td><td>28</td></tr><tr><td>正前</td><td>39</td><td>0.2861 → 0.3377</td><td>23.34 → 20.71</td><td>0.8149 → 0.7752</td><td>28</td></tr><tr><td>右前</td><td>39</td><td>0.3702 → 0.4167</td><td>22.12 → 20.78</td><td>0.7749 → 0.7623</td><td>32</td></tr></tbody></table></div>
+<details><summary>原分辨率与中心曝光复核</summary>
+<p>保留旧评测的有效区域，先逐张复算旧版 PSNR，117 张与历史记录的差均为零。再将两版预测按同一内参偏移双线性采样至校正后的中心曝光网格。两种参考下，正前视角的 PSNR 均下降。</p>
+<div class="scroll"><table><thead><tr><th>相机</th><th>原分辨率 PSNR ↑</th><th>中心曝光 PSNR ↑</th><th>车身 MAE ↓</th><th>静态 MAE ↓</th></tr></thead><tbody><tr><td>三目</td><td>23.50 → 22.19</td><td>24.23 → 22.85</td><td>19.83 → 22.00</td><td>8.27 → 6.90</td></tr><tr><td>左前</td><td>25.61 → 25.55</td><td>26.49 → 26.69</td><td>26.58 → 22.74</td><td>5.89 → 5.23</td></tr><tr><td>正前</td><td>23.11 → 20.45</td><td>23.80 → 20.86</td><td>19.96 → 25.40</td><td>7.64 → 7.15</td></tr><tr><td>右前</td><td>21.79 → 20.57</td><td>22.39 → 21.02</td><td>15.26 → 17.37</td><td>11.29 → 8.31</td></tr></tbody></table></div>
+<p class="note">原分辨率 480 × 320。每列按旧版 → 新版展示。中心曝光 PSNR 使用共同支持区域。车身和静态 MAE 使用校正后标签，每图至少 30 个有效像素，分别覆盖 92 和 117 张图。校正后参考图用于检查评价网格的影响。</p></details></section>
+<section id="pairs"><h2><i>02</i>车身结果随相机对和目标变化</h2>
+<div class="scroll"><table><thead><tr><th>分组</th><th>颜色组数</th><th>车身色差残差 ↓</th><th>配准成功 / 候选</th><th>共同成功</th><th>平均偏移 · px</th><th>P95 · px</th></tr></thead><tbody><tr><td>全部车辆</td><td>54</td><td>28.22 → 24.64</td><td>14 → 13 / 48</td><td>11</td><td>2.88 → 2.65</td><td>6.67 → 6.36</td></tr><tr><td>左前 × 正前</td><td>14</td><td>18.71 → 24.11</td><td>6 → 7 / 12</td><td>5</td><td>3.49 → 3.62</td><td>6.91 → 6.73</td></tr><tr><td>正前 × 右前</td><td>40</td><td>31.55 → 24.82</td><td>8 → 6 / 36</td><td>6</td><td>2.38 → 1.84</td><td>2.98 → 2.35</td></tr><tr><td>剔除 a19</td><td>41</td><td>26.34 → 22.06</td><td>5 → 6 / 37</td><td>4</td><td>2.60 → 2.79</td><td>5.72 → 5.17</td></tr></tbody></table></div>
+<p>正前与右前贡献 40/54 组车身观测，色差残差从 31.55 降到 24.82。左前与正前则从 18.71 升到 24.11。新版新增 2 组成功配准，同时损失了旧版的 3 组。</p>
+<p><b>对 a7 的依赖很强。</b> a7 占 19 组，残差从 37.21 降至 19.86。剔除 a7 后，另外 35 组从 23.34 升到 27.23。按每辆车等权，8 辆车的平均残差从 22.79 升到 24.27，其中 5 辆变差。a3 的残差从 15.28 升到 33.32。</p>
+<p class="callout">共同配准的 11 组中有 7 组来自 a19。剔除 a19 后，剩余 4 组的平均偏移从 2.60 增到 2.79 像素。现有结果不足以确认几何改善。</p>
+<details><summary>逐车查看 8 辆车的留出结果</summary><div class="scroll"><table><thead><tr><th>分组</th><th>颜色组数</th><th>车身色差残差 ↓</th><th>配准成功 / 候选</th><th>共同成功</th><th>平均偏移 · px</th><th>P95 · px</th></tr></thead><tbody><tr><td>a1</td><td>3</td><td>22.71 → 27.00</td><td>1 → 3 / 3</td><td>1</td><td>6.27 → 5.76</td><td>6.27 → 5.76</td></tr><tr><td>a3</td><td>7</td><td>15.28 → 33.32</td><td>0 → 0 / 6</td><td>0</td><td>—</td><td>—</td></tr><tr><td>a7</td><td>19</td><td>37.21 → 19.86</td><td>0 → 0 / 17</td><td>0</td><td>—</td><td>—</td></tr><tr><td>a10</td><td>3</td><td>14.39 → 14.79</td><td>0 → 0 / 2</td><td>0</td><td>—</td><td>—</td></tr><tr><td>a11</td><td>4</td><td>9.44 → 14.01</td><td>4 → 3 / 4</td><td>3</td><td>1.37 → 1.80</td><td>2.44 → 1.82</td></tr><tr><td>a17</td><td>4</td><td>22.61 → 20.05</td><td>0 → 0 / 4</td><td>0</td><td>—</td><td>—</td></tr><tr><td>a19</td><td>13</td><td>34.16 → 32.76</td><td>9 → 7 / 11</td><td>7</td><td>3.05 → 2.57</td><td>5.88 → 5.59</td></tr><tr><td>a23</td><td>1</td><td>26.53 → 32.39</td><td>0 → 0 / 1</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></div><p class="note">a17 在原轨留出集的 4 组共视观测来自正前与右前。两个 5K 版本均未成功配准。表中空线表示缺少共同有效样本。</p></details></section>
+<section id="visual"><h2><i>03</i>同一车辆在两台相机中的细节</h2>
+<div id="viewer">
+<div class="buttons" id="times"></div>
+<div class="choice"><label for="method">对照模型</label><select id="method"><option value="1">旧版 S1 5K</option><option value="3">旧版 S1 35K</option><option value="4">OmniRe 40K</option></select></div>
+<div class="twocol"><figure><h3 id="model">旧版 S1 5K</h3><div class="side"></div><div class="shot"><img alt="对照模型的两路裁剪"></div></figure><figure><h3>新版 S1 5K</h3><div class="side"></div><div class="shot"><img alt="新版的两路裁剪"></div></figure></div>
+<figure style="max-width:584px;margin:auto"><h3>实拍参考</h3><div class="side"></div><div class="shot"><img alt="实拍的两路裁剪"></div></figure>
+<p id="caption" class="note"></p></div>
+<p id="alt" hidden>四组局部对照保存在实验实例与本机报告中。<a href="gpu5k/crops.json">查看裁剪位置与校验值</a></p>
+<p>raw049 的 a17 在两个 5K 版本中都难辨车窗和尾灯。raw089 的新版在白色皮卡旁出现横向拖影。raw119 的 a10 车身偏蓝，raw184 的 a19 吊臂轮廓模糊。</p>
+</section>
+<section id="exposure"><h2><i>04</i>实拍中的相机色差在新版里大幅减弱</h2>
+<p>在 34 组正前与右前的静态共视区域，实拍的右前明显更亮。新版几乎消除了这种差异。两台相机之间的 RGB MAE 越小，未必越接近实拍。</p>
+<div class="scroll"><table><thead><tr><th>正前 × 右前 · 静态</th><th>平均 R 差</th><th>平均 G 差</th><th>平均 B 差</th><th>组均色差幅度</th><th>色差残差 ↓</th></tr></thead><tbody><tr><td>实拍</td><td>−19.57</td><td>−21.22</td><td>−22.94</td><td>21.24</td><td>0.00</td></tr><tr><td>旧版 S1 5K</td><td>−11.65</td><td>−12.20</td><td>−12.13</td><td>12.06</td><td>12.25</td></tr><tr class="featured"><td>新版 S1 5K</td><td>0.10</td><td>−0.05</td><td>−0.07</td><td>0.90</td><td>21.73</td></tr><tr><td>旧版 S1 35K</td><td>−17.07</td><td>−19.19</td><td>−20.03</td><td>18.76</td><td>8.54</td></tr><tr><td>OmniRe 40K</td><td>−11.62</td><td>−12.75</td><td>−13.46</td><td>12.61</td><td>9.82</td></tr></tbody></table></div>
+<p class="note">每组先计算同一点的正前 RGB 减右前 RGB，再按点取均值。组均色差幅度取这些均值的分通道绝对值再求平均。色差残差逐点计算模型与实拍有符号色差的绝对偏差。</p>
+<p>把每组的平均色差扣除后，正前与右前静态残差从 8.32 降至 7.03。车身共视点的平均灰度梯度为实拍 10.99、旧版 4.84、新版 4.15。配合局部图像看，车身色差残差的下降伴随细节损失。</p></section>
+<section id="benchmark"><h2><i>05</i>原轨 199 个时刻与 OmniRe 40K 对照</h2>
+<div class="scroll"><table><thead><tr><th>方法</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>车身残差 ↓</th><th>有效配准</th><th>均值 ↓ · px</th><th>P95 ↓ · px</th></tr></thead><tbody><tr><td>实拍</td><td>—</td><td>—</td><td>—</td><td>0.00</td><td>236/242</td><td>1.065</td><td>1.334</td></tr><tr><td>旧版 S1 35K</td><td>0.1556</td><td>27.29</td><td>0.8791</td><td>19.23</td><td>193/242</td><td>3.035</td><td>5.902</td></tr><tr><td>OmniRe 40K</td><td>0.1439</td><td>27.83</td><td>0.8489</td><td>15.64</td><td>205/242</td><td>1.532</td><td>5.704</td></tr><tr class="featured"><td>新版 S1 5K</td><td>0.3490</td><td>22.49</td><td>0.7935</td><td>24.73</td><td>71/242</td><td>2.665</td><td>6.173</td></tr></tbody></table></div>
+<p>共 597 幅图、263 组车身色差，偏移只统计四组方法都成功的 55 组。实拍、旧版 S1 35K 和 OmniRe 40K 原有三方交集为 181 组。新增方法后交集缩小，所有方法均在新的共同样本上重算偏移。</p>
+<details><summary>查看 39 个留出时刻的五方交集</summary><div class="scroll"><table><thead><tr><th>方法</th><th>车身残差 ↓</th><th>有效配准</th><th>均值 · px</th><th>P95 · px</th></tr></thead><tbody><tr><td>实拍</td><td>0.00</td><td>46/48</td><td>1.055</td><td>1.222</td></tr><tr><td>旧版 S1 5K</td><td>28.22</td><td>14/48</td><td>2.578</td><td>5.487</td></tr><tr><td>旧版 S1 35K</td><td>18.61</td><td>37/48</td><td>2.751</td><td>4.378</td></tr><tr><td>OmniRe 40K</td><td>15.59</td><td>39/48</td><td>1.564</td><td>4.702</td></tr><tr class="featured"><td>新版 S1 5K</td><td>24.64</td><td>13/48</td><td>2.352</td><td>5.136</td></tr></tbody></table></div><p class="note">五方共同配准成功 9 组。OmniRe-noSMPL 以 960 × 640 拟合所有 597 幅图，两版 S1 以 480 × 320 训练 480 幅。此处的留出划分仅适用于 S1。</p></details>
+</section>
+<section id="run"><h2><i>06</i>训练与下一轮建议</h2>
+<p>短跑从第 600 步冷恢复，117 个张量、20 个数组与 3,242 个其他值一致。重放 11 步最大损失差 1.49 × 10⁻⁶。阴影分支与 18 个视图的评价通过。工程合计 2,012 次更新，训练 CUDA 事件耗时 706.85 秒。</p>
+<p>正式 5K 从原始种子开始，2K 接续训练，4K 启用阴影。左前、正前、右前分别采样 1,678、1,666、1,656 次，留出图采样 0 次。训练 CUDA 事件耗时 2,129.48 秒，峰值分配显存 9.38 GiB。完整断点留在优云，2K 与 5K 恢复资料已回读校验。</p>
+<p class="callout"><b>下一轮先隔离正前车身退步。</b> 固定 5K 预算、采样与初始化，先分开验证相机投影、滚动快门重采样和车辆曝光时刻补偿。再用训练集静态共视点检查每台相机的亮度与颜色响应。车身深度监督和 960 × 640 增密另做对照。</p>
+<nav><a href="index.html">相机与时钟诊断</a><a href="gpu5k/paired.json">同预算数据</a><a href="gpu5k/comparison.json">全量对照</a><a href="gpu5k/appearance.json">色差诊断</a><a href="gpu5k/train.json">训练与归档</a><a href="GPU5K.md">复核说明</a></nav></section>
+<footer><b>免责声明</b>　本轮仅验证 scene-065 原轨和单一训练种子。去畸变、曝光位姿、滚动快门、动态时钟和部分监督同时调整，不能归因于单一组件。偏移为二维图像配准量，区间反映本场景的时间波动。删除车辆后可用于监督背景颜色的实拍仅覆盖 2 帧、2 像素。删除渲染检查不代表编辑质量、感知或闭环通过。692、扩散组合和更长训练均未启动。</footer>
+</main>
+<script>
+const cases=[["049_a17.png",49,"a17","FR",370],["089_a3.png",89,"a3","FR",182],["119_a10.png",119,"a10","LF",51],["184_a19.png",184,"a19","LF",258]]
+const names=['实拍','旧版 S1 5K','新版 S1 5K','旧版 S1 35K','OmniRe 40K']
+const get=id=>document.getElementById(id)
+let selected=0
+function update(){
+ const [file,r,actor,pair,count]=cases[selected]
+ const arm=Number(get('method').value)
+ get('model').textContent=names[arm]
+ document.querySelectorAll('.side').forEach(e=>e.innerHTML=pair==='LF'?'<span>左前</span><span>正前</span>':'<span>正前</span><span>右前</span>')
+ document.querySelectorAll('.shot img').forEach((im,i)=>{
+   im.onerror=()=>{get('viewer').hidden=true;get('alt').hidden=false}
+   im.style.transform='translateY(-'+20*[arm,2,0][i]+'%)'
+   im.src='figures/'+file
+ })
+ get('caption').textContent='原轨 · '+actor+' · '+count+' 个共视点　每列取原评测图的 288 × 192 像素。'
+ document.querySelectorAll('#times button').forEach((e,k)=>e.setAttribute('aria-pressed',String(k===selected)))
+}
+cases.forEach(([f,r,a],k)=>{
+ const e=document.createElement('button')
+ e.textContent='raw'+String(r).padStart(3,'0')+' · '+a
+ e.onclick=()=>{selected=k;update()}
+ get('times').append(e)
+})
+get('method').onchange=update
+update()
+</script></body></html>

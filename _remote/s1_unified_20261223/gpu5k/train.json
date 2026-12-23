@@ -1,0 +1,489 @@
+{
+  "gate": {
+    "binding": {
+      "cpu": "ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4",
+      "gpu": "GPU-27dcf442-c733-e19d-1134-049da8090a55, NVIDIA GeForce RTX 4090, 24564 MiB",
+      "boot": "6b7b6607-f948-4a64-844b-dbc857473eeb",
+      "torch": "2.2.2+cu118"
+    },
+    "cuda_seconds": 701.6525849914551,
+    "full_restore": {
+      "leaves": 3242,
+      "tensors": 117,
+      "arrays": 20
+    },
+    "draws": {
+      "CAM_FRONT_LEFT": 662,
+      "CAM_FRONT_RIGHT": 672,
+      "CAM_FRONT": 667
+    },
+    "replay_loss_diff": [
+      0.0,
+      0.0,
+      5.960464477539063e-08,
+      5.960464477539063e-08,
+      0.0,
+      0.0,
+      1.1920928955078125e-07,
+      1.4901161193847656e-06,
+      1.7881393432617188e-07,
+      2.384185791015625e-07,
+      3.2782554626464844e-07
+    ],
+    "peak_mib": 7250.79541015625,
+    "engineering_updates": 2012,
+    "formal_updates": 0,
+    "evaluation": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/eval_complete_002001"
+  },
+  "stages": {
+    "smoke_R": {
+      "updates": 2000,
+      "start": 1,
+      "end": 2000,
+      "trace_sha256": "03866f07fb9cbfc90de268277799271946cf7dcca2b0816dc642b62b98fabce3",
+      "draws": {
+        "CAM_FRONT_LEFT": 661,
+        "CAM_FRONT_RIGHT": 672,
+        "CAM_FRONT": 667
+      },
+      "seen": 480,
+      "peak_mib": 7250.79541015625,
+      "loss_finite": 2000,
+      "holdout_draws": 0,
+      "exposure_ms": 19829.3653,
+      "loss_head_100": 1.7175869181752206,
+      "loss_tail_100": 0.36993431687355044,
+      "first_shadow": null,
+      "shadow_steps": 0,
+      "shadow_receivers": 0,
+      "grad_checked": 24,
+      "grad_nonzero": 24,
+      "gaussian_counts": [
+        525076,
+        766161
+      ],
+      "checkpoint_sha256": "14895244d8b183c15e73bfef3103dde7587116aeac5e84415b6776814a32ca30",
+      "checkpoint_bytes": 214516655,
+      "report": {
+        "status": "TRAIN_CHECKPOINT_COMPLETE",
+        "method": "R",
+        "phase": "smoke",
+        "step": 2000,
+        "wall_seconds": 779.2454714775085,
+        "training_iteration_wall_seconds": 701.1127384219994,
+        "training_cuda_event_seconds": 701.044396270752,
+        "counters": {
+          "optimizer_updates": 2000,
+          "deletion_forwards": 44,
+          "witness_updates": 0,
+          "body_updates": 250,
+          "densification_events": 30,
+          "smoke": true
+        },
+        "checkpoint": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/smoke_R/complete_002000.pt",
+        "origin": {
+          "mode": "from_original_initialization",
+          "seed": 0,
+          "base_train_step": 0,
+          "pretrained_C_parameters_used": false
+        }
+      }
+    },
+    "restore_R": {
+      "updates": 11,
+      "start": 601,
+      "end": 611,
+      "trace_sha256": "6072f322a9d7c49e249e64b1a130dfbbb8cd31a98f3e40a52b920b8ad96591f1",
+      "draws": {
+        "CAM_FRONT_RIGHT": 4,
+        "CAM_FRONT": 5,
+        "CAM_FRONT_LEFT": 2
+      },
+      "seen": 11,
+      "peak_mib": 5110.46484375,
+      "loss_finite": 11,
+      "holdout_draws": 0,
+      "exposure_ms": 15109.4663,
+      "loss_head_100": 0.5913050418550317,
+      "loss_tail_100": 0.5913050418550317,
+      "first_shadow": null,
+      "shadow_steps": 0,
+      "shadow_receivers": 0,
+      "grad_checked": 8,
+      "grad_nonzero": 8,
+      "gaussian_counts": [
+        444326,
+        745674
+      ],
+      "checkpoint_sha256": "0ce7b05b7788596805c196ebfd6ab4b0ef6a76780a1c4247e7b12b66f9a72cae",
+      "checkpoint_bytes": 208853454,
+      "report": {
+        "status": "TRAIN_CHECKPOINT_COMPLETE",
+        "method": "R",
+        "phase": "replay",
+        "step": 611,
+        "wall_seconds": 17.469282388687134,
+        "training_iteration_wall_seconds": 5.194206974000281,
+        "training_cuda_event_seconds": 5.193278503417969,
+        "counters": {
+          "optimizer_updates": 611,
+          "deletion_forwards": 0,
+          "witness_updates": 0,
+          "body_updates": 76,
+          "densification_events": 2,
+          "smoke": true
+        },
+        "checkpoint": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/restore_R/complete_000611.pt",
+        "origin": {
+          "mode": "from_original_initialization",
+          "seed": 0,
+          "base_train_step": 0,
+          "pretrained_C_parameters_used": false
+        }
+      }
+    },
+    "transition_SH": {
+      "updates": 1,
+      "start": 2001,
+      "end": 2001,
+      "trace_sha256": "14169cc0f6185b4ba2e85d0a4a7063ac16cec657edcdf64d4e62bd457888e505",
+      "draws": {
+        "CAM_FRONT_LEFT": 1
+      },
+      "seen": 1,
+      "peak_mib": 5317.44140625,
+      "loss_finite": 1,
+      "holdout_draws": 0,
+      "exposure_ms": 0.0,
+      "loss_head_100": 0.2750280797481537,
+      "loss_tail_100": 0.2750280797481537,
+      "first_shadow": 2001,
+      "shadow_steps": 1,
+      "shadow_receivers": 75738,
+      "grad_checked": 8,
+      "grad_nonzero": 8,
+      "gaussian_counts": [
+        525076,
+        766161
+      ],
+      "checkpoint_sha256": "895c3fed05e6d14bd0d93ae709d5149912e1fa6de9f71209039e598cd6b45dda",
+      "checkpoint_bytes": 218944666,
+      "report": {
+        "status": "TRAIN_CHECKPOINT_COMPLETE",
+        "method": "SH",
+        "phase": "replay",
+        "step": 2001,
+        "wall_seconds": 13.153296709060669,
+        "training_iteration_wall_seconds": 0.608369570999912,
+        "training_cuda_event_seconds": 0.608188720703125,
+        "counters": {
+          "optimizer_updates": 2001,
+          "deletion_forwards": 44,
+          "witness_updates": 0,
+          "body_updates": 250,
+          "densification_events": 30,
+          "smoke": true
+        },
+        "checkpoint": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/transition_SH/complete_002001.pt",
+        "origin": {
+          "mode": "shared_exact_from_scratch_0_to_2K",
+          "source": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/smoke_R/complete_002000.pt",
+          "sha256": "14895244d8b183c15e73bfef3103dde7587116aeac5e84415b6776814a32ca30",
+          "shared_updates": 2000,
+          "pretrained_C_parameters_used": false
+        }
+      }
+    },
+    "formal_R": {
+      "updates": 2000,
+      "start": 1,
+      "end": 2000,
+      "trace_sha256": "5835d26b408b1164219fe634e165df060da4d2d93b2de0b749cc0b9bc5286a6e",
+      "draws": {
+        "CAM_FRONT_LEFT": 661,
+        "CAM_FRONT_RIGHT": 672,
+        "CAM_FRONT": 667
+      },
+      "seen": 480,
+      "peak_mib": 7248.2255859375,
+      "loss_finite": 2000,
+      "holdout_draws": 0,
+      "exposure_ms": 19829.3653,
+      "loss_head_100": 1.7178242617845536,
+      "loss_tail_100": 0.3696425275504589,
+      "first_shadow": null,
+      "shadow_steps": 0,
+      "shadow_receivers": 0,
+      "grad_checked": 24,
+      "grad_nonzero": 24,
+      "gaussian_counts": [
+        521491,
+        765787
+      ],
+      "checkpoint_sha256": "d628d9e1f5a2e190b925f05ebc2be9a2e3911c172e4ee86b78e1b2db814bedfb",
+      "checkpoint_bytes": 213967642,
+      "report": {
+        "status": "TRAIN_CHECKPOINT_COMPLETE",
+        "method": "R",
+        "phase": "warmup",
+        "step": 2000,
+        "wall_seconds": 726.195855140686,
+        "training_iteration_wall_seconds": 695.3241966030046,
+        "training_cuda_event_seconds": 695.2353068237302,
+        "counters": {
+          "optimizer_updates": 2000,
+          "deletion_forwards": 44,
+          "witness_updates": 0,
+          "body_updates": 250,
+          "densification_events": 30,
+          "smoke": false
+        },
+        "checkpoint": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/complete_002000.pt",
+        "origin": {
+          "mode": "from_original_initialization",
+          "seed": 0,
+          "base_train_step": 0,
+          "pretrained_C_parameters_used": false
+        }
+      }
+    },
+    "formal_5000": {
+      "updates": 3000,
+      "start": 2001,
+      "end": 5000,
+      "trace_sha256": "4a16076ae59559356b265a08bb9b6d0b562bc1e7b5d8fcf0b7112c02724d97a5",
+      "draws": {
+        "CAM_FRONT_LEFT": 1017,
+        "CAM_FRONT_RIGHT": 984,
+        "CAM_FRONT": 999
+      },
+      "seen": 480,
+      "peak_mib": 9600.46484375,
+      "loss_finite": 3000,
+      "holdout_draws": 0,
+      "exposure_ms": 19829.3653,
+      "loss_head_100": 0.37839511066675185,
+      "loss_tail_100": 0.27213839687407015,
+      "first_shadow": 4000,
+      "shadow_steps": 1001,
+      "shadow_receivers": 78288,
+      "grad_checked": 8,
+      "grad_nonzero": 8,
+      "gaussian_counts": [
+        747326,
+        843731
+      ],
+      "checkpoint_sha256": "3cc54042f6365f6f096d865cb0016b28795ac6831b3ec831e2aa8fb061e9c3b4",
+      "checkpoint_bytes": 415446750,
+      "report": {
+        "status": "TRAIN_CHECKPOINT_COMPLETE",
+        "method": "SH",
+        "phase": "formal",
+        "step": 5000,
+        "wall_seconds": 1496.3859553337097,
+        "training_iteration_wall_seconds": 1434.426082252005,
+        "training_cuda_event_seconds": 1434.243480285647,
+        "counters": {
+          "optimizer_updates": 5000,
+          "deletion_forwards": 166,
+          "witness_updates": 0,
+          "body_updates": 625,
+          "densification_events": 90,
+          "smoke": false
+        },
+        "checkpoint": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/complete_005000.pt",
+        "origin": {
+          "mode": "shared_exact_from_scratch_0_to_2K",
+          "source": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/complete_002000.pt",
+          "sha256": "d628d9e1f5a2e190b925f05ebc2be9a2e3911c172e4ee86b78e1b2db814bedfb",
+          "shared_updates": 2000,
+          "pretrained_C_parameters_used": false
+        }
+      }
+    }
+  },
+  "binding": {
+    "path": "/root/autodl-tmp/_wsjob/s1_unified_20261223/runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/complete_005000.pt",
+    "sha256": "3cc54042f6365f6f096d865cb0016b28795ac6831b3ec831e2aa8fb061e9c3b4",
+    "views": 597,
+    "native_holdout": 117,
+    "eval_sha256": "a8e9d6475f520fc397120e91630f47f045eb51ce8d37e65c1123238e50a3934b",
+    "hold_sha256": "15d53ad7a1e77fc690ab80291a6d19e938a5cb603807bab049a2e45690a68429",
+    "gpu": {
+      "cpu": "ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4",
+      "gpu": "GPU-27dcf442-c733-e19d-1134-049da8090a55, NVIDIA GeForce RTX 4090, 24564 MiB",
+      "boot": "6b7b6607-f948-4a64-844b-dbc857473eeb",
+      "torch": "2.2.2+cu118"
+    },
+    "formal_updates": 5000,
+    "script": "2971f0a0ea4e104635f267bd139d5838a028ad5998edae13a885dae5c9b0e341",
+    "gated_by": "6885249fb953a4704f6d6e59e945227cc36841a8912cde57ce8fb14e74f7a0e0"
+  },
+  "archive": {
+    "verified_bytes": 634761588,
+    "files": 26,
+    "at": 1798016831,
+    "plan_sha": "0dd8c01ece6a4136f584ce5428efaad43f02a526fedd4ff27ca42e8733451512",
+    "artifacts": {
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/complete_002000.pt": {
+        "sha256": "d628d9e1f5a2e190b925f05ebc2be9a2e3911c172e4ee86b78e1b2db814bedfb",
+        "bytes": 213967642
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/complete_005000.pt": {
+        "sha256": "3cc54042f6365f6f096d865cb0016b28795ac6831b3ec831e2aa8fb061e9c3b4",
+        "bytes": 415446750
+      },
+      "ready.json": {
+        "sha256": "2c04ef5b92569a935210d849f41a73baeb9f2699460ed1911783f7e4bf46db33",
+        "bytes": 3781
+      },
+      "assembly.json": {
+        "sha256": "59ee428cb528bca2e898694b1fdab674c59fe0321cf857ebf3bf1c6b0437c229",
+        "bytes": 42109
+      },
+      "test065.json": {
+        "sha256": "624438ca4e16461df958e69f06bdd10522f6d396c033e80d8c10174d3a596cd6",
+        "bytes": 4060
+      },
+      "runtime/config_C.json": {
+        "sha256": "3d98721e7d49919b44e2b62f5c781a0eb7fbaeecaa9f24517ca58cd0be82935d",
+        "bytes": 21299
+      },
+      "runtime/protocol.json": {
+        "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73",
+        "bytes": 5355
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/bind.json": {
+        "sha256": "f561771b6f4e552dd6e27b0805a970ca67f19a5f8f1f2cc8534962f1f2c1c92a",
+        "bytes": 245
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/smoke_passed.json": {
+        "sha256": "6885249fb953a4704f6d6e59e945227cc36841a8912cde57ce8fb14e74f7a0e0",
+        "bytes": 985
+      },
+      "gpu/confirmed.json": {
+        "sha256": "aa0fb31b126560db2c7982ebb98b92e7380667218eb74505959c610aaa26a1ee",
+        "bytes": 908
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/eval_complete_005000/eval.json": {
+        "sha256": "a8e9d6475f520fc397120e91630f47f045eb51ce8d37e65c1123238e50a3934b",
+        "bytes": 233487
+      },
+      "gpu/same5/images.json": {
+        "sha256": "15d53ad7a1e77fc690ab80291a6d19e938a5cb603807bab049a2e45690a68429",
+        "bytes": 26535
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/effective_protocol.json": {
+        "sha256": "9708eefd7820ed9dd65b4592e3e25e63ade8f70d6f057df727fed536f5d22904",
+        "bytes": 469
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/request.json": {
+        "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69",
+        "bytes": 112
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/finished.json": {
+        "sha256": "5b6bd3ff035bac8ebfb3d44a7798904a65ff4a6914359ef2d16c006595b82f30",
+        "bytes": 734
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/steps.jsonl": {
+        "sha256": "5835d26b408b1164219fe634e165df060da4d2d93b2de0b749cc0b9bc5286a6e",
+        "bytes": 1983302
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/gradient_audit.jsonl": {
+        "sha256": "6acef609ac021e30c9beafef02005d205377a6863b1b15d074238750e3dc7ebc",
+        "bytes": 1083
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/observed_witnesses.json": {
+        "sha256": "d658f8d6d2e42151ccbbe15d8bef98d75a8586eee003686efce2de3f269cc915",
+        "bytes": 1665
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/effective_protocol.json": {
+        "sha256": "8edf32e76298157817a8f0ab82e00b8eb29015c8aed800bdc2cdcaafc715fb3e",
+        "bytes": 709
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/request.json": {
+        "sha256": "d2e93adcfea2e81745ba1b51e4431b25ff14f20ae8ba0d06e7369cbdc4392299",
+        "bytes": 252
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/finished.json": {
+        "sha256": "282dbec9eef8612057a1b2f53159643ff5485bb9aa64a6325540e0c9661b358d",
+        "bytes": 977
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/steps.jsonl": {
+        "sha256": "4a16076ae59559356b265a08bb9b6d0b562bc1e7b5d8fcf0b7112c02724d97a5",
+        "bytes": 3016227
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/gradient_audit.jsonl": {
+        "sha256": "6f98028deeeacf1cab1b21087e834955bd19e5327533dc2eb54e0695eb8fedc9",
+        "bytes": 362
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/observed_witnesses.json": {
+        "sha256": "d658f8d6d2e42151ccbbe15d8bef98d75a8586eee003686efce2de3f269cc915",
+        "bytes": 1665
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_R/complete_002000.pt.json": {
+        "sha256": "bed9011debcdd92b1d0a877cdd42e2dcc2f1845ace3c9d8d77bf6e5401a69021",
+        "bytes": 319
+      },
+      "runs/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/formal_5000/complete_005000.pt.json": {
+        "sha256": "8bfa99a4cd282f8ba8882bf068d56c0ee47a4ac9f5db07b99ef46428b3a0424b",
+        "bytes": 556
+      }
+    },
+    "ssd": "/root/autodl-tmp/_wsjob/s1_unified_20261223",
+    "cloud": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_unified_20261223/ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4/r1/v5000-3cc54042f6365f6f",
+    "checkpoint_sha256": "3cc54042f6365f6f096d865cb0016b28795ac6831b3ec831e2aa8fb061e9c3b4",
+    "cpu": "ba3ee90db47408ff5e06fde275df8fa89a7ebeff4ea8a2e32dc668013e3905c4",
+    "commit_sha": "c932aed1f58cdff3252c2620dfacbe9611d80b91"
+  },
+  "engineering_updates": 2012,
+  "formal_updates": 5000,
+  "train_distinct": 480,
+  "draws": {
+    "CAM_FRONT_LEFT": 1678,
+    "CAM_FRONT_RIGHT": 1656,
+    "CAM_FRONT": 1666
+  },
+  "holdout_draws": 0,
+  "exposure_max_abs_s": 0.0,
+  "formal_seconds": 2129.478787109377,
+  "engineering_seconds": 706.8458634948731,
+  "formal_peak_mib": 9600.46484375,
+  "delete_probe": [
+    {
+      "raw": 78,
+      "camera": "CAM_FRONT",
+      "delete_a9_abs": 0.01370537281036377
+    },
+    {
+      "raw": 78,
+      "camera": "CAM_FRONT_LEFT",
+      "delete_a9_abs": 1.080075525544677e-11
+    },
+    {
+      "raw": 78,
+      "camera": "CAM_FRONT_RIGHT",
+      "delete_a9_abs": 0.0
+    },
+    {
+      "raw": 118,
+      "camera": "CAM_FRONT",
+      "delete_a9_abs": 0.036968328058719635
+    },
+    {
+      "raw": 118,
+      "camera": "CAM_FRONT_LEFT",
+      "delete_a9_abs": 3.084755917370785e-07
+    },
+    {
+      "raw": 118,
+      "camera": "CAM_FRONT_RIGHT",
+      "delete_a9_abs": 2.263631312558398e-13
+    }
+  ],
+  "corrected_psnr": {
+    "held": 22.807984735211754,
+    "fit": 22.8544895251592
+  },
+  "smoke_formal_observation_matches": 2000
+}
