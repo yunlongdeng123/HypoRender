@@ -1,0 +1,312 @@
+{
+  "run": {
+    "name": "clock",
+    "hardware": {
+      "build": "6d16783b94e86d382828c97696ef10d6377a177c96fa86e2f601dc5e5a3545c4",
+      "gpu": "GPU-dbb6013c-cadf-bbfc-845f-2b09c65a37df, NVIDIA GeForce RTX 4090, 23028 MiB",
+      "boot": "ea23dd87-96aa-499f-b0dd-a09f72906dbb",
+      "torch": "2.2.2+cu118"
+    },
+    "smoke": {
+      "hardware": {
+        "build": "6d16783b94e86d382828c97696ef10d6377a177c96fa86e2f601dc5e5a3545c4",
+        "gpu": "GPU-dbb6013c-cadf-bbfc-845f-2b09c65a37df, NVIDIA GeForce RTX 4090, 23028 MiB",
+        "boot": "ea23dd87-96aa-499f-b0dd-a09f72906dbb",
+        "torch": "2.2.2+cu118"
+      },
+      "full_restore": {
+        "leaves": 3241,
+        "tensors": 117,
+        "arrays": 20
+      },
+      "max_drift": 1.0967254638671875e-05,
+      "updates": 2012,
+      "cuda": 774.3552311325069,
+      "replay_cuda": 5.07979281616211,
+      "peak": 8641.14892578125,
+      "first": {
+        "n": 2000,
+        "cameras": {
+          "CAM_FRONT_LEFT": 661,
+          "CAM_FRONT_RIGHT": 672,
+          "CAM_FRONT": 667
+        },
+        "views": 480,
+        "last": 2000,
+        "peak": 8641.14892578125,
+        "seconds": 773.6723743209834,
+        "loss_last": 0.8146026763319969,
+        "counters": {
+          "optimizer_updates": 2000,
+          "deletion_forwards": 44,
+          "witness_updates": 4,
+          "body_updates": 250,
+          "densification_events": 21,
+          "smoke": true
+        },
+        "points": [
+          575110,
+          997952
+        ]
+      },
+      "transition": {
+        "n": 1,
+        "cameras": {
+          "CAM_FRONT_LEFT": 1
+        },
+        "views": 1,
+        "last": 2001,
+        "peak": 6261.28857421875,
+        "seconds": 0.6828568115234375,
+        "loss_last": 0.47420692443847656,
+        "counters": {
+          "optimizer_updates": 2001,
+          "deletion_forwards": 44,
+          "witness_updates": 4,
+          "body_updates": 250,
+          "densification_events": 21,
+          "smoke": true
+        },
+        "points": [
+          575110,
+          997952
+        ]
+      },
+      "evaluation": {
+        "views": 18,
+        "psnr": 20.252137783218952,
+        "sha256": "17ad3c6082f93df97ae61edf49ec52edb6cacaca46932de691524eccbd39b9b0",
+        "probe": {
+          "raw": 119,
+          "camera": "CAM_FRONT",
+          "held": true,
+          "output": {
+            "file": "119_CAM_FRONT.png",
+            "sha256": "e6981039cac37acd3613f79122fa0ea32a3b090efb02ee060136972658964c2f",
+            "valid_psnr": 19.7179152454732
+          },
+          "tan": [
+            -0.5463024898437905,
+            -0.5463024898437905
+          ],
+          "delete_a9": 0.012835051864385605,
+          "composition_mae": 4.323899904790096e-09
+        }
+      }
+    },
+    "sha256": "6495ee61f4d7fb7b9477cf62c0c7333392e4b21d4fd3efb72f56f871f87589c0",
+    "checkpoint": "/root/autodl-tmp/_wsjob/s1_ablate_20261223/clock/job/formal_SH/complete_005000.pt",
+    "first": {
+      "n": 2000,
+      "cameras": {
+        "CAM_FRONT_LEFT": 661,
+        "CAM_FRONT_RIGHT": 672,
+        "CAM_FRONT": 667
+      },
+      "views": 480,
+      "last": 2000,
+      "peak": 8633.96337890625,
+      "seconds": 773.2896021270756,
+      "loss_last": 0.8101186656951904,
+      "counters": {
+        "optimizer_updates": 2000,
+        "deletion_forwards": 44,
+        "witness_updates": 4,
+        "body_updates": 250,
+        "densification_events": 21,
+        "smoke": false
+      },
+      "points": [
+        574372,
+        997952
+      ]
+    },
+    "second": {
+      "n": 3000,
+      "cameras": {
+        "CAM_FRONT_LEFT": 1017,
+        "CAM_FRONT_RIGHT": 984,
+        "CAM_FRONT": 999
+      },
+      "views": 480,
+      "last": 5000,
+      "peak": 11249.568359375,
+      "seconds": 1702.0252883300773,
+      "loss_last": 0.5855879147350788,
+      "counters": {
+        "optimizer_updates": 5000,
+        "deletion_forwards": 166,
+        "witness_updates": 13,
+        "body_updates": 625,
+        "densification_events": 51,
+        "smoke": false
+      },
+      "points": [
+        973637,
+        997952
+      ]
+    },
+    "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+    "evaluation": {
+      "views": 117,
+      "psnr": 23.686699493120322,
+      "sha256": "4960360aef106a9c5b035756122e9a538eff6ba32d4414608ff2870d731ecb4d",
+      "probe": {
+        "raw": 119,
+        "camera": "CAM_FRONT",
+        "held": true,
+        "output": {
+          "file": "119_CAM_FRONT.png",
+          "sha256": "33b136720701a3b8a563788fff4b1409843bc61f3595ed689fd4184b6daaff7c",
+          "valid_psnr": 24.29588581583815
+        },
+        "tan": [
+          -0.5463024898437905,
+          -0.5463024898437905
+        ],
+        "delete_a9": 0.020028021186590195,
+        "composition_mae": 5.94178795054745e-09
+      }
+    },
+    "training_updates": 5000,
+    "formal_cuda": 2475.3148904571526,
+    "finished_utc": "2026-12-23T13:34:02.039554+00:00"
+  },
+  "release": {
+    "checked_at": 1798032844.33209,
+    "boot": "ea23dd87-96aa-499f-b0dd-a09f72906dbb",
+    "gpu": "GPU-dbb6013c-cadf-bbfc-845f-2b09c65a37df, NVIDIA GeForce RTX 4090, 23028 MiB",
+    "active": [],
+    "checkpoint": "6495ee61f4d7fb7b9477cf62c0c7333392e4b21d4fd3efb72f56f871f87589c0",
+    "worker": "6e2758b1db2f879e1350c9608d8a6817f58c9a2fb5dd66afba5021129df24f2d"
+  },
+  "archive": {
+    "dir": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_ablate_20261223/clock/6495ee61f4d7fb7b9477cf62c0c7333392e4b21d4fd3efb72f56f871f87589c0",
+    "files": {
+      "job/formal_R/complete_002000.pt": {
+        "bytes": 290749647,
+        "sha256": "9f17dbfb24f5617b0bb26db98d017c64bd62a5de36fcebff37074a993b2a6739"
+      },
+      "job/formal_SH/complete_005000.pt": {
+        "bytes": 549698937,
+        "sha256": "6495ee61f4d7fb7b9477cf62c0c7333392e4b21d4fd3efb72f56f871f87589c0"
+      },
+      "job/complete.json": {
+        "bytes": 4609,
+        "sha256": "6e2758b1db2f879e1350c9608d8a6817f58c9a2fb5dd66afba5021129df24f2d"
+      },
+      "job/identity.json": {
+        "bytes": 247,
+        "sha256": "2305c9b7293aa44e91b9e5b57b475ff062ad92e444948dbd3e8d7f98cf9be98d"
+      },
+      "job/passed.json": {
+        "bytes": 2099,
+        "sha256": "a73e494a4987fe6e4ca8002fd466e1f2bd1e5605ca977db39a1303dd7ba34387"
+      },
+      "job/holdout/manifest.json": {
+        "bytes": 42094,
+        "sha256": "4960360aef106a9c5b035756122e9a538eff6ba32d4414608ff2870d731ecb4d"
+      },
+      "build.json": {
+        "bytes": 21867,
+        "sha256": "6d16783b94e86d382828c97696ef10d6377a177c96fa86e2f601dc5e5a3545c4"
+      },
+      "release.json": {
+        "bytes": 356,
+        "sha256": "cd41cd04b7d1d35918edc99accd06908aa825d3701645ceb75298899481fc2b1"
+      },
+      "runtime/config_C.json": {
+        "bytes": 21072,
+        "sha256": "0c8c1d6a5cefacfe3bccbcc3f8c68dbb9a2b678368c70a5529a6f89409d7db32"
+      },
+      "runtime/protocol.json": {
+        "bytes": 5355,
+        "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73"
+      },
+      "job/formal_R/complete_002000.pt.json": {
+        "bytes": 319,
+        "sha256": "7e6b2fca1799aaa53f5a5b7245fc81e638f5c8c6ab7c4b2a944dc8ea15328f90"
+      },
+      "job/formal_R/finished.json": {
+        "bytes": 671,
+        "sha256": "8d511da784d15bfcee188442c8d74dba3e510df6b0c5d629a8b6424f40db7e20"
+      },
+      "job/formal_R/request.json": {
+        "bytes": 112,
+        "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69"
+      },
+      "job/formal_R/effective_protocol.json": {
+        "bytes": 469,
+        "sha256": "787beb4733f6d429e4083febe64dbfd32432b606a0b87adcef8daad58e18c751"
+      },
+      "job/formal_R/gradient_audit.jsonl": {
+        "bytes": 1082,
+        "sha256": "fb897f9b5f3dcefe2c357327f44006d6e048f827f449fd7ad9167bf0dde8faf4"
+      },
+      "job/formal_R/steps.jsonl": {
+        "bytes": 1894112,
+        "sha256": "6c090e8c081a825cfe08314e31ed992580167e0d631a182da95293481f459b74"
+      },
+      "job/formal_R/observed_witnesses.json": {
+        "bytes": 1632,
+        "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+      },
+      "job/formal_SH/complete_005000.pt.json": {
+        "bytes": 492,
+        "sha256": "cd8bac879bec785453dbcdfe7bc82308415ea9294cbdbae3abfe05ffb7620ed1"
+      },
+      "job/formal_SH/finished.json": {
+        "bytes": 849,
+        "sha256": "ddc20a18505bb03b53133b4d861a33261553d2dd33b7699efa9b59773996f204"
+      },
+      "job/formal_SH/request.json": {
+        "bytes": 188,
+        "sha256": "ade5ac9fca3860349e80b9759f914f3ac4f94dd07f74811a03533d02fff19ec2"
+      },
+      "job/formal_SH/effective_protocol.json": {
+        "bytes": 645,
+        "sha256": "4978931750008e3f5beec1720bf5304c3df9227da8dc0e5e298bf83ad91bcb41"
+      },
+      "job/formal_SH/gradient_audit.jsonl": {
+        "bytes": 361,
+        "sha256": "863d2f4c25e26e6c23840f830d53d7f73a3787878084a6756db5bf41f9a5c466"
+      },
+      "job/formal_SH/steps.jsonl": {
+        "bytes": 2883477,
+        "sha256": "9c882dca1a11aee524906a758d31af288afe7eb437acfea3991cbe43a2643e9f"
+      },
+      "job/formal_SH/observed_witnesses.json": {
+        "bytes": 1632,
+        "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+      },
+      "runtime/base_code/clock_deltas.py": {
+        "bytes": 574117,
+        "sha256": "3facbc99387e7baaab6d10b0fb4f5f5fcef429d3a995c13dbfe163ad00d67848"
+      },
+      "runtime/base_code/editable_models.py": {
+        "bytes": 16059,
+        "sha256": "9792eaded61b737398ff8b4ac35a106d64120dee452b1f25c2e8435c4a7c387f"
+      },
+      "runtime/code/rendering.py": {
+        "bytes": 11916,
+        "sha256": "64b35f7153521459c828836f24dd93c9996fe0bff10cabf0b194087df6f39656"
+      },
+      "runtime/code/shadow_objectives.py": {
+        "bytes": 5297,
+        "sha256": "2a3cdeea5c0e62bddc3fe23f2ecfc19561d44912a10ffc4e708451b353eda8d6"
+      }
+    },
+    "total": 845939713
+  },
+  "config": {},
+  "code": [
+    "base_code/clock_deltas.py",
+    "base_code/editable_models.py",
+    "code/rendering.py",
+    "code/shadow_objectives.py"
+  ],
+  "cpu_boot": "639bb1a8-2edb-4cb0-a5f3-9c7bcaf88a31",
+  "scores": {
+    "pred": "f3e3ec0624d12b162345fe39c119c0d2e3fb78e863b6365d73bd9bea094476ba"
+  }
+}

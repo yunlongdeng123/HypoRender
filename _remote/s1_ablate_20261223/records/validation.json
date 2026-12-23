@@ -1,0 +1,140 @@
+{
+  "arms": {
+    "fov": {
+      "max_loader_transform_delta": 8.29558643999917e-13,
+      "boot": "5ab5f7ef-70c2-467e-994f-763925d9143a",
+      "stopped_utc": "2026-12-23T11:08:00.3054642Z",
+      "stop_latency_s_approx": 23.8,
+      "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+      "peak": 11525.08251953125,
+      "observations": 480,
+      "held_out_observations_in_training": 0,
+      "static_points": [
+        461326,
+        588853,
+        819091,
+        897161,
+        1015808
+      ],
+      "samples": {
+        "CAM_FRONT_LEFT": 1678,
+        "CAM_FRONT_RIGHT": 1656,
+        "CAM_FRONT": 1666
+      },
+      "config": {
+        "neg_fov": [
+          true,
+          false
+        ]
+      },
+      "source": []
+    },
+    "camera": {
+      "max_loader_transform_delta": 8.29558643999917e-13,
+      "boot": "49ff20e1-c497-4b24-8818-3904bd49035f",
+      "stopped_utc": "2026-12-23T12:23:33.7195864Z",
+      "stop_latency_s_approx": 26.1,
+      "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+      "peak": 11366.77392578125,
+      "observations": 480,
+      "held_out_observations_in_training": 0,
+      "static_points": [
+        458271,
+        585187,
+        813006,
+        878923,
+        997346
+      ],
+      "samples": {
+        "CAM_FRONT_LEFT": 1678,
+        "CAM_FRONT_RIGHT": 1656,
+        "CAM_FRONT": 1666
+      },
+      "config": {},
+      "source": [
+        "base_code/brown_params.py",
+        "code/rendering.py"
+      ]
+    },
+    "clock": {
+      "max_loader_transform_delta": 8.29558643999917e-13,
+      "boot": "ea23dd87-96aa-499f-b0dd-a09f72906dbb",
+      "stopped_utc": "2026-12-23T13:34:23.5982638Z",
+      "stop_latency_s_approx": 20.96,
+      "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+      "peak": 11249.568359375,
+      "observations": 480,
+      "held_out_observations_in_training": 0,
+      "static_points": [
+        457996,
+        574372,
+        790754,
+        853667,
+        973637
+      ],
+      "samples": {
+        "CAM_FRONT_LEFT": 1678,
+        "CAM_FRONT_RIGHT": 1656,
+        "CAM_FRONT": 1666
+      },
+      "config": {},
+      "source": [
+        "base_code/clock_deltas.py",
+        "base_code/editable_models.py",
+        "code/rendering.py",
+        "code/shadow_objectives.py"
+      ]
+    },
+    "prior": {
+      "max_loader_transform_delta": 8.29558643999917e-13,
+      "boot": "50537e43-3ce0-4666-a39c-95a13f7038fb",
+      "stopped_utc": "2026-12-23T14:48:39.3524980Z",
+      "stop_latency_s_approx": 24.89,
+      "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+      "peak": 11270.275390625,
+      "observations": 480,
+      "held_out_observations_in_training": 0,
+      "static_points": [
+        458306,
+        576736,
+        790925,
+        857325,
+        982022
+      ],
+      "samples": {
+        "CAM_FRONT_LEFT": 1678,
+        "CAM_FRONT_RIGHT": 1656,
+        "CAM_FRONT": 1666
+      },
+      "config": {},
+      "source": [
+        "base_code/pair_losses.py",
+        "engine/utils/camera_utils.py"
+      ]
+    }
+  },
+  "totals": {
+    "files": 104,
+    "archive_bytes": 3462685964,
+    "formal": 20000,
+    "engineering": 8048
+  },
+  "scripts": {
+    "compact.py": "69d839f94b39ef538c4d589752b437ee9996113a01eaee82c9627536e7e295be",
+    "depth_audit.py": "b2e676b8283612b27d1075a5faf52ef01923287bbc114958d7427697614f3d2a",
+    "evidence.py": "7f0b9ac2114663ba2ade3e07f941e6828dcdd458ae55e93e50299c3b27a067de",
+    "finish.py": "28f0adbd56f8a2c955da0d1ebb836f0c22f4c3a707acdd261405db4b14dd8b4a",
+    "isolate.py": "f4be5bb57ccfabdc350ad9abf620c028aae121724347f6289cab132f27e5bd0f",
+    "operator_audit.py": "59daeb072bdb8ca7e07bf66a28be26ee4056e143516595b8d310d73783ee515c",
+    "preflight.py": "88cd4ac0dc7b11a801b1c68a89c2d19273834d67a86f230adf2c6e9066c73d1f",
+    "raster_args.py": "fc6551873090899bbb2383edad6f430097caa9b453819946eaee00daf5731ec1",
+    "release.py": "3d7461950a5e02ac7a4d0abf0bdd6e7ed70f10151f068949b96d66817c863726",
+    "render.py": "bc8db72c7b235b3e67f8882591c579971a833d52f38d7bbdfc7828d4c5d896db",
+    "report.py": "3fe01a9e29297b66579c121302ad7cc15bffb9f0e839d52841fee97c8869b132",
+    "review.py": "3bb4c393d9065972dcc5821c5ebc8d3882e7e4c2c5ca8e22ed4c65ab45bbe9be",
+    "score.py": "62d08b7e31d288d4517311c95093e2ab6e2edfa84089b6b6eb88ed1424951c80",
+    "source_transform.py": "1864584ff7e70ce63b2b4487076b79596ae1ffae29de28d6df9d88c78cee861d",
+    "variants.py": "a1db14daa20a6372ce1233a6a435def889d64fe30a56064cf258dd1c3f55e1ca",
+    "worker.py": "d28df4aa9ec688b6a2584b8a21935b194838f85aaa42641bb33f68662303f24d"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "views": 597,
+  "settings": [
+    "bg",
+    "campos",
+    "debug",
+    "image_height",
+    "image_width",
+    "prefiltered",
+    "projmatrix",
+    "scale_modifier",
+    "sh_degree",
+    "tanfovx",
+    "tanfovy",
+    "viewmatrix"
+  ],
+  "fields": [
+    "colors_precomp",
+    "features",
+    "mask",
+    "means2D",
+    "means3D",
+    "opacities",
+    "rotations",
+    "scales"
+  ],
+  "backend": "CPU capture before CUDA",
+  "scope": "Both wrappers receive identical legacy camera tensors, a fixed synthetic contiguous state, SH degree 2 and physical FoV. Values compared at float32 precision. Only constant black background allocation redirected to CPU. No kernel invocation or learning.",
+  "sources": {
+    "/root/autodl-tmp/_wsjob/s1_ablate_20261223/fov/runtime/base_code/pair_render.py": "252ece576d1b3d8574ccdb780685fb904c801791d5827d512602e1669c8978cc",
+    "/root/HypoRender/_remote/s1_unified_20261223/views065.py": "28fa00b5f561e26c2a378f9adeda34bcc638a4cfed585e3f64a1b46c4a92f4c8",
+    "/root/HypoRender/_remote/s1_unified_20261223/capture.py": "9467c91a64ca7340db8c8357e6a39e55063f6537c41515cc70243f82f6ebc23b",
+    "/root/autodl-tmp/_wsjob/s1_ablate_20261223/fov/runtime/engine/utils/graphics_utils.py": "7740c51487eb8d180ab51c17608e7650fe0c204cc35d53cf62b664ec93158bfa"
+  },
+  "script": "fc6551873090899bbb2383edad6f430097caa9b453819946eaee00daf5731ec1"
+}

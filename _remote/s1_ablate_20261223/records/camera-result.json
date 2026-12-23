@@ -1,0 +1,302 @@
+{
+  "run": {
+    "name": "camera",
+    "hardware": {
+      "build": "645855dc6f526d2d92b655efd60f2847cb3a39c0745e6123a306b504a4a8cc7e",
+      "gpu": "GPU-605ba980-0481-0b2d-b71a-ab25bf0468be, NVIDIA GeForce RTX 4090, 24564 MiB",
+      "boot": "49ff20e1-c497-4b24-8818-3904bd49035f",
+      "torch": "2.2.2+cu118"
+    },
+    "smoke": {
+      "hardware": {
+        "build": "645855dc6f526d2d92b655efd60f2847cb3a39c0745e6123a306b504a4a8cc7e",
+        "gpu": "GPU-605ba980-0481-0b2d-b71a-ab25bf0468be, NVIDIA GeForce RTX 4090, 24564 MiB",
+        "boot": "49ff20e1-c497-4b24-8818-3904bd49035f",
+        "torch": "2.2.2+cu118"
+      },
+      "full_restore": {
+        "leaves": 3241,
+        "tensors": 117,
+        "arrays": 20
+      },
+      "max_drift": 2.7179718017578125e-05,
+      "updates": 2012,
+      "cuda": 797.4843320693985,
+      "replay_cuda": 5.2994929199218745,
+      "peak": 8640.07275390625,
+      "first": {
+        "n": 2000,
+        "cameras": {
+          "CAM_FRONT_LEFT": 661,
+          "CAM_FRONT_RIGHT": 672,
+          "CAM_FRONT": 667
+        },
+        "views": 480,
+        "last": 2000,
+        "peak": 8640.07275390625,
+        "seconds": 796.7931979141251,
+        "loss_last": 0.8112662827968598,
+        "counters": {
+          "optimizer_updates": 2000,
+          "deletion_forwards": 44,
+          "witness_updates": 4,
+          "body_updates": 250,
+          "densification_events": 21,
+          "smoke": true
+        },
+        "points": [
+          572946,
+          997952
+        ]
+      },
+      "transition": {
+        "n": 1,
+        "cameras": {
+          "CAM_FRONT_LEFT": 1
+        },
+        "views": 1,
+        "last": 2001,
+        "peak": 6263.08056640625,
+        "seconds": 0.6911341552734375,
+        "loss_last": 0.4774663746356964,
+        "counters": {
+          "optimizer_updates": 2001,
+          "deletion_forwards": 44,
+          "witness_updates": 4,
+          "body_updates": 250,
+          "densification_events": 21,
+          "smoke": true
+        },
+        "points": [
+          572946,
+          997952
+        ]
+      },
+      "evaluation": {
+        "views": 18,
+        "psnr": 19.771952139926828,
+        "sha256": "a2f21f1b5467e761d0a105b8ad8fa18d4e1a76f2890cd9692c0051cb616fad4d",
+        "probe": {
+          "raw": 119,
+          "camera": "CAM_FRONT",
+          "held": true,
+          "output": {
+            "file": "119_CAM_FRONT.png",
+            "sha256": "1ba613da8ac14a147a33344ab3d56e812983643be6905694c28691f448d0b9dd",
+            "valid_psnr": 19.724817399446714
+          },
+          "tan": [
+            -0.5463024898437905,
+            -0.5463024898437905
+          ],
+          "delete_a9": 0.013086087070405483,
+          "composition_mae": 4.490209981611315e-09
+        }
+      }
+    },
+    "sha256": "e4d4c7253b1ccce8257b046f67bc73b12248e71cb114d3f3ae06732afbf1c3ec",
+    "checkpoint": "/root/autodl-tmp/_wsjob/s1_ablate_20261223/camera/job/formal_SH/complete_005000.pt",
+    "first": {
+      "n": 2000,
+      "cameras": {
+        "CAM_FRONT_LEFT": 661,
+        "CAM_FRONT_RIGHT": 672,
+        "CAM_FRONT": 667
+      },
+      "views": 480,
+      "last": 2000,
+      "peak": 8679.595703125,
+      "seconds": 794.2969397735591,
+      "loss_last": 0.8088008420169354,
+      "counters": {
+        "optimizer_updates": 2000,
+        "deletion_forwards": 44,
+        "witness_updates": 4,
+        "body_updates": 250,
+        "densification_events": 21,
+        "smoke": false
+      },
+      "points": [
+        585187,
+        997952
+      ]
+    },
+    "second": {
+      "n": 3000,
+      "cameras": {
+        "CAM_FRONT_LEFT": 1017,
+        "CAM_FRONT_RIGHT": 984,
+        "CAM_FRONT": 999
+      },
+      "views": 480,
+      "last": 5000,
+      "peak": 11366.77392578125,
+      "seconds": 1750.5785868835458,
+      "loss_last": 0.5944562175869942,
+      "counters": {
+        "optimizer_updates": 5000,
+        "deletion_forwards": 166,
+        "witness_updates": 13,
+        "body_updates": 625,
+        "densification_events": 51,
+        "smoke": false
+      },
+      "points": [
+        997346,
+        997952
+      ]
+    },
+    "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+    "evaluation": {
+      "views": 117,
+      "psnr": 23.642267470253405,
+      "sha256": "4fbbb10b25ab2aff6f4217b3afc999ae451fb5893f2aa6cc9cd56fd1ccd5001b",
+      "probe": {
+        "raw": 119,
+        "camera": "CAM_FRONT",
+        "held": true,
+        "output": {
+          "file": "119_CAM_FRONT.png",
+          "sha256": "cbab93acdd479bf91bcbfe4cfd23ed806b7310adb737e910eba370c3b0d92f68",
+          "valid_psnr": 24.368595594210255
+        },
+        "tan": [
+          -0.5463024898437905,
+          -0.5463024898437905
+        ],
+        "delete_a9": 0.019070494920015335,
+        "composition_mae": 6.1302216636249796e-09
+      }
+    },
+    "training_updates": 5000,
+    "formal_cuda": 2544.8755266571047,
+    "finished_utc": "2026-12-23T12:23:06.900375+00:00"
+  },
+  "release": {
+    "checked_at": 1798028589.5232534,
+    "boot": "49ff20e1-c497-4b24-8818-3904bd49035f",
+    "gpu": "GPU-605ba980-0481-0b2d-b71a-ab25bf0468be, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "active": [],
+    "checkpoint": "e4d4c7253b1ccce8257b046f67bc73b12248e71cb114d3f3ae06732afbf1c3ec",
+    "worker": "2c474f5ab8d30cb66c73043e6cb6df5eb51efb9facc70b47f99058341312f5b4"
+  },
+  "archive": {
+    "dir": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_ablate_20261223/camera/e4d4c7253b1ccce8257b046f67bc73b12248e71cb114d3f3ae06732afbf1c3ec",
+    "files": {
+      "job/formal_R/complete_002000.pt": {
+        "bytes": 291232523,
+        "sha256": "552cff4c8f9a1951d82bd51739d192ca8754b523ad5810ef298d6b5f1c03dfcb"
+      },
+      "job/formal_SH/complete_005000.pt": {
+        "bytes": 556333506,
+        "sha256": "e4d4c7253b1ccce8257b046f67bc73b12248e71cb114d3f3ae06732afbf1c3ec"
+      },
+      "job/complete.json": {
+        "bytes": 4617,
+        "sha256": "2c474f5ab8d30cb66c73043e6cb6df5eb51efb9facc70b47f99058341312f5b4"
+      },
+      "job/identity.json": {
+        "bytes": 247,
+        "sha256": "1d7a5befa8c969ef7821d4beffbfe86189e30d31aadea0f31cfc96900c5608df"
+      },
+      "job/passed.json": {
+        "bytes": 2102,
+        "sha256": "ccfa8296bbfaeaf2e47abf783e007f8a1f11d7b093c9817b503242c99f554dd6"
+      },
+      "job/holdout/manifest.json": {
+        "bytes": 42104,
+        "sha256": "4fbbb10b25ab2aff6f4217b3afc999ae451fb5893f2aa6cc9cd56fd1ccd5001b"
+      },
+      "build.json": {
+        "bytes": 21799,
+        "sha256": "645855dc6f526d2d92b655efd60f2847cb3a39c0745e6123a306b504a4a8cc7e"
+      },
+      "release.json": {
+        "bytes": 358,
+        "sha256": "f9429cd0672494aec28195e44e264b8f4fe73960d919fcb30a0a0c8a8a59e8f4"
+      },
+      "runtime/config_C.json": {
+        "bytes": 21075,
+        "sha256": "1ccd96502b7f091bcd90d35d0d8bd7ed28ef59726bc6f6cc4b1ffbf1e1896019"
+      },
+      "runtime/protocol.json": {
+        "bytes": 5355,
+        "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73"
+      },
+      "job/formal_R/complete_002000.pt.json": {
+        "bytes": 319,
+        "sha256": "a6ef7cc837b1dd733d3270faefebd4c5b673f88a3a3cca7a58af155b772ca60a"
+      },
+      "job/formal_R/finished.json": {
+        "bytes": 672,
+        "sha256": "2d340d64ffaa6714d3f697e73842433a71a0963f5fd7308b5699f8b661d17bfb"
+      },
+      "job/formal_R/request.json": {
+        "bytes": 112,
+        "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69"
+      },
+      "job/formal_R/effective_protocol.json": {
+        "bytes": 469,
+        "sha256": "787beb4733f6d429e4083febe64dbfd32432b606a0b87adcef8daad58e18c751"
+      },
+      "job/formal_R/gradient_audit.jsonl": {
+        "bytes": 1083,
+        "sha256": "44acfd22695c22392f331bec8fb994c47b8d8018e59358eaafe85714d766f23d"
+      },
+      "job/formal_R/steps.jsonl": {
+        "bytes": 1895482,
+        "sha256": "91b161f8b8bccf096c5ac109a274435df34b699ebb0d1139a8fb19a72632bf96"
+      },
+      "job/formal_R/observed_witnesses.json": {
+        "bytes": 1632,
+        "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+      },
+      "job/formal_SH/complete_005000.pt.json": {
+        "bytes": 493,
+        "sha256": "3e12e74d40f938f2d0cb54ac9de3910f23806e8b5d4c221dfa597a716fd29025"
+      },
+      "job/formal_SH/finished.json": {
+        "bytes": 852,
+        "sha256": "5989abc692ffeeb70d8279f7c7b9f919d9ad42156f2e1ba8b0c5fbbe22eb8123"
+      },
+      "job/formal_SH/request.json": {
+        "bytes": 189,
+        "sha256": "94736c1b23019a467c5cce9aa01dd9a1e609e378c9ff9f4c726988f04b69134a"
+      },
+      "job/formal_SH/effective_protocol.json": {
+        "bytes": 646,
+        "sha256": "1ccd5f9b896aaa9b0ea1229afd579701e9f994f3a4ba156acf4d6484a2e43555"
+      },
+      "job/formal_SH/gradient_audit.jsonl": {
+        "bytes": 361,
+        "sha256": "d29b654387139af0231a58e9bae5fb1319c22dbbda195c1ec1aa1f072aaafc46"
+      },
+      "job/formal_SH/steps.jsonl": {
+        "bytes": 2884509,
+        "sha256": "3771fba3acead6adcac6e3da633bea249beaa7f614a2a82ad2db521e420c9892"
+      },
+      "job/formal_SH/observed_witnesses.json": {
+        "bytes": 1632,
+        "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+      },
+      "runtime/base_code/brown_params.py": {
+        "bytes": 179,
+        "sha256": "96fd3c06237feca3e1845e9b35a8fab85ab953b733433810beb671016ea6d700"
+      },
+      "runtime/code/rendering.py": {
+        "bytes": 13088,
+        "sha256": "cf735a8be1dccd7614359d2b771303ce99253d815cd48893804ca165ca54203d"
+      }
+    },
+    "total": 852465404
+  },
+  "config": {},
+  "code": [
+    "base_code/brown_params.py",
+    "code/rendering.py"
+  ],
+  "cpu_boot": "ed842d3c-6f87-45d3-b799-d5ba8b8a6cee",
+  "scores": {
+    "pred": "376c69a2e433ca582e6b70391a18e4a2f23ccf553377ce2e6642ac7e81dee25a"
+  }
+}
