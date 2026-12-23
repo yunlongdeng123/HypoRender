@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三目相机与动态时钟 · S1 重建底座</title>
+<style>
+:root{color-scheme:dark;--fg:#edf4f8;--muted:#adc0d3;--mint:#61e0c1;--blue:#85b9ff;--line:#293a4d;--panel:#121e2c}
+*{box-sizing:border-box}body{margin:0;background:#0a121e;color:var(--fg);font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:auto;padding:42px 28px 52px}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:13px;letter-spacing:1px;color:var(--muted)}
+.tag{color:var(--mint);border:1px solid #36585c;padding:3px 12px;border-radius:18px}
+h1{line-height:1.28;font-size:clamp(28px,4vw,42px);margin:32px 0 16px}h2{font-size:23px;line-height:1.45;margin:0 0 18px}h2 span{font:600 14px monospace;color:var(--mint);margin-right:13px}h3{font-size:17px;margin:0 0 8px}
+p{margin:10px 0;color:var(--muted)}strong{color:var(--fg)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}section{margin-top:36px}small,figcaption,footer{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px}b{color:var(--mint)}.hero{font-size:18px;max-width:925px}.number{color:var(--mint);font-size:32px;line-height:1.3;letter-spacing:-.5px;margin:8px 0}.number i{font-style:normal;color:#c3d2e2}figure{margin:16px 0}
+.flow{display:grid;grid-template-columns:1fr 30px 1.45fr 30px 1.45fr 30px 1.1fr;align-items:center;gap:4px;text-align:center;font-size:14px}.flow div:not(.stack){padding:15px 5px;border-radius:8px;border:1px solid #3d536e;background:#1b2c40}.flow .stack{display:grid;gap:8px}.flow i{font-style:normal;font-size:24px;color:var(--mint)}.flow small{display:block}.flow strong{color:#c1daf8}figcaption{margin-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}select,button{font:inherit;font-size:14px;color:var(--fg);background:#1b2c40;border:1px solid #37526d;border-radius:8px;padding:7px 11px;cursor:pointer}.tools small{margin-left:auto}.graph{margin-top:20px}.bar{display:grid;grid-template-columns:163px 1fr 76px;align-items:center;font-size:14px;gap:12px;margin:16px 0}.track{height:15px;background:#213144;border-radius:3px}.fill{height:100%;border-radius:3px;background:#83a2c9}.bar:last-child .fill{background:var(--mint)}.bar:last-child output{color:var(--mint)}output{text-align:right;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:none}.scroll{overflow:auto}details{margin-top:14px}summary{color:var(--blue);cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px 21px;font-size:14px;margin:24px 0}footer{padding-top:18px;border-top:1px solid var(--line)}ol{color:var(--muted);padding-left:22px}li{margin:8px 0}
+@media(max-width:780px){main{padding:24px 16px}.panel{padding:16px}.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow i{transform:rotate(90deg);line-height:1.1}.flow .stack{grid-template-columns:1fr 1fr}.flow div:not(.stack){padding:9px 4px}.bar{font-size:13px;grid-template-columns:117px 1fr 51px;gap:7px}.tools small{margin:0;width:100%}.hero{font-size:16px}.number{font-size:28px}h2{font-size:20px}.bar output{white-space:nowrap}}
+</style>
+<main>
+<header><span>HypoRender　/　场景 065 · 692　/　2026.12.23</span><span class="tag">CPU 验收完成　·　GPU 未启动</span></header>
+<h1>统一三目相机与动态时钟</h1>
+<p class="hero">在 065 的同一批激光雷达投影点上，单独统一去畸变和曝光位姿后，误差 P95 从 3.91 变为 4.08 像素。<strong>加入逐列滚动快门补偿后，P95 降至 0.72 像素。</strong>先验证这套相机模型，再调整车身深度损失与分辨率。</p>
+<div class="grid" style="margin-top:22px">
+<div class="panel"><small>065 · 相机投影误差 P95　/　像素</small><div class="number"><i>3.914 → </i>0.724</div>10,394,835 个共同观测 · 597 幅</div>
+<div class="panel"><small>065 · 快速车辆同步框中心平均误差　/　厘米</small><div class="number"><i>7.32 → </i>1.57</div>651 个同步框 · 570 个误差降低</div>
+</div>
+<section><h2><span>01</span>共享底座与场景模块</h2>
+<figure class="panel"><div class="flow" role="img" aria-label="原始三目和激光雷达进入物理相机，经车辆或行人模块后进入共享光栅器，输出颜色、深度和可见性">
+<div><strong>三目实拍</strong><small>标定 · 时间戳<br>激光雷达 · 轨迹</small></div><i>→</i><div><strong>物理相机</strong><small>像素中心 · 曝光位姿<br>滚动快门 · 深度对齐</small></div><i>→</i>
+<div class="stack"><div><strong>065 · 可编辑车辆</strong><small>刚体 · 轨迹残差 · 阴影</small></div><div><strong>692 · 车辆与行人</strong><small>刚体 · 24 关节 · 形变</small></div></div><i>→</i><div><strong>共享光栅器</strong><small>颜色 · 深度<br>可见性 · 评测</small></div></div>
+<figcaption>每个原始时刻只维护一份在场名单。三台相机分别查询曝光时刻的状态。两场景共用标定、投影和光栅化调用，外观、损失和增密策略保留各自实现。</figcaption></figure>
+</section>
+<section><h2><span>02</span>逐项检查 065 的投影误差</h2>
+<div class="panel">
+<div class="tools"><select id="which" aria-label="相机或数据切分"><option>三目全部</option><option>左前</option><option>正前</option><option>右前</option><option>仅留出时刻</option></select><select id="edge" aria-label="区域"><option>全画面</option><option>左右各 15% 边缘</option></select><select id="stat" aria-label="统计量"><option value="p95">P95</option><option value="p50">中位数</option><option value="mean">均值</option></select><small id="n"></small></div>
+<div class="graph" id="graph"></div>
+<small>480 × 320 像素。每次切换后，四项使用同一批前向深度为正且目标落在共同画布内的官方点与相机对应关系。主表未按预测残差剔除样本。</small>
+</div>
+<p>边缘 P95 从 6.22 降到 0.77 像素，留出时刻从 3.85 降到 0.72 像素。三目合计 597 幅的平均误差都降低。对应点用于核验自车运动、镜头与读出时间，动态车另用同步框核验。</p>
+<details><summary>查看处理顺序与逆映射核验</summary>
+<p>旧正前使用带畸变图像与帧位姿，左右使用去畸变图像与曝光位姿。新路径以整数像素中心定义内参，主点按 (c + 0.5) × 缩放比 − 0.5 变换。连接 S1 时只转换一次像素边界坐标，并按实际焦距设置光栅视场。原图缩小采用面积滤波。</p>
+<p>先将稀疏深度按扫描与曝光时间变换到相机参考时刻。再按畸变传感器坐标迭代求解每列曝光，补偿相机平移、旋转、相机安装偏置和已跟踪车辆平移。逆映射在近邻深度支持外逐渐退回旋转校正。065 从右向左读出，692 从左向右读出。</p>
+<p>对通过深度、语义及遮挡筛选的 7,027,753 个静态点，稠密逆映射与独立正向求解的 P95 差为 0.00991 像素。91,172,382 个有效像素的 RGB 重采样结果逐字节一致。此处的静态子集与上方全量投影统计分开记录。</p></details>
+</section>
+<section><h2><span>03</span>动态目标应从何时开始补偿</h2>
+<div class="panel scroll"><table><thead><tr><th>场景 · 例数</th><th>原框</th><th>帧起点</th><th>固定 50 ms</th><th>按扫描方位</th></tr></thead>
+<tbody><tr><td>065 · 651</td><td>7.32</td><td>32.02</td><td>4.37</td><td><b>1.57</b></td></tr><tr><td>692 · 268</td><td>4.38</td><td>35.90</td><td>4.45</td><td><b>1.09</b></td></tr></tbody></table></div>
+<p>表中为相机同步框三维中心平均误差，单位为厘米。每个速度 ≥ 4 m/s 的车辆标注只选最可见的前视相机。065 正前 447 例、左前 204 例，右前没有符合条件的高速样本。a17 的 36 例从 6.57 降至 1.45 厘米。</p>
+<p><strong>065</strong> 根据车框中心方位估算雷达扫到目标的时刻，用世界系水平速度平移至曝光时刻，车身朝向沿用当前标注。相机图像反向校正到参考时刻。旧路径按连续时间取最近帧，三目合计有 13 个车辆在场标记与原始帧不一致，新路径按原始帧固定名单。</p>
+<p><strong>692</strong> 复用已完成自车滚动快门校正的图像。按各机位曝光时间插值车辆刚体、骨架旋转和形变时钟，缺少邻帧时保持当前状态。两个分辨率各 594 幅通过复核，198 个正前状态与原版一致。原 35K 权重严格加载，车辆及行人 9 个梯度张量有限。</p>
+</section>
+<section><h2><span>04</span>重新核对 OmniRe 40K 与 S1 35K</h2>
+<div class="panel scroll"><table><thead><tr><th>原轨三目 · 旧模型</th><th>实拍</th><th>S1 35K</th><th>OmniRe 40K</th></tr></thead><tbody>
+<tr><td>车身跨相机色差残差 ↓</td><td>0</td><td>19.23</td><td>15.64</td></tr>
+<tr><td>车身二维偏移均值 ↓</td><td>1.014</td><td>2.307</td><td>1.045</td></tr>
+<tr><td>车身二维偏移 P95 ↓</td><td>1.364</td><td>4.755</td><td>3.355</td></tr>
+<tr><td>配准成功率 ↑</td><td>97.5%</td><td>79.8%</td><td>84.7%</td></tr>
+<tr><td>LPIPS ↓</td><td>—</td><td>0.1556</td><td>0.1439</td></tr><tr><td>PSNR ↑</td><td>—</td><td>27.29</td><td>27.83</td></tr><tr><td>SSIM ↑</td><td>—</td><td>0.8791</td><td>0.8489</td></tr>
+</tbody></table></div>
+<p>颜色按 263 组时刻、相机对和车辆等权，计算跨相机有符号色差相对实拍的绝对残差。二维偏移在 832 × 480 画布上使用三组都配准成功的 181 组，成功率分母为 242。a17 单车色差残差为 13.22 与 14.57，三组没有共同有效配准。</p>
+<p>S1 用 480 幅训练、117 幅留出。OmniRe-noSMPL 40K 以 960 × 640 拟合全部 597 幅，动态状态取原始帧。上表前四项本轮重新计算，后三项来自已校验的原始报告。另将旧 S1 的 18 幅图送入新增方法入口，逐图评分与配准结果一致。</p>
+</section>
+<section><h2><span>05</span>训练前的监督覆盖</h2>
+<div class="grid"><div class="panel"><h3>车辆表面深度</h3>831,010 个训练像素有实测深度，占有效车身像素的 14.1%。在车身至少有 30 个有效像素的 1,499 组观测中，151 组没有深度点。</div><div class="panel"><h3>道路、删除与阴影</h3>720 项缓存通过回读。重投影后可见道路 176,695 点，遮挡道路 31,564 点只约束几何。a9 删除后有可靠颜色来源的背景仅 2 帧、2 像素。</div></div>
+<details><summary>查看 16 辆车的深度覆盖</summary><div class="scroll"><table><thead><tr><th>车辆</th><th>有深度的像素</th><th>覆盖率</th><th>无深度观测 / 有效观测</th></tr></thead><tbody>
+<tr><td>a1</td><td>70,758</td><td>28.9%</td><td>2 / 108</td></tr>
+<tr><td>a2</td><td>94</td><td>1.6%</td><td>17 / 44</td></tr>
+<tr><td>a3</td><td>270,606</td><td>11.9%</td><td>72 / 265</td></tr>
+<tr><td>a7</td><td>132,779</td><td>18.4%</td><td>16 / 247</td></tr>
+<tr><td>a9</td><td>201,406</td><td>12.0%</td><td>0 / 160</td></tr>
+<tr><td>a10</td><td>12,562</td><td>10.9%</td><td>5 / 72</td></tr>
+<tr><td>a11</td><td>5,633</td><td>20.3%</td><td>2 / 58</td></tr>
+<tr><td>a12</td><td>2,353</td><td>24.0%</td><td>1 / 31</td></tr>
+<tr><td>a13</td><td>0</td><td>0.0%</td><td>34 / 34</td></tr>
+<tr><td>a17</td><td>64,754</td><td>12.9%</td><td>0 / 67</td></tr>
+<tr><td>a18</td><td>2</td><td>1.6%</td><td>1 / 2</td></tr>
+<tr><td>a19</td><td>54,753</td><td>29.0%</td><td>1 / 134</td></tr>
+<tr><td>a20</td><td>9,412</td><td>11.9%</td><td>0 / 145</td></tr>
+<tr><td>a22</td><td>1,338</td><td>15.7%</td><td>0 / 39</td></tr>
+<tr><td>a23</td><td>3,816</td><td>38.5%</td><td>0 / 50</td></tr>
+<tr><td>a25</td><td>744</td><td>7.9%</td><td>0 / 43</td></tr>
+</tbody></table></div></details>
+<p>像素覆盖率的分母是所有训练时刻的有效车身像素。无深度观测按单车、单机位、单时刻计数。a13 的 34 组观测都没有深度，a3 有 72 组缺失。a17 的 67 组均有深度。</p></section>
+<section><h2><span>06</span>下一次带卡验证</h2>
+<ol><li><strong>先运行真实短跑。</strong>从头初始化，保留 443,079 个静态点。核对 600 步完整状态与 11 步重放、累计至少 600 秒 CUDA 事件时间、2,000 步转入阴影分支、三目评价和 a9 删除。</li>
+<li><strong>先看 5K，再决定是否继续。</strong>065 以 480 × 320 为首轮，保留三阶球谐函数、可编辑刚体、原深度损失与增密日历。保持原 30K 位置学习率日历，35K 为对照，40K 可选。各阶段独立启动。</li>
+<li><strong>再分项验证。</strong>优先查明车辆深度缺失及删除背景监督稀疏的原因，再分别比较表面深度损失、960 × 640 与增密。扩散组合继续暂停。</li></ol>
+<nav><a href="records/cpu.json">CPU 回执</a><a href="records/optics_check.json">投影分项</a><a href="records/clock_check.json">动态时钟</a><a href="records/test065.json">065 训练入口</a><a href="records/bridge692.json">692 训练入口</a><a href="records/priors.json">道路与阴影</a><a href="records/baseline.json">旧模型基线</a><a href="records/ready.json">启动前校验</a></nav></section>
+<footer>免责声明　当前结果衡量相机投影、同源派生同步框和训练输入。车框采集时间由扫描方位估计。692 仍沿用原有自车读出校正，尚未加入扫描期间的物体补偿。065 同时调整了滤波、深度点与道路筛选，无法将未来重训差异全部归因于单个组件。新模型的实际画质、跨视角配准和仿真表现待带卡验证。</footer>
+</main>
+<script>
+const data=[[{"n":10394835,"legacy":{"mean":1.139753,"p50":0.65188,"p95":3.913704,"p99":7.889094},"rectified_legacy_pose":{"mean":1.021613,"p50":0.483892,"p95":4.052381,"p99":8.366155},"aligned_no_readout":{"mean":1.031345,"p50":0.488511,"p95":4.083566,"p99":8.37442},"aligned_readout":{"mean":0.386462,"p50":0.354723,"p95":0.724255,"p99":0.831336}},{"n":2964647,"legacy":{"mean":1.745359,"p50":0.896332,"p95":6.218801,"p99":11.069678},"rectified_legacy_pose":{"mean":1.597093,"p50":0.616101,"p95":6.578776,"p99":11.562126},"aligned_no_readout":{"mean":1.617453,"p50":0.62314,"p95":6.613929,"p99":11.562831},"aligned_readout":{"mean":0.418831,"p50":0.37955,"p95":0.771445,"p99":0.879997}}],[{"n":3329861,"legacy":{"mean":1.201782,"p50":0.703349,"p95":3.999792,"p99":9.015734},"rectified_legacy_pose":{"mean":1.088422,"p50":0.501941,"p95":4.25279,"p99":9.422502},"aligned_no_readout":{"mean":1.088422,"p50":0.501941,"p95":4.25279,"p99":9.422502},"aligned_readout":{"mean":0.375777,"p50":0.352589,"p95":0.726125,"p99":0.832433}},{"n":965092,"legacy":{"mean":1.703455,"p50":0.84624,"p95":6.101831,"p99":12.70322},"rectified_legacy_pose":{"mean":1.610781,"p50":0.608254,"p95":6.446545,"p99":13.109967},"aligned_no_readout":{"mean":1.610781,"p50":0.608254,"p95":6.446545,"p99":13.109967},"aligned_readout":{"mean":0.400194,"p50":0.377436,"p95":0.773698,"p99":0.881341}}],[{"n":2885857,"legacy":{"mean":0.821751,"p50":0.480745,"p95":2.688502,"p99":4.873637},"rectified_legacy_pose":{"mean":0.726746,"p50":0.438459,"p95":2.306597,"p99":4.767403},"aligned_no_readout":{"mean":0.761802,"p50":0.451817,"p95":2.439885,"p99":5.097882},"aligned_readout":{"mean":0.412657,"p50":0.356218,"p95":0.725727,"p99":0.832724}},{"n":885328,"legacy":{"mean":1.384306,"p50":0.872656,"p95":4.11445,"p99":6.400235},"rectified_legacy_pose":{"mean":1.116617,"p50":0.571982,"p95":3.875623,"p99":6.575542},"aligned_no_readout":{"mean":1.184796,"p50":0.591527,"p95":4.180811,"p99":6.836785},"aligned_readout":{"mean":0.460168,"p50":0.380704,"p95":0.769856,"p99":0.877989}}],[{"n":4179117,"legacy":{"mean":1.309923,"p50":0.752575,"p95":4.691975,"p99":8.591746},"rectified_legacy_pose":{"mean":1.171998,"p50":0.509426,"p95":4.932612,"p99":9.124169},"aligned_no_readout":{"mean":1.171998,"p50":0.509426,"p95":4.932612,"p99":9.124169},"aligned_readout":{"mean":0.376886,"p50":0.355361,"p95":0.721663,"p99":0.829473}},{"n":1114227,"legacy":{"mean":2.068535,"p50":0.96069,"p95":7.508566,"p99":11.792524},"rectified_legacy_pose":{"mean":1.967008,"p50":0.668237,"p95":8.005772,"p99":12.362174},"aligned_no_readout":{"mean":1.967008,"p50":0.668237,"p95":8.005772,"p99":12.362174},"aligned_readout":{"mean":0.402128,"p50":0.380534,"p95":0.770639,"p99":0.880341}}],[{"n":2035964,"legacy":{"mean":1.129936,"p50":0.649438,"p95":3.848811,"p99":7.778043},"rectified_legacy_pose":{"mean":1.010664,"p50":0.482248,"p95":3.991965,"p99":8.249534},"aligned_no_readout":{"mean":1.020905,"p50":0.487439,"p95":4.01849,"p99":8.263044},"aligned_readout":{"mean":0.388803,"p50":0.354799,"p95":0.724266,"p99":0.831055}},{"n":580520,"legacy":{"mean":1.730897,"p50":0.893582,"p95":6.125955,"p99":10.86422},"rectified_legacy_pose":{"mean":1.581165,"p50":0.613056,"p95":6.489779,"p99":11.347698},"aligned_no_readout":{"mean":1.602058,"p50":0.620391,"p95":6.523662,"p99":11.348574},"aligned_readout":{"mean":0.42308,"p50":0.379745,"p95":0.771734,"p99":0.879943}}]];
+const by=id=>document.getElementById(id);
+function draw(){
+const x=data[by('which').selectedIndex][by('edge').selectedIndex],m=by('stat').value;
+const names=['旧 S1','统一去畸变与像素','再用曝光位姿','再补偿滚动快门'];
+const nums=['legacy','rectified_legacy_pose','aligned_no_readout','aligned_readout'].map(k=>x[k][m]);
+by('n').textContent=x.n.toLocaleString('en-US')+' 个共同观测 · 像素';
+by('graph').innerHTML=nums.map((v,i)=>'<div class="bar"><span>'+names[i]+'</span><div class="track"><div class="fill" style="width:'+100*v/Math.max(...nums)+'%"></div></div><output>'+v.toFixed(3)+'</output></div>').join('');
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw()
+</script></html>

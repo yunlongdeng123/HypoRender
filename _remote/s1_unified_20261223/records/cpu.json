@@ -1,0 +1,93 @@
+{
+  "stage": "CPU_VERIFIED_BEFORE_GPU",
+  "boot": "ca958468-af69-414f-b2c1-b968a78f097c",
+  "smoke_started": false,
+  "formal_started": false,
+  "updates": 0,
+  "diffusion": 0,
+  "auto_start": false,
+  "tests": {
+    "four": 12,
+    "clip": 39,
+    "all": 597
+  },
+  "training": {
+    "LF": {
+      "views": 160,
+      "measured": 2501794,
+      "vehicle_measured": 81395,
+      "valid_mean": 0.9629071044921869
+    },
+    "F": {
+      "views": 160,
+      "measured": 1451578,
+      "vehicle_measured": 462293,
+      "valid_mean": 0.8601169026692705
+    },
+    "RF": {
+      "views": 160,
+      "measured": 2532437,
+      "vehicle_measured": 287322,
+      "valid_mean": 0.8406699218749999
+    }
+  },
+  "archived_visual": {
+    "native": {
+      "n": 597,
+      "exact": 0,
+      "psnr": 27.29287606912753,
+      "ssim": 0.8791167360408244,
+      "lpips": 0.15556906055116174
+    },
+    "omni": {
+      "n": 597,
+      "exact": 0,
+      "psnr": 27.82815172872304,
+      "ssim": 0.8488856997989823,
+      "lpips": 0.14388316617639021
+    }
+  },
+  "archive": {
+    "consistency.json": "25c43168028dc42996590eb90c0d7408c1ba31a93344ac99a43e74c3530dfaaa",
+    "observations.csv": "9f0effc5f5ce647ecbbd6890d9c83f0a0ac3ca274a5bb0b5fac636b3fc301cce",
+    "crops.json": "7392277f66b99e676c8079254eb3ea231e2f1ad8d45355703331a970eab40c83",
+    "visual.json": "f53e511070772e99fa5be5f10773958c6a5cafe9eeae4173a0f6ccecf87baebc",
+    "sensitivity.json": "ca4eaed73c84e8dd0e036f799bd8a70f4abba57b25c030d9403a35b24fe37814"
+  },
+  "identity": {
+    "views": 18,
+    "rows": 24,
+    "comparisons": "native passed through updated slot; matched MAE, residual, valid pairs, shifts, PSNR, SSIM, LPIPS exactly"
+  },
+  "attempts": [
+    "Legacy PLY-to-depth coincidence did not yield hidden road pixels",
+    "Near-plane clipping alone did not recover them",
+    "Calibrated front road map, training RGB only, per-ray retained actor check: 2 pixels over 2 times",
+    "Alternative all-camera backprojected sparse ground gave no qualifying witness. Excluded."
+  ],
+  "sources": {
+    "assemble.py": "34b2fa05956548211f906ec352f78d32f7d839d38aa677fca11b338191e8538c",
+    "bridge692.py": "a96b14a11dc36d60436c31ab7dd480f2c17d1d09d5807bb1d7baff41732b05b9",
+    "capture.py": "9467c91a64ca7340db8c8357e6a39e55063f6537c41515cc70243f82f6ebc23b",
+    "clock_check.py": "1eeff49dfe2ce98908b2ab4dfc616e2d3f0286752aba1d2e9653b48ef252c644",
+    "compare065.py": "bd241c43b1d28d7a11282fe88d82fe35f5f35a47ff85c8c35aafa5d6981f5e0d",
+    "freeze.py": "4a82dfd05961025ea3e4907b86847eb948b4142868ec430c4ef0c5fc88c37584",
+    "launch065.py": "84e62d640523501b68d745fc7de16d160d4e73bc2cddabf46e0fe203d91015ec",
+    "optics_check.py": "e4319b1423ef6f2b2e8d92fef5189cff8ad4f257d7be1a7c1cd2de74ff610cab",
+    "prepare065.py": "b408b2eea0cefa9632dd30c3f7832a26679d570bb8f7453880a3c6b012cc027d",
+    "priors.py": "8c84f9ca1b1def97162109695faba7831b8a42b3e566ebb345331f805d2aeca1",
+    "replay065.py": "1b5d2e6b759bcbe674bba292abfb83918a8d1eaacc073d96c443e2f0d0ecacba",
+    "test065.py": "923bbbca81f2b32d8d857580a007ea54f6ef051ca1219659f9d1c3da6e95c8b2",
+    "views065.py": "28fa00b5f561e26c2a378f9adeda34bcc638a4cfed585e3f64a1b46c4a92f4c8"
+  },
+  "files": {
+    "assembly.json": "59ee428cb528bca2e898694b1fdab674c59fe0321cf857ebf3bf1c6b0437c229",
+    "baseline.json": "6bf2d56bfc503f71530653abaca5522dbb21eff618a58d4085cbd71f462fc217",
+    "bridge692.json": "214d0830982054dc1115c662c6a629909db2d312f066719bb3867f4de3a0bafd",
+    "clock_check.json": "63ebc06b0ada8413b017474d1215970ae75a66f2039eb73dd89a31ce9024cd2a",
+    "optics_check.json": "7ad64c9f46e4726b99dd3e9652d630667701affe228952d6260317caa761a063",
+    "priors.json": "55ec2557c0f371d24933a6831d9e9a23df5ae5fb203e8745da631e682cd81eb7",
+    "ready.json": "2c04ef5b92569a935210d849f41a73baeb9f2699460ed1911783f7e4bf46db33",
+    "test065.json": "624438ca4e16461df958e69f06bdd10522f6d396c033e80d8c10174d3a596cd6"
+  }
+}

@@ -1,0 +1,4643 @@
+{
+  "source_sha256": "1eeff49dfe2ce98908b2ab4dfc616e2d3f0286752aba1d2e9653b48ef252c644",
+  "aliases": "/root/autodl-tmp/_wsjob/scene065_edit_20261213/metric/candidates.json",
+  "aliases_sha256": "e6f26d43c74b1c50fa0b94be21f2fe8b97d015d942547ccd6d994002ce836e80",
+  "assumptions": [
+    "Diagnostic only. Same rows for every method. One vote per vehicle label, only its most visible front camera, positive depth and in-bounds synced centre. No score-driven exclusions. Fast is XY speed >=4 m/s. Also report equal-weight means over fast actors.",
+    "Frame pose transforms original ego-frame box to world. World velocity [speed_x,speed_y,0]. All dt relative to timestamp_micros in seconds. sweep = .1*(.5-atan2(y,x)/(2*pi)) uses box centre in frame coordinates, an estimate rather than a labelled timestamp.",
+    "Synced box interpreted in the ego frame at its observed column time. Verify on vehicles <0.1 m/s with ego >=4 m/s. Native Brown camera, t = trigger + shutter/2 + (done-trigger-shutter)*frac, frac=(u+.5)/width or 1-frac for reverse. Ego translated by world velocity and rotated by body angular velocity from image pose_timestamp.",
+    "Compare 3D centres in cm. Synced centre sets one observation time for all candidates. Forward also solves column time from predicted sweep-anchored centre alone and reports coverage. No synced labels passed to training. These reference boxes are derived labels, not independent physical observations.",
+    "unshifted leaves the world centre unchanged. frame_start, mid_50ms and sweep shift from the named anchor. rotated_speed additionally multiplies velocity by frame R, sweep_xyz retains vz, top_origin subtracts TOP origin before azimuth, at_pose_time targets camera pose time instead of column.",
+    "velocity_fd uses all vehicle tracks with XYZ speed >=4 m/s and +/-2 adjacent raw indices available. Compare 3D velocities to central differences of world centres over actual frame-start intervals. No camera visibility requirement.",
+    "This audit is independent of the training sampler, uses all labels for diagnostics, and keeps raw%5==4 separate for fast vehicles. It does not train or fit any thresholds."
+  ],
+  "references": [
+    "https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/dataset.proto#L315-L335",
+    "https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/dataset.proto#L366-L384",
+    "https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/label.proto#L97-L124",
+    "https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/wdl_limited/camera/camera_model.cc#L216-L293"
+  ],
+  "scenes": {
+    "065": {
+      "source": "/root/autodl-tmp/datasets/waymo_v1_4_3/individual_files/validation/segment-15021599536622641101_556_150_576_150_with_camera_labels.tfrecord",
+      "sha256": "286c3b2f627234a85a67005589b577bf4358e9a6a947aef2c42587807d1a1912",
+      "frames": 199,
+      "scene": "15021599536622641101_556_150_576_150",
+      "counts": {
+        "vehicles": 3967,
+        "evaluated": 2309,
+        "other_camera_or_missing": 1654,
+        "synced_center_out_of_frame": 4
+      },
+      "cameras": {
+        "FRONT": {
+          "pose_from_start_ms": {
+            "mean": 55.153722,
+            "p50": 55.125237,
+            "p95": 55.54738
+          },
+          "pose_translation_from_frame_cm": {
+            "mean": 3.187991,
+            "p50": 0.432454,
+            "p95": 11.011455
+          },
+          "sensor_mid_minus_pose_ms": {
+            "mean": -3.489857,
+            "p50": -3.422022,
+            "p95": -3.288341
+          },
+          "readout_ms": {
+            "mean": 44.168671,
+            "p50": 44.16257,
+            "p95": 44.214641
+          },
+          "right_to_left": {
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          }
+        },
+        "FRONT_LEFT": {
+          "pose_from_start_ms": {
+            "mean": 35.154371,
+            "p50": 35.126209,
+            "p95": 35.547495
+          },
+          "pose_translation_from_frame_cm": {
+            "mean": 3.43076,
+            "p50": 0.940247,
+            "p95": 11.018571
+          },
+          "sensor_mid_minus_pose_ms": {
+            "mean": 4.056644,
+            "p50": 4.117489,
+            "p95": 4.272902
+          },
+          "readout_ms": {
+            "mean": 44.096772,
+            "p50": 44.089127,
+            "p95": 44.143767
+          },
+          "right_to_left": {
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          }
+        },
+        "FRONT_RIGHT": {
+          "pose_from_start_ms": {
+            "mean": 65.153403,
+            "p50": 65.12475,
+            "p95": 65.547109
+          },
+          "pose_translation_from_frame_cm": {
+            "mean": 6.485583,
+            "p50": 1.852559,
+            "p95": 21.995748
+          },
+          "sensor_mid_minus_pose_ms": {
+            "mean": -0.97773,
+            "p50": -0.905037,
+            "p95": -0.768054
+          },
+          "readout_ms": {
+            "mean": 44.232588,
+            "p50": 44.240928,
+            "p95": 44.260985
+          },
+          "right_to_left": {
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          }
+        }
+      },
+      "velocity_fd_mps": {
+        "n": 1125,
+        "direct": {
+          "mean": 0.148905,
+          "p50": 0.118296,
+          "p95": 0.393823
+        },
+        "rotated": {
+          "mean": 0.183248,
+          "p50": 0.158502,
+          "p95": 0.411925
+        }
+      },
+      "static_pose_check_cm": {
+        "FRONT": {
+          "n": 148,
+          "frame_pose": {
+            "mean": 2.465677,
+            "p50": 2.56617,
+            "p95": 5.05472
+          },
+          "image_pose": {
+            "mean": 4.741201,
+            "p50": 5.43582,
+            "p95": 6.781462
+          },
+          "column_pose": {
+            "mean": 0.086316,
+            "p50": 0.031908,
+            "p95": 0.312121
+          }
+        },
+        "FRONT_LEFT": {
+          "n": 69,
+          "frame_pose": {
+            "mean": 4.093304,
+            "p50": 4.608449,
+            "p95": 6.623245
+          },
+          "image_pose": {
+            "mean": 10.514189,
+            "p50": 10.821663,
+            "p95": 12.569632
+          },
+          "column_pose": {
+            "mean": 0.031915,
+            "p50": 0.036536,
+            "p95": 0.047016
+          }
+        },
+        "FRONT_RIGHT": {
+          "n": 0,
+          "frame_pose": null,
+          "image_pose": null,
+          "column_pose": null
+        }
+      },
+      "all": {
+        "n": 2309,
+        "raw_count": 199,
+        "actors": 20,
+        "error_cm": {
+          "unshifted": {
+            "mean": 2.897532,
+            "p50": 0.560725,
+            "p95": 12.15844
+          },
+          "frame_start": {
+            "mean": 12.034457,
+            "p50": 2.864586,
+            "p95": 41.784081
+          },
+          "mid_50ms": {
+            "mean": 1.552089,
+            "p50": 0.335636,
+            "p95": 7.125038
+          },
+          "sweep": {
+            "mean": 0.662624,
+            "p50": 0.203879,
+            "p95": 2.408184
+          },
+          "rotated_speed": {
+            "mean": 0.666238,
+            "p50": 0.226318,
+            "p95": 2.401059
+          },
+          "sweep_xyz": {
+            "mean": 0.660774,
+            "p50": 0.203879,
+            "p95": 2.408184
+          },
+          "top_origin": {
+            "mean": 0.669572,
+            "p50": 0.198939,
+            "p95": 2.424978
+          },
+          "at_pose_time": {
+            "mean": 2.41679,
+            "p50": 0.524143,
+            "p95": 8.763286
+          }
+        },
+        "sweep_better_than_unshifted": 1322,
+        "sweep_worse_than_unshifted": 286,
+        "anchor_ms": {
+          "mean": 50.048581,
+          "p50": 50.92099,
+          "p95": 57.833694
+        },
+        "capture_ms": {
+          "mean": 50.749611,
+          "p50": 50.867681,
+          "p95": 79.231393
+        },
+        "forward_n": 2309,
+        "forward_error_cm": {
+          "mean": 0.663072,
+          "p50": 0.203854,
+          "p95": 2.408694
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.003826,
+          "p50": 0.000452,
+          "p95": 0.016271
+        }
+      },
+      "all_by_camera": {
+        "FRONT": {
+          "n": 1776,
+          "raw_count": 199,
+          "actors": 16,
+          "error_cm": {
+            "unshifted": {
+              "mean": 2.216026,
+              "p50": 0.247545,
+              "p95": 9.714983
+            },
+            "frame_start": {
+              "mean": 11.231154,
+              "p50": 0.253283,
+              "p95": 43.484808
+            },
+            "mid_50ms": {
+              "mean": 0.804898,
+              "p50": 0.189517,
+              "p95": 3.078966
+            },
+            "sweep": {
+              "mean": 0.625375,
+              "p50": 0.151486,
+              "p95": 2.398645
+            },
+            "rotated_speed": {
+              "mean": 0.626223,
+              "p50": 0.164149,
+              "p95": 2.384418
+            },
+            "sweep_xyz": {
+              "mean": 0.624138,
+              "p50": 0.154169,
+              "p95": 2.397826
+            },
+            "top_origin": {
+              "mean": 0.628498,
+              "p50": 0.15998,
+              "p95": 2.414397
+            },
+            "at_pose_time": {
+              "mean": 1.933269,
+              "p50": 0.214078,
+              "p95": 7.886924
+            }
+          },
+          "sweep_better_than_unshifted": 965,
+          "sweep_worse_than_unshifted": 259,
+          "anchor_ms": {
+            "mean": 50.944781,
+            "p50": 50.977837,
+            "p95": 54.798203
+          },
+          "capture_ms": {
+            "mean": 48.667526,
+            "p50": 48.638491,
+            "p95": 63.460499
+          },
+          "forward_n": 1776,
+          "forward_error_cm": {
+            "mean": 0.625842,
+            "p50": 0.151937,
+            "p95": 2.405395
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.002772,
+            "p50": 0.000315,
+            "p95": 0.014249
+          }
+        },
+        "FRONT_LEFT": {
+          "n": 278,
+          "raw_count": 150,
+          "actors": 9,
+          "error_cm": {
+            "unshifted": {
+              "mean": 7.175868,
+              "p50": 4.749446,
+              "p95": 22.827132
+            },
+            "frame_start": {
+              "mean": 21.737067,
+              "p50": 26.069131,
+              "p95": 43.929596
+            },
+            "mid_50ms": {
+              "mean": 6.973935,
+              "p50": 6.405967,
+              "p95": 20.124091
+            },
+            "sweep": {
+              "mean": 1.232759,
+              "p50": 0.861224,
+              "p95": 3.375144
+            },
+            "rotated_speed": {
+              "mean": 1.244034,
+              "p50": 0.887394,
+              "p95": 3.374832
+            },
+            "sweep_xyz": {
+              "mean": 1.227565,
+              "p50": 0.837363,
+              "p95": 3.375144
+            },
+            "top_origin": {
+              "mean": 1.262382,
+              "p50": 0.874486,
+              "p95": 3.368781
+            },
+            "at_pose_time": {
+              "mean": 5.890767,
+              "p50": 4.033667,
+              "p95": 20.979701
+            }
+          },
+          "sweep_better_than_unshifted": 223,
+          "sweep_worse_than_unshifted": 26,
+          "anchor_ms": {
+            "mean": 37.108274,
+            "p50": 36.537008,
+            "p95": 43.656365
+          },
+          "capture_ms": {
+            "mean": 41.242767,
+            "p50": 42.988205,
+            "p95": 57.323985
+          },
+          "forward_n": 278,
+          "forward_error_cm": {
+            "mean": 1.232809,
+            "p50": 0.868826,
+            "p95": 3.354063
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.010382,
+            "p50": 0.004993,
+            "p95": 0.029783
+          }
+        },
+        "FRONT_RIGHT": {
+          "n": 255,
+          "raw_count": 161,
+          "actors": 4,
+          "error_cm": {
+            "unshifted": {
+              "mean": 2.979795,
+              "p50": 4.12652,
+              "p95": 6.79204
+            },
+            "frame_start": {
+              "mean": 7.051477,
+              "p50": 8.698148,
+              "p95": 17.61006
+            },
+            "mid_50ms": {
+              "mean": 0.845178,
+              "p50": 0.276424,
+              "p95": 2.479007
+            },
+            "sweep": {
+              "mean": 0.300495,
+              "p50": 0.074249,
+              "p95": 1.210623
+            },
+            "rotated_speed": {
+              "mean": 0.315024,
+              "p50": 0.122748,
+              "p95": 1.217987
+            },
+            "sweep_xyz": {
+              "mean": 0.298016,
+              "p50": 0.072397,
+              "p95": 1.215315
+            },
+            "top_origin": {
+              "mean": 0.309356,
+              "p50": 0.082457,
+              "p95": 1.245021
+            },
+            "at_pose_time": {
+              "mean": 1.997048,
+              "p50": 2.425549,
+              "p95": 4.779152
+            }
+          },
+          "sweep_better_than_unshifted": 134,
+          "sweep_worse_than_unshifted": 1,
+          "anchor_ms": {
+            "mean": 57.914288,
+            "p50": 57.748685,
+            "p95": 59.26937
+          },
+          "capture_ms": {
+            "mean": 75.615039,
+            "p50": 78.89225,
+            "p95": 83.661366
+          },
+          "forward_n": 255,
+          "forward_error_cm": {
+            "mean": 0.301239,
+            "p50": 0.074391,
+            "p95": 1.214512
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.004019,
+            "p50": 0.000256,
+            "p95": 0.012785
+          }
+        }
+      },
+      "fast": {
+        "n": 651,
+        "raw_count": 199,
+        "actors": 16,
+        "error_cm": {
+          "unshifted": {
+            "mean": 7.315793,
+            "p50": 6.041136,
+            "p95": 16.871503
+          },
+          "frame_start": {
+            "mean": 32.018595,
+            "p50": 29.137573,
+            "p95": 53.513115
+          },
+          "mid_50ms": {
+            "mean": 4.365187,
+            "p50": 2.672357,
+            "p95": 14.17818
+          },
+          "sweep": {
+            "mean": 1.5705,
+            "p50": 1.249467,
+            "p95": 3.679362
+          },
+          "rotated_speed": {
+            "mean": 1.574103,
+            "p50": 1.261294,
+            "p95": 3.662247
+          },
+          "sweep_xyz": {
+            "mean": 1.567973,
+            "p50": 1.24454,
+            "p95": 3.67887
+          },
+          "top_origin": {
+            "mean": 1.589783,
+            "p50": 1.296373,
+            "p95": 3.677602
+          },
+          "at_pose_time": {
+            "mean": 5.968593,
+            "p50": 4.904638,
+            "p95": 13.4804
+          }
+        },
+        "sweep_better_than_unshifted": 570,
+        "sweep_worse_than_unshifted": 81,
+        "anchor_ms": {
+          "mean": 45.795105,
+          "p50": 47.087123,
+          "p95": 52.634606
+        },
+        "capture_ms": {
+          "mean": 49.090866,
+          "p50": 49.545511,
+          "p95": 67.754173
+        },
+        "forward_n": 651,
+        "forward_error_cm": {
+          "mean": 1.571086,
+          "p50": 1.253953,
+          "p95": 3.682069
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.009013,
+          "p50": 0.005325,
+          "p95": 0.026394
+        }
+      },
+      "fast_by_camera": {
+        "FRONT": {
+          "n": 447,
+          "raw_count": 185,
+          "actors": 14,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.270175,
+              "p50": 5.642258,
+              "p95": 14.927924
+            },
+            "frame_start": {
+              "mean": 33.256485,
+              "p50": 29.031848,
+              "p95": 54.61757
+            },
+            "mid_50ms": {
+              "mean": 2.049627,
+              "p50": 1.890808,
+              "p95": 4.3193
+            },
+            "sweep": {
+              "mean": 1.532275,
+              "p50": 1.314616,
+              "p95": 3.645859
+            },
+            "rotated_speed": {
+              "mean": 1.530898,
+              "p50": 1.310274,
+              "p95": 3.643961
+            },
+            "sweep_xyz": {
+              "mean": 1.531825,
+              "p50": 1.314308,
+              "p95": 3.645859
+            },
+            "top_origin": {
+              "mean": 1.541744,
+              "p50": 1.332829,
+              "p95": 3.6535
+            },
+            "at_pose_time": {
+              "mean": 5.080632,
+              "p50": 4.622751,
+              "p95": 10.139073
+            }
+          },
+          "sweep_better_than_unshifted": 392,
+          "sweep_worse_than_unshifted": 55,
+          "anchor_ms": {
+            "mean": 49.259983,
+            "p50": 49.767403,
+            "p95": 52.865971
+          },
+          "capture_ms": {
+            "mean": 54.170404,
+            "p50": 52.509475,
+            "p95": 69.114848
+          },
+          "forward_n": 447,
+          "forward_error_cm": {
+            "mean": 1.53308,
+            "p50": 1.317692,
+            "p95": 3.647434
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.006746,
+            "p50": 0.004314,
+            "p95": 0.022248
+          }
+        },
+        "FRONT_LEFT": {
+          "n": 204,
+          "raw_count": 140,
+          "actors": 7,
+          "error_cm": {
+            "unshifted": {
+              "mean": 9.606927,
+              "p50": 8.1084,
+              "p95": 25.259116
+            },
+            "frame_start": {
+              "mean": 29.306158,
+              "p50": 29.337315,
+              "p95": 44.662298
+            },
+            "mid_50ms": {
+              "mean": 9.438989,
+              "p50": 7.584547,
+              "p95": 21.083216
+            },
+            "sweep": {
+              "mean": 1.654258,
+              "p50": 1.156853,
+              "p95": 4.022803
+            },
+            "rotated_speed": {
+              "mean": 1.668772,
+              "p50": 1.202455,
+              "p95": 4.019004
+            },
+            "sweep_xyz": {
+              "mean": 1.64718,
+              "p50": 1.140256,
+              "p95": 4.022803
+            },
+            "top_origin": {
+              "mean": 1.695045,
+              "p50": 1.262208,
+              "p95": 3.758971
+            },
+            "at_pose_time": {
+              "mean": 7.914272,
+              "p50": 5.962137,
+              "p95": 23.846681
+            }
+          },
+          "sweep_better_than_unshifted": 178,
+          "sweep_worse_than_unshifted": 26,
+          "anchor_ms": {
+            "mean": 38.202947,
+            "p50": 37.99193,
+            "p95": 43.708302
+          },
+          "capture_ms": {
+            "mean": 37.960702,
+            "p50": 38.178697,
+            "p95": 55.795773
+          },
+          "forward_n": 204,
+          "forward_error_cm": {
+            "mean": 1.654364,
+            "p50": 1.157654,
+            "p95": 4.006788
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.013981,
+            "p50": 0.007273,
+            "p95": 0.045404
+          }
+        },
+        "FRONT_RIGHT": {
+          "n": 0,
+          "raw_count": 0,
+          "actors": 0
+        }
+      },
+      "fast_by_actor": {
+        "a1": {
+          "n": 64,
+          "raw_count": 64,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 8.32839,
+              "p50": 7.606235,
+              "p95": 16.797591
+            },
+            "frame_start": {
+              "mean": 26.878085,
+              "p50": 26.976459,
+              "p95": 30.159453
+            },
+            "mid_50ms": {
+              "mean": 5.0252,
+              "p50": 3.65269,
+              "p95": 13.074762
+            },
+            "sweep": {
+              "mean": 1.155969,
+              "p50": 1.012804,
+              "p95": 2.586252
+            },
+            "rotated_speed": {
+              "mean": 1.16466,
+              "p50": 1.041448,
+              "p95": 2.617914
+            },
+            "sweep_xyz": {
+              "mean": 1.158665,
+              "p50": 1.012043,
+              "p95": 2.574927
+            },
+            "top_origin": {
+              "mean": 1.27701,
+              "p50": 1.255538,
+              "p95": 2.615101
+            },
+            "at_pose_time": {
+              "mean": 5.640425,
+              "p50": 4.251101,
+              "p95": 14.45149
+            }
+          },
+          "sweep_better_than_unshifted": 58,
+          "sweep_worse_than_unshifted": 6,
+          "anchor_ms": {
+            "mean": 43.423997,
+            "p50": 44.233152,
+            "p95": 49.919902
+          },
+          "capture_ms": {
+            "mean": 48.364973,
+            "p50": 52.467973,
+            "p95": 69.119487
+          },
+          "forward_n": 64,
+          "forward_error_cm": {
+            "mean": 1.158382,
+            "p50": 1.01678,
+            "p95": 2.583395
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.007744,
+            "p50": 0.005177,
+            "p95": 0.024146
+          }
+        },
+        "a10": {
+          "n": 48,
+          "raw_count": 48,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 9.819386,
+              "p50": 9.258341,
+              "p95": 22.077339
+            },
+            "frame_start": {
+              "mean": 25.335163,
+              "p50": 25.349602,
+              "p95": 30.199918
+            },
+            "mid_50ms": {
+              "mean": 6.505123,
+              "p50": 4.924291,
+              "p95": 19.246029
+            },
+            "sweep": {
+              "mean": 1.481229,
+              "p50": 1.087735,
+              "p95": 4.74061
+            },
+            "rotated_speed": {
+              "mean": 1.491519,
+              "p50": 1.082172,
+              "p95": 4.741607
+            },
+            "sweep_xyz": {
+              "mean": 1.475956,
+              "p50": 1.092116,
+              "p95": 4.740557
+            },
+            "top_origin": {
+              "mean": 1.412257,
+              "p50": 1.08351,
+              "p95": 3.764279
+            },
+            "at_pose_time": {
+              "mean": 6.836401,
+              "p50": 5.58349,
+              "p95": 21.473499
+            }
+          },
+          "sweep_better_than_unshifted": 46,
+          "sweep_worse_than_unshifted": 2,
+          "anchor_ms": {
+            "mean": 41.435205,
+            "p50": 42.130807,
+            "p95": 46.273337
+          },
+          "capture_ms": {
+            "mean": 44.453038,
+            "p50": 41.046236,
+            "p95": 69.661641
+          },
+          "forward_n": 48,
+          "forward_error_cm": {
+            "mean": 1.495217,
+            "p50": 1.086601,
+            "p95": 4.853513
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.01982,
+            "p50": 0.005834,
+            "p95": 0.137029
+          }
+        },
+        "a11": {
+          "n": 71,
+          "raw_count": 71,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 8.684023,
+              "p50": 7.913779,
+              "p95": 16.530811
+            },
+            "frame_start": {
+              "mean": 38.255853,
+              "p50": 38.465308,
+              "p95": 59.73314
+            },
+            "mid_50ms": {
+              "mean": 2.735921,
+              "p50": 2.627625,
+              "p95": 5.285954
+            },
+            "sweep": {
+              "mean": 1.799231,
+              "p50": 1.601609,
+              "p95": 3.855578
+            },
+            "rotated_speed": {
+              "mean": 1.77172,
+              "p50": 1.593719,
+              "p95": 3.778446
+            },
+            "sweep_xyz": {
+              "mean": 1.799262,
+              "p50": 1.601609,
+              "p95": 3.85965
+            },
+            "top_origin": {
+              "mean": 1.806777,
+              "p50": 1.640848,
+              "p95": 3.848839
+            },
+            "at_pose_time": {
+              "mean": 5.265812,
+              "p50": 4.316946,
+              "p95": 9.835063
+            }
+          },
+          "sweep_better_than_unshifted": 66,
+          "sweep_worse_than_unshifted": 5,
+          "anchor_ms": {
+            "mean": 47.295332,
+            "p50": 47.639198,
+            "p95": 50.204286
+          },
+          "capture_ms": {
+            "mean": 54.534942,
+            "p50": 55.131725,
+            "p95": 70.632111
+          },
+          "forward_n": 71,
+          "forward_error_cm": {
+            "mean": 1.798073,
+            "p50": 1.603399,
+            "p95": 3.859657
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.009419,
+            "p50": 0.008006,
+            "p95": 0.023813
+          }
+        },
+        "a12": {
+          "n": 65,
+          "raw_count": 65,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.412645,
+              "p50": 5.898166,
+              "p95": 11.557099
+            },
+            "frame_start": {
+              "mean": 39.856249,
+              "p50": 39.570266,
+              "p95": 60.241235
+            },
+            "mid_50ms": {
+              "mean": 2.498126,
+              "p50": 2.384251,
+              "p95": 4.975134
+            },
+            "sweep": {
+              "mean": 1.980182,
+              "p50": 1.668304,
+              "p95": 4.625116
+            },
+            "rotated_speed": {
+              "mean": 1.957999,
+              "p50": 1.659823,
+              "p95": 4.624167
+            },
+            "sweep_xyz": {
+              "mean": 1.980182,
+              "p50": 1.668304,
+              "p95": 4.625116
+            },
+            "top_origin": {
+              "mean": 1.979686,
+              "p50": 1.709293,
+              "p95": 4.633308
+            },
+            "at_pose_time": {
+              "mean": 5.16034,
+              "p50": 4.645324,
+              "p95": 9.597051
+            }
+          },
+          "sweep_better_than_unshifted": 59,
+          "sweep_worse_than_unshifted": 6,
+          "anchor_ms": {
+            "mean": 48.686109,
+            "p50": 48.957007,
+            "p95": 51.286376
+          },
+          "capture_ms": {
+            "mean": 55.958991,
+            "p50": 54.969317,
+            "p95": 66.086623
+          },
+          "forward_n": 65,
+          "forward_error_cm": {
+            "mean": 1.977489,
+            "p50": 1.658965,
+            "p95": 4.602275
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.01082,
+            "p50": 0.00949,
+            "p95": 0.027071
+          }
+        },
+        "a14": {
+          "n": 60,
+          "raw_count": 60,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.370105,
+              "p50": 3.611373,
+              "p95": 15.687094
+            },
+            "frame_start": {
+              "mean": 24.143233,
+              "p50": 19.106365,
+              "p95": 36.379092
+            },
+            "mid_50ms": {
+              "mean": 8.221144,
+              "p50": 7.413264,
+              "p95": 13.390055
+            },
+            "sweep": {
+              "mean": 2.31813,
+              "p50": 1.234501,
+              "p95": 5.579436
+            },
+            "rotated_speed": {
+              "mean": 2.333125,
+              "p50": 1.292446,
+              "p95": 5.577374
+            },
+            "sweep_xyz": {
+              "mean": 2.31813,
+              "p50": 1.234501,
+              "p95": 5.579436
+            },
+            "top_origin": {
+              "mean": 2.323456,
+              "p50": 1.298766,
+              "p95": 5.76177
+            },
+            "at_pose_time": {
+              "mean": 5.415522,
+              "p50": 4.125508,
+              "p95": 13.602556
+            }
+          },
+          "sweep_better_than_unshifted": 44,
+          "sweep_worse_than_unshifted": 16,
+          "anchor_ms": {
+            "mean": 36.170323,
+            "p50": 36.847048,
+            "p95": 38.379539
+          },
+          "capture_ms": {
+            "mean": 43.817313,
+            "p50": 41.576561,
+            "p95": 56.352292
+          },
+          "forward_n": 60,
+          "forward_error_cm": {
+            "mean": 2.309413,
+            "p50": 1.234684,
+            "p95": 5.552669
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.013244,
+            "p50": 0.008184,
+            "p95": 0.036422
+          }
+        },
+        "a17": {
+          "n": 36,
+          "raw_count": 36,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.572339,
+              "p50": 6.686598,
+              "p95": 9.888326
+            },
+            "frame_start": {
+              "mean": 39.80124,
+              "p50": 39.102972,
+              "p95": 60.844849
+            },
+            "mid_50ms": {
+              "mean": 1.778968,
+              "p50": 1.666794,
+              "p95": 3.802623
+            },
+            "sweep": {
+              "mean": 1.452703,
+              "p50": 1.216919,
+              "p95": 3.005546
+            },
+            "rotated_speed": {
+              "mean": 1.454714,
+              "p50": 1.202878,
+              "p95": 2.996574
+            },
+            "sweep_xyz": {
+              "mean": 1.451516,
+              "p50": 1.221212,
+              "p95": 3.000417
+            },
+            "top_origin": {
+              "mean": 1.49943,
+              "p50": 1.251575,
+              "p95": 3.149049
+            },
+            "at_pose_time": {
+              "mean": 8.711028,
+              "p50": 8.298587,
+              "p95": 12.904448
+            }
+          },
+          "sweep_better_than_unshifted": 35,
+          "sweep_worse_than_unshifted": 1,
+          "anchor_ms": {
+            "mean": 52.698539,
+            "p50": 52.579493,
+            "p95": 53.381573
+          },
+          "capture_ms": {
+            "mean": 42.820175,
+            "p50": 43.095383,
+            "p95": 44.327364
+          },
+          "forward_n": 36,
+          "forward_error_cm": {
+            "mean": 1.457355,
+            "p50": 1.228188,
+            "p95": 3.013987
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.010209,
+            "p50": 0.006518,
+            "p95": 0.027859
+          }
+        },
+        "a18": {
+          "n": 2,
+          "raw_count": 2,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 12.127553,
+              "p50": 12.127553,
+              "p95": 12.957266
+            },
+            "frame_start": {
+              "mean": 40.048998,
+              "p50": 40.048998,
+              "p95": 40.158723
+            },
+            "mid_50ms": {
+              "mean": 4.248317,
+              "p50": 4.248317,
+              "p95": 4.948969
+            },
+            "sweep": {
+              "mean": 2.230853,
+              "p50": 2.230853,
+              "p95": 2.904532
+            },
+            "rotated_speed": {
+              "mean": 2.231568,
+              "p50": 2.231568,
+              "p95": 2.90509
+            },
+            "sweep_xyz": {
+              "mean": 2.230853,
+              "p50": 2.230853,
+              "p95": 2.904532
+            },
+            "top_origin": {
+              "mean": 2.193521,
+              "p50": 2.193521,
+              "p95": 2.866883
+            },
+            "at_pose_time": {
+              "mean": 5.646163,
+              "p50": 5.646163,
+              "p95": 6.352228
+            }
+          },
+          "sweep_better_than_unshifted": 2,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 47.722561,
+            "p50": 47.722561,
+            "p95": 47.73378
+          },
+          "capture_ms": {
+            "mean": 58.893967,
+            "p50": 58.893967,
+            "p95": 58.910997
+          },
+          "forward_n": 2,
+          "forward_error_cm": {
+            "mean": 2.232724,
+            "p50": 2.232724,
+            "p95": 2.906984
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.002098,
+            "p50": 0.002098,
+            "p95": 0.002715
+          }
+        },
+        "a19": {
+          "n": 67,
+          "raw_count": 67,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 7.257565,
+              "p50": 6.163735,
+              "p95": 15.817282
+            },
+            "frame_start": {
+              "mean": 27.359206,
+              "p50": 27.078855,
+              "p95": 31.296187
+            },
+            "mid_50ms": {
+              "mean": 3.181058,
+              "p50": 2.310464,
+              "p95": 7.992358
+            },
+            "sweep": {
+              "mean": 1.294399,
+              "p50": 1.158214,
+              "p95": 2.703544
+            },
+            "rotated_speed": {
+              "mean": 1.307865,
+              "p50": 1.255231,
+              "p95": 2.712602
+            },
+            "sweep_xyz": {
+              "mean": 1.279112,
+              "p50": 1.108797,
+              "p95": 2.701028
+            },
+            "top_origin": {
+              "mean": 1.281408,
+              "p50": 1.243606,
+              "p95": 2.626504
+            },
+            "at_pose_time": {
+              "mean": 4.885385,
+              "p50": 4.263472,
+              "p95": 9.811385
+            }
+          },
+          "sweep_better_than_unshifted": 60,
+          "sweep_worse_than_unshifted": 7,
+          "anchor_ms": {
+            "mean": 47.280954,
+            "p50": 47.544293,
+            "p95": 53.129364
+          },
+          "capture_ms": {
+            "mean": 47.655234,
+            "p50": 49.053279,
+            "p95": 68.727012
+          },
+          "forward_n": 67,
+          "forward_error_cm": {
+            "mean": 1.296452,
+            "p50": 1.157733,
+            "p95": 2.708179
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.007885,
+            "p50": 0.005782,
+            "p95": 0.027258
+          }
+        },
+        "a2": {
+          "n": 40,
+          "raw_count": 40,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.488499,
+              "p50": 5.700757,
+              "p95": 7.5651
+            },
+            "frame_start": {
+              "mean": 38.910602,
+              "p50": 39.333597,
+              "p95": 52.935532
+            },
+            "mid_50ms": {
+              "mean": 1.686037,
+              "p50": 1.684056,
+              "p95": 3.005942
+            },
+            "sweep": {
+              "mean": 1.071742,
+              "p50": 1.001463,
+              "p95": 2.029017
+            },
+            "rotated_speed": {
+              "mean": 1.0863,
+              "p50": 1.009773,
+              "p95": 2.029392
+            },
+            "sweep_xyz": {
+              "mean": 1.086684,
+              "p50": 1.014568,
+              "p95": 2.02927
+            },
+            "top_origin": {
+              "mean": 1.078727,
+              "p50": 1.028167,
+              "p95": 2.081978
+            },
+            "at_pose_time": {
+              "mean": 7.807586,
+              "p50": 7.975971,
+              "p95": 10.510964
+            }
+          },
+          "sweep_better_than_unshifted": 40,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 52.301114,
+            "p50": 52.277246,
+            "p95": 52.591279
+          },
+          "capture_ms": {
+            "mean": 44.517117,
+            "p50": 44.409814,
+            "p95": 45.336452
+          },
+          "forward_n": 40,
+          "forward_error_cm": {
+            "mean": 1.072561,
+            "p50": 1.002609,
+            "p95": 2.031477
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.001315,
+            "p50": 0.001364,
+            "p95": 0.002967
+          }
+        },
+        "a22": {
+          "n": 22,
+          "raw_count": 22,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.066799,
+              "p50": 5.334911,
+              "p95": 8.822418
+            },
+            "frame_start": {
+              "mean": 30.64069,
+              "p50": 30.510549,
+              "p95": 42.92474
+            },
+            "mid_50ms": {
+              "mean": 2.30013,
+              "p50": 2.344641,
+              "p95": 4.551526
+            },
+            "sweep": {
+              "mean": 2.174043,
+              "p50": 1.847809,
+              "p95": 4.689005
+            },
+            "rotated_speed": {
+              "mean": 2.174556,
+              "p50": 1.847876,
+              "p95": 4.688841
+            },
+            "sweep_xyz": {
+              "mean": 2.174043,
+              "p50": 1.847809,
+              "p95": 4.689005
+            },
+            "top_origin": {
+              "mean": 2.174082,
+              "p50": 1.849149,
+              "p95": 4.712709
+            },
+            "at_pose_time": {
+              "mean": 2.369206,
+              "p50": 2.178031,
+              "p95": 4.272636
+            }
+          },
+          "sweep_better_than_unshifted": 16,
+          "sweep_worse_than_unshifted": 6,
+          "anchor_ms": {
+            "mean": 48.255261,
+            "p50": 48.256367,
+            "p95": 48.39009
+          },
+          "capture_ms": {
+            "mean": 57.186848,
+            "p50": 57.199947,
+            "p95": 57.752418
+          },
+          "forward_n": 22,
+          "forward_error_cm": {
+            "mean": 2.175042,
+            "p50": 1.84856,
+            "p95": 4.69146
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.001611,
+            "p50": 0.001407,
+            "p95": 0.003557
+          }
+        },
+        "a23": {
+          "n": 67,
+          "raw_count": 67,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 7.387163,
+              "p50": 5.711814,
+              "p95": 15.899606
+            },
+            "frame_start": {
+              "mean": 27.938327,
+              "p50": 27.911725,
+              "p95": 32.442454
+            },
+            "mid_50ms": {
+              "mean": 2.872706,
+              "p50": 1.982595,
+              "p95": 7.965353
+            },
+            "sweep": {
+              "mean": 1.143426,
+              "p50": 1.134315,
+              "p95": 2.092081
+            },
+            "rotated_speed": {
+              "mean": 1.159823,
+              "p50": 1.144431,
+              "p95": 2.125849
+            },
+            "sweep_xyz": {
+              "mean": 1.127123,
+              "p50": 1.096747,
+              "p95": 2.135595
+            },
+            "top_origin": {
+              "mean": 1.143263,
+              "p50": 1.119496,
+              "p95": 2.01895
+            },
+            "at_pose_time": {
+              "mean": 4.952388,
+              "p50": 4.751712,
+              "p95": 9.710448
+            }
+          },
+          "sweep_better_than_unshifted": 64,
+          "sweep_worse_than_unshifted": 3,
+          "anchor_ms": {
+            "mean": 47.537834,
+            "p50": 47.815841,
+            "p95": 53.468912
+          },
+          "capture_ms": {
+            "mean": 47.573882,
+            "p50": 48.625036,
+            "p95": 68.878649
+          },
+          "forward_n": 67,
+          "forward_error_cm": {
+            "mean": 1.147791,
+            "p50": 1.140597,
+            "p95": 2.092908
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.011327,
+            "p50": 0.009759,
+            "p95": 0.021274
+          }
+        },
+        "a25": {
+          "n": 19,
+          "raw_count": 19,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 8.623851,
+              "p50": 8.470565,
+              "p95": 13.211853
+            },
+            "frame_start": {
+              "mean": 30.205534,
+              "p50": 33.676809,
+              "p95": 38.235352
+            },
+            "mid_50ms": {
+              "mean": 2.296007,
+              "p50": 2.089065,
+              "p95": 4.794242
+            },
+            "sweep": {
+              "mean": 2.003652,
+              "p50": 1.661814,
+              "p95": 4.814015
+            },
+            "rotated_speed": {
+              "mean": 2.006008,
+              "p50": 1.662137,
+              "p95": 4.814333
+            },
+            "sweep_xyz": {
+              "mean": 2.00369,
+              "p50": 1.661949,
+              "p95": 4.813993
+            },
+            "top_origin": {
+              "mean": 2.009645,
+              "p50": 1.650066,
+              "p95": 4.854363
+            },
+            "at_pose_time": {
+              "mean": 3.678089,
+              "p50": 3.90702,
+              "p95": 6.973867
+            }
+          },
+          "sweep_better_than_unshifted": 17,
+          "sweep_worse_than_unshifted": 2,
+          "anchor_ms": {
+            "mean": 46.813851,
+            "p50": 46.806534,
+            "p95": 47.041877
+          },
+          "capture_ms": {
+            "mean": 61.766994,
+            "p50": 61.754572,
+            "p95": 62.404554
+          },
+          "forward_n": 19,
+          "forward_error_cm": {
+            "mean": 2.005473,
+            "p50": 1.663042,
+            "p95": 4.817918
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.002839,
+            "p50": 0.0024,
+            "p95": 0.006335
+          }
+        },
+        "a27": {
+          "n": 39,
+          "raw_count": 39,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 14.863986,
+              "p50": 13.070133,
+              "p95": 32.946005
+            },
+            "frame_start": {
+              "mean": 40.060584,
+              "p50": 41.541032,
+              "p95": 47.669218
+            },
+            "mid_50ms": {
+              "mean": 16.708683,
+              "p50": 16.267211,
+              "p95": 24.658557
+            },
+            "sweep": {
+              "mean": 1.640458,
+              "p50": 1.367903,
+              "p95": 3.7159
+            },
+            "rotated_speed": {
+              "mean": 1.668492,
+              "p50": 1.409262,
+              "p95": 3.716404
+            },
+            "sweep_xyz": {
+              "mean": 1.640458,
+              "p50": 1.367903,
+              "p95": 3.7159
+            },
+            "top_origin": {
+              "mean": 1.792895,
+              "p50": 1.540919,
+              "p95": 3.704524
+            },
+            "at_pose_time": {
+              "mean": 14.375799,
+              "p50": 13.477676,
+              "p95": 29.046272
+            }
+          },
+          "sweep_better_than_unshifted": 33,
+          "sweep_worse_than_unshifted": 6,
+          "anchor_ms": {
+            "mean": 35.210982,
+            "p50": 35.046962,
+            "p95": 38.564084
+          },
+          "capture_ms": {
+            "mean": 46.832291,
+            "p50": 47.179158,
+            "p95": 55.930456
+          },
+          "forward_n": 39,
+          "forward_error_cm": {
+            "mean": 1.630694,
+            "p50": 1.358991,
+            "p95": 3.693085
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.010201,
+            "p50": 0.006965,
+            "p95": 0.03064
+          }
+        },
+        "a3": {
+          "n": 27,
+          "raw_count": 27,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 2.199732,
+              "p50": 2.070489,
+              "p95": 4.687354
+            },
+            "frame_start": {
+              "mean": 35.425883,
+              "p50": 34.410212,
+              "p95": 46.604224
+            },
+            "mid_50ms": {
+              "mean": 1.630978,
+              "p50": 1.627194,
+              "p95": 2.969145
+            },
+            "sweep": {
+              "mean": 1.724371,
+              "p50": 1.561469,
+              "p95": 3.495226
+            },
+            "rotated_speed": {
+              "mean": 1.723042,
+              "p50": 1.570156,
+              "p95": 3.493178
+            },
+            "sweep_xyz": {
+              "mean": 1.722474,
+              "p50": 1.573749,
+              "p95": 3.493524
+            },
+            "top_origin": {
+              "mean": 1.732764,
+              "p50": 1.589346,
+              "p95": 3.529078
+            },
+            "at_pose_time": {
+              "mean": 4.818284,
+              "p50": 4.756044,
+              "p95": 7.837779
+            }
+          },
+          "sweep_better_than_unshifted": 16,
+          "sweep_worse_than_unshifted": 11,
+          "anchor_ms": {
+            "mean": 51.336182,
+            "p50": 51.32713,
+            "p95": 51.48499
+          },
+          "capture_ms": {
+            "mean": 47.503509,
+            "p50": 47.451101,
+            "p95": 48.200601
+          },
+          "forward_n": 27,
+          "forward_error_cm": {
+            "mean": 1.725313,
+            "p50": 1.562996,
+            "p95": 3.497007
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.001564,
+            "p50": 0.001352,
+            "p95": 0.003352
+          }
+        },
+        "a7": {
+          "n": 3,
+          "raw_count": 3,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.768526,
+              "p50": 0.514552,
+              "p95": 1.211686
+            },
+            "frame_start": {
+              "mean": 21.49259,
+              "p50": 21.189136,
+              "p95": 22.012311
+            },
+            "mid_50ms": {
+              "mean": 0.665455,
+              "p50": 0.453594,
+              "p95": 1.028676
+            },
+            "sweep": {
+              "mean": 0.626251,
+              "p50": 0.538681,
+              "p95": 0.784989
+            },
+            "rotated_speed": {
+              "mean": 0.630144,
+              "p50": 0.54259,
+              "p95": 0.788134
+            },
+            "sweep_xyz": {
+              "mean": 0.634869,
+              "p50": 0.547708,
+              "p95": 0.792221
+            },
+            "top_origin": {
+              "mean": 0.626925,
+              "p50": 0.542554,
+              "p95": 0.780522
+            },
+            "at_pose_time": {
+              "mean": 2.682155,
+              "p50": 2.471806,
+              "p95": 3.130754
+            }
+          },
+          "sweep_better_than_unshifted": 1,
+          "sweep_worse_than_unshifted": 2,
+          "anchor_ms": {
+            "mean": 50.790236,
+            "p50": 50.789417,
+            "p95": 50.794768
+          },
+          "capture_ms": {
+            "mean": 49.536759,
+            "p50": 49.545511,
+            "p95": 49.587908
+          },
+          "forward_n": 3,
+          "forward_error_cm": {
+            "mean": 0.6263,
+            "p50": 0.538654,
+            "p95": 0.785167
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000278,
+            "p50": 0.000119,
+            "p95": 0.000556
+          }
+        },
+        "a9": {
+          "n": 21,
+          "raw_count": 21,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 1.158444,
+              "p50": 0.883608,
+              "p95": 2.710615
+            },
+            "frame_start": {
+              "mean": 26.036329,
+              "p50": 26.231932,
+              "p95": 29.128368
+            },
+            "mid_50ms": {
+              "mean": 0.97616,
+              "p50": 0.906952,
+              "p95": 2.04294
+            },
+            "sweep": {
+              "mean": 0.975887,
+              "p50": 0.889119,
+              "p95": 2.08001
+            },
+            "rotated_speed": {
+              "mean": 0.976298,
+              "p50": 0.890018,
+              "p95": 2.080662
+            },
+            "sweep_xyz": {
+              "mean": 0.976817,
+              "p50": 0.889158,
+              "p95": 2.081
+            },
+            "top_origin": {
+              "mean": 0.975884,
+              "p50": 0.887992,
+              "p95": 2.080937
+            },
+            "at_pose_time": {
+              "mean": 2.146058,
+              "p50": 1.908349,
+              "p95": 3.963698
+            }
+          },
+          "sweep_better_than_unshifted": 13,
+          "sweep_worse_than_unshifted": 8,
+          "anchor_ms": {
+            "mean": 50.073905,
+            "p50": 50.07526,
+            "p95": 50.09126
+          },
+          "capture_ms": {
+            "mean": 51.476087,
+            "p50": 51.424741,
+            "p95": 51.80252
+          },
+          "forward_n": 21,
+          "forward_error_cm": {
+            "mean": 0.975917,
+            "p50": 0.889646,
+            "p95": 2.079941
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000582,
+            "p50": 0.000516,
+            "p95": 0.00114
+          }
+        }
+      },
+      "all_by_actor": {
+        "a1": {
+          "n": 146,
+          "raw_count": 146,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.675779,
+              "p50": 3.947181,
+              "p95": 15.217045
+            },
+            "frame_start": {
+              "mean": 20.095162,
+              "p50": 19.181537,
+              "p95": 29.798598
+            },
+            "mid_50ms": {
+              "mean": 2.838072,
+              "p50": 1.594606,
+              "p95": 10.140854
+            },
+            "sweep": {
+              "mean": 0.849241,
+              "p50": 0.71626,
+              "p95": 2.386426
+            },
+            "rotated_speed": {
+              "mean": 0.863198,
+              "p50": 0.718479,
+              "p95": 2.384546
+            },
+            "sweep_xyz": {
+              "mean": 0.848959,
+              "p50": 0.716826,
+              "p95": 2.386408
+            },
+            "top_origin": {
+              "mean": 0.905402,
+              "p50": 0.738752,
+              "p95": 2.376503
+            },
+            "at_pose_time": {
+              "mean": 4.70643,
+              "p50": 3.631852,
+              "p95": 9.916687
+            }
+          },
+          "sweep_better_than_unshifted": 133,
+          "sweep_worse_than_unshifted": 13,
+          "anchor_ms": {
+            "mean": 49.103447,
+            "p50": 51.65122,
+            "p95": 54.855324
+          },
+          "capture_ms": {
+            "mean": 43.998229,
+            "p50": 41.186171,
+            "p95": 65.983315
+          },
+          "forward_n": 146,
+          "forward_error_cm": {
+            "mean": 0.8511,
+            "p50": 0.716198,
+            "p95": 2.393712
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.006281,
+            "p50": 0.003475,
+            "p95": 0.023069
+          }
+        },
+        "a10": {
+          "n": 123,
+          "raw_count": 123,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.192229,
+              "p50": 3.380457,
+              "p95": 13.4795
+            },
+            "frame_start": {
+              "mean": 19.424693,
+              "p50": 19.060175,
+              "p95": 29.144011
+            },
+            "mid_50ms": {
+              "mean": 3.136445,
+              "p50": 1.483185,
+              "p95": 11.940799
+            },
+            "sweep": {
+              "mean": 1.120409,
+              "p50": 0.929477,
+              "p95": 2.209209
+            },
+            "rotated_speed": {
+              "mean": 1.12648,
+              "p50": 0.935706,
+              "p95": 2.207477
+            },
+            "sweep_xyz": {
+              "mean": 1.11834,
+              "p50": 0.929146,
+              "p95": 2.246935
+            },
+            "top_origin": {
+              "mean": 1.094293,
+              "p50": 0.920128,
+              "p95": 2.244512
+            },
+            "at_pose_time": {
+              "mean": 4.021936,
+              "p50": 2.82547,
+              "p95": 9.13428
+            }
+          },
+          "sweep_better_than_unshifted": 115,
+          "sweep_worse_than_unshifted": 8,
+          "anchor_ms": {
+            "mean": 47.024958,
+            "p50": 48.625288,
+            "p95": 52.836288
+          },
+          "capture_ms": {
+            "mean": 47.829505,
+            "p50": 47.964648,
+            "p95": 67.135377
+          },
+          "forward_n": 123,
+          "forward_error_cm": {
+            "mean": 1.127153,
+            "p50": 0.931591,
+            "p95": 2.209851
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.012044,
+            "p50": 0.006039,
+            "p95": 0.023691
+          }
+        },
+        "a11": {
+          "n": 75,
+          "raw_count": 75,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 8.659091,
+              "p50": 8.053419,
+              "p95": 16.511465
+            },
+            "frame_start": {
+              "mean": 37.045288,
+              "p50": 37.137041,
+              "p95": 59.729895
+            },
+            "mid_50ms": {
+              "mean": 2.736642,
+              "p50": 2.627625,
+              "p95": 5.271781
+            },
+            "sweep": {
+              "mean": 1.744309,
+              "p50": 1.571395,
+              "p95": 3.840481
+            },
+            "rotated_speed": {
+              "mean": 1.720546,
+              "p50": 1.551813,
+              "p95": 3.733193
+            },
+            "sweep_xyz": {
+              "mean": 1.744338,
+              "p50": 1.558408,
+              "p95": 3.84618
+            },
+            "top_origin": {
+              "mean": 1.750316,
+              "p50": 1.586725,
+              "p95": 3.829311
+            },
+            "at_pose_time": {
+              "mean": 5.263873,
+              "p50": 4.52692,
+              "p95": 9.760403
+            }
+          },
+          "sweep_better_than_unshifted": 70,
+          "sweep_worse_than_unshifted": 5,
+          "anchor_ms": {
+            "mean": 47.100375,
+            "p50": 47.27297,
+            "p95": 50.204006
+          },
+          "capture_ms": {
+            "mean": 52.695812,
+            "p50": 54.477757,
+            "p95": 70.581192
+          },
+          "forward_n": 75,
+          "forward_error_cm": {
+            "mean": 1.74311,
+            "p50": 1.562297,
+            "p95": 3.842368
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.00919,
+            "p50": 0.007902,
+            "p95": 0.02376
+          }
+        },
+        "a12": {
+          "n": 66,
+          "raw_count": 66,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.447388,
+              "p50": 6.002282,
+              "p95": 11.547483
+            },
+            "frame_start": {
+              "mean": 39.520819,
+              "p50": 38.538808,
+              "p95": 60.125894
+            },
+            "mid_50ms": {
+              "mean": 2.492225,
+              "p50": 2.360677,
+              "p95": 4.965156
+            },
+            "sweep": {
+              "mean": 1.954552,
+              "p50": 1.642194,
+              "p95": 4.607254
+            },
+            "rotated_speed": {
+              "mean": 1.933808,
+              "p50": 1.610154,
+              "p95": 4.606755
+            },
+            "sweep_xyz": {
+              "mean": 1.954552,
+              "p50": 1.642194,
+              "p95": 4.607254
+            },
+            "top_origin": {
+              "mean": 1.953625,
+              "p50": 1.666139,
+              "p95": 4.614012
+            },
+            "at_pose_time": {
+              "mean": 5.153766,
+              "p50": 4.685888,
+              "p95": 9.578055
+            }
+          },
+          "sweep_better_than_unshifted": 60,
+          "sweep_worse_than_unshifted": 6,
+          "anchor_ms": {
+            "mean": 48.635135,
+            "p50": 48.876411,
+            "p95": 51.286329
+          },
+          "capture_ms": {
+            "mean": 56.120997,
+            "p50": 55.232109,
+            "p95": 66.199244
+          },
+          "forward_n": 66,
+          "forward_error_cm": {
+            "mean": 1.951893,
+            "p50": 1.635316,
+            "p95": 4.584517
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.010677,
+            "p50": 0.009482,
+            "p95": 0.027028
+          }
+        },
+        "a13": {
+          "n": 191,
+          "raw_count": 191,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            },
+            "frame_start": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            },
+            "mid_50ms": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            },
+            "sweep": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            },
+            "rotated_speed": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            },
+            "sweep_xyz": {
+              "mean": 0.014655,
+              "p50": 0.003874,
+              "p95": 0.040835
+            },
+            "top_origin": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            },
+            "at_pose_time": {
+              "mean": 0.017993,
+              "p50": 0.006686,
+              "p95": 0.046121
+            }
+          },
+          "sweep_better_than_unshifted": 0,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 52.020527,
+            "p50": 52.382149,
+            "p95": 52.462742
+          },
+          "capture_ms": {
+            "mean": 45.310579,
+            "p50": 44.118267,
+            "p95": 48.81812
+          },
+          "forward_n": 191,
+          "forward_error_cm": {
+            "mean": 0.017993,
+            "p50": 0.006686,
+            "p95": 0.046121
+          },
+          "forward_abs_dt_ms": {
+            "mean": 1.9e-05,
+            "p50": 1.6e-05,
+            "p95": 4.7e-05
+          }
+        },
+        "a14": {
+          "n": 60,
+          "raw_count": 60,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.370105,
+              "p50": 3.611373,
+              "p95": 15.687094
+            },
+            "frame_start": {
+              "mean": 24.143233,
+              "p50": 19.106365,
+              "p95": 36.379092
+            },
+            "mid_50ms": {
+              "mean": 8.221144,
+              "p50": 7.413264,
+              "p95": 13.390055
+            },
+            "sweep": {
+              "mean": 2.31813,
+              "p50": 1.234501,
+              "p95": 5.579436
+            },
+            "rotated_speed": {
+              "mean": 2.333125,
+              "p50": 1.292446,
+              "p95": 5.577374
+            },
+            "sweep_xyz": {
+              "mean": 2.31813,
+              "p50": 1.234501,
+              "p95": 5.579436
+            },
+            "top_origin": {
+              "mean": 2.323456,
+              "p50": 1.298766,
+              "p95": 5.76177
+            },
+            "at_pose_time": {
+              "mean": 5.415522,
+              "p50": 4.125508,
+              "p95": 13.602556
+            }
+          },
+          "sweep_better_than_unshifted": 44,
+          "sweep_worse_than_unshifted": 16,
+          "anchor_ms": {
+            "mean": 36.170323,
+            "p50": 36.847048,
+            "p95": 38.379539
+          },
+          "capture_ms": {
+            "mean": 43.817313,
+            "p50": 41.576561,
+            "p95": 56.352292
+          },
+          "forward_n": 60,
+          "forward_error_cm": {
+            "mean": 2.309413,
+            "p50": 1.234684,
+            "p95": 5.552669
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.013244,
+            "p50": 0.008184,
+            "p95": 0.036422
+          }
+        },
+        "a17": {
+          "n": 57,
+          "raw_count": 57,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.849472,
+              "p50": 5.774465,
+              "p95": 9.029791
+            },
+            "frame_start": {
+              "mean": 29.654348,
+              "p50": 27.342138,
+              "p95": 60.739484
+            },
+            "mid_50ms": {
+              "mean": 1.549575,
+              "p50": 1.29185,
+              "p95": 3.779765
+            },
+            "sweep": {
+              "mean": 1.315347,
+              "p50": 1.205085,
+              "p95": 2.811874
+            },
+            "rotated_speed": {
+              "mean": 1.316561,
+              "p50": 1.15586,
+              "p95": 2.813974
+            },
+            "sweep_xyz": {
+              "mean": 1.316608,
+              "p50": 1.187229,
+              "p95": 2.809393
+            },
+            "top_origin": {
+              "mean": 1.371622,
+              "p50": 1.116507,
+              "p95": 2.946601
+            },
+            "at_pose_time": {
+              "mean": 7.004568,
+              "p50": 6.773845,
+              "p95": 12.578041
+            }
+          },
+          "sweep_better_than_unshifted": 55,
+          "sweep_worse_than_unshifted": 2,
+          "anchor_ms": {
+            "mean": 53.875035,
+            "p50": 52.990881,
+            "p95": 58.198042
+          },
+          "capture_ms": {
+            "mean": 49.049974,
+            "p50": 43.235965,
+            "p95": 82.139276
+          },
+          "forward_n": 57,
+          "forward_error_cm": {
+            "mean": 1.319981,
+            "p50": 1.209608,
+            "p95": 2.823148
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.016126,
+            "p50": 0.010745,
+            "p95": 0.045892
+          }
+        },
+        "a18": {
+          "n": 2,
+          "raw_count": 2,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 12.127553,
+              "p50": 12.127553,
+              "p95": 12.957266
+            },
+            "frame_start": {
+              "mean": 40.048998,
+              "p50": 40.048998,
+              "p95": 40.158723
+            },
+            "mid_50ms": {
+              "mean": 4.248317,
+              "p50": 4.248317,
+              "p95": 4.948969
+            },
+            "sweep": {
+              "mean": 2.230853,
+              "p50": 2.230853,
+              "p95": 2.904532
+            },
+            "rotated_speed": {
+              "mean": 2.231568,
+              "p50": 2.231568,
+              "p95": 2.90509
+            },
+            "sweep_xyz": {
+              "mean": 2.230853,
+              "p50": 2.230853,
+              "p95": 2.904532
+            },
+            "top_origin": {
+              "mean": 2.193521,
+              "p50": 2.193521,
+              "p95": 2.866883
+            },
+            "at_pose_time": {
+              "mean": 5.646163,
+              "p50": 5.646163,
+              "p95": 6.352228
+            }
+          },
+          "sweep_better_than_unshifted": 2,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 47.722561,
+            "p50": 47.722561,
+            "p95": 47.73378
+          },
+          "capture_ms": {
+            "mean": 58.893967,
+            "p50": 58.893967,
+            "p95": 58.910997
+          },
+          "forward_n": 2,
+          "forward_error_cm": {
+            "mean": 2.232724,
+            "p50": 2.232724,
+            "p95": 2.906984
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.002098,
+            "p50": 0.002098,
+            "p95": 0.002715
+          }
+        },
+        "a19": {
+          "n": 142,
+          "raw_count": 142,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.456497,
+              "p50": 5.770144,
+              "p95": 14.786396
+            },
+            "frame_start": {
+              "mean": 20.424003,
+              "p50": 19.598859,
+              "p95": 30.419613
+            },
+            "mid_50ms": {
+              "mean": 2.265333,
+              "p50": 1.795844,
+              "p95": 7.112696
+            },
+            "sweep": {
+              "mean": 0.967966,
+              "p50": 0.845222,
+              "p95": 2.312916
+            },
+            "rotated_speed": {
+              "mean": 0.979817,
+              "p50": 0.852564,
+              "p95": 2.317479
+            },
+            "sweep_xyz": {
+              "mean": 0.960753,
+              "p50": 0.838661,
+              "p95": 2.312916
+            },
+            "top_origin": {
+              "mean": 0.96733,
+              "p50": 0.851331,
+              "p95": 2.315072
+            },
+            "at_pose_time": {
+              "mean": 4.68146,
+              "p50": 4.310536,
+              "p95": 8.512186
+            }
+          },
+          "sweep_better_than_unshifted": 135,
+          "sweep_worse_than_unshifted": 7,
+          "anchor_ms": {
+            "mean": 52.112395,
+            "p50": 54.248455,
+            "p95": 57.600813
+          },
+          "capture_ms": {
+            "mean": 57.285692,
+            "p50": 56.674665,
+            "p95": 83.189844
+          },
+          "forward_n": 142,
+          "forward_error_cm": {
+            "mean": 0.969878,
+            "p50": 0.846356,
+            "p95": 2.314708
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.007395,
+            "p50": 0.006439,
+            "p95": 0.022428
+          }
+        },
+        "a2": {
+          "n": 199,
+          "raw_count": 199,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 1.395856,
+              "p50": 0.009968,
+              "p95": 6.596982
+            },
+            "frame_start": {
+              "mean": 9.301925,
+              "p50": 0.008549,
+              "p95": 49.263365
+            },
+            "mid_50ms": {
+              "mean": 0.49973,
+              "p50": 0.009968,
+              "p95": 2.382019
+            },
+            "sweep": {
+              "mean": 0.379926,
+              "p50": 0.009968,
+              "p95": 1.690853
+            },
+            "rotated_speed": {
+              "mean": 0.382899,
+              "p50": 0.009968,
+              "p95": 1.68338
+            },
+            "sweep_xyz": {
+              "mean": 0.379788,
+              "p50": 0.009968,
+              "p95": 1.706475
+            },
+            "top_origin": {
+              "mean": 0.382186,
+              "p50": 0.009968,
+              "p95": 1.722134
+            },
+            "at_pose_time": {
+              "mean": 1.925609,
+              "p50": 0.009968,
+              "p95": 9.711875
+            }
+          },
+          "sweep_better_than_unshifted": 65,
+          "sweep_worse_than_unshifted": 19,
+          "anchor_ms": {
+            "mean": 53.938131,
+            "p50": 54.5965,
+            "p95": 54.801819
+          },
+          "capture_ms": {
+            "mean": 38.879204,
+            "p50": 36.651834,
+            "p95": 44.832644
+          },
+          "forward_n": 199,
+          "forward_error_cm": {
+            "mean": 0.380148,
+            "p50": 0.009968,
+            "p95": 1.691939
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000743,
+            "p50": 6.9e-05,
+            "p95": 0.003511
+          }
+        },
+        "a20": {
+          "n": 198,
+          "raw_count": 198,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.154971,
+              "p50": 0.001106,
+              "p95": 1.209172
+            },
+            "frame_start": {
+              "mean": 1.063833,
+              "p50": 0.001106,
+              "p95": 8.800143
+            },
+            "mid_50ms": {
+              "mean": 0.164095,
+              "p50": 0.001106,
+              "p95": 1.211171
+            },
+            "sweep": {
+              "mean": 0.163977,
+              "p50": 0.001106,
+              "p95": 1.209582
+            },
+            "rotated_speed": {
+              "mean": 0.163967,
+              "p50": 0.001106,
+              "p95": 1.212751
+            },
+            "sweep_xyz": {
+              "mean": 0.163211,
+              "p50": 0.000878,
+              "p95": 1.2274
+            },
+            "top_origin": {
+              "mean": 0.163975,
+              "p50": 0.001106,
+              "p95": 1.209556
+            },
+            "at_pose_time": {
+              "mean": 0.199626,
+              "p50": 0.001106,
+              "p95": 1.488713
+            }
+          },
+          "sweep_better_than_unshifted": 58,
+          "sweep_worse_than_unshifted": 30,
+          "anchor_ms": {
+            "mean": 49.999767,
+            "p50": 49.957922,
+            "p95": 50.133816
+          },
+          "capture_ms": {
+            "mean": 51.843911,
+            "p50": 51.938855,
+            "p95": 52.192022
+          },
+          "forward_n": 198,
+          "forward_error_cm": {
+            "mean": 0.163971,
+            "p50": 0.001106,
+            "p95": 1.209505
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000112,
+            "p50": 3e-06,
+            "p95": 0.000665
+          }
+        },
+        "a21": {
+          "n": 29,
+          "raw_count": 29,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "frame_start": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "mid_50ms": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "sweep": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "rotated_speed": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "sweep_xyz": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "top_origin": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            },
+            "at_pose_time": {
+              "mean": 0.034259,
+              "p50": 0.039639,
+              "p95": 0.047329
+            }
+          },
+          "sweep_better_than_unshifted": 0,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 33.138606,
+            "p50": 33.104946,
+            "p95": 34.753947
+          },
+          "capture_ms": {
+            "mean": 53.298258,
+            "p50": 53.437888,
+            "p95": 58.345245
+          },
+          "forward_n": 29,
+          "forward_error_cm": {
+            "mean": 0.034259,
+            "p50": 0.039639,
+            "p95": 0.047329
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000208,
+            "p50": 0.000218,
+            "p95": 0.000293
+          }
+        },
+        "a22": {
+          "n": 82,
+          "raw_count": 82,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 2.062315,
+              "p50": 0.687383,
+              "p95": 7.575484
+            },
+            "frame_start": {
+              "mean": 10.924811,
+              "p50": 1.943227,
+              "p95": 35.366813
+            },
+            "mid_50ms": {
+              "mean": 1.141637,
+              "p50": 0.538711,
+              "p95": 3.796287
+            },
+            "sweep": {
+              "mean": 1.102042,
+              "p50": 0.586269,
+              "p95": 3.670631
+            },
+            "rotated_speed": {
+              "mean": 1.102322,
+              "p50": 0.586644,
+              "p95": 3.670637
+            },
+            "sweep_xyz": {
+              "mean": 1.102042,
+              "p50": 0.586269,
+              "p95": 3.670631
+            },
+            "top_origin": {
+              "mean": 1.102162,
+              "p50": 0.59285,
+              "p95": 3.6686
+            },
+            "at_pose_time": {
+              "mean": 1.164308,
+              "p50": 0.616818,
+              "p95": 3.864738
+            }
+          },
+          "sweep_better_than_unshifted": 56,
+          "sweep_worse_than_unshifted": 26,
+          "anchor_ms": {
+            "mean": 48.068738,
+            "p50": 47.994491,
+            "p95": 48.343259
+          },
+          "capture_ms": {
+            "mean": 57.825176,
+            "p50": 57.973705,
+            "p95": 58.277987
+          },
+          "forward_n": 82,
+          "forward_error_cm": {
+            "mean": 1.102375,
+            "p50": 0.586393,
+            "p95": 3.670987
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000977,
+            "p50": 0.000563,
+            "p95": 0.00331
+          }
+        },
+        "a23": {
+          "n": 161,
+          "raw_count": 161,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.532626,
+              "p50": 6.117548,
+              "p95": 14.88929
+            },
+            "frame_start": {
+              "mean": 20.388883,
+              "p50": 17.62104,
+              "p95": 31.473935
+            },
+            "mid_50ms": {
+              "mean": 2.227556,
+              "p50": 1.96653,
+              "p95": 6.189219
+            },
+            "sweep": {
+              "mean": 0.773463,
+              "p50": 0.728664,
+              "p95": 1.673622
+            },
+            "rotated_speed": {
+              "mean": 0.800325,
+              "p50": 0.740492,
+              "p95": 1.672763
+            },
+            "sweep_xyz": {
+              "mean": 0.766533,
+              "p50": 0.72686,
+              "p95": 1.673622
+            },
+            "top_origin": {
+              "mean": 0.775565,
+              "p50": 0.74979,
+              "p95": 1.709538
+            },
+            "at_pose_time": {
+              "mean": 4.629564,
+              "p50": 4.16255,
+              "p95": 8.763908
+            }
+          },
+          "sweep_better_than_unshifted": 158,
+          "sweep_worse_than_unshifted": 3,
+          "anchor_ms": {
+            "mean": 52.992449,
+            "p50": 55.549244,
+            "p95": 57.842135
+          },
+          "capture_ms": {
+            "mean": 60.789817,
+            "p50": 65.92393,
+            "p95": 82.825776
+          },
+          "forward_n": 161,
+          "forward_error_cm": {
+            "mean": 0.775999,
+            "p50": 0.731888,
+            "p95": 1.682554
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.007557,
+            "p50": 0.006658,
+            "p95": 0.018235
+          }
+        },
+        "a25": {
+          "n": 101,
+          "raw_count": 101,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 2.33242,
+              "p50": 0.176723,
+              "p95": 10.879495
+            },
+            "frame_start": {
+              "mean": 7.502642,
+              "p50": 0.003312,
+              "p95": 33.73875
+            },
+            "mid_50ms": {
+              "mean": 0.783232,
+              "p50": 0.138435,
+              "p95": 3.552096
+            },
+            "sweep": {
+              "mean": 0.716416,
+              "p50": 0.128979,
+              "p95": 2.858784
+            },
+            "rotated_speed": {
+              "mean": 0.716879,
+              "p50": 0.128981,
+              "p95": 2.858898
+            },
+            "sweep_xyz": {
+              "mean": 0.71636,
+              "p50": 0.128979,
+              "p95": 2.858865
+            },
+            "top_origin": {
+              "mean": 0.717719,
+              "p50": 0.128743,
+              "p95": 2.820084
+            },
+            "at_pose_time": {
+              "mean": 1.123569,
+              "p50": 0.152309,
+              "p95": 4.954523
+            }
+          },
+          "sweep_better_than_unshifted": 44,
+          "sweep_worse_than_unshifted": 10,
+          "anchor_ms": {
+            "mean": 46.458008,
+            "p50": 46.355632,
+            "p95": 46.922393
+          },
+          "capture_ms": {
+            "mean": 62.964428,
+            "p50": 63.222425,
+            "p95": 63.487957
+          },
+          "forward_n": 101,
+          "forward_error_cm": {
+            "mean": 0.716839,
+            "p50": 0.128979,
+            "p95": 2.860984
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.001151,
+            "p50": 0.000253,
+            "p95": 0.004437
+          }
+        },
+        "a27": {
+          "n": 39,
+          "raw_count": 39,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 14.863986,
+              "p50": 13.070133,
+              "p95": 32.946005
+            },
+            "frame_start": {
+              "mean": 40.060584,
+              "p50": 41.541032,
+              "p95": 47.669218
+            },
+            "mid_50ms": {
+              "mean": 16.708683,
+              "p50": 16.267211,
+              "p95": 24.658557
+            },
+            "sweep": {
+              "mean": 1.640458,
+              "p50": 1.367903,
+              "p95": 3.7159
+            },
+            "rotated_speed": {
+              "mean": 1.668492,
+              "p50": 1.409262,
+              "p95": 3.716404
+            },
+            "sweep_xyz": {
+              "mean": 1.640458,
+              "p50": 1.367903,
+              "p95": 3.7159
+            },
+            "top_origin": {
+              "mean": 1.792895,
+              "p50": 1.540919,
+              "p95": 3.704524
+            },
+            "at_pose_time": {
+              "mean": 14.375799,
+              "p50": 13.477676,
+              "p95": 29.046272
+            }
+          },
+          "sweep_better_than_unshifted": 33,
+          "sweep_worse_than_unshifted": 6,
+          "anchor_ms": {
+            "mean": 35.210982,
+            "p50": 35.046962,
+            "p95": 38.564084
+          },
+          "capture_ms": {
+            "mean": 46.832291,
+            "p50": 47.179158,
+            "p95": 55.930456
+          },
+          "forward_n": 39,
+          "forward_error_cm": {
+            "mean": 1.630694,
+            "p50": 1.358991,
+            "p95": 3.693085
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.010201,
+            "p50": 0.006965,
+            "p95": 0.03064
+          }
+        },
+        "a3": {
+          "n": 199,
+          "raw_count": 199,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.491624,
+              "p50": 0.034546,
+              "p95": 2.563337
+            },
+            "frame_start": {
+              "mean": 6.058763,
+              "p50": 0.034546,
+              "p95": 40.490964
+            },
+            "mid_50ms": {
+              "mean": 0.412386,
+              "p50": 0.034546,
+              "p95": 2.102253
+            },
+            "sweep": {
+              "mean": 0.436914,
+              "p50": 0.034546,
+              "p95": 2.260603
+            },
+            "rotated_speed": {
+              "mean": 0.436745,
+              "p50": 0.034546,
+              "p95": 2.265973
+            },
+            "sweep_xyz": {
+              "mean": 0.435369,
+              "p50": 0.014424,
+              "p95": 2.267155
+            },
+            "top_origin": {
+              "mean": 0.438884,
+              "p50": 0.034546,
+              "p95": 2.233098
+            },
+            "at_pose_time": {
+              "mean": 0.891863,
+              "p50": 0.034546,
+              "p95": 5.418162
+            }
+          },
+          "sweep_better_than_unshifted": 33,
+          "sweep_worse_than_unshifted": 41,
+          "anchor_ms": {
+            "mean": 56.152108,
+            "p50": 57.967369,
+            "p95": 59.274687
+          },
+          "capture_ms": {
+            "mean": 59.864168,
+            "p50": 67.532622,
+            "p95": 79.604148
+          },
+          "forward_n": 199,
+          "forward_error_cm": {
+            "mean": 0.437097,
+            "p50": 0.034546,
+            "p95": 2.260958
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000748,
+            "p50": 0.000127,
+            "p95": 0.003593
+          }
+        },
+        "a7": {
+          "n": 199,
+          "raw_count": 199,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.244208,
+              "p50": 0.040429,
+              "p95": 1.286198
+            },
+            "frame_start": {
+              "mean": 1.656147,
+              "p50": 0.082984,
+              "p95": 11.859116
+            },
+            "mid_50ms": {
+              "mean": 0.243944,
+              "p50": 0.034638,
+              "p95": 1.38008
+            },
+            "sweep": {
+              "mean": 0.249345,
+              "p50": 0.033652,
+              "p95": 1.409267
+            },
+            "rotated_speed": {
+              "mean": 0.249374,
+              "p50": 0.033596,
+              "p95": 1.409628
+            },
+            "sweep_xyz": {
+              "mean": 0.245394,
+              "p50": 0.033426,
+              "p95": 1.405097
+            },
+            "top_origin": {
+              "mean": 0.249518,
+              "p50": 0.033805,
+              "p95": 1.407278
+            },
+            "at_pose_time": {
+              "mean": 0.294092,
+              "p50": 0.039879,
+              "p95": 1.560444
+            }
+          },
+          "sweep_better_than_unshifted": 140,
+          "sweep_worse_than_unshifted": 59,
+          "anchor_ms": {
+            "mean": 52.81991,
+            "p50": 53.488399,
+            "p95": 53.791595
+          },
+          "capture_ms": {
+            "mean": 42.314404,
+            "p50": 40.043162,
+            "p95": 48.955051
+          },
+          "forward_n": 199,
+          "forward_error_cm": {
+            "mean": 0.24936,
+            "p50": 0.033652,
+            "p95": 1.409104
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000404,
+            "p50": 0.000163,
+            "p95": 0.001516
+          }
+        },
+        "a8": {
+          "n": 41,
+          "raw_count": 41,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.029717,
+              "p50": 0.029962,
+              "p95": 0.045762
+            },
+            "frame_start": {
+              "mean": 0.02985,
+              "p50": 0.029877,
+              "p95": 0.044839
+            },
+            "mid_50ms": {
+              "mean": 0.02949,
+              "p50": 0.030235,
+              "p95": 0.045623
+            },
+            "sweep": {
+              "mean": 0.028465,
+              "p50": 0.029343,
+              "p95": 0.044814
+            },
+            "rotated_speed": {
+              "mean": 0.028524,
+              "p50": 0.02939,
+              "p95": 0.04489
+            },
+            "sweep_xyz": {
+              "mean": 0.028465,
+              "p50": 0.029343,
+              "p95": 0.044814
+            },
+            "top_origin": {
+              "mean": 0.028461,
+              "p50": 0.029333,
+              "p95": 0.044804
+            },
+            "at_pose_time": {
+              "mean": 0.029523,
+              "p50": 0.029945,
+              "p95": 0.045634
+            }
+          },
+          "sweep_better_than_unshifted": 41,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 33.832191,
+            "p50": 33.786745,
+            "p95": 36.177156
+          },
+          "capture_ms": {
+            "mean": 51.113452,
+            "p50": 51.287742,
+            "p95": 58.414491
+          },
+          "forward_n": 41,
+          "forward_error_cm": {
+            "mean": 0.028465,
+            "p50": 0.029343,
+            "p95": 0.044814
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000182,
+            "p50": 0.000195,
+            "p95": 0.0003
+          }
+        },
+        "a9": {
+          "n": 199,
+          "raw_count": 199,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.275168,
+              "p50": 0.00586,
+              "p95": 1.422535
+            },
+            "frame_start": {
+              "mean": 4.307753,
+              "p50": 0.07305,
+              "p95": 26.232094
+            },
+            "mid_50ms": {
+              "mean": 0.256017,
+              "p50": 0.004516,
+              "p95": 1.478914
+            },
+            "sweep": {
+              "mean": 0.255951,
+              "p50": 0.004703,
+              "p95": 1.47173
+            },
+            "rotated_speed": {
+              "mean": 0.255984,
+              "p50": 0.004709,
+              "p95": 1.471738
+            },
+            "sweep_xyz": {
+              "mean": 0.255978,
+              "p50": 0.003894,
+              "p95": 1.472246
+            },
+            "top_origin": {
+              "mean": 0.255961,
+              "p50": 0.004726,
+              "p95": 1.472438
+            },
+            "at_pose_time": {
+              "mean": 0.422121,
+              "p50": 0.004676,
+              "p95": 2.392628
+            }
+          },
+          "sweep_better_than_unshifted": 80,
+          "sweep_worse_than_unshifted": 35,
+          "anchor_ms": {
+            "mean": 50.19101,
+            "p50": 50.21511,
+            "p95": 50.233271
+          },
+          "capture_ms": {
+            "mean": 51.229952,
+            "p50": 51.241526,
+            "p95": 51.47623
+          },
+          "forward_n": 199,
+          "forward_error_cm": {
+            "mean": 0.255961,
+            "p50": 0.004703,
+            "p95": 1.471966
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000233,
+            "p50": 6e-06,
+            "p95": 0.001051
+          }
+        }
+      },
+      "fast_fit": {
+        "n": 522,
+        "raw_count": 160,
+        "actors": 16,
+        "error_cm": {
+          "unshifted": {
+            "mean": 7.311283,
+            "p50": 5.943363,
+            "p95": 16.877991
+          },
+          "frame_start": {
+            "mean": 32.134719,
+            "p50": 29.134479,
+            "p95": 54.105101
+          },
+          "mid_50ms": {
+            "mean": 4.370813,
+            "p50": 2.712518,
+            "p95": 13.688108
+          },
+          "sweep": {
+            "mean": 1.596982,
+            "p50": 1.277699,
+            "p95": 3.654604
+          },
+          "rotated_speed": {
+            "mean": 1.59995,
+            "p50": 1.28244,
+            "p95": 3.654145
+          },
+          "sweep_xyz": {
+            "mean": 1.594851,
+            "p50": 1.270903,
+            "p95": 3.654604
+          },
+          "top_origin": {
+            "mean": 1.619111,
+            "p50": 1.317245,
+            "p95": 3.648968
+          },
+          "at_pose_time": {
+            "mean": 5.977347,
+            "p50": 4.929581,
+            "p95": 13.475349
+          }
+        },
+        "sweep_better_than_unshifted": 456,
+        "sweep_worse_than_unshifted": 66,
+        "anchor_ms": {
+          "mean": 45.806518,
+          "p50": 47.144291,
+          "p95": 52.616686
+        },
+        "capture_ms": {
+          "mean": 49.116644,
+          "p50": 49.50883,
+          "p95": 67.840902
+        },
+        "forward_n": 522,
+        "forward_error_cm": {
+          "mean": 1.597424,
+          "p50": 1.277365,
+          "p95": 3.655553
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.009161,
+          "p50": 0.005384,
+          "p95": 0.026417
+        }
+      },
+      "fast_holdout": {
+        "n": 129,
+        "raw_count": 39,
+        "actors": 14,
+        "error_cm": {
+          "unshifted": {
+            "mean": 7.334042,
+            "p50": 6.089477,
+            "p95": 16.238149
+          },
+          "frame_start": {
+            "mean": 31.548694,
+            "p50": 29.518925,
+            "p95": 52.375153
+          },
+          "mid_50ms": {
+            "mean": 4.342421,
+            "p50": 2.600148,
+            "p95": 14.729655
+          },
+          "sweep": {
+            "mean": 1.46334,
+            "p50": 1.184019,
+            "p95": 3.89294
+          },
+          "rotated_speed": {
+            "mean": 1.469511,
+            "p50": 1.15586,
+            "p95": 3.885771
+          },
+          "sweep_xyz": {
+            "mean": 1.459213,
+            "p50": 1.139354,
+            "p95": 3.89294
+          },
+          "top_origin": {
+            "mean": 1.471104,
+            "p50": 1.243606,
+            "p95": 3.85056
+          },
+          "at_pose_time": {
+            "mean": 5.933168,
+            "p50": 4.848409,
+            "p95": 12.879303
+          }
+        },
+        "sweep_better_than_unshifted": 114,
+        "sweep_worse_than_unshifted": 15,
+        "anchor_ms": {
+          "mean": 45.748922,
+          "p50": 46.977502,
+          "p95": 52.635034
+        },
+        "capture_ms": {
+          "mean": 48.986552,
+          "p50": 49.627917,
+          "p95": 67.22894
+        },
+        "forward_n": 129,
+        "forward_error_cm": {
+          "mean": 1.464511,
+          "p50": 1.187512,
+          "p95": 3.89964
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.008416,
+          "p50": 0.0052,
+          "p95": 0.019203
+        }
+      },
+      "fast_actor_macro_mean_cm": {
+        "unshifted": 6.883063,
+        "frame_start": 32.024285,
+        "sweep": 1.567033
+      }
+    },
+    "692": {
+      "source": "/root/autodl-tmp/_wsjob/scene692_rebuild/data/source.tfrecord",
+      "sha256": "91bf81400a984c1c9379e9991026699aca99659d51550e95ecc8a2851ad00be8",
+      "frames": 198,
+      "scene": "7458568461947999548_700_000_720_000",
+      "counts": {
+        "vehicles": 6229,
+        "other_camera_or_missing": 3410,
+        "evaluated": 2782,
+        "synced_center_out_of_frame": 37
+      },
+      "cameras": {
+        "FRONT": {
+          "pose_from_start_ms": {
+            "mean": 54.383932,
+            "p50": 54.360032,
+            "p95": 54.789925
+          },
+          "pose_translation_from_frame_cm": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "sensor_mid_minus_pose_ms": {
+            "mean": -4.016331,
+            "p50": -3.984332,
+            "p95": -3.78865
+          },
+          "readout_ms": {
+            "mean": 44.164807,
+            "p50": 44.198986,
+            "p95": 44.242785
+          },
+          "right_to_left": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          }
+        },
+        "FRONT_LEFT": {
+          "pose_from_start_ms": {
+            "mean": 34.384065,
+            "p50": 34.359455,
+            "p95": 34.789836
+          },
+          "pose_translation_from_frame_cm": {
+            "mean": 7.456938,
+            "p50": 4.47743,
+            "p95": 16.877543
+          },
+          "sensor_mid_minus_pose_ms": {
+            "mean": 3.524458,
+            "p50": 3.559411,
+            "p95": 3.72777
+          },
+          "readout_ms": {
+            "mean": 44.041318,
+            "p50": 44.033934,
+            "p95": 44.082095
+          },
+          "right_to_left": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          }
+        },
+        "FRONT_RIGHT": {
+          "pose_from_start_ms": {
+            "mean": 64.383852,
+            "p50": 64.359665,
+            "p95": 64.790523
+          },
+          "pose_translation_from_frame_cm": {
+            "mean": 3.723969,
+            "p50": 2.236812,
+            "p95": 8.441838
+          },
+          "sensor_mid_minus_pose_ms": {
+            "mean": -1.608425,
+            "p50": -1.56635,
+            "p95": -1.389956
+          },
+          "readout_ms": {
+            "mean": 44.222285,
+            "p50": 44.216999,
+            "p95": 44.275439
+          },
+          "right_to_left": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          }
+        }
+      },
+      "velocity_fd_mps": {
+        "n": 483,
+        "direct": {
+          "mean": 0.140707,
+          "p50": 0.106254,
+          "p95": 0.389862
+        },
+        "rotated": {
+          "mean": 0.788165,
+          "p50": 0.784583,
+          "p95": 1.214385
+        }
+      },
+      "static_pose_check_cm": {
+        "FRONT": {
+          "n": 547,
+          "frame_pose": {
+            "mean": 6.748034,
+            "p50": 6.959099,
+            "p95": 14.393804
+          },
+          "image_pose": {
+            "mean": 6.748034,
+            "p50": 6.959099,
+            "p95": 14.393804
+          },
+          "column_pose": {
+            "mean": 0.062855,
+            "p50": 0.044004,
+            "p95": 0.173873
+          }
+        },
+        "FRONT_LEFT": {
+          "n": 124,
+          "frame_pose": {
+            "mean": 6.276155,
+            "p50": 3.658067,
+            "p95": 20.616124
+          },
+          "image_pose": {
+            "mean": 8.758022,
+            "p50": 8.707281,
+            "p95": 17.128668
+          },
+          "column_pose": {
+            "mean": 0.10706,
+            "p50": 0.096146,
+            "p95": 0.209937
+          }
+        },
+        "FRONT_RIGHT": {
+          "n": 69,
+          "frame_pose": {
+            "mean": 4.544479,
+            "p50": 4.245325,
+            "p95": 8.948396
+          },
+          "image_pose": {
+            "mean": 7.784984,
+            "p50": 8.169753,
+            "p95": 16.821068
+          },
+          "column_pose": {
+            "mean": 0.109958,
+            "p50": 0.054475,
+            "p95": 0.507997
+          }
+        }
+      },
+      "all": {
+        "n": 2782,
+        "raw_count": 198,
+        "actors": 34,
+        "error_cm": {
+          "unshifted": {
+            "mean": 0.566281,
+            "p50": 0.025213,
+            "p95": 3.126959
+          },
+          "frame_start": {
+            "mean": 4.625671,
+            "p50": 0.043548,
+            "p95": 31.221869
+          },
+          "mid_50ms": {
+            "mean": 0.572435,
+            "p50": 0.027792,
+            "p95": 2.589136
+          },
+          "sweep": {
+            "mean": 0.242574,
+            "p50": 0.025506,
+            "p95": 1.353901
+          },
+          "rotated_speed": {
+            "mean": 0.248792,
+            "p50": 0.025464,
+            "p95": 1.359953
+          },
+          "sweep_xyz": {
+            "mean": 0.237939,
+            "p50": 0.023518,
+            "p95": 1.343334
+          },
+          "top_origin": {
+            "mean": 0.243361,
+            "p50": 0.025506,
+            "p95": 1.38737
+          },
+          "at_pose_time": {
+            "mean": 1.025536,
+            "p50": 0.026195,
+            "p95": 7.032988
+          }
+        },
+        "sweep_better_than_unshifted": 1012,
+        "sweep_worse_than_unshifted": 586,
+        "anchor_ms": {
+          "mean": 49.601345,
+          "p50": 49.061287,
+          "p95": 66.291767
+        },
+        "capture_ms": {
+          "mean": 49.38149,
+          "p50": 48.135589,
+          "p95": 75.742269
+        },
+        "forward_n": 2782,
+        "forward_error_cm": {
+          "mean": 0.242011,
+          "p50": 0.025506,
+          "p95": 1.350651
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.001658,
+          "p50": 0.000103,
+          "p95": 0.006402
+        }
+      },
+      "all_by_camera": {
+        "FRONT": {
+          "n": 1371,
+          "raw_count": 198,
+          "actors": 23,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.766524,
+              "p50": 0.075359,
+              "p95": 3.68414
+            },
+            "frame_start": {
+              "mean": 7.643275,
+              "p50": 0.114404,
+              "p95": 46.018097
+            },
+            "mid_50ms": {
+              "mean": 0.52356,
+              "p50": 0.075472,
+              "p95": 2.535384
+            },
+            "sweep": {
+              "mean": 0.404645,
+              "p50": 0.075472,
+              "p95": 1.796247
+            },
+            "rotated_speed": {
+              "mean": 0.41244,
+              "p50": 0.075622,
+              "p95": 1.865035
+            },
+            "sweep_xyz": {
+              "mean": 0.402149,
+              "p50": 0.070617,
+              "p95": 1.799246
+            },
+            "top_origin": {
+              "mean": 0.408232,
+              "p50": 0.075472,
+              "p95": 1.89611
+            },
+            "at_pose_time": {
+              "mean": 1.529836,
+              "p50": 0.078205,
+              "p95": 8.025101
+            }
+          },
+          "sweep_better_than_unshifted": 668,
+          "sweep_worse_than_unshifted": 510,
+          "anchor_ms": {
+            "mean": 49.356138,
+            "p50": 49.087477,
+            "p95": 52.88033
+          },
+          "capture_ms": {
+            "mean": 48.322306,
+            "p50": 47.532479,
+            "p95": 60.002288
+          },
+          "forward_n": 1371,
+          "forward_error_cm": {
+            "mean": 0.404574,
+            "p50": 0.075472,
+            "p95": 1.800847
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.001663,
+            "p50": 0.000177,
+            "p95": 0.007948
+          }
+        },
+        "FRONT_LEFT": {
+          "n": 721,
+          "raw_count": 194,
+          "actors": 16,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.704155,
+              "p50": 0.012959,
+              "p95": 5.536967
+            },
+            "frame_start": {
+              "mean": 3.278899,
+              "p50": 0.022676,
+              "p95": 30.979452
+            },
+            "mid_50ms": {
+              "mean": 1.189493,
+              "p50": 0.019528,
+              "p95": 10.646321
+            },
+            "sweep": {
+              "mean": 0.143884,
+              "p50": 0.012957,
+              "p95": 0.798177
+            },
+            "rotated_speed": {
+              "mean": 0.153095,
+              "p50": 0.012959,
+              "p95": 0.89508
+            },
+            "sweep_xyz": {
+              "mean": 0.132684,
+              "p50": 0.010599,
+              "p95": 0.722171
+            },
+            "top_origin": {
+              "mean": 0.140271,
+              "p50": 0.012954,
+              "p95": 0.915007
+            },
+            "at_pose_time": {
+              "mean": 1.023738,
+              "p50": 0.01331,
+              "p95": 9.056703
+            }
+          },
+          "sweep_better_than_unshifted": 202,
+          "sweep_worse_than_unshifted": 56,
+          "anchor_ms": {
+            "mean": 37.465837,
+            "p50": 37.064288,
+            "p95": 43.412366
+          },
+          "capture_ms": {
+            "mean": 36.652504,
+            "p50": 35.128116,
+            "p95": 55.365446
+          },
+          "forward_n": 721,
+          "forward_error_cm": {
+            "mean": 0.14185,
+            "p50": 0.012957,
+            "p95": 0.796991
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.002734,
+            "p50": 9.2e-05,
+            "p95": 0.00632
+          }
+        },
+        "FRONT_RIGHT": {
+          "n": 690,
+          "raw_count": 160,
+          "actors": 13,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.024338,
+              "p50": 0.013337,
+              "p95": 0.057406
+            },
+            "frame_start": {
+              "mean": 0.037102,
+              "p50": 0.016816,
+              "p95": 0.066891
+            },
+            "mid_50ms": {
+              "mean": 0.024769,
+              "p50": 0.013365,
+              "p95": 0.058173
+            },
+            "sweep": {
+              "mean": 0.023668,
+              "p50": 0.013337,
+              "p95": 0.058917
+            },
+            "rotated_speed": {
+              "mean": 0.023627,
+              "p50": 0.013337,
+              "p95": 0.058691
+            },
+            "sweep_xyz": {
+              "mean": 0.021645,
+              "p50": 0.012346,
+              "p95": 0.053831
+            },
+            "top_origin": {
+              "mean": 0.023491,
+              "p50": 0.013337,
+              "p95": 0.058915
+            },
+            "at_pose_time": {
+              "mean": 0.025393,
+              "p50": 0.013337,
+              "p95": 0.057353
+            }
+          },
+          "sweep_better_than_unshifted": 142,
+          "sweep_worse_than_unshifted": 20,
+          "anchor_ms": {
+            "mean": 62.769286,
+            "p50": 63.827282,
+            "p95": 67.836981
+          },
+          "capture_ms": {
+            "mean": 64.786911,
+            "p50": 67.740877,
+            "p95": 80.79021
+          },
+          "forward_n": 690,
+          "forward_error_cm": {
+            "mean": 0.023665,
+            "p50": 0.013337,
+            "p95": 0.058917
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000522,
+            "p50": 7.8e-05,
+            "p95": 0.000255
+          }
+        }
+      },
+      "fast": {
+        "n": 268,
+        "raw_count": 168,
+        "actors": 7,
+        "error_cm": {
+          "unshifted": {
+            "mean": 4.377819,
+            "p50": 2.942981,
+            "p95": 12.574323
+          },
+          "frame_start": {
+            "mean": 35.897795,
+            "p50": 32.538749,
+            "p95": 54.109692
+          },
+          "mid_50ms": {
+            "mean": 4.453237,
+            "p50": 2.355419,
+            "p95": 17.453749
+          },
+          "sweep": {
+            "mean": 1.092396,
+            "p50": 0.840625,
+            "p95": 2.613048
+          },
+          "rotated_speed": {
+            "mean": 1.157809,
+            "p50": 0.90504,
+            "p95": 2.658733
+          },
+          "sweep_xyz": {
+            "mean": 1.066677,
+            "p50": 0.809763,
+            "p95": 2.603385
+          },
+          "top_origin": {
+            "mean": 1.101566,
+            "p50": 0.862161,
+            "p95": 2.619409
+          },
+          "at_pose_time": {
+            "mean": 8.276865,
+            "p50": 7.230467,
+            "p95": 18.737249
+          }
+        },
+        "sweep_better_than_unshifted": 239,
+        "sweep_worse_than_unshifted": 29,
+        "anchor_ms": {
+          "mean": 45.501794,
+          "p50": 47.827961,
+          "p95": 50.504593
+        },
+        "capture_ms": {
+          "mean": 43.086072,
+          "p50": 44.832657,
+          "p95": 56.646978
+        },
+        "forward_n": 268,
+        "forward_error_cm": {
+          "mean": 1.086454,
+          "p50": 0.842642,
+          "p95": 2.618713
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.011343,
+          "p50": 0.003765,
+          "p95": 0.028473
+        }
+      },
+      "fast_by_camera": {
+        "FRONT": {
+          "n": 195,
+          "raw_count": 125,
+          "actors": 7,
+          "error_cm": {
+            "unshifted": {
+              "mean": 3.519026,
+              "p50": 2.591545,
+              "p95": 9.296848
+            },
+            "frame_start": {
+              "mean": 37.348683,
+              "p50": 37.497434,
+              "p95": 56.847417
+            },
+            "mid_50ms": {
+              "mean": 1.835825,
+              "p50": 1.749749,
+              "p95": 3.759937
+            },
+            "sweep": {
+              "mean": 1.068264,
+              "p50": 0.844703,
+              "p95": 2.596227
+            },
+            "rotated_speed": {
+              "mean": 1.123713,
+              "p50": 0.914999,
+              "p95": 2.653932
+            },
+            "sweep_xyz": {
+              "mean": 1.062837,
+              "p50": 0.840784,
+              "p95": 2.575307
+            },
+            "top_origin": {
+              "mean": 1.094222,
+              "p50": 0.84341,
+              "p95": 2.684343
+            },
+            "at_pose_time": {
+              "mean": 7.70075,
+              "p50": 6.970964,
+              "p95": 15.672054
+            }
+          },
+          "sweep_better_than_unshifted": 170,
+          "sweep_worse_than_unshifted": 25,
+          "anchor_ms": {
+            "mean": 48.374286,
+            "p50": 48.427302,
+            "p95": 51.521115
+          },
+          "capture_ms": {
+            "mean": 45.091639,
+            "p50": 45.446081,
+            "p95": 55.107181
+          },
+          "forward_n": 195,
+          "forward_error_cm": {
+            "mean": 1.067623,
+            "p50": 0.844468,
+            "p95": 2.59914
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.007196,
+            "p50": 0.003051,
+            "p95": 0.027235
+          }
+        },
+        "FRONT_LEFT": {
+          "n": 73,
+          "raw_count": 73,
+          "actors": 5,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.671856,
+              "p50": 5.536967,
+              "p95": 15.08682
+            },
+            "frame_start": {
+              "mean": 32.022136,
+              "p50": 30.979452,
+              "p95": 38.069697
+            },
+            "mid_50ms": {
+              "mean": 11.444952,
+              "p50": 10.646321,
+              "p95": 20.035434
+            },
+            "sweep": {
+              "mean": 1.156859,
+              "p50": 0.798177,
+              "p95": 2.47751
+            },
+            "rotated_speed": {
+              "mean": 1.248886,
+              "p50": 0.89508,
+              "p95": 2.813634
+            },
+            "sweep_xyz": {
+              "mean": 1.076934,
+              "p50": 0.722171,
+              "p95": 2.418062
+            },
+            "top_origin": {
+              "mean": 1.121183,
+              "p50": 0.915007,
+              "p95": 2.486365
+            },
+            "at_pose_time": {
+              "mean": 9.815801,
+              "p50": 9.056703,
+              "p95": 22.945026
+            }
+          },
+          "sweep_better_than_unshifted": 69,
+          "sweep_worse_than_unshifted": 4,
+          "anchor_ms": {
+            "mean": 37.828698,
+            "p50": 37.318226,
+            "p95": 44.343394
+          },
+          "capture_ms": {
+            "mean": 37.728735,
+            "p50": 36.754071,
+            "p95": 56.831576
+          },
+          "forward_n": 73,
+          "forward_error_cm": {
+            "mean": 1.136757,
+            "p50": 0.796991,
+            "p95": 2.422552
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.02242,
+            "p50": 0.004871,
+            "p95": 0.093913
+          }
+        },
+        "FRONT_RIGHT": {
+          "n": 0,
+          "raw_count": 0,
+          "actors": 0
+        }
+      },
+      "fast_by_actor": {
+        "-OHBStEmLOPLzzGq1hABwQ": {
+          "n": 45,
+          "raw_count": 45,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 2.951494,
+              "p50": 2.108754,
+              "p95": 7.007266
+            },
+            "frame_start": {
+              "mean": 25.153324,
+              "p50": 25.451107,
+              "p95": 28.044202
+            },
+            "mid_50ms": {
+              "mean": 1.854878,
+              "p50": 1.623957,
+              "p95": 4.355742
+            },
+            "sweep": {
+              "mean": 0.576962,
+              "p50": 0.530059,
+              "p95": 1.074007
+            },
+            "rotated_speed": {
+              "mean": 0.664799,
+              "p50": 0.642314,
+              "p95": 1.134071
+            },
+            "sweep_xyz": {
+              "mean": 0.579884,
+              "p50": 0.54558,
+              "p95": 1.074394
+            },
+            "top_origin": {
+              "mean": 0.619165,
+              "p50": 0.60206,
+              "p95": 1.069059
+            },
+            "at_pose_time": {
+              "mean": 6.638664,
+              "p50": 5.421,
+              "p95": 12.541975
+            }
+          },
+          "sweep_better_than_unshifted": 43,
+          "sweep_worse_than_unshifted": 2,
+          "anchor_ms": {
+            "mean": 47.192467,
+            "p50": 47.914287,
+            "p95": 48.637189
+          },
+          "capture_ms": {
+            "mean": 44.224883,
+            "p50": 44.58199,
+            "p95": 53.7351
+          },
+          "forward_n": 45,
+          "forward_error_cm": {
+            "mean": 0.575868,
+            "p50": 0.522895,
+            "p95": 1.069255
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.006711,
+            "p50": 0.003402,
+            "p95": 0.026742
+          }
+        },
+        "7BJ60_SpDvHunxR9TSE_Bw": {
+          "n": 4,
+          "raw_count": 4,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 0.884505,
+              "p50": 0.878286,
+              "p95": 1.284925
+            },
+            "frame_start": {
+              "mean": 20.708238,
+              "p50": 20.707929,
+              "p95": 20.71334
+            },
+            "mid_50ms": {
+              "mean": 0.44113,
+              "p50": 0.443921,
+              "p95": 0.611383
+            },
+            "sweep": {
+              "mean": 0.541297,
+              "p50": 0.48754,
+              "p95": 0.835009
+            },
+            "rotated_speed": {
+              "mean": 0.558505,
+              "p50": 0.506095,
+              "p95": 0.840328
+            },
+            "sweep_xyz": {
+              "mean": 0.544595,
+              "p50": 0.49167,
+              "p95": 0.835309
+            },
+            "top_origin": {
+              "mean": 0.544287,
+              "p50": 0.488919,
+              "p95": 0.840491
+            },
+            "at_pose_time": {
+              "mean": 2.975867,
+              "p50": 2.992073,
+              "p95": 3.369499
+            }
+          },
+          "sweep_better_than_unshifted": 4,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 49.26759,
+            "p50": 49.264237,
+            "p95": 49.281668
+          },
+          "capture_ms": {
+            "mean": 48.132477,
+            "p50": 48.14273,
+            "p95": 48.162341
+          },
+          "forward_n": 4,
+          "forward_error_cm": {
+            "mean": 0.541198,
+            "p50": 0.48751,
+            "p95": 0.834839
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.000587,
+            "p50": 0.000593,
+            "p95": 0.000739
+          }
+        },
+        "SnfwKaDeAW8rSKIlocqw4Q": {
+          "n": 37,
+          "raw_count": 37,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 3.925464,
+              "p50": 2.753022,
+              "p95": 10.313759
+            },
+            "frame_start": {
+              "mean": 49.003712,
+              "p50": 50.284811,
+              "p95": 53.481608
+            },
+            "mid_50ms": {
+              "mean": 1.89409,
+              "p50": 1.551937,
+              "p95": 5.959877
+            },
+            "sweep": {
+              "mean": 0.641706,
+              "p50": 0.544121,
+              "p95": 1.604122
+            },
+            "rotated_speed": {
+              "mean": 0.737718,
+              "p50": 0.609912,
+              "p95": 1.709827
+            },
+            "sweep_xyz": {
+              "mean": 0.658602,
+              "p50": 0.546809,
+              "p95": 1.63134
+            },
+            "top_origin": {
+              "mean": 0.715546,
+              "p50": 0.573442,
+              "p95": 2.016326
+            },
+            "at_pose_time": {
+              "mean": 10.154213,
+              "p50": 8.444171,
+              "p95": 18.351177
+            }
+          },
+          "sweep_better_than_unshifted": 37,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 47.927873,
+            "p50": 48.64205,
+            "p95": 49.052162
+          },
+          "capture_ms": {
+            "mean": 45.570124,
+            "p50": 46.252446,
+            "p95": 48.722602
+          },
+          "forward_n": 37,
+          "forward_error_cm": {
+            "mean": 0.639116,
+            "p50": 0.542068,
+            "p95": 1.583968
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.005067,
+            "p50": 0.001613,
+            "p95": 0.022672
+          }
+        },
+        "TBDnDBg3lh6aQuGsMgqpgQ": {
+          "n": 79,
+          "raw_count": 79,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 5.64182,
+              "p50": 4.761588,
+              "p95": 14.443754
+            },
+            "frame_start": {
+              "mean": 29.485571,
+              "p50": 29.367641,
+              "p95": 35.995436
+            },
+            "mid_50ms": {
+              "mean": 9.81202,
+              "p50": 9.588682,
+              "p95": 19.786308
+            },
+            "sweep": {
+              "mean": 1.008946,
+              "p50": 0.869832,
+              "p95": 1.80612
+            },
+            "rotated_speed": {
+              "mean": 1.06062,
+              "p50": 0.969958,
+              "p95": 2.073139
+            },
+            "sweep_xyz": {
+              "mean": 0.929896,
+              "p50": 0.787147,
+              "p95": 1.791509
+            },
+            "top_origin": {
+              "mean": 1.008447,
+              "p50": 0.891066,
+              "p95": 1.828751
+            },
+            "at_pose_time": {
+              "mean": 8.230029,
+              "p50": 8.396792,
+              "p95": 17.049881
+            }
+          },
+          "sweep_better_than_unshifted": 74,
+          "sweep_worse_than_unshifted": 5,
+          "anchor_ms": {
+            "mean": 39.009168,
+            "p50": 37.986788,
+            "p95": 47.584205
+          },
+          "capture_ms": {
+            "mean": 35.432008,
+            "p50": 35.465281,
+            "p95": 52.802966
+          },
+          "forward_n": 79,
+          "forward_error_cm": {
+            "mean": 1.005845,
+            "p50": 0.865452,
+            "p95": 1.80287
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.006226,
+            "p50": 0.004868,
+            "p95": 0.016793
+          }
+        },
+        "V_ST599OXrnjJVq8_8V0KA": {
+          "n": 46,
+          "raw_count": 46,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 3.852006,
+              "p50": 2.414401,
+              "p95": 13.997746
+            },
+            "frame_start": {
+              "mean": 44.287881,
+              "p50": 46.401235,
+              "p95": 59.554797
+            },
+            "mid_50ms": {
+              "mean": 2.542683,
+              "p50": 2.288534,
+              "p95": 5.641476
+            },
+            "sweep": {
+              "mean": 1.587736,
+              "p50": 1.213825,
+              "p95": 4.037294
+            },
+            "rotated_speed": {
+              "mean": 1.634958,
+              "p50": 1.3412,
+              "p95": 4.035958
+            },
+            "sweep_xyz": {
+              "mean": 1.567696,
+              "p50": 1.152261,
+              "p95": 4.036792
+            },
+            "top_origin": {
+              "mean": 1.617696,
+              "p50": 1.452227,
+              "p95": 3.854288
+            },
+            "at_pose_time": {
+              "mean": 9.085805,
+              "p50": 6.792006,
+              "p95": 25.353992
+            }
+          },
+          "sweep_better_than_unshifted": 31,
+          "sweep_worse_than_unshifted": 15,
+          "anchor_ms": {
+            "mean": 48.443668,
+            "p50": 49.072979,
+            "p95": 49.236023
+          },
+          "capture_ms": {
+            "mean": 46.359681,
+            "p50": 47.540218,
+            "p95": 48.231761
+          },
+          "forward_n": 46,
+          "forward_error_cm": {
+            "mean": 1.577102,
+            "p50": 1.185425,
+            "p95": 4.037263
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.010771,
+            "p50": 0.001672,
+            "p95": 0.038492
+          }
+        },
+        "dtk2mImrCm6zxbpUxYYbSQ": {
+          "n": 22,
+          "raw_count": 22,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 6.22938,
+              "p50": 4.699821,
+              "p95": 15.360303
+            },
+            "frame_start": {
+              "mean": 45.793591,
+              "p50": 46.04341,
+              "p95": 49.597818
+            },
+            "mid_50ms": {
+              "mean": 3.864708,
+              "p50": 3.068575,
+              "p95": 12.92544
+            },
+            "sweep": {
+              "mean": 1.823964,
+              "p50": 1.234162,
+              "p95": 6.319361
+            },
+            "rotated_speed": {
+              "mean": 1.952794,
+              "p50": 1.377571,
+              "p95": 6.419334
+            },
+            "sweep_xyz": {
+              "mean": 1.809322,
+              "p50": 1.241155,
+              "p95": 6.300621
+            },
+            "top_origin": {
+              "mean": 1.64402,
+              "p50": 1.111089,
+              "p95": 4.993002
+            },
+            "at_pose_time": {
+              "mean": 12.984832,
+              "p50": 11.002945,
+              "p95": 24.673377
+            }
+          },
+          "sweep_better_than_unshifted": 22,
+          "sweep_worse_than_unshifted": 0,
+          "anchor_ms": {
+            "mean": 47.079842,
+            "p50": 47.895449,
+            "p95": 48.472489
+          },
+          "capture_ms": {
+            "mean": 43.949754,
+            "p50": 44.473341,
+            "p95": 51.994279
+          },
+          "forward_n": 22,
+          "forward_error_cm": {
+            "mean": 1.778433,
+            "p50": 1.230067,
+            "p95": 6.060595
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.051414,
+            "p50": 0.003944,
+            "p95": 0.256384
+          }
+        },
+        "rzMEfIUiBPbjX2N3yT01hw": {
+          "n": 35,
+          "raw_count": 35,
+          "actors": 1,
+          "error_cm": {
+            "unshifted": {
+              "mean": 3.763305,
+              "p50": 3.121788,
+              "p95": 9.519982
+            },
+            "frame_start": {
+              "mean": 34.819361,
+              "p50": 34.982571,
+              "p95": 48.492745
+            },
+            "mid_50ms": {
+              "mean": 1.7433,
+              "p50": 1.276386,
+              "p95": 3.940649
+            },
+            "sweep": {
+              "mean": 1.372022,
+              "p50": 1.214344,
+              "p95": 3.003276
+            },
+            "rotated_speed": {
+              "mean": 1.39682,
+              "p50": 1.212937,
+              "p95": 3.012579
+            },
+            "sweep_xyz": {
+              "mean": 1.36706,
+              "p50": 1.21422,
+              "p95": 3.003023
+            },
+            "top_origin": {
+              "mean": 1.384432,
+              "p50": 1.213759,
+              "p95": 3.033373
+            },
+            "at_pose_time": {
+              "mean": 5.087568,
+              "p50": 4.769829,
+              "p95": 9.490024
+            }
+          },
+          "sweep_better_than_unshifted": 28,
+          "sweep_worse_than_unshifted": 7,
+          "anchor_ms": {
+            "mean": 50.129388,
+            "p50": 49.614873,
+            "p95": 54.356665
+          },
+          "capture_ms": {
+            "mean": 50.850127,
+            "p50": 49.346967,
+            "p95": 64.398131
+          },
+          "forward_n": 35,
+          "forward_error_cm": {
+            "mean": 1.380276,
+            "p50": 1.221627,
+            "p95": 3.028165
+          },
+          "forward_abs_dt_ms": {
+            "mean": 0.012275,
+            "p50": 0.011188,
+            "p95": 0.027928
+          }
+        }
+      },
+      "all_by_actor": null,
+      "fast_fit": {
+        "n": 214,
+        "raw_count": 135,
+        "actors": 7,
+        "error_cm": {
+          "unshifted": {
+            "mean": 4.282792,
+            "p50": 2.929134,
+            "p95": 12.255998
+          },
+          "frame_start": {
+            "mean": 35.917124,
+            "p50": 32.489737,
+            "p95": 54.955901
+          },
+          "mid_50ms": {
+            "mean": 4.361364,
+            "p50": 2.303363,
+            "p95": 17.374723
+          },
+          "sweep": {
+            "mean": 1.054664,
+            "p50": 0.829668,
+            "p95": 2.412631
+          },
+          "rotated_speed": {
+            "mean": 1.125325,
+            "p50": 0.888201,
+            "p95": 2.623948
+          },
+          "sweep_xyz": {
+            "mean": 1.032894,
+            "p50": 0.794469,
+            "p95": 2.421123
+          },
+          "top_origin": {
+            "mean": 1.079969,
+            "p50": 0.843412,
+            "p95": 2.587755
+          },
+          "at_pose_time": {
+            "mean": 8.176816,
+            "p50": 7.185227,
+            "p95": 17.9098
+          }
+        },
+        "sweep_better_than_unshifted": 193,
+        "sweep_worse_than_unshifted": 21,
+        "anchor_ms": {
+          "mean": 45.510621,
+          "p50": 47.827961,
+          "p95": 50.427772
+        },
+        "capture_ms": {
+          "mean": 42.950376,
+          "p50": 44.832657,
+          "p95": 55.855755
+        },
+        "forward_n": 214,
+        "forward_error_cm": {
+          "mean": 1.049022,
+          "p50": 0.830655,
+          "p95": 2.382191
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.01093,
+          "p50": 0.003817,
+          "p95": 0.027958
+        }
+      },
+      "fast_holdout": {
+        "n": 54,
+        "raw_count": 33,
+        "actors": 7,
+        "error_cm": {
+          "unshifted": {
+            "mean": 4.754409,
+            "p50": 3.001725,
+            "p95": 14.321076
+          },
+          "frame_start": {
+            "mean": 35.821196,
+            "p50": 32.616841,
+            "p95": 53.68047
+          },
+          "mid_50ms": {
+            "mean": 4.817324,
+            "p50": 2.676765,
+            "p95": 16.980311
+          },
+          "sweep": {
+            "mean": 1.241927,
+            "p50": 0.907244,
+            "p95": 3.078293
+          },
+          "rotated_speed": {
+            "mean": 1.286541,
+            "p50": 1.000052,
+            "p95": 3.088278
+          },
+          "sweep_xyz": {
+            "mean": 1.200558,
+            "p50": 0.871091,
+            "p95": 3.063438
+          },
+          "top_origin": {
+            "mean": 1.187153,
+            "p50": 0.892083,
+            "p95": 2.660304
+          },
+          "at_pose_time": {
+            "mean": 8.673356,
+            "p50": 7.286737,
+            "p95": 20.050254
+          }
+        },
+        "sweep_better_than_unshifted": 46,
+        "sweep_worse_than_unshifted": 8,
+        "anchor_ms": {
+          "mean": 45.466814,
+          "p50": 47.855166,
+          "p95": 50.553809
+        },
+        "capture_ms": {
+          "mean": 43.62383,
+          "p50": 44.97356,
+          "p95": 57.702309
+        },
+        "forward_n": 54,
+        "forward_error_cm": {
+          "mean": 1.234799,
+          "p50": 0.905552,
+          "p95": 3.031126
+        },
+        "forward_abs_dt_ms": {
+          "mean": 0.012978,
+          "p50": 0.003346,
+          "p95": 0.032181
+        }
+      },
+      "fast_actor_macro_mean_cm": {
+        "unshifted": 3.892568,
+        "frame_start": 35.607383,
+        "sweep": 1.078948
+      }
+    }
+  }
+}
