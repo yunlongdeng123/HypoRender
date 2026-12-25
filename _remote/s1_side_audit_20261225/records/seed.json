@@ -1,0 +1,129 @@
+{
+  "source": "31c0bb91e068fa8115dbffa776ea8e66844f8006627be5aff9359355fb61b617",
+  "mask": "57f84b0069191be6df89b888c1b5e5a830982887c5e28508d21fd26dd6317d42",
+  "ordinary": 427152,
+  "overlap": 0,
+  "groups": {
+    "CAM_FRONT_LEFT": {
+      "train_support": 2440452,
+      "train_hits": 747843,
+      "first": 73947,
+      "twice": 54241,
+      "stable": 53958,
+      "mean_rgb": [
+        90.24012526693437,
+        87.66988926820201,
+        91.89740092506048
+      ],
+      "held": {
+        "n": 39,
+        "mae": [
+          89.38197793499236,
+          23.804120561123927,
+          5.530362190995206
+        ],
+        "ci_vs_mean": [
+          -19.07340023101064,
+          -17.559612867465166
+        ],
+        "better_than_mean": 39,
+        "positive": 594552,
+        "matched": 179083,
+        "touched": 171158
+      },
+      "early": {
+        "n": 20,
+        "mae": [
+          88.75633352270475,
+          26.510860386168236,
+          8.11352070124691
+        ],
+        "ci_vs_mean": [
+          -19.87941536194309,
+          -17.086020897236963
+        ],
+        "better_than_mean": 20,
+        "positive": 332857,
+        "matched": 55176,
+        "touched": 47899
+      },
+      "late": {
+        "n": 19,
+        "mae": [
+          90.04055100055825,
+          20.954920745287808,
+          2.81124796967762
+        ],
+        "ci_vs_mean": [
+          -18.611767878006972,
+          -17.644741560464205
+        ],
+        "better_than_mean": 19,
+        "positive": 261695,
+        "matched": 123907,
+        "touched": 123259
+      }
+    },
+    "CAM_FRONT_RIGHT": {
+      "train_support": 2273442,
+      "train_hits": 979390,
+      "first": 102095,
+      "twice": 79592,
+      "stable": 79465,
+      "mean_rgb": [
+        68.50818774951756,
+        73.94828617813128,
+        84.73033929282512
+      ],
+      "held": {
+        "n": 39,
+        "mae": [
+          75.49953576702791,
+          14.257556348764552,
+          3.848428885908023
+        ],
+        "ci_vs_mean": [
+          -11.159602859814848,
+          -9.608725581280794
+        ],
+        "better_than_mean": 39,
+        "positive": 551338,
+        "matched": 238466,
+        "touched": 227852
+      },
+      "early": {
+        "n": 20,
+        "mae": [
+          80.71030607826394,
+          14.958564197078818,
+          5.1912971646087875
+        ],
+        "ci_vs_mean": [
+          -11.055244766929178,
+          -8.54086872263533
+        ],
+        "better_than_mean": 20,
+        "positive": 352281,
+        "matched": 117884,
+        "touched": 107636
+      },
+      "late": {
+        "n": 19,
+        "mae": [
+          70.01451438677945,
+          13.519653350539018,
+          2.4348833293809036
+        ],
+        "ci_vs_mean": [
+          -11.823887173095514,
+          -10.257006812033037
+        ],
+        "better_than_mean": 19,
+        "positive": 199057,
+        "matched": 120582,
+        "touched": 120216
+      }
+    }
+  },
+  "procedure": "Separate camera priors. Old K-.5 nearest pixel. Ordinary seed nearest within pixel, static eroded radius2, optical depth within max(.30m,1%). At least 2 training times and maximum per-channel std <=51. Predict held colors at supported seed centers only, no renderer. Frame-mean MAE columns black, single training camera mean, training seed mean. 10-raw block paired CI of seed minus camera mean. No updates."
+}

@@ -1,0 +1,101 @@
+{
+  "source": "810d544e41224ae7ffc34ab02fe619ce7b52fd3a33b816f8e39a99d648dc9d33",
+  "tested": [
+    {
+      "raw": 0,
+      "camera": "CAM_FRONT_LEFT",
+      "pixels": 0,
+      "added_gradients": 0
+    },
+    {
+      "raw": 0,
+      "camera": "CAM_FRONT_RIGHT",
+      "pixels": 0,
+      "added_gradients": 0
+    },
+    {
+      "raw": 38,
+      "camera": "CAM_FRONT_LEFT",
+      "pixels": 0,
+      "added_gradients": 0
+    },
+    {
+      "raw": 38,
+      "camera": "CAM_FRONT_RIGHT",
+      "pixels": 2622,
+      "added_gradients": 7866
+    },
+    {
+      "raw": 118,
+      "camera": "CAM_FRONT_LEFT",
+      "pixels": 247,
+      "added_gradients": 741
+    },
+    {
+      "raw": 118,
+      "camera": "CAM_FRONT_RIGHT",
+      "pixels": 18672,
+      "added_gradients": 56016
+    },
+    {
+      "raw": 133,
+      "camera": "CAM_FRONT_LEFT",
+      "pixels": 491,
+      "added_gradients": 1473
+    },
+    {
+      "raw": 133,
+      "camera": "CAM_FRONT_RIGHT",
+      "pixels": 18830,
+      "added_gradients": 56490
+    },
+    {
+      "raw": 193,
+      "camera": "CAM_FRONT_LEFT",
+      "pixels": 1171,
+      "added_gradients": 3513
+    },
+    {
+      "raw": 193,
+      "camera": "CAM_FRONT_RIGHT",
+      "pixels": 19048,
+      "added_gradients": 57144
+    }
+  ],
+  "all_masks_verified": 320,
+  "old_zero_inside": true,
+  "unchanged_outside": true,
+  "unchanged": [
+    "joint screen dummy",
+    "dynamic leaf",
+    "environment leaf"
+  ],
+  "static_init": {
+    "verified": [
+      "camera",
+      "fov",
+      "clock",
+      "prior",
+      "pose",
+      "readout"
+    ],
+    "black": 427152,
+    "road": 15927,
+    "sha256": "ef08eabec8f409502ae31929add064193d7a22c3fa0e24511cb03bdf8140e882"
+  },
+  "simulated_depth_gradient_per_meter_at_15m": {
+    "near10": 8.215837172417541e-08,
+    "far20": -8.215837172417541e-08,
+    "absent": 0.0
+  },
+  "scope": "Actual masked_photo and routing_backward on CPU, synthetic independent activations and unit confidence on valid static region. No Gaussian training or rasterization.",
+  "source_hashes": {
+    "base_code/pair_losses.py": "4eb6e773316c1f50f0ff559ee3616aacb48b337e863ff6c0d4ace00bd5635b6d",
+    "base_code/ablation_models.py": "6309656f007217692c94b2b035be7b92d552c64697e8ae03014a61d59a5315d3",
+    "base_code/front3_data.py": "0ecdf4460ddac5d63483df7967e66bcafacb9d1540ad1b7d410fc4b285021d2d",
+    "code/train.py": "25ec0f98a17d0bdd9287fe5c3d9e4af8e4cbf0986d8d31ef51e1eea6b50708d8",
+    "engine/utils/paper_losses.py": "c56580cb502c8722c090dc8ae94b432f0ccd81d8811daa90f81b701a350053d8",
+    "engine/utils/hybrid30k_losses.py": "f324f08662f02f7ee1e57e738c7cf3262e9c553f401fe6c06d0e9fa8cd15b837",
+    "engine/utils/loss_utils.py": "c4b505fc8df2a4d6780968c320344dcedfdd4335164952137a7651b1d55870eb"
+  }
+}

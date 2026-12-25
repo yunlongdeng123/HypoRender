@@ -1,0 +1,279 @@
+{
+  "protocol": {
+    "cp": "480x320 CP to old K undistortion, world-fixed returns, z>1m, no mask. Columns old, +0.5 both axes only, ego readout only, both (diagnostic).",
+    "proxy": "Mean absolute color change from sampling same GT at projected vs CP coordinates on unowned static-labeled pixels. Sensitivity proxy only.",
+    "mask": "mean fraction of all pixels in region: RGB allowed, static excluding sky, vehicle, full static SSIM center incl sky, depth allowed, vehicle and depth. Inner 72 cols faces front.",
+    "targets": "static RGB MAE, RMSE old vs centered Gaussian sigma1.2 (native 9x9), then mean absolute Laplacian old and filtered. 8-bit",
+    "temporal": "Adjacent training pairs only. Static candidates outside tracked boxes. Same rays and frozen visibility, pinhole with -.5 for both, positive matching sparse depth and background both. Mean of pair MAEs. Old, prefiltered. Smoothing also lowers detail.",
+    "unfiltered": "visible TOP samples before semantic/instance filter, matching training label, ignored, conflicting, matching with depth hit, survived original pair protocol. Unowned may include other object types. Pooled counts, not unique surfaces."
+  },
+  "source": "74425456fdf7e60e6f71eb46a22d0bee6a37111cee120c41213da6ad30f4c27d",
+  "geometry": "81b235429bf73e04cfbed89c0a15d91a208c5e9be436278b991c37491aab77cf",
+  "tf": "286c3b2f627234a85a67005589b577bf4358e9a6a947aef2c42587807d1a1912",
+  "data": {
+    "CAM_FRONT_LEFT": {
+      "views": 160,
+      "temporal": {
+        "n": 159,
+        "points": 1041805,
+        "mae": [
+          2.9204535626765318,
+          2.1698537086540797
+        ],
+        "ci": [
+          -0.8914190334919839,
+          -0.6031795797388666
+        ],
+        "lower": 159
+      },
+      "targets": [
+        1.6066539712250232,
+        2.9046424105763435,
+        15.719435745477677,
+        10.6722141623497
+      ],
+      "mask": {
+        "all": [
+          0.9705561930338538,
+          0.58353857421875,
+          0.014252034505208339,
+          0.8806390380859375,
+          0.10220581054687501,
+          0.00027071126302083333
+        ],
+        "inner": [
+          0.9679055447048615,
+          0.5560923936631943,
+          0.019509277343749992,
+          0.8322759331597223,
+          0.08246636284722222,
+          0.0004638671874999999
+        ],
+        "middle": [
+          0.9704182361421131,
+          0.5694876534598212,
+          0.01374447777157738,
+          0.8977360026041665,
+          0.10375168573288696,
+          0.00022577194940476183
+        ],
+        "outer": [
+          0.9738506401909726,
+          0.6765557183159724,
+          0.011363389756944444,
+          0.8492163085937496,
+          0.11473117404513891,
+          0.00028727213541666674
+        ]
+      },
+      "unfiltered": {
+        "unowned": [
+          2251980,
+          2130025,
+          119602,
+          2353,
+          1009011,
+          123968
+        ],
+        "a7": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a19": [
+          22782,
+          17554,
+          3311,
+          1917,
+          359,
+          2301
+        ],
+        "vehicle": [
+          101720,
+          76008,
+          23792,
+          1920,
+          1502,
+          7126
+        ]
+      },
+      "cp": {
+        "n": 2679976,
+        "mean": [
+          1.20552,
+          1.09239,
+          0.62278,
+          0.37582
+        ],
+        "median": [
+          0.70432,
+          0.50242,
+          0.55703,
+          0.35267
+        ],
+        "p95": [
+          4.02031,
+          4.27723,
+          1.05835,
+          0.72617
+        ]
+      },
+      "proxy": {
+        "n": 2413688,
+        "mean": [
+          3.35207,
+          2.41303,
+          2.89825,
+          1.55952
+        ],
+        "median": [
+          1.66667,
+          1.0,
+          1.33333,
+          0.66667
+        ],
+        "p95": [
+          12.66667,
+          9.0,
+          11.33333,
+          6.0
+        ]
+      }
+    },
+    "CAM_FRONT_RIGHT": {
+      "views": 160,
+      "temporal": {
+        "n": 159,
+        "points": 1079916,
+        "mae": [
+          2.285297285835698,
+          1.69240983552153
+        ],
+        "ci": [
+          -0.7034950617607684,
+          -0.48675074087067044
+        ],
+        "lower": 159
+      },
+      "targets": [
+        2.429505777359009,
+        4.27642556130886,
+        23.160389721393585,
+        14.93083086013794
+      ],
+      "mask": {
+        "all": [
+          0.8434182942708324,
+          0.4825219319661455,
+          0.0927861735026042,
+          0.696900472005208,
+          0.09612634277343748,
+          0.0014624023437499994
+        ],
+        "inner": [
+          0.7416710069444445,
+          0.25358968098958334,
+          0.11346869574652785,
+          0.5407647026909722,
+          0.04475450303819446,
+          0.002856716579861111
+        ],
+        "middle": [
+          0.8653265671502972,
+          0.5010755557105653,
+          0.10620082310267856,
+          0.7206529599144339,
+          0.10418381463913688,
+          0.0014133998325892858
+        ],
+        "outer": [
+          0.8429269748263881,
+          0.62487060546875,
+          0.009501953125,
+          0.7421912977430554,
+          0.10989664713541672,
+          0.0002967664930555552
+        ]
+      },
+      "unfiltered": {
+        "unowned": [
+          2792639,
+          2112944,
+          670197,
+          9498,
+          1074239,
+          66097
+        ],
+        "a7": [
+          16841,
+          12293,
+          4548,
+          0,
+          59,
+          12246
+        ],
+        "a19": [
+          21942,
+          19771,
+          1766,
+          405,
+          363,
+          7812
+        ],
+        "vehicle": [
+          252954,
+          227816,
+          23156,
+          1982,
+          1345,
+          31015
+        ]
+      },
+      "cp": {
+        "n": 3362309,
+        "mean": [
+          1.31429,
+          1.17627,
+          0.62512,
+          0.37689
+        ],
+        "median": [
+          0.75334,
+          0.50982,
+          0.55827,
+          0.35539
+        ],
+        "p95": [
+          4.71145,
+          4.95434,
+          1.06175,
+          0.72172
+        ]
+      },
+      "proxy": {
+        "n": 2247385,
+        "mean": [
+          3.25991,
+          2.40349,
+          2.59873,
+          1.44736
+        ],
+        "median": [
+          1.33333,
+          1.0,
+          1.0,
+          0.66667
+        ],
+        "p95": [
+          13.33333,
+          9.33333,
+          10.66667,
+          6.0
+        ]
+      }
+    }
+  }
+}

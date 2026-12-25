@@ -1,0 +1,329 @@
+{
+  "strata": {
+    "front_only": {
+      "n": 17248,
+      "near_sites": 12051,
+      "median_nearest_m": 0.6086565146899338,
+      "support_median": 3.0,
+      "fov_mae": 24.286796536796537,
+      "error_fraction": 0.3535906005994769,
+      "compare": {
+        "n": 19,
+        "sites": 15920,
+        "mae": [
+          23.95687379622151,
+          24.252181866067115,
+          2.635471661881841
+        ],
+        "better": 5,
+        "ci": [
+          0.04605652141395268,
+          0.5912428632394074
+        ]
+      }
+    },
+    "right_only": {
+      "n": 22956,
+      "near_sites": 8349,
+      "median_nearest_m": 2.7533333171099277,
+      "support_median": 3.0,
+      "fov_mae": 11.646178195969098,
+      "error_fraction": 0.22566872785479528,
+      "compare": {
+        "n": 19,
+        "sites": 19797,
+        "mae": [
+          11.529235373487083,
+          11.265524901571927,
+          2.3071500113996906
+        ],
+        "better": 10,
+        "ci": [
+          -0.7151395418348708,
+          0.0218598904705386
+        ]
+      }
+    },
+    "both": {
+      "n": 1413,
+      "near_sites": 1079,
+      "median_nearest_m": 0.20912833657655064,
+      "support_median": 15.0,
+      "fov_mae": 16.6272705826846,
+      "error_fraction": 0.01983146783474518,
+      "compare": {
+        "n": 19,
+        "sites": 1387,
+        "mae": [
+          16.568778795347257,
+          15.69072484200711,
+          2.827950558981686
+        ],
+        "better": 13,
+        "ci": [
+          -2.2262051479252927,
+          0.648636437741914
+        ]
+      }
+    },
+    "no_confirmed": {
+      "n": 19202,
+      "near_sites": 0,
+      "median_nearest_m": null,
+      "support_median": 0.0,
+      "fov_mae": 24.734767211748775,
+      "error_fraction": 0.40090920371098276,
+      "compare": {
+        "n": 0
+      }
+    },
+    "near": {
+      "n": 21479,
+      "near_sites": 21479,
+      "median_nearest_m": 0.7045025862540597,
+      "support_median": 5.0,
+      "fov_mae": 19.24698542762699,
+      "error_fraction": 0.3489542637951279,
+      "compare": {
+        "n": 19,
+        "sites": 18501,
+        "mae": [
+          19.801645695121625,
+          19.313052998119822,
+          2.077538327980281
+        ],
+        "better": 17,
+        "ci": [
+          -0.7727414394194594,
+          -0.2212805460614032
+        ]
+      }
+    },
+    "only_far": {
+      "n": 20138,
+      "near_sites": 0,
+      "median_nearest_m": 3.937341325758713,
+      "support_median": 2.0,
+      "fov_mae": 14.715297778660576,
+      "error_fraction": 0.2501365324938895,
+      "compare": {
+        "n": 19,
+        "sites": 18603,
+        "mae": [
+          14.62405734371864,
+          15.1119534948786,
+          2.8240099810663652
+        ],
+        "better": 5,
+        "ci": [
+          0.11489833513722297,
+          0.9915670277764643
+        ]
+      }
+    }
+  },
+  "comparison_columns": [
+    "FOV",
+    "old allowed depth-verified training color average",
+    "newly eligible distant-in-time color average"
+  ],
+  "strata_note": "near=at least one prior mask+depth match within 2 m of the held camera center, far=all prior matches farther. Source poses from exposure for sides, cached original frame for front. Mixed strata do not define randomized treatments. RGB averages are training-only. Front input has historical distortion. Better and CI compare second column to first.",
+  "source": "c89408f4de8561c67ef5a4e8d4cd2beb9e356d336975437149cc3af11e09be14",
+  "model": "S1 FOV 5K",
+  "held": 19,
+  "views_probed": 480,
+  "groups": {
+    "all": {
+      "n": 60819,
+      "fov_mae_pooled": 19.47910466575686,
+      "fov_abs_error_fraction": 1.0,
+      "matched_by_cam": [
+        18661,
+        0,
+        24369
+      ],
+      "new_three": 59025,
+      "distant": {
+        "n": 19,
+        "sites": 55114,
+        "mae": [
+          19.368590512562726,
+          2.4485455759826045
+        ],
+        "better": 19,
+        "ci": [
+          -18.172541895969808,
+          -15.464059014483567
+        ]
+      },
+      "shift_control": {
+        "n": 19,
+        "sites": 43809,
+        "mae": [
+          15.287839559129011,
+          2.97266870352246,
+          22.074204202124587
+        ],
+        "better": 19,
+        "ci": [
+          -12.788885839096986,
+          -11.765695284235637
+        ]
+      }
+    },
+    "unconfirmed": {
+      "n": 19202,
+      "fov_mae_pooled": 24.734767211748775,
+      "fov_abs_error_fraction": 0.40090920371098276,
+      "matched_by_cam": [
+        0,
+        0,
+        0
+      ],
+      "new_three": 18887,
+      "distant": {
+        "n": 19,
+        "sites": 18010,
+        "mae": [
+          23.881248569890065,
+          2.418804085283145
+        ],
+        "better": 19,
+        "ci": [
+          -23.44714164719675,
+          -18.840660073385987
+        ]
+      },
+      "shift_control": {
+        "n": 19,
+        "sites": 14824,
+        "mae": [
+          16.157389710412097,
+          2.879842979538377,
+          27.520970381721582
+        ],
+        "better": 19,
+        "ci": [
+          -13.8120491772959,
+          -12.591371205814031
+        ]
+      }
+    },
+    "no_mask_projection": {
+      "n": 575,
+      "fov_mae_pooled": 60.05391304347826,
+      "fov_abs_error_fraction": 0.02914747169395113,
+      "matched_by_cam": [
+        0,
+        0,
+        0
+      ],
+      "new_three": 527,
+      "distant": {
+        "n": 13,
+        "sites": 416,
+        "mae": [
+          62.0834595959596,
+          1.327848993539575
+        ],
+        "better": 13,
+        "ci": [
+          -61.54457304293253,
+          -59.86755052398241
+        ]
+      },
+      "shift_control": {
+        "n": 13,
+        "sites": 416,
+        "mae": [
+          4.375729761057231,
+          1.327848993539575,
+          62.0834595959596
+        ],
+        "better": 13,
+        "ci": [
+          -3.314381979680418,
+          -2.6131705876153477
+        ]
+      }
+    },
+    "confirmed": {
+      "n": 41617,
+      "fov_mae_pooled": 17.054152549839408,
+      "fov_abs_error_fraction": 0.5990907962890173,
+      "matched_by_cam": [
+        18661,
+        0,
+        24369
+      ],
+      "new_three": 40138,
+      "distant": {
+        "n": 19,
+        "sites": 37104,
+        "mae": [
+          17.159399323329556,
+          2.466047641125214
+        ],
+        "better": 19,
+        "ci": [
+          -15.544802570806599,
+          -13.760624525499463
+        ]
+      },
+      "shift_control": {
+        "n": 19,
+        "sites": 28985,
+        "mae": [
+          14.924719776515133,
+          3.0426132657348917,
+          19.28907073538387
+        ],
+        "better": 19,
+        "ci": [
+          -12.40296123035731,
+          -11.237425563115343
+        ]
+      }
+    },
+    "at_least3": {
+      "n": 26550,
+      "fov_mae_pooled": 17.07099811676083,
+      "fov_abs_error_fraction": 0.3825737549798135,
+      "matched_by_cam": [
+        11805,
+        0,
+        16059
+      ],
+      "new_three": 25441,
+      "distant": {
+        "n": 19,
+        "sites": 23351,
+        "mae": [
+          17.247168429474126,
+          2.3635237038080144
+        ],
+        "better": 19,
+        "ci": [
+          -15.606015606149686,
+          -14.077869499128843
+        ]
+      },
+      "shift_control": {
+        "n": 19,
+        "sites": 18660,
+        "mae": [
+          14.36153319773989,
+          2.8392099248085088,
+          18.55487692314139
+        ],
+        "better": 19,
+        "ci": [
+          -12.281184402901097,
+          -10.5783949675962
+        ]
+      }
+    }
+  },
+  "protocol": "Right raw104..194 at 480x320, candidate road pixels with positive central cached depth. Each point is a held site, repeated world surfaces may recur. Invert quantized pixel center, project into all 480 legacy training cameras. Potential = any old non-sky static RGB mask, independent of occlusion. Confirmed = additionally same-pixel static depth within .15+.025z m. Counts are not actual raster gradients. Camera order F,L,R.",
+  "comparator": "Distant MAE: FOV vs average of >=3 training-only right observations on newly eligible matching road rays, excluding |delta raw|<=10. Shift control: average displaced by 8 pixels upward vs matched locations vs FOV on identical source-frame sets with both sites eligible. Equal held frame weights, 30+ points/frame. Diagnostic uses held depth and labels only for lookup. No new prediction images, fitting, or inference."
+}

@@ -1,0 +1,291 @@
+{
+  "source": "cf8d0600a229a37d8985257b531e55c2f52dfa84b60577ef6971b4737db4e1c6",
+  "depth_source": "56b6feafb621c496ac666d9a899704cd557331947ba16710c2483bd54cc0a0b6",
+  "source_pose_exact": 597,
+  "depth_protocol": "Train 160 per side. Motion-adjusted visible TOP CP before labels. Counts: vehicle mask pixels, with existing positive depth, matched beams, nearest matched pixels, old and matched, old >1m behind, old >1m closer, same label 3x3 core, core and old empty. dz=old minus observed. Candidate counts in sensor coordinates only.",
+  "transfer_protocol": "Held front only. Replay the readout inverse grid on held raw to assign CP improvement, not used by training. Unowned returns at 1..80 m with background labels at physical CP, no visibility veto. >=30 returns per frame. Unweighted frame means of [old CP px, corrected CP px on distorted sensor, old and readout trained RGB MAE at undistorted physical CP]. Differences readout minus legacy, paired 10-raw blocks. Descriptive, not a causal mediation estimate.",
+  "train_depth": {
+    "CAM_FRONT_LEFT": {
+      "vehicle": {
+        "count": [
+          350258,
+          6653,
+          76008,
+          76004,
+          1502,
+          1497,
+          0,
+          69613,
+          68480
+        ],
+        "median_dz_m": 9.579833733927929,
+        "abs_p95_m": 41.81140180093296
+      },
+      "a7": {
+        "count": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "median_dz_m": null,
+        "abs_p95_m": null
+      },
+      "a19": {
+        "count": [
+          64675,
+          1091,
+          17554,
+          17554,
+          359,
+          359,
+          0,
+          16254,
+          15963
+        ],
+        "median_dz_m": 5.85580717255252,
+        "abs_p95_m": 38.90641067595258
+      }
+    },
+    "CAM_FRONT_RIGHT": {
+      "vehicle": {
+        "count": [
+          2280313,
+          35940,
+          227816,
+          227797,
+          1345,
+          1339,
+          2,
+          215694,
+          214906
+        ],
+        "median_dz_m": 7.863063312703744,
+        "abs_p95_m": 21.91972343566691
+      },
+      "a7": {
+        "count": [
+          100598,
+          5103,
+          12293,
+          12293,
+          59,
+          59,
+          0,
+          11281,
+          11273
+        ],
+        "median_dz_m": 4.657212230949076,
+        "abs_p95_m": 5.930096820339376
+      },
+      "a19": {
+        "count": [
+          59047,
+          1889,
+          19771,
+          19767,
+          363,
+          360,
+          2,
+          17504,
+          17352
+        ],
+        "median_dz_m": 10.475948082826065,
+        "abs_p95_m": 24.682767851178344
+      }
+    }
+  },
+  "held_front": {
+    "all": {
+      "n": 39,
+      "points": 239415,
+      "frames": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134,
+        139,
+        144,
+        149,
+        154,
+        159,
+        164,
+        169,
+        174,
+        179,
+        184,
+        189,
+        194
+      ],
+      "mean": [
+        0.8952579991860884,
+        0.6842590237139549,
+        6.094982886652234,
+        6.248120797540746
+      ],
+      "delta": 0.15313791088851153,
+      "ci": [
+        0.06149683507676578,
+        0.24378736828807274
+      ],
+      "lower": 11
+    },
+    "improved_ge1": {
+      "n": 17,
+      "points": 36529,
+      "frames": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84
+      ],
+      "mean": [
+        2.6262060065176387,
+        0.7143203162433561,
+        8.87647925419382,
+        8.93893416977366
+      ],
+      "delta": 0.062454915579840384,
+      "ci": [
+        -0.6045176338839814,
+        0.609777294970049
+      ],
+      "lower": 11
+    },
+    "similar_lt1": {
+      "n": 39,
+      "points": 198774,
+      "frames": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134,
+        139,
+        144,
+        149,
+        154,
+        159,
+        164,
+        169,
+        174,
+        179,
+        184,
+        189,
+        194
+      ],
+      "mean": [
+        0.7079528486489468,
+        0.6599079078856946,
+        6.105683952813796,
+        6.243409278067233
+      ],
+      "delta": 0.13772532525343578,
+      "ci": [
+        0.05839123157492323,
+        0.21807225887188156
+      ],
+      "lower": 11
+    },
+    "worse_ge1": {
+      "n": 19,
+      "points": 4112,
+      "frames": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94
+      ],
+      "mean": [
+        0.5442333986980551,
+        1.842872291037755,
+        6.971183068525593,
+        7.11677733694876
+      ],
+      "delta": 0.14559426842316658,
+      "ci": [
+        -0.24903976989927704,
+        0.5937880252246922
+      ],
+      "lower": 10
+    }
+  }
+}
