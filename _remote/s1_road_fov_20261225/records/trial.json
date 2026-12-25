@@ -1,0 +1,316 @@
+{
+  "run": {
+    "name": "road",
+    "hardware": {
+      "build": "b630f2b19fa00fa47ce00239f82111d82468f7855ced09795ce08bedab3d55a0",
+      "gpu": "GPU-f11e3f95-8f08-6a24-022f-078267a9f780, NVIDIA GeForce RTX 4090, 24564 MiB",
+      "boot": "c8a836ae-07f7-4865-ba41-053bf89fc1fe",
+      "torch": "2.2.2+cu118"
+    },
+    "smoke": {
+      "hardware": {
+        "build": "b630f2b19fa00fa47ce00239f82111d82468f7855ced09795ce08bedab3d55a0",
+        "gpu": "GPU-f11e3f95-8f08-6a24-022f-078267a9f780, NVIDIA GeForce RTX 4090, 24564 MiB",
+        "boot": "c8a836ae-07f7-4865-ba41-053bf89fc1fe",
+        "torch": "2.2.2+cu118"
+      },
+      "full_restore": {
+        "leaves": 3242,
+        "tensors": 117,
+        "arrays": 20
+      },
+      "max_drift": 1.0967254638671875e-05,
+      "updates": 2012,
+      "cuda": 857.0254734878547,
+      "replay_cuda": 5.645620544433593,
+      "peak": 8732.54248046875,
+      "first": {
+        "n": 2000,
+        "cameras": {
+          "CAM_FRONT_LEFT": 661,
+          "CAM_FRONT_RIGHT": 672,
+          "CAM_FRONT": 667
+        },
+        "views": 480,
+        "last": 2000,
+        "peak": 8732.54248046875,
+        "seconds": 856.2774115371711,
+        "loss_last": 0.8455153585970402,
+        "counters": {
+          "optimizer_updates": 2000,
+          "deletion_forwards": 44,
+          "witness_updates": 4,
+          "body_updates": 250,
+          "densification_events": 22,
+          "smoke": true
+        },
+        "points": [
+          593256,
+          997952
+        ]
+      },
+      "transition": {
+        "n": 1,
+        "cameras": {
+          "CAM_FRONT_LEFT": 1
+        },
+        "views": 1,
+        "last": 2001,
+        "peak": 6321.873046875,
+        "seconds": 0.7480619506835937,
+        "loss_last": 0.4550720751285553,
+        "counters": {
+          "optimizer_updates": 2001,
+          "deletion_forwards": 44,
+          "witness_updates": 4,
+          "body_updates": 250,
+          "densification_events": 22,
+          "smoke": true
+        },
+        "points": [
+          593256,
+          997952
+        ]
+      },
+      "evaluation": {
+        "views": 18,
+        "psnr": 20.59916481118951,
+        "sha256": "1a12e283cfde95fd81d2ca64d72c446c9076799f1bb0700e8b37448b0d4187f5",
+        "probe": {
+          "raw": 119,
+          "camera": "CAM_FRONT",
+          "held": true,
+          "output": {
+            "file": "119_CAM_FRONT.png",
+            "sha256": "6c6c875779c50a0fb1e37ebbc825d7b184521f2a2a26bd30e8806268f3901ba1",
+            "valid_psnr": 20.18011707784231
+          },
+          "tan": [
+            0.46116227748826677,
+            0.3074415183255112
+          ],
+          "delete_a9": 0.015177705325186253,
+          "composition_mae": 5.7830567001815325e-09
+        }
+      }
+    },
+    "sha256": "8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9",
+    "checkpoint": "/root/autodl-tmp/_wsjob/s1_road_fov_20261225/road/job/formal_SH/complete_005000.pt",
+    "first": {
+      "n": 2000,
+      "cameras": {
+        "CAM_FRONT_LEFT": 661,
+        "CAM_FRONT_RIGHT": 672,
+        "CAM_FRONT": 667
+      },
+      "views": 480,
+      "last": 2000,
+      "peak": 8734.89013671875,
+      "seconds": 856.795709274292,
+      "loss_last": 0.8358016273379326,
+      "counters": {
+        "optimizer_updates": 2000,
+        "deletion_forwards": 44,
+        "witness_updates": 4,
+        "body_updates": 250,
+        "densification_events": 22,
+        "smoke": false
+      },
+      "points": [
+        589136,
+        997952
+      ]
+    },
+    "second": {
+      "n": 3000,
+      "cameras": {
+        "CAM_FRONT_LEFT": 1017,
+        "CAM_FRONT_RIGHT": 984,
+        "CAM_FRONT": 999
+      },
+      "views": 480,
+      "last": 5000,
+      "peak": 11564.548828125,
+      "seconds": 1882.2810882873573,
+      "loss_last": 0.6154992328584195,
+      "counters": {
+        "optimizer_updates": 5000,
+        "deletion_forwards": 166,
+        "witness_updates": 13,
+        "body_updates": 625,
+        "densification_events": 52,
+        "smoke": false
+      },
+      "points": [
+        1015413,
+        997952
+      ]
+    },
+    "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+    "evaluation": {
+      "views": 117,
+      "psnr": 23.987787070161048,
+      "sha256": "58787ca89a98f9f9a76f8acf39cb7e4726e993adecb20d74c851622fe6292ed9",
+      "probe": {
+        "raw": 119,
+        "camera": "CAM_FRONT",
+        "held": true,
+        "output": {
+          "file": "119_CAM_FRONT.png",
+          "sha256": "d5b79728ca5530b3e842b593fdc62e976dd6e5af17ab209298a34f75333cf457",
+          "valid_psnr": 24.025596046612968
+        },
+        "tan": [
+          0.46116227748826677,
+          0.3074415183255112
+        ],
+        "delete_a9": 0.018337426707148552,
+        "composition_mae": 7.1138162027750695e-09,
+        "delete_a3": {
+          "sha256": "81fca3bf46a7e9c36a062ec095ed63567ef12bc67a6076905d3f10cbdf32d86c",
+          "mae": 0.016315383836627007
+        }
+      }
+    },
+    "training_updates": 5000,
+    "formal_cuda": 2739.076797561649,
+    "finished_utc": "2026-12-25T06:58:56.247056+00:00"
+  },
+  "release": {
+    "checked_at": 1798181939.9224405,
+    "boot": "c8a836ae-07f7-4865-ba41-053bf89fc1fe",
+    "gpu": "GPU-f11e3f95-8f08-6a24-022f-078267a9f780, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "active": [],
+    "checkpoint": "8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9",
+    "worker": "823abc9fead8405134b4277d8f8f51bab311574002037b5f45d31ac98c903e16"
+  },
+  "archive": {
+    "dir": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_road_fov_20261225/road/8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9",
+    "files": {
+      "job/formal_R/complete_002000.pt": {
+        "bytes": 300526992,
+        "sha256": "6fc187b2029ab3a619046ad979fb541aca99b536950a77dc3baf2f0e1ad83096"
+      },
+      "job/formal_SH/complete_005000.pt": {
+        "bytes": 605620236,
+        "sha256": "8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9"
+      },
+      "job/complete.json": {
+        "bytes": 4760,
+        "sha256": "823abc9fead8405134b4277d8f8f51bab311574002037b5f45d31ac98c903e16"
+      },
+      "job/identity.json": {
+        "bytes": 247,
+        "sha256": "f48457ab1cd3b8e1ed2f43db665d4bcfc08bcb52b41661d0ebd6b31826a9cd31"
+      },
+      "job/passed.json": {
+        "bytes": 2097,
+        "sha256": "11b457f059aa0f6e225c3194e398a729dae78dcc67dadbf6025bacd80de5c729"
+      },
+      "job/holdout/manifest.json": {
+        "bytes": 43721,
+        "sha256": "58787ca89a98f9f9a76f8acf39cb7e4726e993adecb20d74c851622fe6292ed9"
+      },
+      "build.json": {
+        "bytes": 22373,
+        "sha256": "b630f2b19fa00fa47ce00239f82111d82468f7855ced09795ce08bedab3d55a0"
+      },
+      "release.json": {
+        "bytes": 358,
+        "sha256": "d28647e0740c0e3870b57902dad710dc9478ac13baaa70997eff910877070209"
+      },
+      "runtime/config_C.json": {
+        "bytes": 21076,
+        "sha256": "21e7a8e0fcd69b7ecce35015d42fa9965721b10b8cf47e2c6aaf43eab325edf4"
+      },
+      "runtime/protocol.json": {
+        "bytes": 5355,
+        "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73"
+      },
+      "job/formal_R/complete_002000.pt.json": {
+        "bytes": 319,
+        "sha256": "58f7812febc568df838ff89eb121090b8e900d6c6fe7591567c32d3ed8b8dac3"
+      },
+      "job/formal_R/finished.json": {
+        "bytes": 671,
+        "sha256": "99d79b2d674ef8852652f617e8cc76f430991a919d6ee3b25ad06d2b16aca8bd"
+      },
+      "job/formal_R/request.json": {
+        "bytes": 112,
+        "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69"
+      },
+      "job/formal_R/effective_protocol.json": {
+        "bytes": 469,
+        "sha256": "787beb4733f6d429e4083febe64dbfd32432b606a0b87adcef8daad58e18c751"
+      },
+      "job/formal_R/gradient_audit.jsonl": {
+        "bytes": 1082,
+        "sha256": "0084e5bca22db4fc0e67c5079ee9bd2941f5b849d606713b246f7c8e19a753df"
+      },
+      "job/formal_R/steps.jsonl": {
+        "bytes": 1975440,
+        "sha256": "668f285f0473f1680ba0a8eecc4484c642f6e59705a659cb4a6d92e1a4351d9a"
+      },
+      "job/formal_R/observed_witnesses.json": {
+        "bytes": 1632,
+        "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+      },
+      "job/formal_SH/complete_005000.pt.json": {
+        "bytes": 493,
+        "sha256": "9c9f8b16de84faea5a1812090492012d17ed2f999148efe22a5f207d38522c4d"
+      },
+      "job/formal_SH/finished.json": {
+        "bytes": 851,
+        "sha256": "2e81b64a36f003287f11ec8c8702752ca24a9b301a12d8f0b64846ca0c0e4680"
+      },
+      "job/formal_SH/request.json": {
+        "bytes": 189,
+        "sha256": "cbef7f0d0f15bafb18dbf5c162de17921ad8ec22a0d3b6b7692c3691517c8688"
+      },
+      "job/formal_SH/effective_protocol.json": {
+        "bytes": 646,
+        "sha256": "1183960a3e8584747b672d495ae27d08a6f1ad9a9a96d000fde9aee5b32c010c"
+      },
+      "job/formal_SH/gradient_audit.jsonl": {
+        "bytes": 363,
+        "sha256": "20274156d0553cb7472265adb678ebb5f49075cd48d8b5a6d8ec4ce06bba44bf"
+      },
+      "job/formal_SH/steps.jsonl": {
+        "bytes": 3003181,
+        "sha256": "774f2c72d68106712fbe25b86aece76a4abab4a7d477668801748063ed9569a5"
+      },
+      "job/formal_SH/observed_witnesses.json": {
+        "bytes": 1632,
+        "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+      },
+      "runtime/code/road_masks.py": {
+        "bytes": 1792,
+        "sha256": "a0666f3eba396c0c3a71cafcfd49bcfcf93d35270bd1c093a7cab83dfa306acd"
+      },
+      "runtime/code/road_rgb.py": {
+        "bytes": 620,
+        "sha256": "0fc803318d45a249cf4aa5e092222f6cf63bad714d83c11f6ea36e2f2022d1c3"
+      },
+      "runtime/code/train.py": {
+        "bytes": 21321,
+        "sha256": "cdb257522652503253dc84a7bb8bd0bf7f10e579725b3ad1ec42987df4831ff8"
+      }
+    },
+    "total": 911258028
+  },
+  "config": {
+    "neg_fov": [
+      true,
+      false
+    ]
+  },
+  "code": [
+    "code/road_masks.py",
+    "code/road_rgb.py",
+    "code/train.py"
+  ],
+  "cpu_boot": "23017c2c-3bc4-4674-b1d4-c2942d281f31",
+  "scores": {
+    "pred": "216d28ac58f1c41a804c616dd7d80aab44580c0fb28b39b644f723bc516e3105"
+  }
+}

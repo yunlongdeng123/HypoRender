@@ -1,0 +1,164 @@
+{
+  "scope": "scene-065 可见像素的身份约束与 RGB 梯度。日期按归档项目标记，行号从 1 开始。",
+  "design": {
+    "2026-11-27": "边界、反光、细轮胎及标签冲突时降低或忽略身份损失，保留可见像素的 RGB 重建。从未观测的遮挡区单列。静态分支避免吸收车身。",
+    "2026-11-28": "全图联合 RGB，身份损失取腐蚀两像素的车辆核心。单独限制静态和环境的 RGB 梯度。"
+  },
+  "parallel_experiments": {
+    "2026-12-04": "曝光插值的三维框每侧扩张 0.25 米后投影填充。训练剔除未建模实例覆盖的区域，光度项与 SSIM 共用掩码。",
+    "2026-12-06": "独立的 420 图全景训练剔除实例或语义为 255 的区域，再保留静态语义或已建模车辆实例，光度项与 SSIM 共用掩码。",
+    "link": "核对了 597 条时刻、相机、RGB 摘要和实例路径，以及两份视图清单摘要。后续复用了输入，未据此推定训练实现直接继承。"
+  },
+  "baseline": {
+    "2026-12-09": "侧摄只接受已建模车辆与车辆语义吻合，或背景标签与静态语义吻合的像素。冲突处标签置 255，预测与实拍同时乘掩码，直接 RGB 梯度消失。正前沿用原路径。",
+    "2026-12-10": "车辆框版沿用侧摄监督。训练入口新增的四行只引入采集时车辆框对静态种子的筛选。",
+    "routing": "静态和环境梯度另行覆盖。只恢复联合 RGB，仍不能恢复被背景路由排除的静态颜色梯度。",
+    "evidence": "源码注释说明投影框需要独立语义支持才能作为车辆轮廓。所查记录没有给出将身份冲突扩展至联合 RGB 屏蔽的独立消融依据。"
+  },
+  "verified": {
+    "matched_manifest_rows": 597,
+    "control_contract_sha256_matches": true,
+    "identical_in_both_contracts": {
+      "checks/front3_cpu_inputs.json": "audit09",
+      "base_code/front3_data.py": "front3_data",
+      "base_code/pair_losses.py": "pair_losses",
+      "base_code/ablation_models.py": "ablation_models",
+      "base_code/confidence.py": "confidence"
+    },
+    "train_sha256_matches_each_contract": true,
+    "train10_added_lines_only": [
+      25,
+      37,
+      38,
+      39
+    ],
+    "capture_sha256_matches": true
+  },
+  "sources": {
+    "plan27": {
+      "path": "deliverables/editable_gaussian_research_plan_20261127/index.html",
+      "lines": "83-89,111-118,128",
+      "sha256": "4d8f48db56d94ffea6fed10936c22fe9176d1efc502dc3e9b15b4ff5bc019d33"
+    },
+    "protocol28": {
+      "path": "_remote/editable_abc_20261128/experiment_protocol.json",
+      "lines": "30-34,48",
+      "sha256": "5131484076de632f5cf74128c3a48a4b082f592b0a69ac7cd632ad2f438ed91e"
+    },
+    "loss28": {
+      "path": "_remote/editable_abc_20261128/code/pair_losses.py",
+      "lines": "49-52,67-75,85-106",
+      "sha256": "1de103174e8ee7f977d3b0cc0326284453a249d0a570730b8c0e723cb62631bf"
+    },
+    "train28": {
+      "path": "_remote/editable_abc_20261128/code/train_pair.py",
+      "lines": "254-266,302",
+      "sha256": "a0e4d06408b1a4e0a68cacc518b365bd6ff89482a5f5dc00b9eee5af0a63b324"
+    },
+    "box04": {
+      "path": "_remote/s1_multiview_a9_20261204/code/prepare_masks.py",
+      "lines": "32-41,54",
+      "sha256": "b2ef95859127b76eef10a6c40e3d8cb7d08ae4f5b9f622424565f1c9ad074d87"
+    },
+    "policy04": {
+      "path": "deliverables/research/S1_multiview_A9_20261204/evidence/data/masks/receipt.json",
+      "lines": "3-5",
+      "sha256": "a28573bc63f1a5a3968ce3a1881f4e974af73588cabef18806e09fdbde138999"
+    },
+    "train04": {
+      "path": "_remote/s1_multiview_a9_20261204/code/multiview.py",
+      "lines": "85-88,128-135",
+      "sha256": "adc0b427a7e1661da2c9723c65481cc8bd1306dd225318868c40a794a1742dca"
+    },
+    "views04": {
+      "path": "deliverables/research/S1_multiview_A9_20261204/evidence/data/views.json",
+      "lines": "all",
+      "sha256": "54ccebb3d7a16b93173430d8e8bf8e26b95177941bd870b5b6ba87480e5761ba"
+    },
+    "plan06": {
+      "path": "deliverables/research/S1_full_scene_retrain_20261206/plan.json",
+      "lines": "71-78",
+      "sha256": "0b60526b4d4678f8ee119b548860b1ea92214d87b2f90b3e01332d37b31f7d76"
+    },
+    "input06": {
+      "path": "deliverables/research/S1_full_scene_retrain_20261206/ops/fs_prepare_remote.py",
+      "lines": "36-45",
+      "sha256": "d05d513f4fe13a0745af0d4555ddb98bd70a6a0eee5a2cc1fd128fc6d39dbad3"
+    },
+    "data06": {
+      "path": "deliverables/research/S1_full_scene_retrain_20261206/ops/fs_data.py",
+      "lines": "31-38",
+      "sha256": "cc47cac7c1c80a051596bd7325a322942a206c565329ba6d1ff94a0e80afc19e"
+    },
+    "loss06": {
+      "path": "deliverables/research/S1_full_scene_retrain_20261206/ops/fs_losses.py",
+      "lines": "18-21",
+      "sha256": "83589eefff47fb85aa5dd9329583bbbe90f6e360d6aaf04d2a544887a5f3935a"
+    },
+    "views06": {
+      "path": "_remote/S1_full_scene_retrain_20261206/raw/prepared/views.json",
+      "lines": "all",
+      "sha256": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4"
+    },
+    "audit09": {
+      "path": "_remote/S1_front3_10k_20261209/stage/front3_cpu_inputs.json",
+      "lines": "209-212,282-347",
+      "sha256": "935d326405d225e5bfcc6d8829d4c2e476c5537468652948fbe6af1555036fdc"
+    },
+    "contract09": {
+      "path": "_remote/S1_front3_10k_20261209/receipts/front3_contract.json",
+      "lines": "9-14,40-49,192",
+      "sha256": "b57dece4558b70bd88785a638c9234df40fa6330d34f791f8ab0decef569f39b"
+    },
+    "contract10": {
+      "path": "deliverables/research/S1_front3_vehicle_box_only_20261210/front3_contract.json",
+      "lines": "9-16,42-51,194-195,236",
+      "sha256": "1fc45a3740df8af7f91ce537af4865ba6033dde231caf64533c32b2054d61ce6"
+    },
+    "rationale09": {
+      "path": "_remote/S1_front3_10k_20261209/stage/ops/verify_front3_inputs.py",
+      "lines": "109-119,243-248",
+      "sha256": "6eff5957d984b72ab3bc03bb985326d7a1eab1a2a94b57266f14ba713802cb7b"
+    },
+    "report10": {
+      "path": "deliverables/research/S1_front3_vehicle_box_only_20261210/index.html",
+      "lines": "10,39-42",
+      "sha256": "96d9a99ed718b0fc1891311f5c8b9ced331e8992f280f79f79a819a7645fe654"
+    },
+    "capture10": {
+      "path": "_remote/S1_front3_vehicle_box_only_20261210/stage/code/capture_box_init.py",
+      "lines": "29-53",
+      "sha256": "c35b7c495bdaec5eb4e004f35bb8cbe8da3fa0664117cea718d4596b3fa36b88"
+    },
+    "train09": {
+      "path": "_remote/S1_front3_10k_20261209/stage/code/train.py",
+      "lines": "140-145,179-180",
+      "sha256": "8cc8c8f2529a1186948b0dba9a2bc6368ace9f6f406b59839455177829e9a4fb"
+    },
+    "train10": {
+      "path": "_remote/S1_front3_vehicle_box_only_20261210/stage/code/train.py",
+      "lines": "25,37-39,60-69,144-149,183-184",
+      "sha256": "25ec0f98a17d0bdd9287fe5c3d9e4af8e4cbf0986d8d31ef51e1eea6b50708d8"
+    },
+    "front3_data": {
+      "path": "_remote/S1_front3_10k_20261209/stage/base_code/front3_data.py",
+      "lines": "69-91,106-110,122-132",
+      "sha256": "0ecdf4460ddac5d63483df7967e66bcafacb9d1540ad1b7d410fc4b285021d2d"
+    },
+    "pair_losses": {
+      "path": "_remote/S1_front3_10k_20261209/stage/base_code/pair_losses.py",
+      "lines": "39-60,71-74,78-85",
+      "sha256": "4eb6e773316c1f50f0ff559ee3616aacb48b337e863ff6c0d4ace00bd5635b6d"
+    },
+    "ablation_models": {
+      "path": "_remote/S1_front3_10k_20261209/stage/base_code/ablation_models.py",
+      "lines": "141-151",
+      "sha256": "6309656f007217692c94b2b035be7b92d552c64697e8ae03014a61d59a5315d3"
+    },
+    "confidence": {
+      "path": "_remote/S1_front3_10k_20261209/stage/base_code/confidence.py",
+      "lines": "53-60,145-148",
+      "sha256": "ea878399eb9203967a881f385b6909a42f8c1ee947a73233e1f087e457b37945"
+    }
+  }
+}
