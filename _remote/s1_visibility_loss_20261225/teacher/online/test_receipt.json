@@ -1,0 +1,193 @@
+{
+ "status": "passed",
+ "dry_run": true,
+ "synthetic": true,
+ "production_activations": 0,
+ "executable": "3.9.25",
+ "torch": "2.2.2+cu118",
+ "sources": {
+  "online_cache.py": "333a0676154ae3a8f52ee3f0d4728137e1b55e3d41f8113da823ac64a03b79dc",
+  "test_online.py": "10562899ecad4b0d5a34a3e1889d29a7aa296be7ddd17077894e73d9c314c034"
+ },
+ "generation_receipts": [
+  {
+   "batch_sha256": "c4ce9ddbf129613766c9583df64c82bf3f995d94d088a8032998f573e696ffe9",
+   "dry_run": true,
+   "manifest_sha256": "67a085c634c44b7da5a125cb26e26b1209f385ca308c3cc917b719fc127881c2",
+   "schema": "scene065.static_rgb.v1",
+   "step": 35000,
+   "student_sha256": "e846a3867ee2598139c1957e15fafe06f2357059c177aaa944cb5769bf1a5ae1",
+   "teacher_sha256": "1057a9604e04b274da5a4de0c8f4b4868d9b230989f8c8c6a28221143cc5a755",
+   "world_sha256": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7"
+  },
+  {
+   "schema": "scene065.static_rgb.v1",
+   "dry_run": true,
+   "step": 38000,
+   "student_sha256": "be86c032eae5e966e4250324b088c21a3ca234d121093ffb0e41bdda75d80342",
+   "teacher_sha256": "1057a9604e04b274da5a4de0c8f4b4868d9b230989f8c8c6a28221143cc5a755",
+   "world_sha256": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7",
+   "batch_sha256": "6a2d2a1a8aa75aafaf37d4654c46f5e6041172c0129210bd7004512e6173d63e",
+   "manifest_sha256": "7683230c9607fd802c400a6e8a6820052556e1d55eb3807d32dbc52de60da1d8"
+  }
+ ],
+ "gradients": [
+  {
+   "step": 35000,
+   "n": 19,
+   "loss": 0.3431372344493866,
+   "dc_grad_sum": 1.0
+  },
+  {
+   "step": 38000,
+   "n": 19,
+   "loss": 0.3431372344493866,
+   "dc_grad_sum": -1.0
+  }
+ ],
+ "refusals": [
+  [
+   "before 35K",
+   "Invalid"
+  ],
+  [
+   "synthetic in production",
+   "Invalid"
+  ],
+  [
+   "single camera in production",
+   "Invalid"
+  ],
+  [
+   "missing checkpoint sidecar",
+   "Invalid"
+  ],
+  [
+   "5K declared as 35K",
+   "Invalid"
+  ],
+  [
+   "holdout anchor",
+   "Invalid"
+  ],
+  [
+   "held context frame",
+   "Invalid"
+  ],
+  [
+   "edited world",
+   "Invalid"
+  ],
+  [
+   "edited camera",
+   "Invalid"
+  ],
+  [
+   "off cadence",
+   "Invalid"
+  ],
+  [
+   "tampered teacher",
+   "Invalid"
+  ],
+  [
+   "tampered pose",
+   "Invalid"
+  ],
+  [
+   "duplicated view",
+   "Invalid"
+  ],
+  [
+   "invalid static partition",
+   "Invalid"
+  ],
+  [
+   "invalid edit partition",
+   "Invalid"
+  ],
+  [
+   "absent tri-view review",
+   "Invalid"
+  ],
+  [
+   "negative tri-view review",
+   "Invalid"
+  ],
+  [
+   "preview in production",
+   "Invalid"
+  ],
+  [
+   "dry-run gradient applied as trainable",
+   "Invalid"
+  ],
+  [
+   "same step changed seed",
+   "Invalid"
+  ],
+  [
+   "stale student",
+   "Invalid"
+  ],
+  [
+   "world changed",
+   "Invalid"
+  ],
+  [
+   "skipped refresh",
+   "Invalid"
+  ],
+  [
+   "expired generation",
+   "Invalid"
+  ],
+  [
+   "future generation",
+   "Invalid"
+  ],
+  [
+   "forged receipt",
+   "Invalid"
+  ],
+  [
+   "interrupted refresh",
+   "OSError"
+  ],
+  [
+   "geometry allowlist",
+   "Invalid"
+  ],
+  [
+   "invalid colors",
+   "Invalid"
+  ],
+  [
+   "stale pre-refresh receipt",
+   "Invalid"
+  ],
+  [
+   "old cache consumption",
+   "Invalid"
+  ],
+  [
+   "geometry allowlist",
+   "Invalid"
+  ],
+  [
+   "invalid colors",
+   "Invalid"
+  ],
+  [
+   "target digest",
+   "Invalid"
+  ],
+  [
+   "corrupt restart",
+   "Invalid"
+  ]
+ ],
+ "directory": "/root/autodl-tmp/_wsjob/s1_visibility_loss_20261225/online_tests/test_r3h0ftb1",
+ "checkpoint_replay": true,
+ "interruption_replay": true
+}
