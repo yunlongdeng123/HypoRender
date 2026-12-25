@@ -1,0 +1,9 @@
+{
+ "stage":"probe",
+ "evidence":"p01 + CPU actor-only optical thickness attribution, exploratory",
+ "only_change":"Set the upper bound on each principal standard deviation of a3 at 0.10 m at evaluation time.",
+ "choice":"Fix 2-sigma radius at most 20 cm. This is a sensitivity probe, not a fitted optimum.",
+ "fixed":["asset","seed","rasterizer","poses","timeline","all other actors","weight per kernel","RGB coefficients","background","shadow","rays"],
+ "test":"Repeat exactly 4 sync keep / mute / delete and 5 historical right views. Compare road foreground, both-camera hit and depth, silhouette, exposure leakage, RGB, and depth-supported holes.",
+ "decision":"Do not promote a reduction of false road coverage bought by lost vehicle coverage. Do not advance if obstruction or false disappearance persists. No threshold sweep."
+}
