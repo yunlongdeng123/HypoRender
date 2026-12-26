@@ -1,0 +1,96 @@
+{
+ "mode": "F10",
+ "status": "PASS",
+ "self_test_only": false,
+ "labels": [
+  "A",
+  "D",
+  "10k",
+  "F10"
+ ],
+ "display_labels": [
+  "A5",
+  "D5",
+  "D10K",
+  "F10"
+ ],
+ "inputs": {
+  "A": {
+   "step": 5000,
+   "checkpoint": "8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9",
+   "holdout": "58787ca89a98f9f9a76f8acf39cb7e4726e993adecb20d74c851622fe6292ed9",
+   "predictions": "5fcc6e890ddd523075a77f2e0aecc03d1d548c7ef16df601a2619d930cc6c29c",
+   "mass": "07ae2ff93ce6879d2e487b8bd0bf2f55a08f87cb4e34a08feb6738927cb8107b",
+   "audit": "9efdc1ebea5fea86848284196c35171c402bc5705dfd5646079a93f81e306a3c"
+  },
+  "D": {
+   "step": 5000,
+   "checkpoint": "c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc",
+   "holdout": "985f4aec190fda57bcee66c4cced6ff9b661d57c462e507ea75b24047d8398bb",
+   "predictions": "d01c0a7cec725910383416b2f6d980df67ebe6da97af3ee0eced67f70632922b",
+   "mass": "8a0cbf7a8981dc98fe7d52d3a322fd883d7c82d7baee13f8feac2e8261da9bb5",
+   "audit": "21abeb5ff858f2b983e1e78da1f0e79e457ee68fe3035d2c776c10382bd42596"
+  },
+  "10k": {
+   "step": 10000,
+   "checkpoint": "aee512a95d8beb7e08c655ffdf17045a2dd9748b9f49a56624063f6afeebb958",
+   "holdout": "9e60275a69ee951f73666cc75aff59aee1878ffaa48b46f923808801b99bb717",
+   "predictions": "6783ad79f2bde190d7a9a87fb898982362ca16dcdf2c41ab2c1655453d6fed1f",
+   "mass": "b50793e223062032486403677ccdda959048985db41b328deb7d49e619ce493e",
+   "audit": "5c248b91ef735ca239c8fc84bddf527c6256d11aa2bc0daec6f70721028ff283"
+  },
+  "F10": {
+   "step": 10000,
+   "checkpoint": "0065ceef5dfec3192a3df5aca5a00d53ac0a1cabe70f632dbdc58d009a0c7fca",
+   "holdout": "1a31c8f2d80baa960a938bc0c9ae146b8a0d04e18f929d64cfc996f478cdc3c4",
+   "predictions": "9648e04452d53ee889fa534d87372bf7da45eb905f56725e6ddfc3cc002b1eaf",
+   "mass": "bb1cf89a9ca3b76eff05cbc55ea0c9dbfaeba19e56841b32e7e5fe2eac120635",
+   "audit": "01e9a915e2b9e1833ab3cae6fed023c34a4acbf323e8a6a75c151e65a574b45f"
+  }
+ },
+ "source_files": {
+  "tail.py": "fb77153ec1bfafde6dffe36621ef606ddf25a362440f2ececd7c45d0e8adeb51",
+  "run.py": "f26365d183a8dc7e37bebfafba2fab35e6ae02754ec4b7416a03b6c1acd29c02",
+  "layers.py": "1ee952246b407e8c76ab303cf29322b3d011754a414ffc11087607520b786cd3",
+  "pairing.py": "6e31197796f4e57c02fa00904b36f4bd28709cc81f7b1b0113d9f6f547a06a79",
+  "mass.py": "fd537ae1e1e01556999aeb81a7b4fcf9b4c98755165f0804472a8e5c2e2b5cf9"
+ },
+ "pins": {
+  "geometry/crossroad.py": "9690c0f5556b7f755b5540e86d78f1171ad8b802669e845e6340e3d37aa06eb9",
+  "geometry/deletion.py": "58496792fced629bea77591f889ed7ee3f43f2c091a2098d916ea832d649b0c0",
+  "geometry/evaluate_road.py": "dd2dbf1929816dd3f0134e7b0c0c7eb0010d597023c0e58ae0734f58a3d927d0",
+  "geometry/inputs.py": "dbba7ab116d29cd62a539bf766a46ce0bf6f37275891a7885eafe8884bc0c1d0",
+  "geometry/mass.py": "031600548610ccb18b45945eefa04336451c659644c0560c34437519510b8f10",
+  "geometry/run.py": "fc0c29bc75041eb1f36b13b1b22c0b292609a61cf7f9fde896d2ed2dd58e9394",
+  "diagnostics/mass_tail.py": "1d963d0dd842620e3ebf0462b4b9b114357b0e6e90eef07cd8c37d3d0ff7bc85",
+  "disocclusion.py": "05d4bbc1e8c3e2f30247d5fb5da778bd34c2ce8075d5f97ae3cc94502cae4b85",
+  "records/road.json": "668bd2f712636bcefcc93cfc0924504015dca6cb312bc20b20d4b24958f0ab7f",
+  "records/deletion.json": "e4c9acf954794a2fc1cf9205a777e137fa313b0fd360fd7ec85a9f6da041f7f0",
+  "records/crossroad.json": "c6860204d77c968d9414b6429be305c7d1496efc8f68894d915733209c65209a",
+  "records/mass_tail.json": "691736f9798621dc697a4cf7cb3922a136f88968eb04edd20fdd3a9c3c6d0671",
+  "records/layers.json": "2e88e833694c939c42095576bcd94e58f849192318cf97982565d80f9716f375",
+  "records/geometry.json": "4d860cd2367dbe3b9e90067647b98eb79f212faf4075e9818ec26482620edb31"
+ },
+ "original_AD_checks": 1136,
+ "matched_checks": 2429,
+ "figures": {
+  "front069.png": "a0703768614435aa71b72b23dbe7543cd3eda7c27d88f2c934136d1dd5515251",
+  "front079.png": "feba768397efa4a69ae60e014286de6dfa05766218b9c4afc13f20d0117104c3",
+  "front084.png": "9c08431ac766057d09224bd488944fb09d622b848ba0f3529cb493f85b0eec5c",
+  "road069.png": "28d6489bccd62384e528f7a3fc1418db8736e3511677090e946b650b6a3b6347",
+  "road079.png": "37e43c99a312f3dea7fd831bd15692d115d4cc2b2330cd4e2065e6a1bbb9861f",
+  "road084.png": "b33a9e187aaf1118eb0ec046c77d64564fb319dfe10d32641ac9e5e0419bc2be",
+  "road094.png": "4005a513a9a741c56e99730b9d811c38cb1441c9836dbed5cc96648d1f5f202c",
+  "road194.png": "0420b738b48f19ad6aaa1c4b87d47e3034f7d8368250c7c1aa7de1152bc0d207"
+ },
+ "records": {
+  "crossroad": "1145b930351ad5eda89a3504869e4a6aff58968d77635592ead3adde69e9311f",
+  "paired": "80294644b9d097ced4833b1980314d7af36fb2f01ee72ba59fc52b62258d3411",
+  "layers": "2d7f9b363738b2d0fe64247ef83ea573249b94d7f77c7ef349d137fba87b8321",
+  "deletion": "a34fbfcc3a9f9871d1275268c9cb609b5000e7ee5d76695aeb541f0116791856",
+  "mass_tail": "3fea291bcaf8c1d1870f6fc6e61eeba069c713826b0d8c6a9af58641b2e39349",
+  "road": "0005ada73420db824178b17d5ad6dc1ea55e14f1700dbb7f742a6286009f8f28"
+ },
+ "seconds": 18.536294262000013,
+ "max_rss_kib": 285192
+}

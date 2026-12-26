@@ -1,0 +1,60 @@
+{
+ "archives": {
+  "F10": {
+   "checkpoint": {
+    "path": "/root/autodl-tmp/_wsjob/s1_front_free_20261227/F10/job/formal_SH/complete_010000.pt",
+    "bytes": 1062675062,
+    "step": 10000,
+    "sha256": "0065ceef5dfec3192a3df5aca5a00d53ac0a1cabe70f632dbdc58d009a0c7fca",
+    "cloud": null
+   },
+   "rolling": {
+    "path": "/root/autodl-tmp/_wsjob/s1_front_free_20261227/F10/job/formal_SH/rolling/step_009000.pt",
+    "bytes": 1019121339,
+    "step": 9000,
+    "sha256": "cdad962d681af9c9b5ccecaba16b9421ccebfa34d8e822b177ec68d3ad1d01ea",
+    "cloud": null
+   },
+   "images": 117
+  }
+ },
+ "proof": {
+  "gpu": {
+   "gpu": "GPU-a660f2d0-623d-bd47-2a02-fa4fb319ada3, NVIDIA GeForce RTX 4090, 24564 MiB",
+   "boot": "146dc438-8712-4716-bd8d-170b8a49f682"
+  },
+  "updates": 5000,
+  "smoke": "bb9092ca2a798eab13e9342b8875cd1804173719e56454bdea2d9930c32c51eb",
+  "checkpoints": {
+   "F10": "0924d58bb11c8f10354f605698abb9ea638948b1673841b267cc93e37be1f064"
+  },
+  "time": 1798322192.0912588,
+  "recovery": {
+   "phase": "export",
+   "optimizer_updates": 0,
+   "source": "66e12c55bcecc7f5a86bf0e1a8ecfe1d9d85ed8d254c06153d23c8385f362561",
+   "original_log": "6bf14db38238185739b564739693570b6ad0a4f45c434837e64208de83288fab"
+  }
+ },
+ "release": {
+  "identity": {
+   "gpu": "GPU-a660f2d0-623d-bd47-2a02-fa4fb319ada3, NVIDIA GeForce RTX 4090, 24564 MiB",
+   "boot": "146dc438-8712-4716-bd8d-170b8a49f682"
+  },
+  "active": [],
+  "verified": 1798322194.628147,
+  "proof": "f0467428e516c2a5e3d661118329195f7ac7b7c84bbb90b575bfba16e8f71db7"
+ },
+ "boot": "acc24fd0-5812-48a3-8265-92ee7430a69a",
+ "source": "a210498d4d07c940512870aab129801086da3bca0883cd49e8ce2e228535789f",
+ "utc_epoch": 1798322990.947382,
+ "status": "SSD_VERIFIED_CLOUD_PENDING",
+ "cloud_verified": false,
+ "cloud_error": "s3fs EIO on rolling copy. Two no-GPU boots without fuse.s3fs. US3 attach returned 8433.",
+ "attach_request_ids": [
+  "9f944025-4865-42e9-82d4-80c21eb844c9",
+  "43190109-dd56-4c31-9a9a-29682cb0a3bd"
+ ],
+ "free_bytes": 132972544,
+ "retry": "archive.py after verifying fuse.s3fs"
+}

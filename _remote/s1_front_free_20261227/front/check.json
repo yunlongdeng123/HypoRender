@@ -1,0 +1,57 @@
+{
+ "status": "PASS_CPU_ONLY",
+ "files": {
+  "build.py": "31fa583da07743678af0753f45972ffd7ddee82bde4920d6df3ddbe566de094b",
+  "loss.py": "d81343843e93e627acb4e275ab13433abc1d6ce01f7a709da6172bf42d14a9e1",
+  "check.py": "9b3ccad89915e2a30e7b56c27e98adcd0668aedaa2890496c2947fdafc2c42a3",
+  "targets.json": "f64287452381857f5b3d544192eda023b19c3e204b8bf78625e7522d39c247be"
+ },
+ "targets": {
+  "active": 58,
+  "count": 4486,
+  "boundary_shortfall_over_tolerance": [
+   1.3842213775205892e-05,
+   0.10475047305226326,
+   0.2694648504257202,
+   0.38677778840065
+  ],
+  "raw65_to95": 3362,
+  "max_depth_replay_m": 2.0609602877641464e-06,
+  "road_behind_actor_m": [
+   1.8046188354492188,
+   8.049494743347168,
+   13.144721508026123,
+   20.631776809692383
+  ]
+ },
+ "gradient": {
+  "gradcheck": true,
+  "original_grad_unchanged": true,
+  "raw8_example": {
+   "front_target": 1,
+   "front_free_loss": 0.01128125,
+   "front_free_mass": 0.475,
+   "front_partition_error": 0.0,
+   "front_free_ge50": 0,
+   "front_free_opacity_grad_l2": 0.04873092575562259,
+   "front_disconnected_inputs": 3
+  },
+  "opacity_gradient": [
+   0.03325,
+   0.035625000000000004,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zero_on_surface_and_beyond": true,
+  "side_and_empty_noop": true,
+  "held_rejected": true
+ },
+ "calendar": {
+  "log": "331959df8feded1da132bd72de890b4cda9b91d614b3e3d0c1f5b5f0ccc899da",
+  "active": 604,
+  "targets": 47051,
+  "first": 5002,
+  "first_after_5100": 5101
+ }
+}

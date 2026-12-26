@@ -1,0 +1,702 @@
+{
+ "code": "afd424853f5975200eae71aacc5ee59cb5c1f06e562fc07f247e0fd7f6db897f",
+ "stage": "F10",
+ "definition": "Each right deletion reference is the actual nearest repeated static road return. Project it into all 58 original front training grids. Count if its centre falls ahead of the allowed band, at the trained pixel or inside a two-pixel radius in L-infinity. This can overcount relative to discrete bins and does not bound Gaussian footprints. Other contributors may matter. No test data used in fitting.",
+ "groups": {
+  "right": {
+   "all": {
+    "n": 5133,
+    "visible": [
+     3971,
+     3910
+    ],
+    "covered_both": 3905,
+    "accurate": [
+     3367,
+     3309
+    ],
+    "too_near": [
+     76,
+     72
+    ],
+    "too_far": [
+     528,
+     529
+    ],
+    "in_front": 0,
+    "within2px": 1839,
+    "any": 1594,
+    "dist_lt25cm": 2525,
+    "median_distance_m": 0.26179982699933296,
+    "mae": [
+     0.29909914553927736,
+     0.30154441733508186
+    ],
+    "signed_m": [
+     0.1507396525827833,
+     0.16083344778279418
+    ]
+   },
+   "lost": {
+    "n": 78,
+    "visible": [
+     78,
+     28
+    ],
+    "covered_both": 28,
+    "accurate": [
+     78,
+     0
+    ],
+    "too_near": [
+     0,
+     10
+    ],
+    "too_far": [
+     0,
+     18
+    ],
+    "in_front": 0,
+    "within2px": 0,
+    "any": 1,
+    "dist_lt25cm": 4,
+    "median_distance_m": 1.3125665101949164,
+    "mae": [
+     0.45190409161065254,
+     0.536011729016048
+    ],
+    "signed_m": [
+     0.2167019238134313,
+     0.2445649154189175
+    ]
+   },
+   "gained": {
+    "n": 20,
+    "visible": [
+     16,
+     20
+    ],
+    "covered_both": 16,
+    "accurate": [
+     0,
+     20
+    ],
+    "too_near": [
+     8,
+     0
+    ],
+    "too_far": [
+     8,
+     0
+    ],
+    "in_front": 0,
+    "within2px": 11,
+    "any": 11,
+    "dist_lt25cm": 13,
+    "median_distance_m": 0.17492774344816026,
+    "mae": [
+     0.5188395964753814,
+     0.4478810417306609
+    ],
+    "signed_m": [
+     -0.027012920960782782,
+     -0.02970186530053498
+    ]
+   },
+   "kept": {
+    "n": 3289,
+    "visible": [
+     3289,
+     3289
+    ],
+    "covered_both": 3289,
+    "accurate": [
+     3289,
+     3289
+    ],
+    "too_near": [
+     0,
+     0
+    ],
+    "too_far": [
+     0,
+     0
+    ],
+    "in_front": 0,
+    "within2px": 1655,
+    "any": 1529,
+    "dist_lt25cm": 2255,
+    "median_distance_m": 0.09120153634231261,
+    "mae": [
+     0.13867134552389807,
+     0.13627914736343918
+    ],
+    "signed_m": [
+     -0.011650005467928302,
+     -0.005394688900340617
+    ]
+   }
+  },
+  "late": {
+   "all": {
+    "n": 12163,
+    "visible": [
+     9073,
+     8811
+    ],
+    "covered_both": 8775,
+    "accurate": [
+     8412,
+     8142
+    ],
+    "too_near": [
+     85,
+     120
+    ],
+    "too_far": [
+     576,
+     549
+    ],
+    "in_front": 0,
+    "within2px": 68,
+    "any": 46,
+    "dist_lt25cm": 218,
+    "median_distance_m": 1.9115355297467782,
+    "mae": [
+     0.15326337063351866,
+     0.1544939662309075
+    ],
+    "signed_m": [
+     0.033794984970536304,
+     0.032151633494459306
+    ]
+   },
+   "lost": {
+    "n": 322,
+    "visible": [
+     322,
+     60
+    ],
+    "covered_both": 60,
+    "accurate": [
+     322,
+     0
+    ],
+    "too_near": [
+     0,
+     38
+    ],
+    "too_far": [
+     0,
+     22
+    ],
+    "in_front": 0,
+    "within2px": 0,
+    "any": 0,
+    "dist_lt25cm": 1,
+    "median_distance_m": 1.4913173041394578,
+    "mae": [
+     0.3322783166907418,
+     0.37253421294114875
+    ],
+    "signed_m": [
+     -0.09575984179946005,
+     -0.10967212220005412
+    ]
+   },
+   "gained": {
+    "n": 52,
+    "visible": [
+     24,
+     52
+    ],
+    "covered_both": 24,
+    "accurate": [
+     0,
+     52
+    ],
+    "too_near": [
+     4,
+     0
+    ],
+    "too_far": [
+     20,
+     0
+    ],
+    "in_front": 0,
+    "within2px": 0,
+    "any": 0,
+    "dist_lt25cm": 0,
+    "median_distance_m": 1.9007609893550599,
+    "mae": [
+     0.3958952118718336,
+     0.36139562624332405
+    ],
+    "signed_m": [
+     0.2779586983334251,
+     0.24746998872471135
+    ]
+   },
+   "kept": {
+    "n": 8090,
+    "visible": [
+     8090,
+     8090
+    ],
+    "covered_both": 8090,
+    "accurate": [
+     8090,
+     8090
+    ],
+    "too_near": [
+     0,
+     0
+    ],
+    "too_far": [
+     0,
+     0
+    ],
+    "in_front": 0,
+    "within2px": 1,
+    "any": 2,
+    "dist_lt25cm": 11,
+    "median_distance_m": 2.1548331534453773,
+    "mae": [
+     0.12089939755152616,
+     0.12210781739319052
+    ],
+    "signed_m": [
+     0.0023265622205109328,
+     0.0010168330676004382
+    ]
+   }
+  }
+ },
+ "holes": {
+  "69": {
+   "n": 475,
+   "weak": [
+    0,
+    0
+   ],
+   "supported": [
+    0,
+    0
+   ],
+   "new": 0,
+   "restored": 0,
+   "new_support": 0
+  },
+  "79": {
+   "n": 7247,
+   "weak": [
+    314,
+    328
+   ],
+   "supported": [
+    0,
+    0
+   ],
+   "new": 28,
+   "restored": 14,
+   "new_support": 0
+  },
+  "84": {
+   "n": 13245,
+   "weak": [
+    641,
+    649
+   ],
+   "supported": [
+    0,
+    0
+   ],
+   "new": 38,
+   "restored": 30,
+   "new_support": 0
+  },
+  "94": {
+   "n": 18953,
+   "weak": [
+    1757,
+    1914
+   ],
+   "supported": [
+    0,
+    0
+   ],
+   "new": 209,
+   "restored": 52,
+   "new_support": 0
+  },
+  "119": {
+   "n": 18237,
+   "weak": [
+    3320,
+    3674
+   ],
+   "supported": [
+    1,
+    6
+   ],
+   "new": 491,
+   "restored": 137,
+   "new_support": 5
+  },
+  "134": {
+   "n": 17952,
+   "weak": [
+    3559,
+    3955
+   ],
+   "supported": [
+    2,
+    8
+   ],
+   "new": 521,
+   "restored": 125,
+   "new_support": 7
+  },
+  "154": {
+   "n": 17825,
+   "weak": [
+    3551,
+    3964
+   ],
+   "supported": [
+    7,
+    10
+   ],
+   "new": 542,
+   "restored": 129,
+   "new_support": 4
+  },
+  "174": {
+   "n": 17815,
+   "weak": [
+    3545,
+    3965
+   ],
+   "supported": [
+    5,
+    12
+   ],
+   "new": 544,
+   "restored": 124,
+   "new_support": 7
+  },
+  "194": {
+   "n": 17825,
+   "weak": [
+    3543,
+    3961
+   ],
+   "supported": [
+    6,
+    12
+   ],
+   "new": 543,
+   "restored": 125,
+   "new_support": 7
+  }
+ },
+ "raw": {
+  "69": {
+   "n": 70,
+   "visible": [
+    40,
+    38
+   ],
+   "covered_both": 38,
+   "accurate": [
+    14,
+    14
+   ],
+   "too_near": [
+    4,
+    3
+   ],
+   "too_far": [
+    22,
+    21
+   ],
+   "in_front": 0,
+   "within2px": 23,
+   "any": 20,
+   "dist_lt25cm": 54,
+   "median_distance_m": 0.1462229829209939,
+   "mae": [
+    0.8815807894280676,
+    0.9013221886473783
+   ],
+   "signed_m": [
+    0.678628462938522,
+    0.7017066786881622
+   ]
+  },
+  "79": {
+   "n": 1094,
+   "visible": [
+    908,
+    906
+   ],
+   "covered_both": 906,
+   "accurate": [
+    700,
+    698
+   ],
+   "too_near": [
+    18,
+    13
+   ],
+   "too_far": [
+    190,
+    195
+   ],
+   "in_front": 0,
+   "within2px": 416,
+   "any": 311,
+   "dist_lt25cm": 636,
+   "median_distance_m": 0.1787658207709799,
+   "mae": [
+    0.5025731251606945,
+    0.49547399054192065
+   ],
+   "signed_m": [
+    0.16382703745187194,
+    0.19040116069970486
+   ]
+  },
+  "84": {
+   "n": 1872,
+   "visible": [
+    1536,
+    1531
+   ],
+   "covered_both": 1528,
+   "accurate": [
+    1324,
+    1317
+   ],
+   "too_near": [
+    29,
+    24
+   ],
+   "too_far": [
+    183,
+    190
+   ],
+   "in_front": 0,
+   "within2px": 902,
+   "any": 777,
+   "dist_lt25cm": 1127,
+   "median_distance_m": 0.12612157160478799,
+   "mae": [
+    0.2611823824319553,
+    0.2669113829362641
+   ],
+   "signed_m": [
+    0.18979035864601781,
+    0.20066932881965882
+   ]
+  },
+  "94": {
+   "n": 2097,
+   "visible": [
+    1487,
+    1435
+   ],
+   "covered_both": 1433,
+   "accurate": [
+    1329,
+    1280
+   ],
+   "too_near": [
+    25,
+    32
+   ],
+   "too_far": [
+    133,
+    123
+   ],
+   "in_front": 0,
+   "within2px": 498,
+   "any": 486,
+   "dist_lt25cm": 708,
+   "median_distance_m": 0.8246468206557274,
+   "mae": [
+    0.1954390520453557,
+    0.19995860290809672
+   ],
+   "signed_m": [
+    0.08682728388108428,
+    0.08532000961011153
+   ]
+  },
+  "119": {
+   "n": 2307,
+   "visible": [
+    1678,
+    1626
+   ],
+   "covered_both": 1617,
+   "accurate": [
+    1550,
+    1501
+   ],
+   "too_near": [
+    19,
+    23
+   ],
+   "too_far": [
+    109,
+    102
+   ],
+   "in_front": 0,
+   "within2px": 13,
+   "any": 10,
+   "dist_lt25cm": 45,
+   "median_distance_m": 1.8278645655492802,
+   "mae": [
+    0.15934184517496663,
+    0.1610240395623011
+   ],
+   "signed_m": [
+    0.028733737275930097,
+    0.026531600657621994
+   ]
+  },
+  "134": {
+   "n": 2526,
+   "visible": [
+    1895,
+    1841
+   ],
+   "covered_both": 1835,
+   "accurate": [
+    1743,
+    1685
+   ],
+   "too_near": [
+    16,
+    27
+   ],
+   "too_far": [
+    136,
+    129
+   ],
+   "in_front": 0,
+   "within2px": 16,
+   "any": 8,
+   "dist_lt25cm": 43,
+   "median_distance_m": 1.9463464224006168,
+   "mae": [
+    0.15802396914701267,
+    0.15901598144705148
+   ],
+   "signed_m": [
+    0.04584389152353959,
+    0.044511852509019546
+   ]
+  },
+  "154": {
+   "n": 2467,
+   "visible": [
+    1850,
+    1796
+   ],
+   "covered_both": 1790,
+   "accurate": [
+    1723,
+    1668
+   ],
+   "too_near": [
+    16,
+    22
+   ],
+   "too_far": [
+    111,
+    106
+   ],
+   "in_front": 0,
+   "within2px": 11,
+   "any": 9,
+   "dist_lt25cm": 40,
+   "median_distance_m": 1.9196082755886177,
+   "mae": [
+    0.14824605113589165,
+    0.14949972423709498
+   ],
+   "signed_m": [
+    0.03295564734344657,
+    0.031288624105589496
+   ]
+  },
+  "174": {
+   "n": 2424,
+   "visible": [
+    1823,
+    1772
+   ],
+   "covered_both": 1767,
+   "accurate": [
+    1698,
+    1644
+   ],
+   "too_near": [
+    16,
+    24
+   ],
+   "too_far": [
+    109,
+    104
+   ],
+   "in_front": 0,
+   "within2px": 14,
+   "any": 9,
+   "dist_lt25cm": 46,
+   "median_distance_m": 1.928641032175211,
+   "mae": [
+    0.1512535558628956,
+    0.15233196484272574
+   ],
+   "signed_m": [
+    0.030335644465386797,
+    0.02866036171018109
+   ]
+  },
+  "194": {
+   "n": 2439,
+   "visible": [
+    1827,
+    1776
+   ],
+   "covered_both": 1766,
+   "accurate": [
+    1698,
+    1644
+   ],
+   "too_near": [
+    18,
+    24
+   ],
+   "too_far": [
+    111,
+    108
+   ],
+   "in_front": 0,
+   "within2px": 14,
+   "any": 10,
+   "dist_lt25cm": 44,
+   "median_distance_m": 1.9232766248569373,
+   "mae": [
+    0.14984760222732413,
+    0.15104148781831064
+   ],
+   "signed_m": [
+    0.030221577848513113,
+    0.028822332958980526
+   ]
+  }
+ }
+}
