@@ -1,0 +1,224 @@
+{
+  "status": "CPU_SAMPLE_ONLY",
+  "checkpoint_updates": 0,
+  "training_samples": 160,
+  "returns": 1553725,
+  "sampled": [
+    81,
+    115,
+    148,
+    182
+  ],
+  "selection": "Middle raw of each quartile of active training times, in native order",
+  "camera": "CAM_FRONT_RIGHT",
+  "projection": "P2 native 1920x1280 scaled per canvas, D exposure pose, optical Z, floor",
+  "region": "Fixed D 480 right road and a3 box for accounting only. No 960 semantic mask inferred.",
+  "source": "Training-only static world points from front or right, prefiltered by original training semantics.",
+  "query": "Same-raw 3D road points, never part of their own temporal estimate. No new visibility filtering.",
+  "source_sha": "364a0bb649f59fd94e8bec3659df7fa4f34074280bb7eb977d38435b47468701",
+  "pins": {
+    "/root/autodl-tmp/_wsjob/s1_a3_visibility_20261225/world_support.npz": "c001df31b8af518aed27602111f6d103a29f58bbd6f2b91e77f137b9eeb5dc99",
+    "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared/views.json": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+    "/root/autodl-tmp/_wsjob/s1_multiview_a9_20261204/data/calibration.json": "5b35e188afe80a86fb306733217b10af2e82eee7d3c18df21e7f368f0b04197a",
+    "/root/autodl-tmp/_wsjob/s1_multiview_a9_20261204/code/prepare_views.py": "d65436ad2e6cdc0c296828fa40c412c82b65eb2d10c32467518251bd11a829d6",
+    "/root/HypoRender/_remote/s1_side_audit_20261225/records/road.json": "3bee64d96d9bea80b0a2ae3e5acff6d2fba75964363cb73ab95b5b9d77b50ddb",
+    "/root/HypoRender/_remote/s1_directed_split_20261226/records/targets.json": "4f03c1c7a46de0f10c5ff48c0edac7b58691a7c627f6bade5a8d20f61a7ce1e9",
+    "/root/HypoRender/_remote/s1_directed_split_20261226/pixel.py": "9db2c812ba0e99bcdcce9ae8a2c4c2030c5b3be2788b095ed0efde86f927e2e5",
+    "/root/HypoRender/_remote/s1_a3_visibility_20261225/reveal.py": "6dc76c37e00e962e707c1d5c6030ac0c3a4215cc1ea9816840412f42e11e4e5c"
+  },
+  "rows": [
+    {
+      "raw": 81,
+      "P2_sha": "1c0c0c880c10e18bcfa19cabfc16badb1f2f668aa7ae28b7d13518df14ec3f82",
+      "target_sha": "04802eb32b3fe50d9c1bcd59f8ba01760f973066e2fb3e23e6adf73b55b0a9b9",
+      "exact480": 3515,
+      "grid480": {
+        "cells": 5232,
+        "repeated": 3515
+      },
+      "grid960": {
+        "cells": 20928,
+        "repeated": 6665
+      },
+      "children": [
+        2412,
+        876,
+        645,
+        697,
+        602
+      ],
+      "query480": {
+        "query": 935,
+        "covered": 712,
+        "correct": 624
+      },
+      "query960": {
+        "query": 935,
+        "covered": 338,
+        "correct": 311
+      },
+      "lost": 375,
+      "gained": 1,
+      "common": 337,
+      "camera_displacement_m_minus5_plus5": [
+        1.4978244187856975,
+        1.2761545056247336
+      ]
+    },
+    {
+      "raw": 115,
+      "P2_sha": "1c0c0c880c10e18bcfa19cabfc16badb1f2f668aa7ae28b7d13518df14ec3f82",
+      "target_sha": "b5007707250cece42f9d0d5aa1ec47d9ff51e868f5709145ad06e0f61f585c20",
+      "exact480": 12758,
+      "grid480": {
+        "cells": 15102,
+        "repeated": 12758
+      },
+      "grid960": {
+        "cells": 60408,
+        "repeated": 21725
+      },
+      "children": [
+        4382,
+        4098,
+        3367,
+        2127,
+        1128
+      ],
+      "query480": {
+        "query": 2438,
+        "covered": 1962,
+        "correct": 1907
+      },
+      "query960": {
+        "query": 2438,
+        "covered": 856,
+        "correct": 828
+      },
+      "lost": 1108,
+      "gained": 2,
+      "common": 854,
+      "camera_displacement_m_minus5_plus5": [
+        0.20971715627235277,
+        0.21169122930924078
+      ]
+    },
+    {
+      "raw": 148,
+      "P2_sha": "1c0c0c880c10e18bcfa19cabfc16badb1f2f668aa7ae28b7d13518df14ec3f82",
+      "target_sha": "ebe7551166f6c43628095d2dd1bdda21a3d93a1be32a3d6417d548ae0f999a2b",
+      "exact480": 13798,
+      "grid480": {
+        "cells": 16070,
+        "repeated": 13798
+      },
+      "grid960": {
+        "cells": 64280,
+        "repeated": 25009
+      },
+      "children": [
+        4119,
+        4277,
+        3699,
+        2566,
+        1409
+      ],
+      "query480": {
+        "query": 2561,
+        "covered": 2561,
+        "correct": 2561
+      },
+      "query960": {
+        "query": 2561,
+        "covered": 2557,
+        "correct": 2557
+      },
+      "lost": 4,
+      "gained": 0,
+      "common": 2557,
+      "camera_displacement_m_minus5_plus5": [
+        0.0003199174438228887,
+        0.00017678628182202276
+      ]
+    },
+    {
+      "raw": 182,
+      "P2_sha": "1c0c0c880c10e18bcfa19cabfc16badb1f2f668aa7ae28b7d13518df14ec3f82",
+      "target_sha": "f71739aa0ab3f550002141fb309fb56fc2ede2c16473b08e4de5394da9ffa4ad",
+      "exact480": 13682,
+      "grid480": {
+        "cells": 15968,
+        "repeated": 13682
+      },
+      "grid960": {
+        "cells": 63872,
+        "repeated": 24593
+      },
+      "children": [
+        4151,
+        4288,
+        3657,
+        2497,
+        1375
+      ],
+      "query480": {
+        "query": 2530,
+        "covered": 2529,
+        "correct": 2529
+      },
+      "query960": {
+        "query": 2530,
+        "covered": 2523,
+        "correct": 2523
+      },
+      "lost": 6,
+      "gained": 0,
+      "common": 2523,
+      "camera_displacement_m_minus5_plus5": [
+        1.5968356656241165e-05,
+        0.0001372445732126641
+      ]
+    }
+  ],
+  "pooled": {
+    "exact480": 43753,
+    "lost": 1493,
+    "gained": 3,
+    "common": 6271,
+    "children": [
+      15064,
+      13539,
+      11368,
+      7887,
+      4514
+    ],
+    "grid480": {
+      "cells": 52372,
+      "repeated": 43753,
+      "coverage": 0.8354273275796227,
+      "frame_average": 0.8080183020125089
+    },
+    "query480": {
+      "query": 8464,
+      "covered": 7764,
+      "correct": 7621,
+      "coverage": 0.917296786389414,
+      "correct_fraction": 0.9004017013232514,
+      "conditional_accuracy": 0.9815816589386914
+    },
+    "grid960": {
+      "cells": 209488,
+      "repeated": 77992,
+      "coverage": 0.37229817459711295,
+      "frame_average": 0.3630524560867552
+    },
+    "query960": {
+      "query": 8464,
+      "covered": 6274,
+      "correct": 6219,
+      "coverage": 0.7412570888468809,
+      "correct_fraction": 0.7347589792060492,
+      "conditional_accuracy": 0.9912336627350973
+    }
+  }
+}

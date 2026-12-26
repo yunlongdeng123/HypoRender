@@ -1,0 +1,70 @@
+{
+ "mode": "check",
+ "labels": [
+  "A",
+  "D"
+ ],
+ "source": {
+  "crossroad.py": "9690c0f5556b7f755b5540e86d78f1171ad8b802669e845e6340e3d37aa06eb9",
+  "deletion.py": "58496792fced629bea77591f889ed7ee3f43f2c091a2098d916ea832d649b0c0",
+  "evaluate_road.py": "dd2dbf1929816dd3f0134e7b0c0c7eb0010d597023c0e58ae0734f58a3d927d0",
+  "inputs.py": "dbba7ab116d29cd62a539bf766a46ce0bf6f37275891a7885eafe8884bc0c1d0",
+  "mass.py": "031600548610ccb18b45945eefa04336451c659644c0560c34437519510b8f10",
+  "run.py": "fc0c29bc75041eb1f36b13b1b22c0b292609a61cf7f9fde896d2ed2dd58e9394"
+ },
+ "pins": {
+  "road": "ab3e65515c025e5933afe716ffff82eb8d09bc89f3cb5c181d8fc8c29654a3bc",
+  "deletion": "719278e40fff83e125aba084de2a090590b7ca0233cd3b81e28e8bde568b45a6",
+  "crossroad": "599bb5c5d7667ce07c5ce097b8309d4f8c5e6749b7ac7bbe147c72e89c449056"
+ },
+ "baseline_equalities": 1136,
+ "inputs": {
+  "A": {
+   "step": 5000,
+   "checkpoint": "8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9",
+   "holdout": "58787ca89a98f9f9a76f8acf39cb7e4726e993adecb20d74c851622fe6292ed9",
+   "predictions": "5fcc6e890ddd523075a77f2e0aecc03d1d548c7ef16df601a2619d930cc6c29c",
+   "mass": "07ae2ff93ce6879d2e487b8bd0bf2f55a08f87cb4e34a08feb6738927cb8107b",
+   "audit": "9efdc1ebea5fea86848284196c35171c402bc5705dfd5646079a93f81e306a3c"
+  },
+  "D": {
+   "step": 5000,
+   "checkpoint": "c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc",
+   "holdout": "985f4aec190fda57bcee66c4cced6ff9b661d57c462e507ea75b24047d8398bb",
+   "predictions": "d01c0a7cec725910383416b2f6d980df67ebe6da97af3ee0eced67f70632922b",
+   "mass": "8a0cbf7a8981dc98fe7d52d3a322fd883d7c82d7baee13f8feac2e8261da9bb5",
+   "audit": "21abeb5ff858f2b983e1e78da1f0e79e457ee68fe3035d2c776c10382bd42596"
+  }
+ },
+ "right_pair": {
+  "AD": {
+   "n": 3593,
+   "mae": [
+    0.5600485942478111,
+    0.2384032828392313
+   ],
+   "lost": 128,
+   "gain": 1610,
+   "lost_coverage": 61,
+   "retained": 2318
+  }
+ },
+ "cross_pair": {
+  "AD": {
+   "n": 844,
+   "disagreement_m": [
+    0.349073648827676,
+    0.3033980282691586
+   ],
+   "front_mae": [
+    0.39507272411911076,
+    0.35338721543721624
+   ],
+   "right_mae": [
+    0.5273705988946049,
+    0.3221022925299946
+   ]
+  }
+ },
+ "status": "PASS"
+}

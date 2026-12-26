@@ -1,0 +1,518 @@
+{
+ "pins": {
+  "done": "a7a15e08e07532f6c3527aabb878f7812d1b35733c36a29609a4c89d0c8103ec",
+  "query": "cb7f49973b887222d70756de443ce93ac69ae78569baf119bdac41f89972bf5f",
+  "teacher": "a350a6d2a9ad396d5e6b9ed291e6a797cbc3f96387fb419a844f2998ff270976",
+  "projection": "27f6767ca121a32d45cffd16b41211d44c803f1a672df7605c4c487fb06fd62f"
+ },
+ "code": "b77e89a32ddc8aa92a73c59c8bf0f6678643a29c19b48b1e882798aa92f73648",
+ "source": "s1_surface_20261226/distill/A01",
+ "raw": 77,
+ "treatment": "both endpoints select the same five global anchors, neither endpoint in its own source list",
+ "control": "one endpoint keeps the adjacent anchor and omits each of the five others in turn; average MAE of five predictions",
+ "all_variants": "same masks for all seven comparisons, each projection has >=3 contributing guides",
+ "five_valid": "subset where changed endpoint sees all six guides before exclusion so all five alternatives use exactly five",
+ "scope": "same 10 anchor-touching pairs as before; the 5 non-anchor pairs are excluded; diagnostic only",
+ "groups": {
+  "all_variants": {
+   "student": 0.8343899916895149,
+   "original": 0.979138859591969,
+   "fixed": 0.8595136840423108,
+   "switch_mean": 1.0397504816192247,
+   "n": 10,
+   "samples": 16827,
+   "wins_pair_mean": 10,
+   "wins_all_comparisons": 50,
+   "total_comparisons": 50,
+   "relative_to_switched": 0.8266537974608797
+  },
+  "five_valid": {
+   "student": 0.6682279725218461,
+   "original": 0.8481435868223786,
+   "fixed": 0.6854191842220709,
+   "switch_mean": 0.9368858171689526,
+   "n": 10,
+   "samples": 2099,
+   "wins_pair_mean": 10,
+   "wins_all_comparisons": 50,
+   "total_comparisons": 50,
+   "relative_to_switched": 0.7315930838757339
+  }
+ },
+ "pairs": [
+  {
+   "anchor": 0,
+   "neighbor": 1,
+   "control_omits": [
+    3,
+    6,
+    9,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     483,
+     515
+    ],
+    "empty_direction": false,
+    "student": 0.9742622518092385,
+    "original": 1.133381946201924,
+    "fixed": 0.987732535528433,
+    "switch_mean": 1.2085834790461756,
+    "switch": [
+     1.2220009054528556,
+     1.2243653893966493,
+     1.2138183566713505,
+     1.1980068649029443,
+     1.1847258788070782
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     81,
+     133
+    ],
+    "empty_direction": false,
+    "student": 0.5636928611606886,
+    "original": 0.7267432758471428,
+    "fixed": 0.5758985278854605,
+    "switch_mean": 0.8107579743160784,
+    "switch": [
+     0.8049362017361813,
+     0.8039801165652463,
+     0.7827043079482423,
+     0.8290305761136341,
+     0.8331386692170883
+    ]
+   }
+  },
+  {
+   "anchor": 3,
+   "neighbor": 2,
+   "control_omits": [
+    0,
+    6,
+    9,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     643,
+     669
+    ],
+    "empty_direction": false,
+    "student": 0.9419820506306819,
+    "original": 1.1048282065594717,
+    "fixed": 0.9639233056218928,
+    "switch_mean": 1.1667782919764744,
+    "switch": [
+     1.160339146524564,
+     1.1682660361007458,
+     1.1821226306287405,
+     1.163916740312907,
+     1.159246906315414
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     82,
+     129
+    ],
+    "empty_direction": false,
+    "student": 0.6509811545617759,
+    "original": 0.8155653440498976,
+    "fixed": 0.6550025046853647,
+    "switch_mean": 0.8944933039837426,
+    "switch": [
+     0.8531990672261459,
+     0.8758182717199314,
+     0.9082600060133568,
+     0.9111530215192296,
+     0.9240361534400501
+    ]
+   }
+  },
+  {
+   "anchor": 3,
+   "neighbor": 4,
+   "control_omits": [
+    0,
+    6,
+    9,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     761,
+     840
+    ],
+    "empty_direction": false,
+    "student": 0.9497362100419067,
+    "original": 1.0922135227139733,
+    "fixed": 0.975538574551389,
+    "switch_mean": 1.1501289366431013,
+    "switch": [
+     1.1367622375332385,
+     1.153526984610032,
+     1.1698902700550469,
+     1.1548514096752474,
+     1.1356137813419416
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     79,
+     130
+    ],
+    "empty_direction": false,
+    "student": 0.6657370761066503,
+    "original": 0.8605357305746567,
+    "fixed": 0.6886004849017694,
+    "switch_mean": 0.9302406526690099,
+    "switch": [
+     0.8800606239254269,
+     0.8963971253040149,
+     0.9545427194640974,
+     0.9711222227351981,
+     0.9490805719163122
+    ]
+   }
+  },
+  {
+   "anchor": 6,
+   "neighbor": 5,
+   "control_omits": [
+    0,
+    3,
+    9,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     957,
+     1033
+    ],
+    "empty_direction": false,
+    "student": 0.9062950611733138,
+    "original": 1.0358595376618425,
+    "fixed": 0.9322438215389472,
+    "switch_mean": 1.089581898724697,
+    "switch": [
+     1.0829538190491095,
+     1.0988675780185841,
+     1.0997279367915953,
+     1.0893999492717117,
+     1.0769602104924847
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     82,
+     129
+    ],
+    "empty_direction": false,
+    "student": 0.7273628885446999,
+    "original": 0.8667866341517216,
+    "fixed": 0.7564473466916071,
+    "switch_mean": 0.935787041658371,
+    "switch": [
+     0.9413496977402567,
+     0.920433686227067,
+     0.9284410857786416,
+     0.9458415998245262,
+     0.9428691387213639
+    ]
+   }
+  },
+  {
+   "anchor": 6,
+   "neighbor": 7,
+   "control_omits": [
+    0,
+    3,
+    9,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     1080,
+     1222
+    ],
+    "empty_direction": false,
+    "student": 0.895119537664737,
+    "original": 1.0348765061394853,
+    "fixed": 0.9187048469698749,
+    "switch_mean": 1.0830413434016997,
+    "switch": [
+     1.0771228682801166,
+     1.0821419331127724,
+     1.0844608485424099,
+     1.0874285626674727,
+     1.0840525044057268
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     86,
+     132
+    ],
+    "empty_direction": false,
+    "student": 0.72076401915357,
+    "original": 0.8697544792375549,
+    "fixed": 0.7369396053292001,
+    "switch_mean": 0.9707759713031446,
+    "switch": [
+     0.9711725052681064,
+     0.9689762989362296,
+     0.9190941599419722,
+     0.9737394261303955,
+     1.02089746623902
+    ]
+   }
+  },
+  {
+   "anchor": 9,
+   "neighbor": 8,
+   "control_omits": [
+    0,
+    3,
+    6,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     1088,
+     1203
+    ],
+    "empty_direction": false,
+    "student": 0.798065243823388,
+    "original": 0.9341800012132171,
+    "fixed": 0.8190705240820231,
+    "switch_mean": 0.9906088859486376,
+    "switch": [
+     0.9844351750567243,
+     0.9899222526091773,
+     1.0107778598900707,
+     0.9777737994779745,
+     0.9901353427092412
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     84,
+     134
+    ],
+    "empty_direction": false,
+    "student": 0.6902804446335106,
+    "original": 0.8585424161102632,
+    "fixed": 0.7013290064286262,
+    "switch_mean": 0.9508869005541897,
+    "switch": [
+     0.9531790236663937,
+     0.9530402569145457,
+     0.9344514349996977,
+     0.9024886481625609,
+     1.0112751390277501
+    ]
+   }
+  },
+  {
+   "anchor": 9,
+   "neighbor": 10,
+   "control_omits": [
+    0,
+    3,
+    6,
+    12,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     971,
+     1069
+    ],
+    "empty_direction": false,
+    "student": 0.7789043513572083,
+    "original": 0.9347828339076572,
+    "fixed": 0.8079946293505847,
+    "switch_mean": 0.9886172619275632,
+    "switch": [
+     0.9780738045438271,
+     0.9858008139622243,
+     0.9922402681424463,
+     0.9801460614630739,
+     1.0068253615262448
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     82,
+     125
+    ],
+    "empty_direction": false,
+    "student": 0.7629710369572817,
+    "original": 0.9511160984049041,
+    "fixed": 0.7844823460233219,
+    "switch_mean": 1.0525845620801584,
+    "switch": [
+     1.0618778915874334,
+     1.0658971191413387,
+     1.0155736946126033,
+     0.9995498767120825,
+     1.1200242283473334
+    ]
+   }
+  },
+  {
+   "anchor": 12,
+   "neighbor": 11,
+   "control_omits": [
+    0,
+    3,
+    6,
+    9,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     856,
+     888
+    ],
+    "empty_direction": false,
+    "student": 0.7186809325609869,
+    "original": 0.8490828651629025,
+    "fixed": 0.7528414021230123,
+    "switch_mean": 0.9073846528803312,
+    "switch": [
+     0.8776958022327975,
+     0.9056322942806992,
+     0.9446456911818211,
+     0.9065452588176998,
+     0.902404217888638
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     80,
+     128
+    ],
+    "empty_direction": false,
+    "student": 0.6347536761988122,
+    "original": 0.8381140605773152,
+    "fixed": 0.6678445523865209,
+    "switch_mean": 0.9274652847933333,
+    "switch": [
+     0.9303772608347582,
+     0.9157634651404836,
+     0.9505216046762254,
+     0.8437948179926686,
+     0.9968692753225312
+    ]
+   }
+  },
+  {
+   "anchor": 12,
+   "neighbor": 13,
+   "control_omits": [
+    0,
+    3,
+    6,
+    9,
+    15
+   ],
+   "all_variants": {
+    "counts": [
+     669,
+     751
+    ],
+    "empty_direction": false,
+    "student": 0.715820307883077,
+    "original": 0.8489703798936001,
+    "fixed": 0.7470360732300633,
+    "switch_mean": 0.9108824349042965,
+    "switch": [
+     0.8799048787759047,
+     0.9093589459507061,
+     0.934836054008265,
+     0.9248947928054245,
+     0.9054175029811828
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     78,
+     119
+    ],
+    "empty_direction": false,
+    "student": 0.6633952840684231,
+    "original": 0.8663848087493271,
+    "fixed": 0.681407645281328,
+    "switch_mean": 0.9543918062241825,
+    "switch": [
+     0.982620550476907,
+     0.9642758672293934,
+     0.9261541368819861,
+     0.9234543628337974,
+     0.9754541136988288
+    ]
+   }
+  },
+  {
+   "anchor": 15,
+   "neighbor": 14,
+   "control_omits": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "all_variants": {
+    "counts": [
+     555,
+     574
+    ],
+    "empty_direction": false,
+    "student": 0.6650339699506105,
+    "original": 0.8232127964656153,
+    "fixed": 0.6900511274268873,
+    "switch_mean": 0.9018976307392688,
+    "switch": [
+     0.8544659928911532,
+     0.8831319281241328,
+     0.9289609655922663,
+     0.943771025669911,
+     0.8991582414188806
+    ]
+   },
+   "five_valid": {
+    "counts": [
+     78,
+     128
+    ],
+    "empty_direction": false,
+    "student": 0.6023412838330477,
+    "original": 0.8278930205210027,
+    "fixed": 0.6062398226075107,
+    "switch_mean": 0.9414746741073176,
+    "switch": [
+     0.9332649439274909,
+     0.9113919230371356,
+     0.9602446591675667,
+     0.9589966906778422,
+     0.9434751537265529
+    ]
+   }
+  }
+ ],
+ "optimizer_steps": 0,
+ "teacher_calls": 0,
+ "seconds": 3.2269219989999556,
+ "max_rss_kib": 211952
+}
