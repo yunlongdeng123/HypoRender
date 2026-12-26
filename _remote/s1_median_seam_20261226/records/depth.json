@@ -1,0 +1,260 @@
+{
+ "source": "d1631f693c77053db0ed90b5a2947e315f179e03ce6e6aba0d16b75e28ff5cc0",
+ "result": "8dbe630983c5d9c3efe93f1ec9cc021b94825517a9342e813dcc3b43b6139c04",
+ "native_replay": "cbabf9a035382c8322512c2ee919b24349b150b98e735c9cdcb6ef86da14d9c2",
+ "run": {
+  "name": "road",
+  "hardware": {
+   "build": "92490e2697e92bba6d4d2acf946434fefe3e44e64b945531eff533f2d9562e53",
+   "gpu": "GPU-b36cdabc-7622-9547-1f85-212131a4b274, NVIDIA GeForce RTX 4090, 24564 MiB",
+   "boot": "c34f09a6-310f-4eff-a5ca-3198e00d39b2",
+   "torch": "2.2.2+cu118"
+  },
+  "smoke": {
+   "hardware": {
+    "build": "92490e2697e92bba6d4d2acf946434fefe3e44e64b945531eff533f2d9562e53",
+    "gpu": "GPU-b36cdabc-7622-9547-1f85-212131a4b274, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "boot": "c34f09a6-310f-4eff-a5ca-3198e00d39b2",
+    "torch": "2.2.2+cu118"
+   },
+   "full_restore": {
+    "leaves": 3244,
+    "tensors": 117,
+    "arrays": 20
+   },
+   "max_drift": 1.049041748046875e-05,
+   "updates": 2012,
+   "cuda": 779.931193641661,
+   "replay_cuda": 5.021988540649414,
+   "peak": 8750.96240234375,
+   "first": {
+    "n": 2000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 661,
+     "CAM_FRONT_RIGHT": 672,
+     "CAM_FRONT": 667
+    },
+    "views": 480,
+    "last": 2000,
+    "peak": 8750.96240234375,
+    "seconds": 779.3732042617783,
+    "loss_last": 0.843587213754654,
+    "counters": {
+     "optimizer_updates": 2000,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": true
+    },
+    "points": [
+     590598,
+     997952
+    ]
+   },
+   "transition": {
+    "n": 1,
+    "cameras": {
+     "CAM_FRONT_LEFT": 1
+    },
+    "views": 1,
+    "last": 2001,
+    "peak": 6318.66845703125,
+    "seconds": 0.5579893798828125,
+    "loss_last": 0.4534204304218292,
+    "counters": {
+     "optimizer_updates": 2001,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": true
+    },
+    "points": [
+     590598,
+     997952
+    ]
+   },
+   "evaluation": {
+    "views": 18,
+    "psnr": 20.495495957806774,
+    "sha256": "279cbf1df548b1e3114e28634bb9bafeeb5d862b5de025c0b71b0cfb04b11a79",
+    "probe": {
+     "raw": 119,
+     "camera": "CAM_FRONT",
+     "held": true,
+     "output": {
+      "file": "119_CAM_FRONT.png",
+      "sha256": "576e8063eae82018376ae9fb4e41ecf816d676a4007492045331d90e62a5655a",
+      "valid_psnr": 20.07864557104956
+     },
+     "tan": [
+      0.46116227748826677,
+      0.3074415183255112
+     ],
+     "delete_a9": 0.013915271498262882,
+     "composition_mae": 5.659884561026729e-09
+    }
+   }
+  },
+  "sha256": "876ef09569e401dc2d8865d1250cd8269ba2bc7baf58dbe4bcf2b852c31b6390",
+  "checkpoint": "/root/autodl-tmp/_wsjob/s1_median_seam_20261226/road/job/formal_SH/complete_005000.pt",
+  "first": {
+   "n": 2000,
+   "cameras": {
+    "CAM_FRONT_LEFT": 661,
+    "CAM_FRONT_RIGHT": 672,
+    "CAM_FRONT": 667
+   },
+   "views": 480,
+   "last": 2000,
+   "peak": 8744.86474609375,
+   "seconds": 774.4775220489496,
+   "loss_last": 0.8280897709727287,
+   "counters": {
+    "optimizer_updates": 2000,
+    "deletion_forwards": 44,
+    "witness_updates": 4,
+    "body_updates": 250,
+    "densification_events": 22,
+    "smoke": false
+   },
+   "points": [
+    590471,
+    997952
+   ]
+  },
+  "second": {
+   "n": 3000,
+   "cameras": {
+    "CAM_FRONT_LEFT": 1017,
+    "CAM_FRONT_RIGHT": 984,
+    "CAM_FRONT": 999
+   },
+   "views": 480,
+   "last": 5000,
+   "peak": 11656.3818359375,
+   "seconds": 1731.8220589904777,
+   "loss_last": 0.6121615712344647,
+   "counters": {
+    "optimizer_updates": 5000,
+    "deletion_forwards": 166,
+    "witness_updates": 13,
+    "body_updates": 625,
+    "densification_events": 52,
+    "smoke": false
+   },
+   "points": [
+    1034398,
+    997952
+   ]
+  },
+  "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+  "evaluation": {
+   "views": 117,
+   "psnr": 23.926963559278484,
+   "sha256": "744b87d2f28742d23919275f47930a7bca9dec293fccab86e9a46a014a442202",
+   "probe": {
+    "raw": 119,
+    "camera": "CAM_FRONT",
+    "held": true,
+    "output": {
+     "file": "119_CAM_FRONT.png",
+     "sha256": "5152fff5a99c7eb566cdcad664e7622a5f697fa23d43eee9256c60dcfa239a2b",
+     "valid_psnr": 24.02220502066851
+    },
+    "tan": [
+     0.46116227748826677,
+     0.3074415183255112
+    ],
+    "delete_a9": 0.017679518088698387,
+    "composition_mae": 6.929304241509726e-09,
+    "delete_a3": {
+     "sha256": "aa571851875935f9e84e47815cb1731da626b2b2d64935546ec7772b7780ca8c",
+     "mae": 0.018748486414551735
+    }
+   }
+  },
+  "training_updates": 5000,
+  "formal_cuda": 2506.2995810394273,
+  "finished_utc": "2026-12-26T06:06:01.797151+00:00"
+ },
+ "release": {
+  "checked_at": 1798265172.2827225,
+  "boot": "c34f09a6-310f-4eff-a5ca-3198e00d39b2",
+  "gpu": "GPU-b36cdabc-7622-9547-1f85-212131a4b274, NVIDIA GeForce RTX 4090, 24564 MiB",
+  "active": [],
+  "checkpoint": "876ef09569e401dc2d8865d1250cd8269ba2bc7baf58dbe4bcf2b852c31b6390",
+  "worker": "86676747218ff42ba6f7fbc56bb5864de234c3718e537de830282ba461468ada"
+ },
+ "cpu_boot": "ccfda7c3-9965-41e5-a343-1a63b8ced228",
+ "runtime_changes": [
+  "code/compact_io.py",
+  "code/median_depth.py",
+  "code/road_masks.py",
+  "code/road_rgb.py",
+  "code/train.py"
+ ],
+ "archive": "d5418fc9761311307b30c27676283f00175c9f40e2974676242aabbe03142015",
+ "pins": {
+  "/root/autodl-tmp/_wsjob/s1_road_fov_20261225/road/job/formal_R/steps.jsonl": "668f285f0473f1680ba0a8eecc4484c642f6e59705a659cb4a6d92e1a4351d9a",
+  "/root/autodl-tmp/_wsjob/s1_median_seam_20261226/road/job/formal_R/steps.jsonl": "ac306359f88e7235177fdf4db39cd424b713dd06e68a847adf3ea8b93e8d2aa3",
+  "/root/autodl-tmp/_wsjob/s1_road_fov_20261225/road/job/formal_SH/steps.jsonl": "774f2c72d68106712fbe25b86aece76a4abab4a7d477668801748063ed9569a5",
+  "/root/autodl-tmp/_wsjob/s1_median_seam_20261226/road/job/formal_SH/steps.jsonl": "8d5e2ca16e80c80380741d184f2d03bf4b073a4a5d16831ae5a1d0ea5bddafe9"
+ },
+ "sampling": "all step/raw/camera/time_shift/observation_id fields equal to the baseline",
+ "steps": {
+  "formal_R": {
+   "n": 2000,
+   "peak_mib": 8744.86474609375,
+   "counts": {
+    "CAM_FRONT_LEFT": 661,
+    "CAM_FRONT_RIGHT": 672,
+    "CAM_FRONT": 667
+   },
+   "affected": 459,
+   "target_pixels": 5105794,
+   "valid": 5043922,
+   "median_loss_on_right": 0.003180307628099399
+  },
+  "formal_SH": {
+   "n": 3000,
+   "peak_mib": 11656.3818359375,
+   "counts": {
+    "CAM_FRONT_LEFT": 1017,
+    "CAM_FRONT_RIGHT": 984,
+    "CAM_FRONT": 999
+   },
+   "affected": 656,
+   "target_pixels": 7286270,
+   "valid": 7211407,
+   "median_loss_on_right": 0.0031223073224319387
+  }
+ },
+ "semantics": {
+  "unchanged_left": "each model individually produces identical left pixels before and after a3 deletion"
+ },
+ "targets": {
+  "mask": 1420930,
+  "n": 1198796,
+  "direct": 232623,
+  "shared": 215201,
+  "correct": 206623,
+  "active": 108,
+  "mae": {
+   "n": 215201,
+   "mean": 0.14977201854498362,
+   "p50": 0.055042266845703125,
+   "p95": 0.5995407104492188
+  },
+  "sha_manifest": "fb13e00b647d1e3abe044cac59fd2598a4ddc5f982ae636e03312de442f32dbe"
+ },
+ "target_source": "4f03c1c7a46de0f10c5ff48c0edac7b58691a7c627f6bade5a8d20f61a7ce1e9",
+ "analyses": {
+  "pair.json": "76c2a95b5500d1f6012e6b415ecad6367f23d3f09353729789cf6e30ac280b1b",
+  "four.json": "4b2567f33cfe704c41c9458533880deba2e78e419b1910fbb4c4d12ebaa1dc42",
+  "support_pair.json": "7b30cb63f13beaea40f21c6c7b8c4cb6637219f7bf6896b57facd35c5c17dd0b",
+  "seam_depth.json": "8a56088e873b2de34de0fe426a2b274ee525dc2392c860055334a43cfcea1d13",
+  "intersection_depth.json": "b0cf20afeed2745de5e933e24df81b490f186adc3ff635f466c7ddfc8957c1ec"
+ }
+}

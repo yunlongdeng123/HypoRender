@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene 065 · 三目亮度接缝与路面深度</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<header><span><i></i> HypoRender <b> / </b> SCENE 065</span><nav><a href="#image">画面</a><a href="#model">方法</a><a href="#results">对照</a><a href="#depth">深度</a></nav></header>
+<main>
+<section id="image" class="top"><div class="over">S1　 /　 5,000 步　 /　 三前视　 /　 2026.12.26</div>
+<h1>共视区里的亮度接缝</h1>
+<p class="lead">右前画面左侧的暗带随正前相机的视野边界出现。共享天空负责平顺过渡，独立相机响应保留各机位的亮度差。</p>
+<div class="numbers">
+<div><small>右前天空接缝 ↓</small><strong>9.71 <b>→</b> <em>3.39</em></strong><small>39 个留出时刻中 38 个改善</small></div>
+<div><small>正前与右前的车辆色差残差 ↓</small><strong>24.77 <b>→</b> <em>20.45</em></strong><small>40 个共视单元全部改善</small></div>
+<div><small>三目 PSNR ↑</small><strong>24.34 <b>→</b> <em>24.59</em></strong><small>117 张图中 113 张改善，单位 dB</small></div>
+</div>
+<div class="card">
+<div class="controls"><div id="time"></div><div id="direction"></div><div id="zoom"></div></div>
+<div class="frames"><figure><figcaption>实拍 <small>参考</small></figcaption><canvas id="frame0"></canvas></figure><figure><figcaption>原底座 <small id="before"></small></figcaption><canvas id="frame1"></canvas></figure><figure><figcaption><span id="newtitle"></span> <small id="after"></small></figcaption><canvas id="frame2"></canvas></figure></div>
+<p id="missing" hidden>本仓库保留指标和曲线。精选图可从实验服务器的 figures 目录按摘要取用。</p>
+<div class="controls line"><div><label><input id="edge" type="checkbox"> 显示共视边界</label></div><div id="arm"></div></div>
+<div class="chartbox"><div><h3>天空亮度剖面</h3><small>水平方向 · 相对边界的像素距离</small><div id="graph"></div></div><div><h3>39 个时刻的图内接缝</h3><small>同位置实拍和邻域校正后取绝对值 · 越低越好</small><div id="history"></div></div></div>
+<div class="legend"><span class="ref">实拍</span><span class="old">原底座</span><span class="new" id="legend"></span></div>
+<p class="fine" id="note"></p></div>
+</section>
+<section id="model"><div class="over">01　 /　 机制</div><h2>为什么跨相机色差更低，画面仍有接缝</h2>
+<div class="grid2"><div><h3>两台相机拍同一方向，亮度原本就不同</h3><p>在正前与右前共视的 156,414 个天空样本上，实拍亮度差为 <strong>32.64</strong>，底座只有 <strong>2.16</strong>。共享环境图把两台相机的观测拉近了，右前独享区域仍然更亮。39 个时刻都出现了这个现象。</p><p>改用有符号亮度差相对实拍的绝对残差，底座为 31.33，候选降到 20.11。两路间的亮度差也从 2.16 恢复到 13.00。</p></div>
+<div class="card"><h3>右前天空的有符号接缝</h3>
+<div class="bar"><span>环境图相对实拍</span><b>+18.93</b></div><div class="track"><i style="width:94.65%"></i></div>
+<div class="bar"><span>高斯颜色与遮光修正</span><b>−9.23</b></div><div class="track"><i style="width:46.15%;background:var(--real)"></i></div>
+<div class="bar"><span>量化后最终接缝</span><b>+9.69</b></div><div class="track"><i style="width:48.45%;background:var(--gold)"></i></div>
+<p class="fine">按原生分层线性相加，量化和裁剪约 −0.004。117 张合成图逐像素复现。</p></div></div>
+<div class="card"><h3>两个独立实验共用同一份基线</h3>
+<div class="flow"><div class="stack"><div>160 个训练时刻 × 3 台相机</div><b>↓</b><div>冻结 5K 高斯场景　＋　共享天空方向修正</div><b>↓</b><div>按各自曝光位姿独立渲染，合成颜色与透明度</div><b>↓</b></div>
+<div class="triple"><div>左前响应<br><b>↓</b><br>左前 RGB</div><div>正前响应<br><b>↓</b><br>正前 RGB</div><div>右前响应<br><b>↓</b><br>右前 RGB</div></div>
+<p class="off">独立深度实验</p><div class="chain"><div>右前静态路面</div><b>→</b><div>跨时刻深度中位数</div><b>→</b><div>监督静态层</div><b>→</b><div>从头训练 5K</div></div>
+</div></div>
+<p>颜色分支先以球面上每 1° 一个节点的共享残差修正环境光，再对合成 RGB 施加每相机固定的 3×3 矩阵和偏置。用最终 RGB 误差拟合，同时要求同一幅图中相隔 12 像素的天空亮度与颜色变化接近实拍。拟合时从三目训练图抽取 460.5 万个有效像素、147.0 万对天空像素。</p>
+<p>原始环境图初值为 0.5，训练时只接收天空监督。推理时只对偏离初值的环境方向加修正，不读取实拍掩码。留出集里 523.7 万个有效路面像素无一触发环境修正，环境修正覆盖了 99.91% 的有效天空像素。全图仍统一经过各自机位的颜色响应。</p>
+</section>
+<section id="results"><div class="over">02　 /　 单因素对照</div><h2>相机响应和天空约束各自解决了什么</h2>
+<p>固定原底座的高斯、轨迹和遮挡。比较同一组 39 个留出时刻，按每张图等权计算画质，按时刻、相机对、目标组成的共视单元等权计算色差。表中接缝采用绝对误差。</p>
+<div class="tablebox"><table><thead><tr><th>冻结 5K 后的处理</th><th>PSNR ↑</th><th>右前天空 ↓</th><th>正前反向 ↓</th><th>右前路面 ↓</th><th>静态色差 ↓</th><th>车辆色差 ↓</th></tr></thead><tbody id="ablation"></tbody></table></div>
+<p class="fine">静态与车辆列取正前、右前的共视 RGB 有符号差残差。前两列天空在各自相机内测量。右前路面 35 个时刻，天空 39 个时刻。</p>
+<div class="grid2"><div><h3>独立响应改善跨相机颜色</h3><p>与共用一套矩阵和偏置相比，逐机位建模让车辆色差残差从 24.75 降到 20.45。配对差的 95% 区间为 [−4.56, −4.03]。右前路面从 6.30 变为 6.51，仍低于原底座 6.74。</p></div>
+<div><h3>同图约束抑制亮度突变</h3><p>只撤去天空差分约束，PSNR 相差 0.003 dB，右前接缝从 3.39 升到 9.00，正前从 3.47 升到 7.14。把修正扩展到所有方向虽能再提高 PSNR，右前路面却回退到 7.41，故保留天空范围。</p></div></div>
+<h3>与 OmniRe 的距离</h3>
+<div class="tablebox"><table><thead><tr><th>同一组 39 个时刻</th><th>5K 底座</th><th>5K 颜色候选</th><th>OmniRe 40K</th></tr></thead><tbody>
+<tr><th>三目 PSNR ↑</th><td>24.337</td><td>24.589</td><td>27.886</td></tr>
+<tr><th>SSIM ↑</th><td>0.82358</td><td>0.82439</td><td>0.85059</td></tr>
+<tr><th>LPIPS ↓</th><td>0.29680</td><td>0.29658</td><td>0.14284</td></tr>
+<tr><th>天空亮度差残差 ↓</th><td>31.33</td><td>20.11</td><td>20.04</td></tr>
+<tr><th>右前 / 正前反向天空接缝 ↓</th><td>9.71 / 3.55</td><td>3.39 / 3.47</td><td>6.10 / 2.69</td></tr>
+<tr><th>静态 RGB 残差 ↓</th><td>14.31</td><td>12.76</td><td>6.93</td></tr>
+<tr><th>车辆 RGB 残差 ↓</th><td>24.56</td><td>21.13</td><td>15.59</td></tr>
+<tr><th>剔除 a19 后的车辆残差 ↓</th><td>21.54</td><td>18.40</td><td>13.27</td></tr>
+<tr><th>车辆配准成功 ↑</th><td>17 / 48</td><td>17 / 48</td><td>39 / 48</td></tr>
+<tr><th>共同配准均值 / P95 ↓ · px</th><td>2.05 / 5.92</td><td>2.03 / 5.85</td><td>1.64 / 4.33</td></tr>
+</tbody></table></div>
+<p class="fine">三目 480×320 物理渲染，画质和局部二维配准在 832×480 共同画布计算。配准 48 个可评单元，实拍成功 46 个，实拍及三种方法均成功 16 个。S1 留出 39 个时刻，OmniRe-noSMPL 使用全部 199 个时刻训练。</p>
+<p>沿用此前 5K 对照的 raw004、039、119、134、194 共 15 张图，三目 PSNR 为 24.57 → 24.84 dB，OmniRe 5K 为 25.36 dB。候选左前 26.67、正前 24.25、右前 23.58 dB，分别相差 −1.56、+0.64、−0.63 dB。</p>
+<details><summary>测量定义、时序与不确定性</summary>
+<p>亮度 Y′ 取 0.2126R + 0.7152G + 0.0722B，单位为 8 位码值。通过标定和曝光位姿旋转投影无穷远天空方向，右前接缝横坐标中位数约 42.4 px。选取实拍有效天空内横向 53 像素极差不超过 16 的行，不用预测图选位置。由共视指向独享，两侧取距边界 3 至 8 像素的条带均值差，再减去实拍对应差值及左右 18 像素处的邻域对照。逐行取绝对值后先帧内平均，再按时刻等权。表面道路采用局部稀疏深度近似投影。</p>
+<p>右前接缝变化的 95% 配对区间为 [−7.60, −5.11]，正前反向为 [−0.19, +0.05]。向两侧各扩至约 22 像素，直接比较两条带相对实拍的亮度差误差，右前 21.68 → 9.28，正前 12.09 → 9.83。两侧宽带各有 37 / 39 个时刻改善。</p>
+<p>共视残差采用 |(正前 − 侧前)渲染 − (正前 − 侧前)实拍|，RGB 按通道平均。固定激光点、曝光位姿、动态补偿和可见性筛选，每单元至少 30 个共视点，共 73 个静态和 54 个车辆单元。8 辆车等权后，车辆残差 22.41 → 20.02。正前与左前静态 7.85 → 7.87，车辆 23.95 → 23.09。</p>
+<p>PSNR 差的配对区间为 [+0.226, +0.279] dB，LPIPS 差为 [−0.00073, +0.00026]。主表按连续 10 个原始时刻为一块，抽样 5,000 次。宽带和原始分层归因按 20 个时刻为一块，抽样 3,000 次。</p>
+<p>连续 raw183–198 短片含 13 个训练时刻及 3 个留出时刻，单列为工程复核。右前绝对接缝 9.41 → 3.94，逐帧有符号接缝变化绝对均值 0.064 → 0.074，最大值 0.236 → 0.232。</p></details></section>
+<section id="edit"><div class="over">03　 /　 可编辑性</div><h2>删去右侧黑色轿车 a3</h2>
+<p>四时刻 × 三机位核对。原删车结果中 a3 的身份贡献归零。颜色模块保留深度、透明度和身份张量引用，输入 RGB 和透明度相同的 1,735,631 个像素全部保持一致。右前和正前原有的车底暗斑与路面残影仍可见。</p>
+<div class="card"><div class="controls"><div id="editTime"></div><div id="editCam"></div></div><div class="edits"><figure><figcaption>原底座 · 保留</figcaption><canvas id="keep"></canvas></figure><figure><figcaption>原底座 · 删除</figcaption><canvas id="delete"></canvas></figure><figure><figcaption>颜色候选 · 保留</figcaption><canvas id="pkeep"></canvas></figure><figure><figcaption>颜色候选 · 删除</figcaption><canvas id="pdelete"></canvas></figure></div><p class="fine">这里用历史 8 位删车图和连续透明度重放相同颜色变换。正式原轨评测在量化前计算。</p></div></section>
+<section id="depth"><div class="over">04　 /　 独立训练</div><h2>右前静态路面的深度监督</h2>
+<p>保持物理视场、静态路面 RGB 和原版运动模型。只在右前 a3 框内已恢复 RGB 的静态路面增加跨时刻深度中位数监督。训练资料中 108 个时刻有可用深度，共 1,198,796 个像素。颜色实验和深度训练各自使用同一基线。</p>
+<div id="depthbody"><h3>结论　保留深度目标，暂不采用这项损失</h3>
+<p>右前路面测得更准，却有更多位置变成半透明。四个时刻的 4,304 条冲突区射线上，原来深度准确且不透明度达到 0.5 的点有 2,446 个。新模型保住 1,236 个，新增 463 个，合计只剩 1,699 个。失去支撑的 1,210 个点中，有 1,067 个深度仍准确，但不透明度落在 0.1 至 0.5 之间。</p>
+<div class="card"><div class="controls"><div id="depTime"></div><small>右前 · 灰度越亮，静态层越不透明</small></div><div class="edits">
+<figure><figcaption>底座 · 删除 a3</figcaption><canvas id="baseDel"></canvas></figure>
+<figure><figcaption>深度实验 · 删除 a3</figcaption><canvas id="trialDel"></canvas></figure>
+<figure><figcaption>底座 · 静态层 α</figcaption><canvas id="baseA"></canvas></figure>
+<figure><figcaption>深度实验 · 静态层 α</figcaption><canvas id="trialA"></canvas></figure>
+</div></div>
+<div class="tablebox"><table><thead><tr><th>右前 a3 框内可见静态路面</th><th>5K 底座</th><th>深度实验</th></tr></thead><tbody>
+<tr><th>四时刻 · 共同高覆盖深度误差 / 1,760 点 ↓</th><td>0.633 m</td><td>0.278 m</td></tr>
+<tr><th>四时刻 · 平均不透明度</th><td>0.733</td><td>0.497</td></tr>
+<tr><th>四时刻 · α ≥ 0.5 的覆盖率 ↑</th><td>84.94%</td><td>40.89%</td></tr>
+<tr><th>四时刻 · 深度准确且 α ≥ 0.1 ↑</th><td>2,804</td><td>4,029</td></tr>
+<tr><th>四时刻 · 深度准确且 α ≥ 0.5 ↑</th><td>2,446</td><td>1,699</td></tr>
+<tr><th>后期五时刻 · 共同高覆盖深度误差 / 3,808 点 ↓</th><td>0.461 m</td><td>0.113 m</td></tr>
+<tr><th>后期五时刻 · 深度准确且 α ≥ 0.5 / 12,881 点 ↑</th><td>5,148</td><td>3,788</td></tr>
+</tbody></table></div>
+<p class="fine">四时刻为 raw069、079、084、094，后期为 raw119、134、154、174、194。按可见路面上留出激光回波逐点统计。深度准确指光轴深度差不超过 0.15 m 加参考深度的 2.5%。两组共同高覆盖要求两组 α 都达到 0.5。四时刻逐帧均出现高覆盖点减少，在 α 阈值 0.4 至 0.9 的六个取值下结论相同。</p>
+<p>删车后，四时刻右前车体核心区中 α 低于 0.1 的像素从 1,472 增至 3,775，分母为 39,920。后期五时刻从 13,147 增至 23,588，分母为 89,654。另取跨时刻有道路支撑、原图被车挡住的右前位置，后期 1,371 个样本中深度准确且 α 达到 0.5 的数量从 61 降到 0。这项补充检查使用其他时刻的可见路面作为参照。</p>
+<p>车辆共视和画质也未出现稳定增益。a3 正前与右前同时命中且深度准确的点由 522 增至 524，共 969 个。车辆配准成功从 17 / 48 变为 16 / 48。三目 PSNR 从 24.337 变为 24.287 dB，SSIM 从 0.82358 降到 0.82113，LPIPS 从 0.29680 变为 0.29883。</p>
+<div class="card"><h3>下一步先验证表面能否保住</h3><p>归一化深度只描述已有贡献落在哪里。保持深度目标、采样与 5K 日历，下一轮只改变深度梯度的作用范围，隔离直接更新不透明度的路径。按同一批射线同时复核位置误差、覆盖率和删车后的透空面积。颜色模块继续作为冻结对照，待两条路径分别验证再考虑 35K。</p></div>
+<details><summary>训练、恢复和归档记录</summary>
+<p>前置验证比较了 199 个正前时刻的原版加载与提前缩放，核对分辨率、标定和监督字段。工程短跑 2,000 步，在 600 步完整恢复后再跑 11 步，另跑第 2,001 步确认下一阶段入口，实测 CUDA 780 秒和重放 5 秒，最大损失差 0.0000105，另有 18 张预览。</p>
+<p>正式独立训练 2,000 + 3,000 步，CUDA 累计 2,506.3 秒，峰值显存分配 11,656 MiB。三目实际观测 480 个，采样轨迹全程与原底座一致，右前 1,656 次采样中 1,115 次有新增损失。117 张物理留出图与 17 个诊断视图完成。2K、5K 断点和恢复元数据等 29 项按 SHA-256 回读校验。<a href="records/archive.json">归档清单</a>　<a href="records/transitions.json">逐点变化</a>　<a href="records/intersection_depth.json">所有方法共同配准</a></p></details></div></section>
+<footer><div class="over">复核记录</div>
+<p><a href="records/evidence.json">颜色对照</a>　<a href="records/wide.json">宽带剖面</a>　<a href="records/omni.json">OmniRe</a>　<a href="records/intersection.json">配准交集</a>　<a href="records/operator.json">模块复核</a>　<a href="records/pair.json">深度对照</a>　<a href="records/support_pair.json">路面支撑</a>　<a href="README.md">复现说明</a></p>
+<p><strong>免责声明</strong>　结果来自 scene-065 单场景。颜色候选在冻结 5K 后拟合，响应矩阵描述显示 RGB 的经验关系。场景拟合、二维配准与删车抽帧各有不同的证据范围。接缝仍有残余，跨场景泛化、长序列编辑、下游感知和驾驶效果尚待验证。</p></footer>
+</main></div><script src="evidence.js"></script><script src="viewer.js"></script></body></html>
