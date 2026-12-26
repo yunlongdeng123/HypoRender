@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scene 065 · 车身遮挡与静态路面深度</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="kicker">HYPORENDER　/　SCENE 065　/　S1 · 5K　　2026.12.26</div>
+<h1>车身误挡减少，路面深度恢复了吗？</h1>
+<p class="lead">定向分裂减轻了 a3 对路面的遮挡，同时损失了真实车身覆盖。保留物理 FOV 和静态路面 RGB 监督。下一项只检验右前静态层的深度监督。</p>
+<nav><a href="#split">分裂实验</a><a href="#frames">图像检查</a><a href="#roadcheck">路面诊断</a><a href="#depth">深度目标</a><a href="#next">训练接线</a><a href="#proof">复核记录</a></nav></header>
+<div class="stats"><div><label>四帧强误挡 ↓</label><b>145 → 24</b><small>6,295 条实测路面射线</small></div><div><label>双路车身深度合格 ↑</label><b class="amber">522 → 506</b><small>969 个实测共视点</small></div><div><label>右前路面目标误差 ↓</label><b>0.631 → 0.151 m</b><small>激光监督候选，17 个时刻等权</small></div></div>
+
+<h2 id="split"><span>01 / GPU</span>只替换右侧黑色轿车 a3 的部分高斯</h2>
+<div class="flow" aria-label="定向分裂实验组件图"><div>冻结 S1 5K<span>车辆高斯 ＋ 路面测距</span></div><i>→</i><div>选择分裂方向<span>120 时刻拟合，40 时刻复查</span></div><i>→</i><div>三目渲染<span>保留车身 / 删除 a3</span></div><i>→</i><div>共视与深度核验<span>4 个留出时刻 ＋ 5 个右前时刻</span></div></div>
+<p>从 a3 的 73,242 个高斯中选出 1,431 个。它们的中心反复落在车身内，投影却覆盖了实测路面。每个父高斯分成两个子高斯，保持等权混合的三维中心和协方差，按车身视角的投影面积补偿不透明度。1,323 个选择的方向不同于最长轴。</p>
+<p>下表把上轮遮挡损失与本轮分裂分开列出。分裂直接作用于原路面基线，优化更新为 0。三组共用同一套 480 × 320 物理机位、世界状态与实测点。</p>
+<div class="chart"><table><thead><tr><th>指标</th><th>物理 FOV ＋ 路面 RGB</th><th>另训遮挡损失</th><th>本轮定向分裂</th></tr></thead><tbody>
+<tr><td>四帧强误挡 ↓ / 6,295</td><td>145</td><td>33</td><td class="key">24</td></tr>
+<tr><td>右前晚段强误挡 ↓ / 12,881</td><td>2,636</td><td>307</td><td>1,640</td></tr>
+<tr><td>双路车身覆盖 ↑ / 969</td><td>965</td><td>964</td><td class="warn">954</td></tr>
+<tr><td>双路车身深度合格 ↑ / 969</td><td>522</td><td>441</td><td class="warn">506</td></tr>
+<tr><td>共同覆盖点的正前深度 MAE ↓</td><td>0.223 m</td><td>0.183 m</td><td>0.238 m</td></tr>
+<tr><td>共同覆盖点的右前深度 MAE ↓</td><td>0.333 m</td><td>0.328 m</td><td>0.336 m</td></tr>
+<tr><td>双路有符号深度误差之差的绝对值 ↓</td><td>0.158 m</td><td>0.201 m</td><td class="key">0.132 m</td></tr>
+<tr><td>同一差值的 P95 ↓</td><td>0.263 m</td><td>0.315 m</td><td>0.232 m</td></tr>
+</tbody></table></div>
+<p class="tiny">深度统计固定三组在正前、右前都覆盖的 954 个点。覆盖要求 a3 贡献 ≥ 0.5，两路各自的光轴深度误差都不超过 0.15 米 ＋ 实测深度的 2.5% 才算深度合格。双路误差差值衡量两路的偏差是否相近。</p>
+<div class="notice"><p><strong>两路偏差更接近，单路测距却都变差。</strong> 23 个原本合格的点失去资格，新增 7 个。损失的 11 个覆盖点全部集中在 raw069，均在至少一个视角距车身掩码边缘不足 3 像素。静态层、位姿、删除后的结果和左前对照通过一致性核查。覆盖与合格数没有通过，分裂停在四帧阶段。</p></div>
+
+<h2 id="frames"><span>02 / 逐帧检查</span>车身轮廓和遮挡位置</h2>
+<div class="panel">
+<div class="bar"><span>时刻</span><button data-item="frame" value="69">raw069</button><button data-item="frame" value="79">raw079</button><button data-item="frame" value="84">raw084</button><button data-item="frame" value="94">raw094</button><button data-item="frame" value="134">raw134</button><button data-item="frame" value="194">raw194</button><span>视角</span><button data-item="cam" value="0">正前</button><button data-item="cam" value="1">右前</button></div>
+<div class="bar"><button data-item="mode" value="4">车身贡献</button><button data-item="mode" value="1">实拍与重建</button><button data-item="mode" value="3">差异与删除</button></div>
+<div id="road" class="cards"></div><p id="err" class="tiny" hidden>需要本机或优云上的 figures 精选图。文件名与校验值见 <a href="records/figures.json">图像清单</a>。</p>
+<div class="legend"><span><i style="background:#7899ad"></i>实测路面</span><span><i style="background:#37efc0"></i>退出强误挡</span><span><i style="background:#ffaa3b"></i>仍有强误挡</span><span>车身贡献越亮越大，点击图像可放大</span></div><p id="frameInfo" class="tiny"></p></div>
+<dialog id="zoom"><form method="dialog"><span id="title"></span><button>关闭</button></form><canvas id="large" width="480" height="320"></canvas></dialog>
+<h2 id="roadcheck"><span>03 / 反事实检查</span>把 a3 整车移除，路面仍有深度误差</h2>
+<p>将位于实测路面之前的 a3 累积贡献下界 ≥ 0.5 记为强误挡。只追踪分裂后首次低于该阈值的射线，同时检查删车后剩余场景的深度与覆盖。</p>
+<div class="chart"><table><thead><tr><th>同一批射线</th><th>四帧正前 ＋ 右前</th><th>右前晚段</th><th>合计</th></tr></thead><tbody>
+<tr><td>退出强误挡</td><td>121</td><td>996</td><td>1,117</td></tr>
+<tr><td>仍有至少 10% 前景贡献</td><td>116</td><td>996</td><td>1,112</td></tr>
+<tr><td>合成深度 MAE，分裂前 → 后</td><td>5.461 → 3.603 m</td><td>5.718 → 3.759 m</td><td>—</td></tr>
+<tr><td>分裂后路面合格</td><td>0</td><td>0</td><td class="warn">0</td></tr>
+<tr><td>删除 a3 后路面合格</td><td>25</td><td>250</td><td>275</td></tr>
+<tr><td>删车后覆盖足够，深度偏近</td><td>60</td><td>463</td><td>523</td></tr>
+<tr><td>删车后覆盖足够，深度偏远</td><td>0</td><td>36</td><td>36</td></tr>
+<tr><td>删车后覆盖低于 0.5</td><td>36</td><td>247</td><td>283</td></tr>
+</tbody></table></div>
+<p>剩余的 842 条不合格射线中，559 条深度超差，283 条覆盖不足。其余车辆在这些射线上贡献均低于 0.1。优先单测静态深度，保留原车身模型。扩大到冲突区全部路面射线，分裂后合格数在四帧从 2,288 增至 2,355，晚段从 883 增至 999，收益来自上表子集之外。</p>
+<details><summary>为什么没有继续缩小分裂范围</summary><p>以训练帧共视车身点为中心，保护 3 × 3 邻域。排除所有会触及这些像素的候选，剩余 0 个。按各深度的透射率变化上界筛选，限制为 0.01 后剩 12 个。独立 40 个训练时刻的车身单层投影中，路面误命中仅从 10,306 降至 10,282，完整分裂为 6,275。12 个候选满足初筛条件，收益过小，未追加 GPU 试验。</p></details>
+
+<h2 id="depth"><span>04 / 独立复核</span>右前路面适合用跨时刻深度中位数</h2>
+<div class="flow" aria-label="静态深度监督组件图"><div>160 时刻激光数据<span>训练集静态路面</span></div><i>→</i><div>重投影与去重<span>每像素每时刻取最近值</span></div><i>→</i><div>跨时刻聚合<span>最小值 / 中位数</span></div><i>→</i><div>留出测距核对<span>独立检查 30 时刻 × 三目</span></div></div>
+<p>同一像素汇入多个时刻的路面回波。原诊断取跨时刻最小值，容易受偏近回波影响。新方法只把跨时刻统计量换为中位数。排除距目标不足 5 帧的来源，至少两个相隔 5 帧的来源深度与候选值相符才采纳。两种方法使用相同像素坐标。</p>
+<p>最初 4 ＋ 5 个时刻之外，另取全部 30 个留出时刻。下图按 a3 投影范围内的实测可见路面统计，两种方法都有候选值时才计入配对误差。只展示具有共同样本的时刻。</p>
+<div class="panel"><div class="bar"><button data-item="angle" value="3">右前 · 17 时刻</button><button data-item="angle" value="1">正前 · 14 时刻</button></div><div class="legend"><span><i style="background:#f6b47e"></i>跨时刻最小值</span><span><i style="background:#62dfcb"></i>跨时刻中位数</span><span>纵轴为绝对误差均值，单位为米</span></div>
+<div class="chart"><div id="plot" class="series"></div></div><div id="pt" class="tiny" aria-live="polite"></div></div>
+<div class="chart"><table><thead><tr><th>路面目标信号</th><th>共同点</th><th>按点均值 ↓</th><th>按时刻等权 ↓</th><th>改善时刻</th></tr></thead><tbody>
+<tr><td>右前 · a3 范围</td><td>23,758</td><td>0.571 → 0.118 m</td><td class="key">0.631 → 0.151 m</td><td>17 / 17</td></tr>
+<tr><td>正前 · a3 范围</td><td>909</td><td>0.880 → 0.538 m</td><td class="warn">0.735 → 1.021 m</td><td>8 / 14</td></tr>
+<tr><td>左前 · 普通路面</td><td>16,378</td><td>1.211 → 0.848 m</td><td>1.424 → 1.099 m</td><td>28 / 28</td></tr>
+<tr><td>正前 · 普通路面</td><td>31,526</td><td>0.956 → 0.748 m</td><td>0.951 → 0.866 m</td><td>20 / 30</td></tr>
+<tr><td>右前 · 普通路面</td><td>7,999</td><td>0.778 → 0.441 m</td><td>1.129 → 0.558 m</td><td>21 / 30</td></tr>
+</tbody></table></div>
+<p>右前 a3 范围共 39,567 个路面观测，中位数目标覆盖 36,606 个，其中 35,293 个达到深度容差。正前早段 raw029–054 的共同点少，逐时刻误差连续回退。左前没有同类 a3 区域。普通路面单独统计。</p>
+<details><summary>像素坐标与深度聚合分开检查</summary><p>固定跨时刻最小值，仅平移半像素，原四帧共同点的误差从 0.794 降到 0.706 米，晚段从 0.415 降到 0.332 米。固定原坐标，仅切换中位数，原四帧从 1.065 降到 0.327 米，晚段从 0.528 降到 0.085 米。每项都和自己的共同点基线配对，半像素改动未并入候选。</p></details>
+
+<h2 id="next"><span>05 / 工程准备</span>只向右前静态分支传递深度梯度</h2>
+<p><span class="isolated">已生成独立训练入口文件</span> 保留正前专用道路约束、两侧静态 RGB、原车辆模型、位姿、相机、采样和增密。只在右前 a3 投影范围中原有静态路面掩码内，向静态分支追加归一化 Smooth L1 深度项。复用原正前深度项的权重与预热，静态不透明度低于 0.1 时跳过。</p>
+<p>核对实际 5,000 步抽样记录，160 个训练时刻、480 个观测，排除 39 个留出时刻。108 个训练时刻有目标，合计 1,198,796 个像素。在 215,201 个与同帧激光重合的像素中，206,623 个合格。CPU 用原训练梯度分发函数和合成张量做了反向测试，静态梯度改变，车辆与环境梯度保持相同。</p>
+<div class="notice"><p><strong>下轮先看 raw069 与晚段的权衡。</strong> 在现有右前静态渲染上，四帧超差点中 1,083 / 1,135 个修正方向正确，晚段为 5,885 / 5,904。但 raw069 的 323 个有效位置里，若直接替换深度，92 个原本合格的位置会超差，仅 77 个原本超差的位置会达标。下一轮只试新增深度损失，先验证真实梯度与恢复，再对比相同留出帧的车身和路面结果。</p></div>
+<h2 id="proof"><span>06 / 复核</span>实验记录</h2>
+<p class="tiny">首轮 GPU 进程受 9 GiB 主机内存限制，读取 59 帧后退出。将原有缩放提前到相机缓存之前，冷加载 199 帧，4 个基线视图重放逐像素相同。RTX 4090 完成 17 个分裂探针视图，成功运行约 62 秒，峰值显存分配 4,040 MiB。权重、投影缓存和深度目标保留在优云。</p>
+<nav><a href="records/gpu.json">GPU 记录</a><a href="records/triage.json">三组配对</a><a href="records/diagnosis.json">车身诊断</a><a href="records/pixel.json">初始九时刻</a><a href="records/replicate.json">30 时刻复核</a><a href="records/direction.json">方向检查</a><a href="records/targets.json">训练清单</a><a href="records/adapter.json">梯度测试</a><a href="README.md">复现说明</a></nav>
+<p class="foot"><strong>免责声明</strong>　定向分裂只做了单车、原轨、四个留出时刻及五个右前诊断时刻的 GPU 检查，未进入连续短片。路面中位数结果评价的是激光目标信号，30 个时刻用于同场景内的独立复核。静态深度新监督尚未用于 GPU 训练，未开展 35K、扩散蒸馏或驾驶评测。</p>
+</main><script src="viewer.js"></script></body></html>
