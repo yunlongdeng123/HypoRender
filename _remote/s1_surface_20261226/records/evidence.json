@@ -1,0 +1,1259 @@
+{
+ "jobs": {
+  "A": {
+   "hardware": {
+    "build": "b630f2b19fa00fa47ce00239f82111d82468f7855ced09795ce08bedab3d55a0",
+    "gpu": "GPU-f11e3f95-8f08-6a24-022f-078267a9f780, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "boot": "c8a836ae-07f7-4865-ba41-053bf89fc1fe",
+    "torch": "2.2.2+cu118"
+   },
+   "checkpoint": "/root/autodl-tmp/_wsjob/s1_road_fov_20261225/road/job/formal_SH/complete_005000.pt",
+   "sha256": "8f69fd748375f8bdd5a46ce7eb86cbf587988fc98c66e467ac0ded7973206be9",
+   "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+   "first": {
+    "n": 2000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 661,
+     "CAM_FRONT_RIGHT": 672,
+     "CAM_FRONT": 667
+    },
+    "views": 480,
+    "last": 2000,
+    "peak": 8734.89013671875,
+    "seconds": 856.795709274292,
+    "loss_last": 0.8358016273379326,
+    "counters": {
+     "optimizer_updates": 2000,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": false
+    },
+    "points": [
+     589136,
+     997952
+    ]
+   },
+   "second": {
+    "n": 3000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 1017,
+     "CAM_FRONT_RIGHT": 984,
+     "CAM_FRONT": 999
+    },
+    "views": 480,
+    "last": 5000,
+    "peak": 11564.548828125,
+    "seconds": 1882.2810882873573,
+    "loss_last": 0.6154992328584195,
+    "counters": {
+     "optimizer_updates": 5000,
+     "deletion_forwards": 166,
+     "witness_updates": 13,
+     "body_updates": 625,
+     "densification_events": 52,
+     "smoke": false
+    },
+    "points": [
+     1015413,
+     997952
+    ]
+   },
+   "training_updates": 5000,
+   "formal_cuda": 2739.076797561649,
+   "finished_utc": "2026-12-25T06:58:56.247056+00:00",
+   "path": "/root/autodl-tmp/_wsjob/s1_road_fov_20261225/road",
+   "receipts": {
+    "build.json": "b630f2b19fa00fa47ce00239f82111d82468f7855ced09795ce08bedab3d55a0",
+    "job/complete.json": "823abc9fead8405134b4277d8f8f51bab311574002037b5f45d31ac98c903e16",
+    "job/holdout/manifest.json": "58787ca89a98f9f9a76f8acf39cb7e4726e993adecb20d74c851622fe6292ed9"
+   }
+  },
+  "B": {
+   "hardware": {
+    "build": "92490e2697e92bba6d4d2acf946434fefe3e44e64b945531eff533f2d9562e53",
+    "gpu": "GPU-b36cdabc-7622-9547-1f85-212131a4b274, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "boot": "c34f09a6-310f-4eff-a5ca-3198e00d39b2",
+    "torch": "2.2.2+cu118"
+   },
+   "checkpoint": "/root/autodl-tmp/_wsjob/s1_median_seam_20261226/road/job/formal_SH/complete_005000.pt",
+   "sha256": "876ef09569e401dc2d8865d1250cd8269ba2bc7baf58dbe4bcf2b852c31b6390",
+   "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+   "first": {
+    "n": 2000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 661,
+     "CAM_FRONT_RIGHT": 672,
+     "CAM_FRONT": 667
+    },
+    "views": 480,
+    "last": 2000,
+    "peak": 8744.86474609375,
+    "seconds": 774.4775220489496,
+    "loss_last": 0.8280897709727287,
+    "counters": {
+     "optimizer_updates": 2000,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": false
+    },
+    "points": [
+     590471,
+     997952
+    ]
+   },
+   "second": {
+    "n": 3000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 1017,
+     "CAM_FRONT_RIGHT": 984,
+     "CAM_FRONT": 999
+    },
+    "views": 480,
+    "last": 5000,
+    "peak": 11656.3818359375,
+    "seconds": 1731.8220589904777,
+    "loss_last": 0.6121615712344647,
+    "counters": {
+     "optimizer_updates": 5000,
+     "deletion_forwards": 166,
+     "witness_updates": 13,
+     "body_updates": 625,
+     "densification_events": 52,
+     "smoke": false
+    },
+    "points": [
+     1034398,
+     997952
+    ]
+   },
+   "training_updates": 5000,
+   "formal_cuda": 2506.2995810394273,
+   "finished_utc": "2026-12-26T06:06:01.797151+00:00",
+   "path": "/root/autodl-tmp/_wsjob/s1_median_seam_20261226/road",
+   "receipts": {
+    "build.json": "92490e2697e92bba6d4d2acf946434fefe3e44e64b945531eff533f2d9562e53",
+    "job/complete.json": "86676747218ff42ba6f7fbc56bb5864de234c3718e537de830282ba461468ada",
+    "job/holdout/manifest.json": "744b87d2f28742d23919275f47930a7bca9dec293fccab86e9a46a014a442202"
+   }
+  },
+  "C": {
+   "hardware": {
+    "build": "3fd93e3e3f05830e5b11feaf72292998992a51c5633daa2b2f8066a091a252d2",
+    "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+    "torch": "2.2.2+cu118"
+   },
+   "checkpoint": "/root/autodl-tmp/_wsjob/s1_surface_20261226/C/job/formal_SH/complete_005000.pt",
+   "sha256": "0417b3032653efd4f903080ecc7901240b266310d9aca2f9b21d0d6aa5d1653f",
+   "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+   "first": {
+    "n": 2000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 661,
+     "CAM_FRONT_RIGHT": 672,
+     "CAM_FRONT": 667
+    },
+    "views": 480,
+    "last": 2000,
+    "peak": 8756.17578125,
+    "seconds": 854.3739400100709,
+    "loss_last": 0.8354795843362808,
+    "counters": {
+     "optimizer_updates": 2000,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": false
+    },
+    "points": [
+     591131,
+     997952
+    ]
+   },
+   "second": {
+    "n": 3000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 1017,
+     "CAM_FRONT_RIGHT": 984,
+     "CAM_FRONT": 999
+    },
+    "views": 480,
+    "last": 5000,
+    "peak": 11597.0751953125,
+    "seconds": 1890.078758850095,
+    "loss_last": 0.6047532944381238,
+    "counters": {
+     "optimizer_updates": 5000,
+     "deletion_forwards": 166,
+     "witness_updates": 13,
+     "body_updates": 625,
+     "densification_events": 52,
+     "smoke": false
+    },
+    "points": [
+     1021405,
+     997952
+    ]
+   },
+   "training_updates": 5000,
+   "formal_cuda": 2744.452698860166,
+   "finished_utc": "2026-12-26T14:37:01.596456+00:00",
+   "path": "/root/autodl-tmp/_wsjob/s1_surface_20261226/C",
+   "receipts": {
+    "build.json": "3fd93e3e3f05830e5b11feaf72292998992a51c5633daa2b2f8066a091a252d2",
+    "job/complete.json": "a53e529bea63014193f804085d1ec5d2b69c365f2e52753efd2dfd3438333b4e",
+    "job/holdout/manifest.json": "7b1d80e420e817218f46a010d9756d7ec67335626e29d9da12f84f1b0f7e99eb"
+   },
+   "archive": {
+    "dir": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_surface_20261226/C/0417b3032653efd4f903080ecc7901240b266310d9aca2f9b21d0d6aa5d1653f",
+    "files": {
+     "job/formal_R/complete_002000.pt": {
+      "bytes": 300089418,
+      "sha256": "cffee2050ad975ca411f91ccf52534d86815b2eafa4e230f9c1a2f694228055a"
+     },
+     "job/formal_SH/complete_005000.pt": {
+      "bytes": 607653093,
+      "sha256": "0417b3032653efd4f903080ecc7901240b266310d9aca2f9b21d0d6aa5d1653f"
+     },
+     "job/complete.json": {
+      "bytes": 9600,
+      "sha256": "a53e529bea63014193f804085d1ec5d2b69c365f2e52753efd2dfd3438333b4e"
+     },
+     "job/identity.json": {
+      "bytes": 247,
+      "sha256": "2e9976330d5f7066ed515ba25dc70eaab8ac6cb46ebd04d58b6a2ad9e7c17e37"
+     },
+     "job/passed.json": {
+      "bytes": 6011,
+      "sha256": "a69cbf213218acc54fad78948612c1e237129560df1a725b2e77d54ef482b250"
+     },
+     "job/holdout/manifest.json": {
+      "bytes": 43737,
+      "sha256": "7b1d80e420e817218f46a010d9756d7ec67335626e29d9da12f84f1b0f7e99eb"
+     },
+     "build.json": {
+      "bytes": 23820,
+      "sha256": "3fd93e3e3f05830e5b11feaf72292998992a51c5633daa2b2f8066a091a252d2"
+     },
+     "release.json": {
+      "bytes": 358,
+      "sha256": "43cf9408961f3cb18337727d02296d3eab00561d093e07c2032d69ed90e48d87"
+     },
+     "runtime/config_C.json": {
+      "bytes": 21064,
+      "sha256": "95d16fbb1fdfecdf5251aeaad68041a1cce8081e0acacf6a33e0fcef899123db"
+     },
+     "runtime/protocol.json": {
+      "bytes": 5355,
+      "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73"
+     },
+     "job/formal_R/complete_002000.pt.json": {
+      "bytes": 319,
+      "sha256": "2d7f274c1081189860dac80e0ad5958234044dd959f71ce06b1403e3d1402cad"
+     },
+     "job/formal_R/finished.json": {
+      "bytes": 667,
+      "sha256": "016c69011c9680409e5b913f7263bafa9b1a254e10dd76e2b793572f70239e8a"
+     },
+     "job/formal_R/request.json": {
+      "bytes": 112,
+      "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69"
+     },
+     "job/formal_R/effective_protocol.json": {
+      "bytes": 469,
+      "sha256": "787beb4733f6d429e4083febe64dbfd32432b606a0b87adcef8daad58e18c751"
+     },
+     "job/formal_R/gradient_audit.jsonl": {
+      "bytes": 1082,
+      "sha256": "265da969653fa49bf2a63fcf054da971b15d81caded2368e8c7f32d93b58e50e"
+     },
+     "job/formal_R/steps.jsonl": {
+      "bytes": 2082618,
+      "sha256": "3d8c8c26e220962f585e8a4dd8d3081296a400770d7d224d0ed128947268d4f1"
+     },
+     "job/formal_R/observed_witnesses.json": {
+      "bytes": 1632,
+      "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+     },
+     "job/formal_SH/complete_005000.pt.json": {
+      "bytes": 489,
+      "sha256": "3404cb9d688cac8f7e1d528ee31e405cc438cc30b13c426f50a47f7479f59270"
+     },
+     "job/formal_SH/finished.json": {
+      "bytes": 843,
+      "sha256": "1e5bbd057a37dc7b1ac0e4a0f9099cf5689646835b45c3f7bb041f96d1c26698"
+     },
+     "job/formal_SH/request.json": {
+      "bytes": 185,
+      "sha256": "85a415cb70a73be0bf93c5fa232db5724bae90868d1b38ed7dab9c59a53b2619"
+     },
+     "job/formal_SH/effective_protocol.json": {
+      "bytes": 642,
+      "sha256": "7d882b1914f648f715325b700aaca2c40a7b03089e366ab5a91525bb89d35e9b"
+     },
+     "job/formal_SH/gradient_audit.jsonl": {
+      "bytes": 362,
+      "sha256": "064334bd0d38d853b8e6ae937204eac83b6ee0efc4f0258e8a43f45bfa72f8de"
+     },
+     "job/formal_SH/steps.jsonl": {
+      "bytes": 3157820,
+      "sha256": "e303f98459ffcbddbb7de30a8c87a4d77829fa08b9417cff5e0b4c3e27cb2bef"
+     },
+     "job/formal_SH/observed_witnesses.json": {
+      "bytes": 1632,
+      "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+     },
+     "runtime/code/compact_io.py": {
+      "bytes": 722,
+      "sha256": "b0d768a77f5df54bd972cc7577fa2e77c63e8c3f7be0213d207e2c95d0db43c1"
+     },
+     "runtime/code/median_depth.py": {
+      "bytes": 2734,
+      "sha256": "081b73956d77ea9b28365b2cfb5875912fb7794aeab467a0cc7841286910cae3"
+     },
+     "runtime/code/rendering.py": {
+      "bytes": 12120,
+      "sha256": "5dfc8d77403fd23ad8e92b02c2809d212abc14861d3db56971f25aebdc1d3d50"
+     },
+     "runtime/code/road_masks.py": {
+      "bytes": 1792,
+      "sha256": "a0666f3eba396c0c3a71cafcfd49bcfcf93d35270bd1c093a7cab83dfa306acd"
+     },
+     "runtime/code/road_rgb.py": {
+      "bytes": 620,
+      "sha256": "0fc803318d45a249cf4aa5e092222f6cf63bad714d83c11f6ea36e2f2022d1c3"
+     },
+     "runtime/code/route.py": {
+      "bytes": 1286,
+      "sha256": "cde293dda2516b47c4a3f51154a9acdce8009f0b589c683dbe7b17ba8490437d"
+     },
+     "runtime/code/surface_loss.py": {
+      "bytes": 5265,
+      "sha256": "93eb7f3a93313d1b6c340b4690d8cdefc5fa9ce81a67bc4ffced06256df23e6a"
+     },
+     "runtime/code/train.py": {
+      "bytes": 21672,
+      "sha256": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7"
+     }
+    },
+    "total": 913147786
+   },
+   "release": {
+    "checked_at": 1798299237.8900385,
+    "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+    "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "active": [],
+    "checkpoint": "0417b3032653efd4f903080ecc7901240b266310d9aca2f9b21d0d6aa5d1653f",
+    "worker": "a53e529bea63014193f804085d1ec5d2b69c365f2e52753efd2dfd3438333b4e"
+   },
+   "validation": {
+    "arms": [
+     "C"
+    ],
+    "C": {
+     "active": 1115,
+     "metrics": {
+      "median_depth": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.004994850553704777,
+       "maximum": 0.0315769761800766
+      },
+      "opacity_excluded_l2": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.0007233348370950216,
+       "maximum": 0.014063040725886822
+      },
+      "opacity_retained_l2": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.00405446865805738,
+       "maximum": 0.06024961546063423
+      }
+     }
+    }
+   },
+   "changes": [
+    "code/rendering.py",
+    "code/route.py",
+    "code/surface_loss.py",
+    "code/train.py",
+    "config_C.json"
+   ],
+   "analysis_boot": "d7e48c2d-3e23-430c-91de-37e950966e33"
+  },
+  "D": {
+   "hardware": {
+    "build": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+    "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+    "torch": "2.2.2+cu118"
+   },
+   "checkpoint": "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/job/formal_SH/complete_005000.pt",
+   "sha256": "c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc",
+   "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+   "first": {
+    "n": 2000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 661,
+     "CAM_FRONT_RIGHT": 672,
+     "CAM_FRONT": 667
+    },
+    "views": 480,
+    "last": 2000,
+    "peak": 8754.541015625,
+    "seconds": 843.5553156967172,
+    "loss_last": 0.8472157913446426,
+    "counters": {
+     "optimizer_updates": 2000,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": false
+    },
+    "points": [
+     593826,
+     997952
+    ]
+   },
+   "second": {
+    "n": 3000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 1017,
+     "CAM_FRONT_RIGHT": 984,
+     "CAM_FRONT": 999
+    },
+    "views": 480,
+    "last": 5000,
+    "peak": 11728.2880859375,
+    "seconds": 1895.2567710266107,
+    "loss_last": 0.6010691218078137,
+    "counters": {
+     "optimizer_updates": 5000,
+     "deletion_forwards": 166,
+     "witness_updates": 13,
+     "body_updates": 625,
+     "densification_events": 52,
+     "smoke": false
+    },
+    "points": [
+     1039588,
+     997952
+    ]
+   },
+   "training_updates": 5000,
+   "formal_cuda": 2738.812086723328,
+   "finished_utc": "2026-12-26T13:41:30.382753+00:00",
+   "path": "/root/autodl-tmp/_wsjob/s1_surface_20261226/D",
+   "receipts": {
+    "build.json": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+    "job/complete.json": "29ff51defc88d45b1926d996afa8a7240aa6f66c8f66af934e78689424be6b98",
+    "job/holdout/manifest.json": "985f4aec190fda57bcee66c4cced6ff9b661d57c462e507ea75b24047d8398bb"
+   },
+   "archive": {
+    "dir": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_surface_20261226/D/c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc",
+    "files": {
+     "job/formal_R/complete_002000.pt": {
+      "bytes": 300999877,
+      "sha256": "1163bcb483e9c8bf3c0768a505ad55768c0e69c0905071d8a9995821fc47d4ac"
+     },
+     "job/formal_SH/complete_005000.pt": {
+      "bytes": 612593870,
+      "sha256": "c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc"
+     },
+     "job/complete.json": {
+      "bytes": 10549,
+      "sha256": "29ff51defc88d45b1926d996afa8a7240aa6f66c8f66af934e78689424be6b98"
+     },
+     "job/identity.json": {
+      "bytes": 247,
+      "sha256": "a9856d0bdc0bbaf0be474a407e24ba3d3d96cfa2c7c33b7031ca75d8bb64a354"
+     },
+     "job/passed.json": {
+      "bytes": 6011,
+      "sha256": "a69cbf213218acc54fad78948612c1e237129560df1a725b2e77d54ef482b250"
+     },
+     "job/holdout/manifest.json": {
+      "bytes": 43734,
+      "sha256": "985f4aec190fda57bcee66c4cced6ff9b661d57c462e507ea75b24047d8398bb"
+     },
+     "build.json": {
+      "bytes": 23820,
+      "sha256": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0"
+     },
+     "release.json": {
+      "bytes": 358,
+      "sha256": "fcf7d77fd8208c047ece61f3154f5654afcabe90829dd2f018478330bf352cf3"
+     },
+     "runtime/config_C.json": {
+      "bytes": 21064,
+      "sha256": "285304815b739942e77794f3516aa8e3299b63e44ee9aacb23787f1b2b5d1f53"
+     },
+     "runtime/protocol.json": {
+      "bytes": 5355,
+      "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73"
+     },
+     "job/formal_R/complete_002000.pt.json": {
+      "bytes": 319,
+      "sha256": "bb066bf28b3746b992d3f0537940e8125e302de1566dd9385ef7abfa1c3494e1"
+     },
+     "job/formal_R/finished.json": {
+      "bytes": 668,
+      "sha256": "2293a9493b1034a6b4382112f5190528d83ee0b2145e6143e387bf94902761ac"
+     },
+     "job/formal_R/request.json": {
+      "bytes": 112,
+      "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69"
+     },
+     "job/formal_R/effective_protocol.json": {
+      "bytes": 469,
+      "sha256": "787beb4733f6d429e4083febe64dbfd32432b606a0b87adcef8daad58e18c751"
+     },
+     "job/formal_R/gradient_audit.jsonl": {
+      "bytes": 1083,
+      "sha256": "a685101b2dcc999bc54aa4a6a9e49772157afb44f662b1980b53b8c7e21e2812"
+     },
+     "job/formal_R/steps.jsonl": {
+      "bytes": 2149005,
+      "sha256": "1aaab5700edb5253b9135f2f7f9c7970b77f2e0eaeb91ba532a6b5f56c3de07c"
+     },
+     "job/formal_R/observed_witnesses.json": {
+      "bytes": 1632,
+      "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+     },
+     "job/formal_SH/complete_005000.pt.json": {
+      "bytes": 489,
+      "sha256": "140974759f95b6eaa13925f4e9060da78cc547161b3fd04c0c81d1f728fb9901"
+     },
+     "job/formal_SH/finished.json": {
+      "bytes": 844,
+      "sha256": "b18a9f94ba5448afe784d05873acc78a4ff873faf7d6b12a38a429e6c2e71771"
+     },
+     "job/formal_SH/request.json": {
+      "bytes": 185,
+      "sha256": "0f9b42013681ee5fb00086a6d9d613b82b6074700817d736e729d1824fc19a18"
+     },
+     "job/formal_SH/effective_protocol.json": {
+      "bytes": 642,
+      "sha256": "e30293da25ee7b5b42493466baf0f066c1b9c6306e956d2ee68412423337d103"
+     },
+     "job/formal_SH/gradient_audit.jsonl": {
+      "bytes": 361,
+      "sha256": "0fbd25d97c0903b91b2f12afc9e9220ccc4567c8c84693f6c63f46be53350be3"
+     },
+     "job/formal_SH/steps.jsonl": {
+      "bytes": 3255745,
+      "sha256": "2a2ed357437435d0622101ac702a5a3f03e1843932be2aedb50d177a572c780a"
+     },
+     "job/formal_SH/observed_witnesses.json": {
+      "bytes": 1632,
+      "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+     },
+     "runtime/code/compact_io.py": {
+      "bytes": 722,
+      "sha256": "b0d768a77f5df54bd972cc7577fa2e77c63e8c3f7be0213d207e2c95d0db43c1"
+     },
+     "runtime/code/median_depth.py": {
+      "bytes": 2734,
+      "sha256": "081b73956d77ea9b28365b2cfb5875912fb7794aeab467a0cc7841286910cae3"
+     },
+     "runtime/code/rendering.py": {
+      "bytes": 12120,
+      "sha256": "5dfc8d77403fd23ad8e92b02c2809d212abc14861d3db56971f25aebdc1d3d50"
+     },
+     "runtime/code/road_masks.py": {
+      "bytes": 1792,
+      "sha256": "a0666f3eba396c0c3a71cafcfd49bcfcf93d35270bd1c093a7cab83dfa306acd"
+     },
+     "runtime/code/road_rgb.py": {
+      "bytes": 620,
+      "sha256": "0fc803318d45a249cf4aa5e092222f6cf63bad714d83c11f6ea36e2f2022d1c3"
+     },
+     "runtime/code/route.py": {
+      "bytes": 1286,
+      "sha256": "cde293dda2516b47c4a3f51154a9acdce8009f0b589c683dbe7b17ba8490437d"
+     },
+     "runtime/code/surface_loss.py": {
+      "bytes": 5265,
+      "sha256": "93eb7f3a93313d1b6c340b4690d8cdefc5fa9ce81a67bc4ffced06256df23e6a"
+     },
+     "runtime/code/train.py": {
+      "bytes": 21672,
+      "sha256": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7"
+     }
+    },
+    "total": 919164282
+   },
+   "release": {
+    "checked_at": 1798299237.2935402,
+    "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+    "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "active": [],
+    "checkpoint": "c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc",
+    "worker": "29ff51defc88d45b1926d996afa8a7240aa6f66c8f66af934e78689424be6b98"
+   },
+   "validation": {
+    "arms": [
+     "D"
+    ],
+    "D": {
+     "active": 1115,
+     "metrics": {
+      "median_depth": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.00491688279803078,
+       "maximum": 0.03385372832417488
+      },
+      "surface_free_loss": {
+       "n": 1115,
+       "positive": 0,
+       "mean": 0.0,
+       "maximum": 0.0
+      },
+      "surface_free_mass": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.0649097081457553,
+       "maximum": 0.2048972100019455
+      },
+      "surface_ge50": {
+       "n": 1115,
+       "positive": 844,
+       "mean": 2631.6107623318385,
+       "maximum": 10666.0
+      },
+      "surface_loss": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.01765090793188747,
+       "maximum": 0.03840722143650055
+      },
+      "surface_mass": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.3172710867239488,
+       "maximum": 0.601069986820221
+      },
+      "surface_opacity_grad_l2": {
+       "n": 2,
+       "positive": 2,
+       "mean": 0.004901237010926707,
+       "maximum": 0.009768459014594555
+      },
+      "surface_partition_error": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 8.113582038024082e-07,
+       "maximum": 1.8477439880371094e-06
+      },
+      "surface_target": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 11113.958744394618,
+       "maximum": 14033.0
+      }
+     }
+    }
+   },
+   "changes": [
+    "code/rendering.py",
+    "code/route.py",
+    "code/surface_loss.py",
+    "code/train.py",
+    "config_C.json"
+   ],
+   "analysis_boot": "d7e48c2d-3e23-430c-91de-37e950966e33"
+  },
+  "E": {
+   "hardware": {
+    "build": "e6cefd6e86bc6fcad3077a5d756f0fbb34a6bda87b8aac56579929eb663ff509",
+    "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+    "torch": "2.2.2+cu118"
+   },
+   "checkpoint": "/root/autodl-tmp/_wsjob/s1_surface_20261226/E/job/formal_SH/complete_005000.pt",
+   "sha256": "25e728b63d03c11953de981217a9c83a4f99d65f1c0785051a98ef01e14f34cf",
+   "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+   "first": {
+    "n": 2000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 661,
+     "CAM_FRONT_RIGHT": 672,
+     "CAM_FRONT": 667
+    },
+    "views": 480,
+    "last": 2000,
+    "peak": 8750.9599609375,
+    "seconds": 843.1744226684574,
+    "loss_last": 0.8365137799084187,
+    "counters": {
+     "optimizer_updates": 2000,
+     "deletion_forwards": 44,
+     "witness_updates": 4,
+     "body_updates": 250,
+     "densification_events": 22,
+     "smoke": false
+    },
+    "points": [
+     590261,
+     997952
+    ]
+   },
+   "second": {
+    "n": 3000,
+    "cameras": {
+     "CAM_FRONT_LEFT": 1017,
+     "CAM_FRONT_RIGHT": 984,
+     "CAM_FRONT": 999
+    },
+    "views": 480,
+    "last": 5000,
+    "peak": 11751.88720703125,
+    "seconds": 1904.3677565917953,
+    "loss_last": 0.6173895534873008,
+    "counters": {
+     "optimizer_updates": 5000,
+     "deletion_forwards": 166,
+     "witness_updates": 13,
+     "body_updates": 625,
+     "densification_events": 52,
+     "smoke": false
+    },
+    "points": [
+     1053734,
+     997952
+    ]
+   },
+   "training_updates": 5000,
+   "formal_cuda": 2747.542179260253,
+   "finished_utc": "2026-12-26T15:29:37.653897+00:00",
+   "path": "/root/autodl-tmp/_wsjob/s1_surface_20261226/E",
+   "receipts": {
+    "build.json": "e6cefd6e86bc6fcad3077a5d756f0fbb34a6bda87b8aac56579929eb663ff509",
+    "job/complete.json": "d3839eba2231002bdeba00f9d4b7d0e3ede145c81dae9d971d81b9b648ac085f",
+    "job/holdout/manifest.json": "20601bbbfdeb71a5924da653f51611dae1b29e57e6c38cf55f325e8dc36579ed"
+   },
+   "archive": {
+    "dir": "/cloud/cloud-s3fs/HypoRender-065-20261219/_wsjob/s1_surface_20261226/E/25e728b63d03c11953de981217a9c83a4f99d65f1c0785051a98ef01e14f34cf",
+    "files": {
+     "job/formal_R/complete_002000.pt": {
+      "bytes": 300320925,
+      "sha256": "da2a2c58eee7891f1998d0f748d8bb196aeb27909d5bca80e75ab37da9013b22"
+     },
+     "job/formal_SH/complete_005000.pt": {
+      "bytes": 617753312,
+      "sha256": "25e728b63d03c11953de981217a9c83a4f99d65f1c0785051a98ef01e14f34cf"
+     },
+     "job/complete.json": {
+      "bytes": 10772,
+      "sha256": "d3839eba2231002bdeba00f9d4b7d0e3ede145c81dae9d971d81b9b648ac085f"
+     },
+     "job/identity.json": {
+      "bytes": 247,
+      "sha256": "531534e638ab193ec3e8e1cbcfdbff96714332b44cf5404ab4a18cb34bbaf352"
+     },
+     "job/passed.json": {
+      "bytes": 6011,
+      "sha256": "a69cbf213218acc54fad78948612c1e237129560df1a725b2e77d54ef482b250"
+     },
+     "job/holdout/manifest.json": {
+      "bytes": 43728,
+      "sha256": "20601bbbfdeb71a5924da653f51611dae1b29e57e6c38cf55f325e8dc36579ed"
+     },
+     "build.json": {
+      "bytes": 23820,
+      "sha256": "e6cefd6e86bc6fcad3077a5d756f0fbb34a6bda87b8aac56579929eb663ff509"
+     },
+     "release.json": {
+      "bytes": 358,
+      "sha256": "155a7de26d5dcfd66a2db1c78bb4b9042419a6bd7d16e05091839d168cb4e7f5"
+     },
+     "runtime/config_C.json": {
+      "bytes": 21064,
+      "sha256": "1a60565fdf6cb9b99316bf762cde973cdc7cb0b61da8efc68a6f3c9a9cef02ee"
+     },
+     "runtime/protocol.json": {
+      "bytes": 5355,
+      "sha256": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73"
+     },
+     "job/formal_R/complete_002000.pt.json": {
+      "bytes": 319,
+      "sha256": "e70bb890d16d7e8f0108f3482a7f2917e61cef1f1b859332ef6c515a4ec64f8f"
+     },
+     "job/formal_R/finished.json": {
+      "bytes": 668,
+      "sha256": "300cfdf8ac81442cdcc2406cc4e0859c363d0cefd9970755fb2322718dbdae7e"
+     },
+     "job/formal_R/request.json": {
+      "bytes": 112,
+      "sha256": "9b2e352b668fba24c70ea4005ed9d83cbbb2d26af6f4045f6465da06e6d2ef69"
+     },
+     "job/formal_R/effective_protocol.json": {
+      "bytes": 469,
+      "sha256": "787beb4733f6d429e4083febe64dbfd32432b606a0b87adcef8daad58e18c751"
+     },
+     "job/formal_R/gradient_audit.jsonl": {
+      "bytes": 1077,
+      "sha256": "073f0347263640e96376bdd76520715160423002da8be54e67120dbad5ade2b7"
+     },
+     "job/formal_R/steps.jsonl": {
+      "bytes": 2156031,
+      "sha256": "5421047174ab9448985e40a2e6b9ade42fb29391a44618105afd35237e337410"
+     },
+     "job/formal_R/observed_witnesses.json": {
+      "bytes": 1632,
+      "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+     },
+     "job/formal_SH/complete_005000.pt.json": {
+      "bytes": 489,
+      "sha256": "1a4597e84ad7b0c168cd38ad6dd715bafd4c5e416d1532222838320a0f5cd51d"
+     },
+     "job/formal_SH/finished.json": {
+      "bytes": 844,
+      "sha256": "e04e114af81acbfa1a08faec99591e3e8e5c6161e647c4fecdbccfa1a65b24cd"
+     },
+     "job/formal_SH/request.json": {
+      "bytes": 185,
+      "sha256": "e34fcc8b35b5532034e6ff7c4cb50675988afe23e6466814a27cc74e175effb4"
+     },
+     "job/formal_SH/effective_protocol.json": {
+      "bytes": 642,
+      "sha256": "e4beb6fb8def733d881590fffaa9072ea6155ab84693fefa830d0dcfba6c7e5e"
+     },
+     "job/formal_SH/gradient_audit.jsonl": {
+      "bytes": 362,
+      "sha256": "9eb6338aec04eedca54b12bc0b5e49ed7e7f400ebd9a46070a1f287c25d669fb"
+     },
+     "job/formal_SH/steps.jsonl": {
+      "bytes": 3268052,
+      "sha256": "39e5168adbbe5191c9729e175928e8c5e6eb192aed392482d2c943366903cf25"
+     },
+     "job/formal_SH/observed_witnesses.json": {
+      "bytes": 1632,
+      "sha256": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5"
+     },
+     "runtime/code/compact_io.py": {
+      "bytes": 722,
+      "sha256": "b0d768a77f5df54bd972cc7577fa2e77c63e8c3f7be0213d207e2c95d0db43c1"
+     },
+     "runtime/code/median_depth.py": {
+      "bytes": 2734,
+      "sha256": "081b73956d77ea9b28365b2cfb5875912fb7794aeab467a0cc7841286910cae3"
+     },
+     "runtime/code/rendering.py": {
+      "bytes": 12120,
+      "sha256": "5dfc8d77403fd23ad8e92b02c2809d212abc14861d3db56971f25aebdc1d3d50"
+     },
+     "runtime/code/road_masks.py": {
+      "bytes": 1792,
+      "sha256": "a0666f3eba396c0c3a71cafcfd49bcfcf93d35270bd1c093a7cab83dfa306acd"
+     },
+     "runtime/code/road_rgb.py": {
+      "bytes": 620,
+      "sha256": "0fc803318d45a249cf4aa5e092222f6cf63bad714d83c11f6ea36e2f2022d1c3"
+     },
+     "runtime/code/route.py": {
+      "bytes": 1286,
+      "sha256": "cde293dda2516b47c4a3f51154a9acdce8009f0b589c683dbe7b17ba8490437d"
+     },
+     "runtime/code/surface_loss.py": {
+      "bytes": 5265,
+      "sha256": "93eb7f3a93313d1b6c340b4690d8cdefc5fa9ce81a67bc4ffced06256df23e6a"
+     },
+     "runtime/code/train.py": {
+      "bytes": 21672,
+      "sha256": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7"
+     }
+    },
+    "total": 923664317
+   },
+   "release": {
+    "checked_at": 1798299238.4795141,
+    "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+    "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+    "active": [],
+    "checkpoint": "25e728b63d03c11953de981217a9c83a4f99d65f1c0785051a98ef01e14f34cf",
+    "worker": "d3839eba2231002bdeba00f9d4b7d0e3ede145c81dae9d971d81b9b648ac085f"
+   },
+   "validation": {
+    "arms": [
+     "E"
+    ],
+    "E": {
+     "active": 1115,
+     "metrics": {
+      "median_depth": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.004914896687985536,
+       "maximum": 0.029910165816545486
+      },
+      "surface_free_loss": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.00032803368246059187,
+       "maximum": 0.002950390102341771
+      },
+      "surface_free_mass": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.0595184565375605,
+       "maximum": 0.18890158832073212
+      },
+      "surface_free_opacity_grad_l2": {
+       "n": 2,
+       "positive": 2,
+       "mean": 0.0005469050458941638,
+       "maximum": 0.0010878038592636585
+      },
+      "surface_ge50": {
+       "n": 1115,
+       "positive": 840,
+       "mean": 2397.6331838565025,
+       "maximum": 10622.0
+      },
+      "surface_loss": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.01812872966761114,
+       "maximum": 0.0386282317340374
+      },
+      "surface_mass": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 0.3103064273037183,
+       "maximum": 0.6007431745529175
+      },
+      "surface_opacity_grad_l2": {
+       "n": 2,
+       "positive": 2,
+       "mean": 0.00513423995107587,
+       "maximum": 0.010234464891254902
+      },
+      "surface_partition_error": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 8.386346791357203e-07,
+       "maximum": 2.0265579223632812e-06
+      },
+      "surface_target": {
+       "n": 1115,
+       "positive": 1115,
+       "mean": 11113.958744394618,
+       "maximum": 14033.0
+      }
+     }
+    }
+   },
+   "changes": [
+    "code/rendering.py",
+    "code/route.py",
+    "code/surface_loss.py",
+    "code/train.py",
+    "config_C.json"
+   ],
+   "analysis_boot": "d7e48c2d-3e23-430c-91de-37e950966e33"
+  }
+ },
+ "shared_smoke": {
+  "audit": {
+   "arms": [
+    "C",
+    "D",
+    "E"
+   ],
+   "C": {
+    "active": 137,
+    "metrics": {
+     "median_depth": {
+      "n": 137,
+      "positive": 137,
+      "mean": 0.0045827255865990655,
+      "maximum": 0.02274627611041069
+     },
+     "opacity_excluded_l2": {
+      "n": 137,
+      "positive": 137,
+      "mean": 0.00048347748900988023,
+      "maximum": 0.003783302614465356
+     },
+     "opacity_retained_l2": {
+      "n": 137,
+      "positive": 137,
+      "mean": 0.004581463439933901,
+      "maximum": 0.06024966761469841
+     }
+    }
+   },
+   "D": {
+    "active": 165,
+    "metrics": {
+     "median_depth": {
+      "n": 165,
+      "positive": 165,
+      "mean": 0.004780506257983771,
+      "maximum": 0.024389978498220444
+     },
+     "surface_free_loss": {
+      "n": 165,
+      "positive": 0,
+      "mean": 0.0,
+      "maximum": 0.0
+     },
+     "surface_free_mass": {
+      "n": 165,
+      "positive": 165,
+      "mean": 0.056719712145400766,
+      "maximum": 0.14144942164421082
+     },
+     "surface_ge50": {
+      "n": 165,
+      "positive": 69,
+      "mean": 217.12727272727273,
+      "maximum": 2172.0
+     },
+     "surface_loss": {
+      "n": 165,
+      "positive": 165,
+      "mean": 0.02569434724423583,
+      "maximum": 0.03917733207345009
+     },
+     "surface_mass": {
+      "n": 165,
+      "positive": 165,
+      "mean": 0.13568200146158535,
+      "maximum": 0.3031461834907532
+     },
+     "surface_opacity_grad_l2": {
+      "n": 1,
+      "positive": 1,
+      "mean": 0.00042148467036895454,
+      "maximum": 0.00042148467036895454
+     },
+     "surface_partition_error": {
+      "n": 165,
+      "positive": 165,
+      "mean": 4.183162342418324e-07,
+      "maximum": 1.0728836059570312e-06
+     },
+     "surface_target": {
+      "n": 165,
+      "positive": 165,
+      "mean": 10951.775757575757,
+      "maximum": 14033.0
+     }
+    }
+   },
+   "E": {
+    "active": 157,
+    "metrics": {
+     "median_depth": {
+      "n": 157,
+      "positive": 157,
+      "mean": 0.0046033517514640215,
+      "maximum": 0.021857362240552902
+     },
+     "surface_free_loss": {
+      "n": 157,
+      "positive": 157,
+      "mean": 0.00019100470497181334,
+      "maximum": 0.0010499622439965606
+     },
+     "surface_free_mass": {
+      "n": 157,
+      "positive": 157,
+      "mean": 0.055368963154448066,
+      "maximum": 0.12373129278421402
+     },
+     "surface_free_opacity_grad_l2": {
+      "n": 1,
+      "positive": 1,
+      "mean": 4.622828419087455e-05,
+      "maximum": 4.622828419087455e-05
+     },
+     "surface_ge50": {
+      "n": 157,
+      "positive": 65,
+      "mean": 255.28662420382165,
+      "maximum": 2175.0
+     },
+     "surface_loss": {
+      "n": 157,
+      "positive": 157,
+      "mean": 0.024400194671789516,
+      "maximum": 0.03909371420741081
+     },
+     "surface_mass": {
+      "n": 157,
+      "positive": 157,
+      "mean": 0.13552879527875572,
+      "maximum": 0.3043278753757477
+     },
+     "surface_opacity_grad_l2": {
+      "n": 1,
+      "positive": 1,
+      "mean": 0.0002669733657967299,
+      "maximum": 0.0002669733657967299
+     },
+     "surface_partition_error": {
+      "n": 157,
+      "positive": 157,
+      "mean": 4.2567966849940596e-07,
+      "maximum": 1.1920928955078125e-06
+     },
+     "surface_target": {
+      "n": 157,
+      "positive": 157,
+      "mean": 10957.802547770701,
+      "maximum": 14033.0
+     }
+    }
+   }
+  },
+  "hardware": {
+   "build": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+   "gpu": "GPU-5dc2fa2d-0b08-da1d-d3e9-368fe1d932bf, NVIDIA GeForce RTX 4090, 24564 MiB",
+   "boot": "81d5d664-c5be-4dd6-ba60-c7fa80bba356",
+   "torch": "2.2.2+cu118"
+  },
+  "full_restore": {
+   "leaves": 3246,
+   "tensors": 117,
+   "arrays": 20
+  },
+  "max_drift": 0.00024628639221191406,
+  "updates": 2012,
+  "cuda": 851.5302473831168,
+  "replay_cuda": 5.622409881591796,
+  "peak": 8745.01513671875,
+  "first": {
+   "n": 2000,
+   "cameras": {
+    "CAM_FRONT_LEFT": 661,
+    "CAM_FRONT_RIGHT": 672,
+    "CAM_FRONT": 667
+   },
+   "views": 480,
+   "last": 2000,
+   "peak": 8745.01513671875,
+   "seconds": 850.8748834915152,
+   "loss_last": 0.8560429553687573,
+   "counters": {
+    "optimizer_updates": 2000,
+    "deletion_forwards": 44,
+    "witness_updates": 4,
+    "body_updates": 250,
+    "densification_events": 22,
+    "smoke": true
+   },
+   "points": [
+    589466,
+    997952
+   ]
+  },
+  "transition": {
+   "n": 1,
+   "cameras": {
+    "CAM_FRONT_LEFT": 1
+   },
+   "views": 1,
+   "last": 2001,
+   "peak": 6313.2822265625,
+   "seconds": 0.6553638916015625,
+   "loss_last": 0.45542237162590027,
+   "counters": {
+    "optimizer_updates": 2001,
+    "deletion_forwards": 44,
+    "witness_updates": 4,
+    "body_updates": 250,
+    "densification_events": 22,
+    "smoke": true
+   },
+   "points": [
+    589466,
+    997952
+   ]
+  },
+  "evaluation": {
+   "views": 18,
+   "psnr": 20.740194189559155,
+   "sha256": "8b068c4d3e345b98a58eb4ca9986aef71937fed6f142c85e09df196dc397d1c6",
+   "probe": {
+    "raw": 119,
+    "camera": "CAM_FRONT",
+    "held": true,
+    "output": {
+     "file": "119_CAM_FRONT.png",
+     "sha256": "a79e5d9cc9a4934f9c37b31e5f9ec0796493e7ba60628ca9d58cdfac5909e80f",
+     "valid_psnr": 20.38754208713328
+    },
+    "tan": [
+     0.46116227748826677,
+     0.3074415183255112
+    ],
+    "delete_a9": 0.01547294668853283,
+    "composition_mae": 5.8519931123157676e-09
+   }
+  }
+ },
+ "source": "b969082ab85feb51eacf8b3a9d3500eb5c9f422c973e94bcf906a96f82a85b0f",
+ "formal": 15000,
+ "engineering": 2012,
+ "cuda_s": 8230.806964843747,
+ "training_raws": 160,
+ "views": 480,
+ "held_raws": 39,
+ "held_views": 117,
+ "protocol": "Only raw % 5 != 4 used for fitting. Geometry fixed before per-camera fitting. No teacher training or transfer of scene weights.",
+ "code": {
+  "appearance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "appearance/capture.py": "c2aedd66a32fe0f3bb53f8169041dcbc376b1a6926585fb1a654f058b3b92169",
+  "appearance/fit.py": "904b04564c53122c3c5aa10454ff1b6ef935ddf4d7e8d38c938c00de5f0ff78e",
+  "appearance/post.py": "d73602f9b7b0e0669524ee44fdc5862acac81899c3794a4cba08a0f1ad4b7586",
+  "appearance/replay.py": "f36ead13d5d3064eb5ec2239fb8367fb3e7293b3e366f0f4af378d895d1c5865",
+  "appearance/runtime.py": "4196e78f75b159215ea872d04b917f2703678afd2d626dd745416ad65511ca51",
+  "appearance/test_runtime.py": "afe6fe87f6e38169ecaffa35db69a33b9b2a4e24b0ee4b7e946e22825093c47d",
+  "archive_cold.py": "6e5e1ca11a24f29045ed16849086ed55dfbccbda2c860c2072c220508340cc06",
+  "crossroad.py": "8f359a468ec2e05e2f323ffac6feb19f88aea84e50b46a8b5091638c2773154a",
+  "deletion.py": "a73b2593ea727a6fbfe67a95fc072786570509fc63f01d5676b5da1e9bb29f2e",
+  "distill/admit.py": "37fa2e4c9ab65a247d298237dbb65345004da9927fcf20a9f9be6c7785b14a4f",
+  "distill/atomic.py": "1edda48a622a275432bfba2f59fe05cd277f2dad645a1805b91bd8ef11a5f905",
+  "distill/grad.py": "f6994b374a202ad8c1edb816759d5bd89cd614d419825c26df83fcfc9675e080",
+  "distill/projection.py": "27f6767ca121a32d45cffd16b41211d44c803f1a672df7605c4c487fb06fd62f",
+  "distill/refresh.py": "8065763ab695626697dd1cb074d208167bab4b8e9736c0442cf53a30522e3348",
+  "distill/snapshot.py": "a1c9d497aa515ea4d55efd4a70ea620639f9734a9108b2eea09756a7db8d1dc3",
+  "distill/teacher_stage.sh": "0c29644c48c4d5f400b3ffde4e895e656c1c3f0dce982943cc172d79143936ed",
+  "evaluate_road.py": "28164864e91404339d6a23e77b0346d53cd5cf4aab0600ea164cfe105499e426",
+  "evaluate_views.py": "03fde62b84c06d302f70d877686c96153847baa94775457f6726e7c830dea2f8",
+  "export_extra.py": "34d2c6e58f707336c3ffe4319b72ed890a7529277cc7b8822252f6367fab3e1e",
+  "finish.py": "32f3255032201a96a94689539ee9b1fdf8b4ee47838a62984e40be8490203881",
+  "isolate.py": "19efae981d5ca00cca3cf0ccc2781fb3c76bc02d0e8ae20e6d1fa82e2d236168",
+  "mass.py": "f840e3664f432684c7d0c38c2e76a8fdb5e5b9a051aa0eb0974eda3b75fed54d",
+  "package.py": "b969082ab85feb51eacf8b3a9d3500eb5c9f422c973e94bcf906a96f82a85b0f",
+  "post.sh": "a1d6fbec3df4d2c5187c094cff61b182c2acc9f4b7650d0133a807dc93b5a0da",
+  "preflight.py": "147b0ae0c9d7079bfa8e0d599d21532033ebf1b0377d37388092ffda66a80e2b",
+  "prepare.py": "b6eefa34b4b3986f36c631d84cdb539f64cf6f106861f8d64fcdf94265efe7b4",
+  "queue.sh": "989f0758d1de67a4a01da85b34eceebad076b49d91c220455773b16118b37b86",
+  "release.py": "3d7461950a5e02ac7a4d0abf0bdd6e7ed70f10151f068949b96d66817c863726",
+  "render.py": "908a53da11deffa478c79ca110b14ace10b8eb84f5d79dcb140f2a6b9f38af9b",
+  "route.py": "cde293dda2516b47c4a3f51154a9acdce8009f0b589c683dbe7b17ba8490437d",
+  "score.py": "62d08b7e31d288d4517311c95093e2ab6e2edfa84089b6b6eb88ed1424951c80",
+  "source_transform.py": "1864584ff7e70ce63b2b4487076b79596ae1ffae29de28d6df9d88c78cee861d",
+  "stage_space.py": "f37730a6eae20bc2453b7989fb5d25a30900b88d3bd93fd4db11a7212de8fc68",
+  "start.sh": "1cb8077c1ab9ab5b8d5add5b63272a578b7992557badd5389d375712319c231b",
+  "status.sh": "96506ca20e91050ce368c69beb1cb13ea84e89778b877d95553158bdc9e3937f",
+  "surface/check.py": "d61557aa7e5abe38a371e55ea5f6b8396e48322bc4af14c167102252ed316c6e",
+  "surface/surface_loss.py": "93eb7f3a93313d1b6c340b4690d8cdefc5fa9ce81a67bc4ffced06256df23e6a",
+  "teacher_stage.sh": "cea170b42aba4cee7f474e5edab86c8873d5bd9230be0901111e66f6873db6ca",
+  "validation.py": "4846a0d10579e1f95ed8bf59d7f79c6fefa0051ab6c2c8cad972208336a62c0b",
+  "worker.py": "afda33d27aa9ba6e0e358ee5fe02040bcb93d6592c59a43aa8712c07c4d10092"
+ }
+}
