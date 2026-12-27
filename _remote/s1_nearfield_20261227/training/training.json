@@ -1,0 +1,516 @@
+{
+ "source": "9119d05a9b5ca864dd97dadf0a6a810e509e31c1d42ec983e7da9071a54ec3d8",
+ "build": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+ "config": "285304815b739942e77794f3516aa8e3299b63e44ee9aacb23787f1b2b5d1f53",
+ "sources": {
+  "engine/scene/gaussian_model.py": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+  "engine/scene/paper_sgcm.py": "a125907f17e918f43d0060e49f67c42d8b9bf1f7471eabb2b90580b183af2be4",
+  "base_code/train_pair.py": "013ddd85226612776784aab41d8f4ade845a44598ac786d0b6ddeed1b8ba8326",
+  "base_code/front3_data.py": "0ecdf4460ddac5d63483df7967e66bcafacb9d1540ad1b7d410fc4b285021d2d",
+  "base_code/confidence.py": "ea878399eb9203967a881f385b6909a42f8c1ee947a73233e1f087e457b37945",
+  "code/route.py": "cde293dda2516b47c4a3f51154a9acdce8009f0b589c683dbe7b17ba8490437d",
+  "code/train.py": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+  "code/models.py": "76f42b9637219a33b7a8e1954ba5e91dc3e905ff7990892f9ce31fc2bf76c465"
+ },
+ "dual": "bcb3f9b4daee3ac40be71caa525bdc859aa4949bfbabbd892803c76b6addaa17",
+ "steps": {
+  "common_2k": {
+   "initial": 443079,
+   "final": 593826,
+   "first": 1,
+   "last": 2000,
+   "steps_sha": "1aaab5700edb5253b9135f2f7f9c7970b77f2e0eaeb91ba532a6b5f56c3de07c",
+   "log_sha": "d789b15b064d800ea67a8377a777e83350e92fbafd2a5ce16120a3d7da7df63e",
+   "sgcm_sha": "4fde1efeff6b34168932f7cc4fbd257e6425af0b139c5a59aa9f7d519ad8b8e6",
+   "generic_events": 15,
+   "generic_net": 143001,
+   "generic_screen_check_calls": 0,
+   "sgcm_events": 15,
+   "sgcm": {
+    "cloned": 9933,
+    "split_parents": 15506,
+    "pruned": 8336
+   },
+   "post_sgcm_tiny_opacity_removed": 9357,
+   "by_camera": {
+    "CAM_FRONT": {
+     "steps": 667,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 0,
+     "surface_targets": 0,
+     "front_road_updates": 667,
+     "static_depth_updates": 667,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 5,
+      "41": 4,
+      "42": 4,
+      "43": 4,
+      "44": 0,
+      "45": 4,
+      "46": 4,
+      "47": 4,
+      "48": 4
+     }
+    },
+    "CAM_FRONT_LEFT": {
+     "steps": 661,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 352060,
+     "surface_targets": 0,
+     "front_road_updates": 0,
+     "static_depth_updates": 661,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 4,
+      "41": 5,
+      "42": 4,
+      "43": 4,
+      "44": 0,
+      "45": 5,
+      "46": 4,
+      "47": 4,
+      "48": 4
+     }
+    },
+    "CAM_FRONT_RIGHT": {
+     "steps": 672,
+     "raw": 160,
+     "surface_updates": 459,
+     "added_pixels": 8232743,
+     "surface_targets": 5105794,
+     "front_road_updates": 0,
+     "static_depth_updates": 672,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 4,
+      "41": 4,
+      "42": 4,
+      "43": 4,
+      "44": 0,
+      "45": 5,
+      "46": 4,
+      "47": 4,
+      "48": 4
+     }
+    }
+   }
+  },
+  "common_5k": {
+   "initial": 593826,
+   "final": 1039588,
+   "first": 2001,
+   "last": 5000,
+   "steps_sha": "2a2ed357437435d0622101ac702a5a3f03e1843932be2aedb50d177a572c780a",
+   "log_sha": "5c1d0f3e8cbcebbcc7a43c219c672cda3a17b9d05c077fb1b53c4c154d539c02",
+   "sgcm_sha": "7df77e6944b147238ea10f02695c4eb6105de43ed3fef3023d20b005f60264f3",
+   "generic_events": 30,
+   "generic_net": 395741,
+   "generic_screen_check_calls": 20,
+   "sgcm_events": 30,
+   "sgcm": {
+    "cloned": 3642,
+    "split_parents": 108446,
+    "pruned": 25229
+   },
+   "post_sgcm_tiny_opacity_removed": 36838,
+   "by_camera": {
+    "CAM_FRONT": {
+     "steps": 999,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 0,
+     "surface_targets": 0,
+     "front_road_updates": 999,
+     "static_depth_updates": 999,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 5,
+      "41": 6,
+      "42": 6,
+      "43": 6,
+      "44": 0,
+      "45": 7,
+      "46": 7,
+      "47": 7,
+      "48": 6
+     }
+    },
+    "CAM_FRONT_LEFT": {
+     "steps": 1017,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 549262,
+     "surface_targets": 0,
+     "front_road_updates": 0,
+     "static_depth_updates": 1017,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 7,
+      "41": 6,
+      "42": 7,
+      "43": 6,
+      "44": 0,
+      "45": 5,
+      "46": 6,
+      "47": 6,
+      "48": 7
+     }
+    },
+    "CAM_FRONT_RIGHT": {
+     "steps": 984,
+     "raw": 160,
+     "surface_updates": 656,
+     "added_pixels": 11763375,
+     "surface_targets": 7286270,
+     "front_road_updates": 0,
+     "static_depth_updates": 984,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 7,
+      "41": 6,
+      "42": 6,
+      "43": 7,
+      "44": 0,
+      "45": 6,
+      "46": 6,
+      "47": 6,
+      "48": 6
+     }
+    }
+   }
+  },
+  "common_10k": {
+   "initial": 1039588,
+   "final": 1483835,
+   "first": 5001,
+   "last": 10000,
+   "steps_sha": "331959df8feded1da132bd72de890b4cda9b91d614b3e3d0c1f5b5f0ccc899da",
+   "log_sha": "7cf4bbcd2b857acdb075b3b0ff1b295a7501030febbdb051c0729676462c6b58",
+   "sgcm_sha": "b713384c2bbc3c237593c750e0ad2ce38fb27c7378d5b3a4f85100c7d1194c26",
+   "generic_events": 50,
+   "generic_net": 303177,
+   "generic_screen_check_calls": 50,
+   "sgcm_events": 50,
+   "sgcm": {
+    "cloned": 1778,
+    "split_parents": 240312,
+    "pruned": 29921
+   },
+   "post_sgcm_tiny_opacity_removed": 71099,
+   "by_camera": {
+    "CAM_FRONT": {
+     "steps": 1664,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 0,
+     "surface_targets": 0,
+     "front_road_updates": 1664,
+     "static_depth_updates": 1664,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 11,
+      "41": 11,
+      "42": 11,
+      "43": 11,
+      "44": 0,
+      "45": 10,
+      "46": 9,
+      "47": 10,
+      "48": 11
+     }
+    },
+    "CAM_FRONT_LEFT": {
+     "steps": 1657,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 896491,
+     "surface_targets": 0,
+     "front_road_updates": 0,
+     "static_depth_updates": 1657,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 9,
+      "41": 10,
+      "42": 10,
+      "43": 11,
+      "44": 0,
+      "45": 11,
+      "46": 10,
+      "47": 11,
+      "48": 10
+     }
+    },
+    "CAM_FRONT_RIGHT": {
+     "steps": 1679,
+     "raw": 160,
+     "surface_updates": 1140,
+     "added_pixels": 20337119,
+     "surface_targets": 12638659,
+     "front_road_updates": 0,
+     "static_depth_updates": 1679,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 9,
+      "41": 11,
+      "42": 11,
+      "43": 10,
+      "44": 0,
+      "45": 10,
+      "46": 11,
+      "47": 11,
+      "48": 11
+     }
+    }
+   }
+  },
+  "D15": {
+   "initial": 1483835,
+   "final": 1807615,
+   "first": 10001,
+   "last": 15000,
+   "steps_sha": "5287beb732c31321942504db04f96bd6a502e04e4cdb276f385d39692bed6534",
+   "log_sha": "b821b359c0e3714e40330c44fab2ce2bf8b91659d0a668f73eafe2e55e38267f",
+   "sgcm_sha": "08825bd081c222a63f17d2eeb81d7b09aa9533ec91577fe7f503c41ef6ba2eab",
+   "generic_events": 49,
+   "generic_net": 155127,
+   "generic_screen_check_calls": 49,
+   "sgcm_events": 50,
+   "sgcm": {
+    "cloned": 622,
+    "split_parents": 236653,
+    "pruned": 12645
+   },
+   "post_sgcm_tiny_opacity_removed": 55977,
+   "by_camera": {
+    "CAM_FRONT": {
+     "steps": 1664,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 0,
+     "surface_targets": 0,
+     "front_road_updates": 1664,
+     "static_depth_updates": 1664,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 11,
+      "41": 10,
+      "42": 10,
+      "43": 10,
+      "44": 0,
+      "45": 11,
+      "46": 11,
+      "47": 11,
+      "48": 10
+     }
+    },
+    "CAM_FRONT_LEFT": {
+     "steps": 1667,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 898836,
+     "surface_targets": 0,
+     "front_road_updates": 0,
+     "static_depth_updates": 1667,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 11,
+      "41": 10,
+      "42": 10,
+      "43": 10,
+      "44": 0,
+      "45": 11,
+      "46": 12,
+      "47": 11,
+      "48": 10
+     }
+    },
+    "CAM_FRONT_RIGHT": {
+     "steps": 1669,
+     "raw": 160,
+     "surface_updates": 1124,
+     "added_pixels": 20153631,
+     "surface_targets": 12458585,
+     "front_road_updates": 0,
+     "static_depth_updates": 1669,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 12,
+      "41": 10,
+      "42": 10,
+      "43": 11,
+      "44": 0,
+      "45": 10,
+      "46": 10,
+      "47": 10,
+      "48": 11
+     }
+    }
+   }
+  },
+  "H15": {
+   "initial": 1483835,
+   "final": 1812464,
+   "first": 10001,
+   "last": 15000,
+   "steps_sha": "7069c8c64d5fd56584e55474c270bbc21da980dbde7e45e1cd9ef40b8cc1f282",
+   "log_sha": "c740069fdcb07560b50fc7e4ae6c286e5fcf146305039d1eca15d38765799457",
+   "sgcm_sha": "433957e2479c5b0ee2a9dcef45ecdb84c968de15277bb4578a3ec496c92761e3",
+   "generic_events": 49,
+   "generic_net": 164345,
+   "generic_screen_check_calls": 49,
+   "sgcm_events": 50,
+   "sgcm": {
+    "cloned": 634,
+    "split_parents": 234016,
+    "pruned": 13780
+   },
+   "post_sgcm_tiny_opacity_removed": 56586,
+   "by_camera": {
+    "CAM_FRONT": {
+     "steps": 1664,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 0,
+     "surface_targets": 0,
+     "front_road_updates": 1664,
+     "static_depth_updates": 1664,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 11,
+      "41": 10,
+      "42": 10,
+      "43": 10,
+      "44": 0,
+      "45": 11,
+      "46": 11,
+      "47": 11,
+      "48": 10
+     }
+    },
+    "CAM_FRONT_LEFT": {
+     "steps": 1667,
+     "raw": 160,
+     "surface_updates": 0,
+     "added_pixels": 898836,
+     "surface_targets": 0,
+     "front_road_updates": 0,
+     "static_depth_updates": 1667,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 11,
+      "41": 10,
+      "42": 10,
+      "43": 10,
+      "44": 0,
+      "45": 11,
+      "46": 12,
+      "47": 11,
+      "48": 10
+     }
+    },
+    "CAM_FRONT_RIGHT": {
+     "steps": 1669,
+     "raw": 160,
+     "surface_updates": 1124,
+     "added_pixels": 20153631,
+     "surface_targets": 12458585,
+     "front_road_updates": 0,
+     "static_depth_updates": 1669,
+     "free_space_updates": 0,
+     "around_044": {
+      "40": 12,
+      "41": 10,
+      "42": 10,
+      "43": 11,
+      "44": 0,
+      "45": 10,
+      "46": 10,
+      "47": 10,
+      "48": 11
+     }
+    }
+   }
+  }
+ },
+ "resets": {
+  "D15": [
+   {
+    "stage": "before",
+    "step": 12000,
+    "max_opacity": 0.9918414354324341,
+    "static": 1644798
+   },
+   {
+    "stage": "after",
+    "step": 12000,
+    "max_opacity": 0.009999998845160007,
+    "static": 1644798
+   }
+  ],
+  "H15": [
+   {
+    "stage": "before",
+    "step": 12000,
+    "max_opacity": 0.9696769118309021,
+    "static": 1657241
+   },
+   {
+    "stage": "after",
+    "step": 12000,
+    "max_opacity": 0.009999998845160007,
+    "static": 1657241
+   }
+  ]
+ },
+ "init": {
+  "rows_before": 458898,
+  "removed": 15819,
+  "rows_after": 443079,
+  "roads_retained": 15927,
+  "ply_rows": 482771,
+  "original_static_kept": 442971,
+  "original_static_excluded": 17300,
+  "observed_road_seeds": 15927,
+  "after_dynamic_distance": 460271
+ },
+ "cpu_radius_probe": {
+  "standard": {
+   "surviving_tags": [
+    0.0,
+    1.0,
+    4.0,
+    4.0
+   ],
+   "radii": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grad_is_none": true
+  },
+  "prune_only_counterfactual": {
+   "surviving_tags": [
+    1.0,
+    4.0
+   ],
+   "radii": [
+    2.0,
+    2.0
+   ],
+   "grad_is_none": true
+  },
+  "screen_limit_px": 5,
+  "tags": {
+   "0": "50px radius, ordinary world size",
+   "1": "small",
+   "2": "opacity 0.002",
+   "3": "world sigma 0.12",
+   "4": "clone candidate"
+  },
+  "scope": "Synthetic CPU probe of GaussianModel source with identity rotations and disabled lineage hooks. No checkpoint or scene updates."
+ }
+}

@@ -1,0 +1,708 @@
+{
+ "source": "a9961c1f53eaa41197522a4de2e7b7a7bacbca6d3518f3070ab362b450c291fa",
+ "run": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+ "sources": {
+  "code/models.py": "76f42b9637219a33b7a8e1954ba5e91dc3e905ff7990892f9ce31fc2bf76c465",
+  "base_code/confidence.py": "ea878399eb9203967a881f385b6909a42f8c1ee947a73233e1f087e457b37945",
+  "base_code/editable_models.py": "bc8cfda919aeba6b5f6dd086da802c0dfe61f79235b4dcff3331219c85fdc060",
+  "engine/scene/gaussian_model.py": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+  "engine/scene/hybrid_sgcm_helpers.py": "d01cb8a13c81a13f561bfa07671ae197cd81c4bad3a93e5ac0bd99c3273673d2",
+  "engine/scene/paper_sgcm.py": "a125907f17e918f43d0060e49f67c42d8b9bf1f7471eabb2b90580b183af2be4"
+ },
+ "observed_uid_sha256": "a1e5753a380d763bbedc8a724ac0671d49099c80ad76fa520acd4cb9d6dd15fd",
+ "seed": 394304,
+ "raw": 44,
+ "camera": "CAM_FRONT_LEFT",
+ "target": "a11",
+ "eligible": 588,
+ "clone_gate": {
+  "static_t_grad": false,
+  "no_time_split": true,
+  "min_screen_grad": 0.00017,
+  "max_sigma_m": "0.01 * max(1, norm(xyz_model) * scene_extent - 1) * editable_raster_unit_scale",
+  "base_m": 0.5305060651707688
+ },
+ "logic": [
+  "Generic batches first allocate a contiguous clone prefix, then a suffix containing two copies of the same ordered parent lineage list, S children per copy.",
+  "The SGCM additions between adjacent generic steps are known from cloned + 2 * split_parents before any child rejections.",
+  "Use surviving UID boundaries to bound the exclusive batch end E and starting UID. No assumptions on the lineage of missing rows.",
+  "For every possible E and S, two surviving split children at E-k and E-k-S must have equal lineage for each k from 1 through S.",
+  "Only mismatches of observed siblings disprove a suffix. A zero-length suffix is always included.",
+  "A row strictly preceding every compatible split suffix must have been born by cloning. The ancestral path is not identified."
+ ],
+ "by_birth": {
+  "3800": {
+   "n": 1,
+   "first": 1210628,
+   "last": 1210628,
+   "batch_start_lower": 1200669,
+   "end_range": [
+    1214461,
+    1214461
+   ],
+   "allocations_tested": 6897,
+   "compatible": 21,
+   "max_matched_pairs": 169,
+   "split_count_max": 496,
+   "split_start_lower": 1213469,
+   "gap": 2841,
+   "certain_clone": 1,
+   "seed_survivors": 19,
+   "seed_certain_clones": 19
+  },
+  "4000": {
+   "n": 1,
+   "first": 1278927,
+   "last": 1278927,
+   "batch_start_lower": 1264619,
+   "end_range": [
+    1281285,
+    1281286
+   ],
+   "allocations_tested": 16668,
+   "compatible": 14,
+   "max_matched_pairs": 178,
+   "split_count_max": 552,
+   "split_start_lower": 1280181,
+   "gap": 1254,
+   "certain_clone": 1,
+   "seed_survivors": 16,
+   "seed_certain_clones": 16
+  },
+  "6000": {
+   "n": 1,
+   "first": 1796442,
+   "last": 1796442,
+   "batch_start_lower": 1788265,
+   "end_range": [
+    1809744,
+    1809746
+   ],
+   "allocations_tested": 32222,
+   "compatible": 46,
+   "max_matched_pairs": 211,
+   "split_count_max": 609,
+   "split_start_lower": 1808526,
+   "gap": 12084,
+   "certain_clone": 1,
+   "seed_survivors": 115,
+   "seed_certain_clones": 115
+  },
+  "8500": {
+   "n": 1,
+   "first": 2416061,
+   "last": 2416061,
+   "batch_start_lower": 2403209,
+   "end_range": [
+    2421628,
+    2421633
+   ],
+   "allocations_tested": 55269,
+   "compatible": 85,
+   "max_matched_pairs": 273,
+   "split_count_max": 622,
+   "split_start_lower": 2420384,
+   "gap": 4323,
+   "certain_clone": 1,
+   "seed_survivors": 159,
+   "seed_certain_clones": 159
+  },
+  "8800": {
+   "n": 2,
+   "first": 2503458,
+   "last": 2505849,
+   "batch_start_lower": 2492069,
+   "end_range": [
+    2507445,
+    2507451
+   ],
+   "allocations_tested": 53832,
+   "compatible": 63,
+   "max_matched_pairs": 231,
+   "split_count_max": 549,
+   "split_start_lower": 2506347,
+   "gap": 498,
+   "certain_clone": 2,
+   "seed_survivors": 197,
+   "seed_certain_clones": 197
+  },
+  "9200": {
+   "n": 1,
+   "first": 2625504,
+   "last": 2625504,
+   "batch_start_lower": 2614778,
+   "end_range": [
+    2627734,
+    2627742
+   ],
+   "allocations_tested": 58327,
+   "compatible": 157,
+   "max_matched_pairs": 63,
+   "split_count_max": 168,
+   "split_start_lower": 2627400,
+   "gap": 1896,
+   "certain_clone": 1,
+   "seed_survivors": 217,
+   "seed_certain_clones": 217
+  },
+  "9500": {
+   "n": 1,
+   "first": 2696191,
+   "last": 2696191,
+   "batch_start_lower": 2686651,
+   "end_range": [
+    2696839,
+    2696840
+   ],
+   "allocations_tested": 10190,
+   "compatible": 35,
+   "max_matched_pairs": 59,
+   "split_count_max": 228,
+   "split_start_lower": 2696383,
+   "gap": 192,
+   "certain_clone": 1,
+   "seed_survivors": 144,
+   "seed_certain_clones": 144
+  },
+  "10700": {
+   "n": 1,
+   "first": 2959918,
+   "last": 2959918,
+   "batch_start_lower": 2949254,
+   "end_range": [
+    2963534,
+    2963536
+   ],
+   "allocations_tested": 21424,
+   "compatible": 31,
+   "max_matched_pairs": 228,
+   "split_count_max": 499,
+   "split_start_lower": 2962536,
+   "gap": 2618,
+   "certain_clone": 1,
+   "seed_survivors": 224,
+   "seed_certain_clones": 224
+  },
+  "10900": {
+   "n": 2,
+   "first": 2999131,
+   "last": 2999453,
+   "batch_start_lower": 2988476,
+   "end_range": [
+    3001707,
+    3001707
+   ],
+   "allocations_tested": 6616,
+   "compatible": 4,
+   "max_matched_pairs": 167,
+   "split_count_max": 389,
+   "split_start_lower": 3000929,
+   "gap": 1476,
+   "certain_clone": 2,
+   "seed_survivors": 51,
+   "seed_certain_clones": 51
+  },
+  "11400": {
+   "n": 2,
+   "first": 3137039,
+   "last": 3138131,
+   "batch_start_lower": 3125703,
+   "end_range": [
+    3140441,
+    3140445
+   ],
+   "allocations_tested": 36854,
+   "compatible": 22,
+   "max_matched_pairs": 227,
+   "split_count_max": 472,
+   "split_start_lower": 3139497,
+   "gap": 1366,
+   "certain_clone": 2,
+   "seed_survivors": 98,
+   "seed_certain_clones": 98
+  },
+  "11500": {
+   "n": 2,
+   "first": 3151212,
+   "last": 3151441,
+   "batch_start_lower": 3141761,
+   "end_range": [
+    3154099,
+    3154099
+   ],
+   "allocations_tested": 6170,
+   "compatible": 2,
+   "max_matched_pairs": 179,
+   "split_count_max": 374,
+   "split_start_lower": 3153351,
+   "gap": 1910,
+   "certain_clone": 2,
+   "seed_survivors": 173,
+   "seed_certain_clones": 173
+  },
+  "11600": {
+   "n": 2,
+   "first": 3176477,
+   "last": 3177069,
+   "batch_start_lower": 3166796,
+   "end_range": [
+    3181442,
+    3181442
+   ],
+   "allocations_tested": 7324,
+   "compatible": 2,
+   "max_matched_pairs": 198,
+   "split_count_max": 423,
+   "split_start_lower": 3180596,
+   "gap": 3527,
+   "certain_clone": 2,
+   "seed_survivors": 27,
+   "seed_certain_clones": 27
+  },
+  "11700": {
+   "n": 7,
+   "first": 3200888,
+   "last": 3200947,
+   "batch_start_lower": 3190134,
+   "end_range": [
+    3203367,
+    3203367
+   ],
+   "allocations_tested": 6617,
+   "compatible": 3,
+   "max_matched_pairs": 253,
+   "split_count_max": 496,
+   "split_start_lower": 3202375,
+   "gap": 1428,
+   "certain_clone": 7,
+   "seed_survivors": 399,
+   "seed_certain_clones": 399
+  },
+  "11800": {
+   "n": 20,
+   "first": 3214007,
+   "last": 3217706,
+   "batch_start_lower": 3204839,
+   "end_range": [
+    3218912,
+    3218918
+   ],
+   "allocations_tested": 49271,
+   "compatible": 43,
+   "max_matched_pairs": 240,
+   "split_count_max": 466,
+   "split_start_lower": 3217982,
+   "gap": 276,
+   "certain_clone": 20,
+   "seed_survivors": 160,
+   "seed_certain_clones": 160
+  },
+  "12000": {
+   "n": 41,
+   "first": 3259406,
+   "last": 3263846,
+   "batch_start_lower": 3251846,
+   "end_range": [
+    3265925,
+    3265930
+   ],
+   "allocations_tested": 42249,
+   "compatible": 28,
+   "max_matched_pairs": 214,
+   "split_count_max": 454,
+   "split_start_lower": 3265018,
+   "gap": 1172,
+   "certain_clone": 41,
+   "seed_survivors": 720,
+   "seed_certain_clones": 720
+  },
+  "12100": {
+   "n": 3,
+   "first": 3284995,
+   "last": 3285877,
+   "batch_start_lower": 3278352,
+   "end_range": [
+    3286914,
+    3286915
+   ],
+   "allocations_tested": 8564,
+   "compatible": 11,
+   "max_matched_pairs": 23,
+   "split_count_max": 49,
+   "split_start_lower": 3286816,
+   "gap": 939,
+   "certain_clone": 3,
+   "seed_survivors": 309,
+   "seed_certain_clones": 309
+  },
+  "12200": {
+   "n": 5,
+   "first": 3299564,
+   "last": 3300473,
+   "batch_start_lower": 3289109,
+   "end_range": [
+    3300874,
+    3300876
+   ],
+   "allocations_tested": 17651,
+   "compatible": 12,
+   "max_matched_pairs": 64,
+   "split_count_max": 130,
+   "split_start_lower": 3300614,
+   "gap": 141,
+   "certain_clone": 5,
+   "seed_survivors": 28,
+   "seed_certain_clones": 28
+  },
+  "12300": {
+   "n": 24,
+   "first": 3327245,
+   "last": 3330300,
+   "batch_start_lower": 3320874,
+   "end_range": [
+    3330815,
+    3330815
+   ],
+   "allocations_tested": 4971,
+   "compatible": 3,
+   "max_matched_pairs": 46,
+   "split_count_max": 157,
+   "split_start_lower": 3330501,
+   "gap": 201,
+   "certain_clone": 24,
+   "seed_survivors": 283,
+   "seed_certain_clones": 283
+  },
+  "12400": {
+   "n": 7,
+   "first": 3357577,
+   "last": 3358884,
+   "batch_start_lower": 3350814,
+   "end_range": [
+    3359445,
+    3359445
+   ],
+   "allocations_tested": 4316,
+   "compatible": 10,
+   "max_matched_pairs": 63,
+   "split_count_max": 172,
+   "split_start_lower": 3359101,
+   "gap": 217,
+   "certain_clone": 7,
+   "seed_survivors": 293,
+   "seed_certain_clones": 293
+  },
+  "12600": {
+   "n": 61,
+   "first": 3394380,
+   "last": 3397449,
+   "batch_start_lower": 3388899,
+   "end_range": [
+    3398488,
+    3398491
+   ],
+   "allocations_tested": 19184,
+   "compatible": 27,
+   "max_matched_pairs": 49,
+   "split_count_max": 155,
+   "split_start_lower": 3398178,
+   "gap": 729,
+   "certain_clone": 61,
+   "seed_survivors": 641,
+   "seed_certain_clones": 641
+  },
+  "12700": {
+   "n": 4,
+   "first": 3408309,
+   "last": 3408412,
+   "batch_start_lower": 3398970,
+   "end_range": [
+    3408989,
+    3408993
+   ],
+   "allocations_tested": 25056,
+   "compatible": 39,
+   "max_matched_pairs": 54,
+   "split_count_max": 160,
+   "split_start_lower": 3408669,
+   "gap": 257,
+   "certain_clone": 4,
+   "seed_survivors": 227,
+   "seed_certain_clones": 227
+  },
+  "12800": {
+   "n": 8,
+   "first": 3418812,
+   "last": 3418950,
+   "batch_start_lower": 3409175,
+   "end_range": [
+    3420207,
+    3420209
+   ],
+   "allocations_tested": 16552,
+   "compatible": 25,
+   "max_matched_pairs": 111,
+   "split_count_max": 265,
+   "split_start_lower": 3419677,
+   "gap": 727,
+   "certain_clone": 8,
+   "seed_survivors": 136,
+   "seed_certain_clones": 136
+  },
+  "12900": {
+   "n": 37,
+   "first": 3430056,
+   "last": 3432283,
+   "batch_start_lower": 3422885,
+   "end_range": [
+    3434163,
+    3434173
+   ],
+   "allocations_tested": 62065,
+   "compatible": 107,
+   "max_matched_pairs": 114,
+   "split_count_max": 250,
+   "split_start_lower": 3433671,
+   "gap": 1388,
+   "certain_clone": 37,
+   "seed_survivors": 546,
+   "seed_certain_clones": 546
+  },
+  "13200": {
+   "n": 4,
+   "first": 3478479,
+   "last": 3479226,
+   "batch_start_lower": 3472423,
+   "end_range": [
+    3481155,
+    3481163
+   ],
+   "allocations_tested": 39319,
+   "compatible": 65,
+   "max_matched_pairs": 85,
+   "split_count_max": 214,
+   "split_start_lower": 3480727,
+   "gap": 1501,
+   "certain_clone": 4,
+   "seed_survivors": 213,
+   "seed_certain_clones": 213
+  },
+  "13300": {
+   "n": 44,
+   "first": 3487361,
+   "last": 3489926,
+   "batch_start_lower": 3482975,
+   "end_range": [
+    3490764,
+    3490767
+   ],
+   "allocations_tested": 15584,
+   "compatible": 25,
+   "max_matched_pairs": 83,
+   "split_count_max": 218,
+   "split_start_lower": 3490328,
+   "gap": 402,
+   "certain_clone": 44,
+   "seed_survivors": 554,
+   "seed_certain_clones": 554
+  },
+  "13400": {
+   "n": 4,
+   "first": 3501926,
+   "last": 3503995,
+   "batch_start_lower": 3492408,
+   "end_range": [
+    3505763,
+    3505764
+   ],
+   "allocations_tested": 13357,
+   "compatible": 21,
+   "max_matched_pairs": 239,
+   "split_count_max": 443,
+   "split_start_lower": 3504877,
+   "gap": 882,
+   "certain_clone": 4,
+   "seed_survivors": 389,
+   "seed_certain_clones": 389
+  },
+  "13500": {
+   "n": 24,
+   "first": 3513716,
+   "last": 3515687,
+   "batch_start_lower": 3505785,
+   "end_range": [
+    3517756,
+    3517757
+   ],
+   "allocations_tested": 11973,
+   "compatible": 10,
+   "max_matched_pairs": 159,
+   "split_count_max": 311,
+   "split_start_lower": 3517134,
+   "gap": 1447,
+   "certain_clone": 24,
+   "seed_survivors": 529,
+   "seed_certain_clones": 529
+  },
+  "13600": {
+   "n": 6,
+   "first": 3544141,
+   "last": 3544185,
+   "batch_start_lower": 3537029,
+   "end_range": [
+    3545063,
+    3545063
+   ],
+   "allocations_tested": 4018,
+   "compatible": 7,
+   "max_matched_pairs": 134,
+   "split_count_max": 258,
+   "split_start_lower": 3544547,
+   "gap": 362,
+   "certain_clone": 6,
+   "seed_survivors": 24,
+   "seed_certain_clones": 24
+  },
+  "13700": {
+   "n": 4,
+   "first": 3561489,
+   "last": 3561500,
+   "batch_start_lower": 3548659,
+   "end_range": [
+    3562229,
+    3562231
+   ],
+   "allocations_tested": 20359,
+   "compatible": 26,
+   "max_matched_pairs": 161,
+   "split_count_max": 317,
+   "split_start_lower": 3561597,
+   "gap": 97,
+   "certain_clone": 4,
+   "seed_survivors": 1035,
+   "seed_certain_clones": 1035
+  },
+  "13800": {
+   "n": 56,
+   "first": 3570737,
+   "last": 3574213,
+   "batch_start_lower": 3564590,
+   "end_range": [
+    3574918,
+    3574922
+   ],
+   "allocations_tested": 25829,
+   "compatible": 35,
+   "max_matched_pairs": 195,
+   "split_count_max": 327,
+   "split_start_lower": 3574264,
+   "gap": 51,
+   "certain_clone": 56,
+   "seed_survivors": 515,
+   "seed_certain_clones": 515
+  },
+  "14000": {
+   "n": 3,
+   "first": 3613145,
+   "last": 3613331,
+   "batch_start_lower": 3606251,
+   "end_range": [
+    3614834,
+    3614836
+   ],
+   "allocations_tested": 12878,
+   "compatible": 26,
+   "max_matched_pairs": 127,
+   "split_count_max": 257,
+   "split_start_lower": 3614320,
+   "gap": 989,
+   "certain_clone": 3,
+   "seed_survivors": 18,
+   "seed_certain_clones": 18
+  },
+  "14200": {
+   "n": 106,
+   "first": 3651740,
+   "last": 3656240,
+   "batch_start_lower": 3645160,
+   "end_range": [
+    3658644,
+    3658645
+   ],
+   "allocations_tested": 13486,
+   "compatible": 12,
+   "max_matched_pairs": 194,
+   "split_count_max": 369,
+   "split_start_lower": 3657906,
+   "gap": 1666,
+   "certain_clone": 106,
+   "seed_survivors": 890,
+   "seed_certain_clones": 890
+  },
+  "14400": {
+   "n": 45,
+   "first": 3714220,
+   "last": 3717873,
+   "batch_start_lower": 3708125,
+   "end_range": [
+    3719738,
+    3719744
+   ],
+   "allocations_tested": 40661,
+   "compatible": 41,
+   "max_matched_pairs": 218,
+   "split_count_max": 368,
+   "split_start_lower": 3719008,
+   "gap": 1135,
+   "certain_clone": 45,
+   "seed_survivors": 330,
+   "seed_certain_clones": 330
+  },
+  "14600": {
+   "n": 55,
+   "first": 3748356,
+   "last": 3752166,
+   "batch_start_lower": 3742251,
+   "end_range": [
+    3754016,
+    3754022
+   ],
+   "allocations_tested": 41193,
+   "compatible": 47,
+   "max_matched_pairs": 275,
+   "split_count_max": 412,
+   "split_start_lower": 3753192,
+   "gap": 1026,
+   "certain_clone": 55,
+   "seed_survivors": 457,
+   "seed_certain_clones": 457
+  },
+  "14900": {
+   "n": 3,
+   "first": 3816516,
+   "last": 3816645,
+   "batch_start_lower": 3807843,
+   "end_range": [
+    3820779,
+    3820779
+   ],
+   "allocations_tested": 6469,
+   "compatible": 5,
+   "max_matched_pairs": 420,
+   "split_count_max": 477,
+   "split_start_lower": 3819825,
+   "gap": 3180,
+   "certain_clone": 3,
+   "seed_survivors": 974,
+   "seed_certain_clones": 974
+  }
+ },
+ "n": 588,
+ "allocations_tested": 813415,
+ "compatible": 1110,
+ "certain_clone": 588,
+ "seed_survivors": 11110,
+ "seed_certain_clones": 11110,
+ "smallest_gap": 51,
+ "matched_pairs_min": 23
+}

@@ -1,0 +1,700 @@
+{
+ "source": "99e50dd03ee275ea97a82d6e592fa10c58c83d0e02ba9cec62e0d987e8bf2840",
+ "manifest": "5dc3844edfa4f4dbcd53d3f8532a043fd50aa100fa9b5745455f89a86617bcee",
+ "clip_views": 48,
+ "mask": "8edae7ee9d4cd78a67ddc2c6e9cf5cc279d79ae6fc7e056ad152436af925939c",
+ "top_source": "286c3b2f627234a85a67005589b577bf4358e9a6a947aef2c42587807d1a1912",
+ "labels": [
+  "H15",
+  "suppressed"
+ ],
+ "native_lost90": 43,
+ "raw045": {
+  "raw": 45,
+  "camera": "CAM_FRONT_LEFT",
+  "lost": 43,
+  "components": [
+   43
+  ],
+  "box": [
+   447,
+   339,
+   462,
+   349
+  ],
+  "coarse_semantic_proxy": {
+   "9": 25,
+   "13": 18
+  },
+  "even": 11,
+  "even_valid": 11,
+  "even_semantic": {
+   "9": 7,
+   "13": 4
+  },
+  "even_reference": [
+   {
+    "x": 450,
+    "y": 346,
+    "semantic": 9,
+    "static_ref": 62.353179931640625,
+    "moving_ref": 0.0,
+    "alpha": [
+     0.9100365042686462,
+     0.4728873372077942
+    ],
+    "z": [
+     1.955456256866455,
+     15.457293510437012
+    ]
+   }
+  ],
+  "alpha": [
+   {
+    "mean": 0.907541,
+    "min": 0.9000246524810791,
+    "max": 0.9178091287612915
+   },
+   {
+    "mean": 0.479869,
+    "min": 0.452318012714386,
+    "max": 0.4988131821155548
+   }
+  ],
+  "z": [
+   {
+    "mean": 2.050519,
+    "min": 1.8815475702285767,
+    "max": 2.868164539337158
+   },
+   {
+    "mean": 15.607694,
+    "min": 13.981109619140625,
+    "max": 22.65882682800293
+   }
+  ],
+  "static": [
+   {
+    "mean": 0.907541,
+    "min": 0.9000246524810791,
+    "max": 0.9178091287612915
+   },
+   {
+    "mean": 0.479869,
+    "min": 0.452318012714386,
+    "max": 0.4988131821155548
+   }
+  ],
+  "a11": [
+   {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  ],
+  "new_weak": 0
+ },
+ "coverage": {
+  "road": {
+   "n": 28751,
+   "covered": [
+    28405,
+    28028
+   ],
+   "weak": [
+    0,
+    0
+   ],
+   "lost90": 0,
+   "lost50": 377,
+   "gain50": 0
+  },
+  "poles_lights_signs": {
+   "n": 4632,
+   "covered": [
+    4606,
+    4570
+   ],
+   "weak": [
+    0,
+    0
+   ],
+   "lost90": 0,
+   "lost50": 36,
+   "gain50": 0
+  },
+  "vehicle": {
+   "n": 4820,
+   "covered": [
+    4715,
+    4371
+   ],
+   "weak": [
+    0,
+    0
+   ],
+   "lost90": 4,
+   "lost50": 344,
+   "gain50": 0
+  },
+  "other": {
+   "n": 91485,
+   "covered": [
+    91103,
+    90445
+   ],
+   "weak": [
+    0,
+    0
+   ],
+   "lost90": 7,
+   "lost50": 658,
+   "gain50": 0
+  }
+ },
+ "metrics": {
+  "primary": {
+   "road": {
+    "n": 6401,
+    "joint": 6365,
+    "mae": [
+     9.141066,
+     5.693038
+    ],
+    "better_1cm": 5683,
+    "worse_1cm": 653,
+    "better_10cm": 5395,
+    "worse_10cm": 530,
+    "covered": [
+     6382,
+     6365
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     898,
+     2033
+    ],
+    "gain": 1275,
+    "lost": 140
+   },
+   "poles_lights_signs": {
+    "n": 991,
+    "joint": 987,
+    "mae": [
+     15.958615,
+     12.09159
+    ],
+    "better_1cm": 960,
+    "worse_1cm": 25,
+    "better_10cm": 855,
+    "worse_10cm": 24,
+    "covered": [
+     988,
+     987
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     14,
+     49
+    ],
+    "gain": 38,
+    "lost": 3
+   },
+   "vehicle": {
+    "n": 356,
+    "joint": 356,
+    "mae": [
+     30.693404,
+     15.519529
+    ],
+    "better_1cm": 354,
+    "worse_1cm": 1,
+    "better_10cm": 354,
+    "worse_10cm": 1,
+    "covered": [
+     356,
+     356
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     1,
+     9
+    ],
+    "gain": 8,
+    "lost": 0
+   },
+   "other": {
+    "n": 13770,
+    "joint": 13713,
+    "mae": [
+     24.452389,
+     19.625519
+    ],
+    "better_1cm": 13495,
+    "worse_1cm": 81,
+    "better_10cm": 13186,
+    "worse_10cm": 80,
+    "covered": [
+     13755,
+     13713
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     118,
+     363
+    ],
+    "gain": 256,
+    "lost": 11
+   }
+  },
+  "held": {
+   "road": {
+    "n": 1214,
+    "joint": 1190,
+    "mae": [
+     8.200747,
+     4.877963
+    ],
+    "better_1cm": 1027,
+    "worse_1cm": 157,
+    "better_10cm": 977,
+    "worse_10cm": 146,
+    "covered": [
+     1198,
+     1190
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     159,
+     332
+    ],
+    "gain": 224,
+    "lost": 51
+   },
+   "poles_lights_signs": {
+    "n": 524,
+    "joint": 524,
+    "mae": [
+     16.920574,
+     13.831745
+    ],
+    "better_1cm": 504,
+    "worse_1cm": 19,
+    "better_10cm": 430,
+    "worse_10cm": 18,
+    "covered": [
+     524,
+     524
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     13,
+     34
+    ],
+    "gain": 24,
+    "lost": 3
+   },
+   "vehicle": {
+    "n": 157,
+    "joint": 157,
+    "mae": [
+     28.763151,
+     10.688425
+    ],
+    "better_1cm": 157,
+    "worse_1cm": 0,
+    "better_10cm": 157,
+    "worse_10cm": 0,
+    "covered": [
+     157,
+     157
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     0,
+     0
+    ],
+    "gain": 0,
+    "lost": 0
+   },
+   "other": {
+    "n": 934,
+    "joint": 907,
+    "mae": [
+     23.367926,
+     21.474352
+    ],
+    "better_1cm": 873,
+    "worse_1cm": 0,
+    "better_10cm": 784,
+    "worse_10cm": 0,
+    "covered": [
+     924,
+     907
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     0,
+     0
+    ],
+    "gain": 0,
+    "lost": 0
+   }
+  },
+  "top_cp": {
+   "road": {
+    "n": 6105,
+    "joint": 6071,
+    "mae": [
+     8.831087,
+     5.407546
+    ],
+    "better_1cm": 5570,
+    "worse_1cm": 473,
+    "better_10cm": 5310,
+    "worse_10cm": 384,
+    "covered": [
+     6092,
+     6071
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     808,
+     1836
+    ],
+    "gain": 1141,
+    "lost": 113
+   },
+   "poles_lights_signs": {
+    "n": 1032,
+    "joint": 1025,
+    "mae": [
+     14.896022,
+     11.815713
+    ],
+    "better_1cm": 965,
+    "worse_1cm": 57,
+    "better_10cm": 866,
+    "worse_10cm": 57,
+    "covered": [
+     1030,
+     1025
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     9,
+     43
+    ],
+    "gain": 35,
+    "lost": 1
+   },
+   "vehicle": {
+    "n": 356,
+    "joint": 356,
+    "mae": [
+     30.693404,
+     15.519529
+    ],
+    "better_1cm": 354,
+    "worse_1cm": 1,
+    "better_10cm": 354,
+    "worse_10cm": 1,
+    "covered": [
+     356,
+     356
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     1,
+     9
+    ],
+    "gain": 8,
+    "lost": 0
+   },
+   "other": {
+    "n": 12235,
+    "joint": 12194,
+    "mae": [
+     24.018468,
+     19.167135
+    ],
+    "better_1cm": 11985,
+    "worse_1cm": 74,
+    "better_10cm": 11732,
+    "worse_10cm": 69,
+    "covered": [
+     12223,
+     12194
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     105,
+     376
+    ],
+    "gain": 279,
+    "lost": 8
+   }
+  },
+  "geometry_only": {
+   "road": {
+    "n": 9135,
+    "joint": 9066,
+    "mae": [
+     7.698852,
+     5.21438
+    ],
+    "better_1cm": 7828,
+    "worse_1cm": 1208,
+    "better_10cm": 6808,
+    "worse_10cm": 911,
+    "covered": [
+     9088,
+     9066
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     1658,
+     2864
+    ],
+    "gain": 1404,
+    "lost": 198
+   },
+   "poles_lights_signs": {
+    "n": 1205,
+    "joint": 1199,
+    "mae": [
+     14.796398,
+     11.575966
+    ],
+    "better_1cm": 1160,
+    "worse_1cm": 37,
+    "better_10cm": 956,
+    "worse_10cm": 30,
+    "covered": [
+     1200,
+     1199
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     26,
+     66
+    ],
+    "gain": 44,
+    "lost": 4
+   },
+   "vehicle": {
+    "n": 406,
+    "joint": 406,
+    "mae": [
+     30.120955,
+     16.769685
+    ],
+    "better_1cm": 404,
+    "worse_1cm": 2,
+    "better_10cm": 403,
+    "worse_10cm": 2,
+    "covered": [
+     406,
+     406
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     6,
+     18
+    ],
+    "gain": 12,
+    "lost": 0
+   },
+   "other": {
+    "n": 16135,
+    "joint": 16073,
+    "mae": [
+     23.638084,
+     19.447984
+    ],
+    "better_1cm": 15925,
+    "worse_1cm": 145,
+    "better_10cm": 15095,
+    "worse_10cm": 141,
+    "covered": [
+     16115,
+     16073
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     220,
+     493
+    ],
+    "gain": 290,
+    "lost": 17
+   }
+  },
+  "vehicle_bg": {
+   "road": {
+    "n": 0,
+    "joint": 0,
+    "mae": [
+     null,
+     null
+    ],
+    "better_1cm": 0,
+    "worse_1cm": 0,
+    "better_10cm": 0,
+    "worse_10cm": 0,
+    "covered": [
+     0,
+     0
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     0,
+     0
+    ],
+    "gain": 0,
+    "lost": 0
+   },
+   "poles_lights_signs": {
+    "n": 0,
+    "joint": 0,
+    "mae": [
+     null,
+     null
+    ],
+    "better_1cm": 0,
+    "worse_1cm": 0,
+    "better_10cm": 0,
+    "worse_10cm": 0,
+    "covered": [
+     0,
+     0
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     0,
+     0
+    ],
+    "gain": 0,
+    "lost": 0
+   },
+   "vehicle": {
+    "n": 294,
+    "joint": 289,
+    "mae": [
+     29.708821,
+     22.259768
+    ],
+    "better_1cm": 286,
+    "worse_1cm": 3,
+    "better_10cm": 283,
+    "worse_10cm": 3,
+    "covered": [
+     294,
+     289
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     2,
+     20
+    ],
+    "gain": 18,
+    "lost": 0
+   },
+   "other": {
+    "n": 0,
+    "joint": 0,
+    "mae": [
+     null,
+     null
+    ],
+    "better_1cm": 0,
+    "worse_1cm": 0,
+    "better_10cm": 0,
+    "worse_10cm": 0,
+    "covered": [
+     0,
+     0
+    ],
+    "weak": [
+     0,
+     0
+    ],
+    "pass_z": [
+     0,
+     0
+    ],
+    "gain": 0,
+    "lost": 0
+   }
+  }
+ },
+ "protocol": [
+  "Valid 480 sensor cells indexed at 960 even x,y. primary requires any calibrated 8-bit RGB channel change. held restricts to raw 039,044,049,054.",
+  "Road trainId 0, poles/lights/signs 5 through 7, vehicles 13 through 18. Remaining labels count as other. Semantic labels are proxies.",
+  "Primary depth uses the nearest static five-LiDAR return (boxes excluded). Vehicle surfaces use the corrected nearest visible TOP first-return projection with matching tracked owner, box and vehicle semantic.",
+  "top_cp uses only visible TOP first returns for all classes. vehicle_bg uses static returns behind semantic vehicles as a background diagnostic, never vehicle surface truth.",
+  "geometry_only selects depth changes above 1 cm or alpha changes above 0.001 independent of RGB. Depth MAE and paired error changes require alpha >= .5 for both. Pass requires alpha >= .5 and absolute Z error <= 0.15 + 0.025 Z m. Weak alpha < .1.",
+  "Coverage is on all affected even pixels. raw045.coarse_semantic_proxy repeats parent labels over all fine children, only even_reference directly matches the reference grid."
+ ]
+}

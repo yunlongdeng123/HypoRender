@@ -1,0 +1,442 @@
+{
+ "candidates": "84db7703b39587e2bcd65085da6a2ff672c1ea93b1699239ca81beb90b6e10b3",
+ "source": "286c3b2f627234a85a67005589b577bf4358e9a6a947aef2c42587807d1a1912",
+ "script": "0d6e5ef63f39eaa87f7a424d7941c32762ff2dce68dc6960ce59aea76b0c88ae",
+ "sweeps": "51056ffe505f39e9d90c1ab904bab69702932648cbfbd95295e4464d70ff90ba",
+ "evidence": "6d63b00cb3806ee03fc8ad950c3052874feac5bc07333e361a763d27edd3531f",
+ "by_frame": "7df6b40aee7df8b7d66dde48dcaa48267a838e5026fbf603a857ef224bdbb58f",
+ "seconds": 27.372468355000024,
+ "total": 1075,
+ "remove": 748,
+ "policy": {
+  "sensor": "Waymo TOP. Per-beam world pose and first return, also clip to any earlier second return. No missing-beam free votes.",
+  "split": "raw%5 !=4 only, 160 training times. Held-out selection externally supplied for diagnosis.",
+  "ray": "Range along ray 2.5-35 m. Centreline miss <=6 cm. Require 40 cm + twice max sigma remaining before first return and any labelled vehicle/pedestrian/cyclist OBB. Box margin 35 cm + 0.1s speed xy, 25 cm z.",
+  "diversity": ">=12 crossings, >=4 frames with >=2 crossings each, >=3 half-metre sensor cells on these frames, >=3m baseline and >=15 degrees angle using mean per-frame sensor origins.",
+  "veto": "Any TOP return within 15 cm + 3 sigma_max. Also veto within (dx,dy,dz/3) radius 12 cm + 2 sigma_max. Exclude sigma_max >20 cm.",
+  "sensitivity_cm": [
+   4,
+   6,
+   8
+  ],
+  "stat": "free_beams per Gaussian. Shared rays are counted repeatedly across candidates, never summed as independent observations."
+ },
+ "subsets": {
+  "039_LF_a11_1": {
+   "n": 174,
+   "mass": 0.34623341664077734,
+   "remove": 164,
+   "mass_flagged": 0.2816620496154364,
+   "any_veto": 0,
+   "column": 9,
+   "broad": 10,
+   "sufficient": 174,
+   "frames": [
+    5.0,
+    6.0,
+    6.5,
+    8.0,
+    15.0
+   ],
+   "strong": [
+    5.0,
+    6.0,
+    6.0,
+    8.0,
+    15.0
+   ],
+   "beams": [
+    279.0,
+    425.0,
+    456.0,
+    543.0,
+    642.0
+   ],
+   "nearest": [
+    1.3051914365315778,
+    1.3811665407950064,
+    1.4401757601274796,
+    1.4720472983919752,
+    1.5534728062986158
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 164,
+     "mass": 0.2816620496154364
+    },
+    "6": {
+     "n": 164,
+     "mass": 0.2816620496154364
+    },
+    "8": {
+     "n": 164,
+     "mass": 0.2816620496154364
+    }
+   }
+  },
+  "039_LF_a11_2": {
+   "n": 120,
+   "mass": 0.2357628407817345,
+   "remove": 110,
+   "mass_flagged": 0.15308381916633923,
+   "any_veto": 0,
+   "column": 9,
+   "broad": 10,
+   "sufficient": 120,
+   "frames": [
+    4.0,
+    6.0,
+    7.0,
+    8.0,
+    13.0
+   ],
+   "strong": [
+    4.0,
+    6.0,
+    7.0,
+    8.0,
+    13.0
+   ],
+   "beams": [
+    381.0,
+    454.0,
+    479.0,
+    595.25,
+    642.0
+   ],
+   "nearest": [
+    1.4151686008287354,
+    1.4605078885114495,
+    1.4800272739823654,
+    1.4990381236617494,
+    1.5534728062986158
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 110,
+     "mass": 0.15308381916633923
+    },
+    "6": {
+     "n": 110,
+     "mass": 0.15308381916633923
+    },
+    "8": {
+     "n": 110,
+     "mass": 0.15308381916633923
+    }
+   }
+  },
+  "044_LF_a11_1": {
+   "n": 14,
+   "mass": 0.024925188783311625,
+   "remove": 0,
+   "mass_flagged": 0.0,
+   "any_veto": 0,
+   "column": 12,
+   "broad": 0,
+   "sufficient": 5,
+   "frames": [
+    5.0,
+    6.0,
+    7.0,
+    7.0,
+    12.0
+   ],
+   "strong": [
+    4.0,
+    5.25,
+    6.0,
+    7.0,
+    11.0
+   ],
+   "beams": [
+    28.0,
+    31.0,
+    32.0,
+    33.0,
+    64.0
+   ],
+   "nearest": [
+    0.7957949301263906,
+    0.8020832059781899,
+    0.8104006464126872,
+    0.8188194970002176,
+    0.8414003895805803
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 0,
+     "mass": 0.0
+    },
+    "6": {
+     "n": 0,
+     "mass": 0.0
+    },
+    "8": {
+     "n": 1,
+     "mass": 0.000458590191124691
+    }
+   }
+  },
+  "044_LF_a11_2": {
+   "n": 589,
+   "mass": 0.8356905604725191,
+   "remove": 500,
+   "mass_flagged": 0.6577225937702271,
+   "any_veto": 1,
+   "column": 45,
+   "broad": 1,
+   "sufficient": 538,
+   "frames": [
+    0.0,
+    14.0,
+    17.0,
+    21.0,
+    101.0
+   ],
+   "strong": [
+    0.0,
+    11.0,
+    13.0,
+    15.0,
+    46.0
+   ],
+   "beams": [
+    0.0,
+    56.0,
+    74.0,
+    99.0,
+    359.0
+   ],
+   "nearest": [
+    0.7550750441500822,
+    0.8269311958320921,
+    0.8449241893891076,
+    0.8588026112519026,
+    2.0199005953537545
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 396,
+     "mass": 0.47585346532025585
+    },
+    "6": {
+     "n": 500,
+     "mass": 0.6577225937702271
+    },
+    "8": {
+     "n": 540,
+     "mass": 0.7372487361514753
+    }
+   }
+  },
+  "049_LF_a11_1": {
+   "n": 141,
+   "mass": 0.280790489129976,
+   "remove": 2,
+   "mass_flagged": 0.00015430727237491942,
+   "any_veto": 21,
+   "column": 139,
+   "broad": 60,
+   "sufficient": 17,
+   "frames": [
+    3.0,
+    10.0,
+    12.0,
+    13.0,
+    35.0
+   ],
+   "strong": [
+    0.0,
+    9.0,
+    9.0,
+    11.0,
+    18.0
+   ],
+   "beams": [
+    3.0,
+    42.0,
+    45.0,
+    48.0,
+    174.0
+   ],
+   "nearest": [
+    0.7412312313227499,
+    0.8652266354535545,
+    0.8873088983433352,
+    1.0113479060577113,
+    1.2099337826064966
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 2,
+     "mass": 0.00015430727237491942
+    },
+    "6": {
+     "n": 2,
+     "mass": 0.00015430727237491942
+    },
+    "8": {
+     "n": 2,
+     "mass": 0.00015430727237491942
+    }
+   }
+  },
+  "049_LF_a11_2": {
+   "n": 122,
+   "mass": 0.18764803976475652,
+   "remove": 29,
+   "mass_flagged": 0.04511846944790833,
+   "any_veto": 14,
+   "column": 87,
+   "broad": 33,
+   "sufficient": 43,
+   "frames": [
+    7.0,
+    15.0,
+    19.0,
+    34.0,
+    100.0
+   ],
+   "strong": [
+    6.0,
+    12.0,
+    14.0,
+    17.75,
+    95.0
+   ],
+   "beams": [
+    31.0,
+    45.0,
+    55.0,
+    98.5,
+    442.0
+   ],
+   "nearest": [
+    0.7245057425555056,
+    0.8189340248865999,
+    0.8520657509892529,
+    0.9704259621407557,
+    1.1565854132973314
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 22,
+     "mass": 0.03446102072915298
+    },
+    "6": {
+     "n": 29,
+     "mass": 0.04511846944790833
+    },
+    "8": {
+     "n": 35,
+     "mass": 0.04654246653444048
+    }
+   }
+  },
+  "054_LF_a11_1": {
+   "n": 2,
+   "mass": 0.004452602564998332,
+   "remove": 0,
+   "mass_flagged": 0.0,
+   "any_veto": 1,
+   "column": 2,
+   "broad": 1,
+   "sufficient": 2,
+   "frames": [
+    111.0,
+    114.0,
+    117.0,
+    120.0,
+    123.0
+   ],
+   "strong": [
+    96.0,
+    102.0,
+    108.0,
+    114.0,
+    120.0
+   ],
+   "beams": [
+    561.0,
+    768.0,
+    975.0,
+    1182.0,
+    1389.0
+   ],
+   "nearest": [
+    0.7765522031270896,
+    0.816947977026973,
+    0.8573437509268563,
+    0.8977395248267397,
+    0.938135298726623
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 0,
+     "mass": 0.0
+    },
+    "6": {
+     "n": 0,
+     "mass": 0.0
+    },
+    "8": {
+     "n": 0,
+     "mass": 0.0
+    }
+   }
+  },
+  "054_LF_a11_2": {
+   "n": 3,
+   "mass": 0.012485762565147312,
+   "remove": 0,
+   "mass_flagged": 0.0,
+   "any_veto": 2,
+   "column": 3,
+   "broad": 2,
+   "sufficient": 3,
+   "frames": [
+    17.0,
+    32.0,
+    47.0,
+    67.5,
+    88.0
+   ],
+   "strong": [
+    17.0,
+    29.0,
+    41.0,
+    51.5,
+    62.0
+   ],
+   "beams": [
+    575.0,
+    655.5,
+    736.0,
+    829.5,
+    923.0
+   ],
+   "nearest": [
+    0.5264238974933606,
+    0.6522295778936671,
+    0.7780352582939736,
+    0.7988212302366937,
+    0.819607202179414
+   ],
+   "sensitivity": {
+    "4": {
+     "n": 0,
+     "mass": 0.0
+    },
+    "6": {
+     "n": 0,
+     "mass": 0.0
+    },
+    "8": {
+     "n": 0,
+     "mass": 0.0
+    }
+   }
+  }
+ }
+}

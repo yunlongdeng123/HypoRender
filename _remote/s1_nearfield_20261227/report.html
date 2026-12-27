@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>被遮住的 a11 · 三目几何诊断</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0b1118;color:#e4ebf3;font:15px/1.65 Inter,"Segoe UI","Microsoft YaHei",sans-serif;--fg:#e4ebf3;--low:#98acbf;--a:#62e3bf;--b:#ffba7d;--c:#80bfff;--rule:#293747;--panel:#101a25;scroll-behavior:smooth}body{margin:0}main,nav{max-width:1250px;margin:auto;padding:0 32px}nav,.flex,.tabs,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between;padding-block:22px;border-bottom:1px solid var(--rule);font-size:13px}nav strong,.idx,.eyebrow{color:var(--a);font:650 12px/1.65 Consolas,monospace;letter-spacing:1.6px}a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}nav a{color:#b9cadb}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.45vw,46px);letter-spacing:-.04em;line-height:1.27;margin:11px 0}h2{font-size:clamp(22px,2.45vw,30px);line-height:1.4;margin:6px 0 14px}h3{font-size:17px;margin-bottom:8px}p{color:#b0bfd0;margin:8px 0;max-width:96ch}b{color:var(--fg)}.thin,.muted,.small,small{color:var(--low);font-size:13px}.mint{color:var(--a)}.orange{color:var(--b)}.blue{color:var(--c)}.row{justify-content:space-between}header{padding-top:35px}section{margin:35px 0 0;padding-top:30px;border-top:1px solid var(--rule)}.cards,.quad,.duo,.trio{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}.cards{margin:24px 0}.cards>div,.panel,.flow>div,.card{border:1px solid var(--rule);background:var(--panel);padding:18px;border-radius:12px;min-width:0}.cards strong{display:block;font-size:clamp(21px,2.08vw,29px);margin:4px 0;line-height:1.5;white-space:nowrap;letter-spacing:-.04em}strong,.value,td{font-variant-numeric:tabular-nums}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{gap:5px}button{font:inherit;font-size:13px;border:1px solid var(--rule);color:#bfd1e5;background:#152232;padding:7px 13px;cursor:pointer;border-radius:7px}button[aria-pressed=true],button:hover{background:#16443d;border-color:#428d7f;color:#aeffe6}button:focus-visible{outline:2px solid var(--a)}input{accent-color:var(--a)}.control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 0}label{display:inline-flex;align-items:center;gap:6px;color:#b4c9db;font-size:13px}.tile canvas,.plot{display:block;width:100%;height:auto;border-radius:7px}.tile{min-width:0}.tile .row{font-size:14px;margin:8px 0}.tile small{font-size:12px}.quad,.trio{gap:10px}.space{margin-top:16px}.legend{background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);height:8px;border-radius:5px;width:122px;display:inline-block;margin:0 8px}.detail{min-width:0;overflow:auto}.detail table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{padding:9px 13px;border-bottom:1px solid var(--rule);text-align:right}td:first-child,th:first-child{text-align:left;padding-left:4px}th{font-size:12px;color:var(--low);font-weight:500}tr:last-child td{border:0}tr.highlight{background:#153431}summary{cursor:pointer;color:var(--c);padding:8px 0}.flow{display:flex;align-items:stretch;gap:8px;margin:18px 0}.flow>div{flex:1;text-align:center;font-size:14px;padding:16px 6px}.flow span{align-self:center;color:var(--low)}.flow small{display:block;margin-top:4px}code{color:var(--c)}.note{padding:12px 16px;border-left:3px solid var(--a);background:#11262a;margin:16px 0;color:#c4deda}.warn{border-color:var(--b);background:#2a211c;color:#e8ccac}.chip{font-size:12px;border:1px solid #70523e;color:#ffc898;background:#32281f;padding:4px 11px;border-radius:20px;white-space:nowrap}.legal{font-size:13px;line-height:1.8;color:#93a7b7;padding:24px 0 42px;max-width:120ch}canvas{max-width:100%}#preview{background:#0b1118;padding:10px 0}.sparks{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:14px 0 4px}.sparks button{padding:5px;font:13px/1.8 Consolas,monospace}.sparks i{display:block;width:100%;height:6px;background:#364554;border-radius:2px}.noimage{color:var(--b);font-size:14px}#context img{max-width:100%}.imageframe{position:relative;max-width:540px}.imageframe img{display:block;width:100%;height:auto;border-radius:6px}.imageframe i{position:absolute;border:2px solid #f4d165;box-shadow:0 0 0 1px #0008}.top18{margin-top:18px}footer{border-top:1px solid var(--rule);margin-top:36px}
+@media(max-width:900px){.cards,.quad{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.sparks{grid-template-columns:repeat(8,minmax(0,1fr))}main,nav{padding-inline:18px}.cards>div,.panel{padding:14px}.flow{gap:5px}.flow small{font-size:12px}}
+@media(max-width:620px){.flow{flex-direction:column}.flow span{transform:rotate(90deg);height:18px}.flow>div{padding:9px}.trio{grid-template-columns:1fr}.trio .tile{max-width:380px}.cards,.quad{gap:8px}main,nav{padding-inline:13px}.panel,.cards>div{padding:12px}.cards strong{font-size:18px}.cards small{font-size:11px}.tile small{display:none}.tile .row{font-size:13px}header{padding-top:24px}.tabs button{padding:6px 8px}nav{gap:8px}h1{font-size:26px}.small,p{font-size:14px}.cards{margin:18px 0}.detail{font-size:13px}.detail td,.detail th{padding:8px}.flow small{margin:0}#preview h3{font-size:15px}}
+</style></head>
+<body><nav><strong>HYPORENDER　 /　SCENE 065</strong><div class="flex"><a href="#view">三目对照</a><a href="#trace">来源追溯</a><a href="#rule">激光核验</a><a href="#safety">覆盖检查</a><a href="#next">后续实验</a></div></nav>
+<main>
+<header><div class="row"><span class="eyebrow">2026.12.27　 /　高分辨率 15K　 /　冻结对照</span><span class="chip">保留原模型 · 暂不固化清理</span></div>
+<h1>一颗路面种子，如何遮住了远处的 a11</h1>
+<p>raw044 左前的车身距离约 63 米。近处有 588 个同源静态高斯叠在车身前方。临时抑制其中 500 个后，车辆重新通过双向配准，合成深度仍偏近。</p>
+<div class="cards">
+<div><small>静态层可见贡献 ↓</small><strong>83.8 <span class="mint">→ 31.7%</span></strong><small>左前 · 同一组 51 束</small></div>
+<div><small>a11 贡献超过一半</small><strong>0 <span class="mint">→ 51</span> / 51</strong><small>平均贡献 16.2% → 68.3%</small></div>
+<div><small>左前深度绝对误差 ↓</small><strong>51.68 <span class="mint">→ 19.32</span> m</strong><small>独立车身误差 0.23 m</small></div>
+<div><small>同束双目深度达标</small><strong class="orange">0 → 0 / 51</strong><small>OmniRe 40K 为 36 / 51</small></div>
+</div></header>
+<div id="view" class="panel">
+<div class="row"><h3>共视车身 · 原始像素放大</h3><div class="tabs" id="raw"></div></div>
+<div class="control"><div id="cam" class="tabs"></div><div id="mode" class="tabs"></div><label><input id="points" type="checkbox">叠加共视点</label></div>
+<div id="preview"><div class="row"><h3 id="caption"></h3><small id="units"></small></div><div class="quad" id="tiles"></div><div id="sub" class="small top18"></div></div>
+<div id="missing" hidden class="noimage">当前副本缺少诊断图。请打开本机交付页，或在优云执行 plots.py 并链接 figures 目录。</div>
+<div class="duo space">
+<div><div class="detail" id="metric"></div><div class="small space" id="ruleText"></div></div>
+<div><h3>配准为什么通过</h3><div class="detail" id="matcher"></div><div class="small space">正前与左前双向匹配。两向均需峰值 ≥ 0.55、峰值间隔 ≥ 0.015、纹理标准差 ≥ 5 且峰不贴搜索边界。未通过者保留在成功率分母中。</div></div>
+</div>
+<details id="context" class="space"><summary>查看左前原图中的取样范围</summary><div class="imageframe"><img id="overall" alt="左前实拍"><i style="top:48.4375%;right:0;width:13.333%;height:13.125%"></i></div></details>
+</div>
+<section><span class="idx">01　 /　实验设计</span><h2>只改同一组静态高斯的不透明度</h2>
+<div class="flow"><div><b>冻结 H15</b><small>三目共享三维状态</small></div><span>→</span><div><b>共视激光束</b><small>定位前方累计遮挡</small></div><span>→</span><div><b>160 帧训练激光</b><small>穿越确认 · 表面否决</small></div><span>→</span><div><b>同一批 717 个 UID</b><small>原值 → 置零 → 恢复</small></div><span>→</span><div><b>三目重渲染</b><small>身份 · 深度 · 配准 · 路面</small></div></div>
+<p>初始筛查包含四个时刻、两个相机的 1,075 个近场贡献者。只取种子 394304 在单路平均合成贡献达到 10% 的视图，再逐点核验。合并后全局使用 717 个唯一编号，其中 500 个命中 raw044 左前。训练更新为零，校色、相机、位姿及其他高斯全部冻结。</p>
+<div class="duo space"><div class="panel"><h3>四个留出时刻 · a11</h3><div id="four" class="detail"></div>
+<p class="small">配准通过 3/4 → 4/4。原本双方都成功的 3 例，偏移均值从 1.447 变为 1.456 px。raw039 色差残差从 9.86 升到 14.38，四时刻等权均值从 18.52 降到 15.87。</p></div>
+<div class="panel"><h3>怎样读这些指标</h3><p><b>配准</b>　在 832 × 480 画布上做局部归一化互相关，取正反向位移长度的均值。单位是像素。</p><p><b>深度</b>　在 960 × 640 原图上取合成光轴深度。两路累计不透明度均 ≥ 0.5，且各自误差 ≤ 0.15 m + 2.5% × 参考深度才算达标。</p><p><b>颜色</b>　每束的正前减左前 RGB 差再减实拍对应差，取绝对值均值。颜色使用全部共视点，几何排除贴边点。</p></div></div>
+<div class="note">四帧共 251 束，双目深度达标数保持 56，OmniRe 40K 为 204。raw044 车身已重新可见，剩余近场层仍会拉低期望深度。</div>
+</section>
+<section id="trace"><span class="idx">02　 /　生命周期</span><h2>遮挡在 5K 已经出现，高分辨率阶段进一步放大</h2>
+<p>种子 394304 来自 raw001 正前车道路面，距离 40.14 米，原始点云行号 429812。到 raw044 时，初始位置在左前相机后方 0.154 米。它的 588 个遮挡后代相对初始位置的位移中位数为 2.66 米，高度增加 1.67 米。</p>
+<div class="duo space"><div class="panel"><div id="stage" class="tabs"></div><canvas class="plot" id="spatial" width="960" height="540"></canvas><div class="small"><span class="blue">● 所有存活后代</span>　<span class="orange">● 当前投影命中</span>　<span class="mint">＋ 初始点</span>　每格 4 cm，沿世界 Y 轴汇总</div></div><div class="panel"><h3>同一个种子的存活规模和遮挡</h3><div class="detail" id="states"></div><p class="small">对 raw044 同一组 51 条射线重投影。遮挡为该家族在 0.2–10 米内独立累积的不透明度。D15 与 H15 从 D10 分叉，分别用 480 与 960 宽的 RGB，几何监督均为 480。</p></div></div>
+<div class="trio space"><div class="card"><h3>位置与增密</h3><p>同一位置的后续路面参考比种子低约 36 cm。14K 到 15K，379 个可追踪遮挡点只移动了中位 1.07 cm。该阶段同族新增存活 3,958 个，丢失 1,130 个。</p></div>
+<div class="card"><h3>普通克隆形成密集遮挡</h3><p>依据 UID 的分配顺序和分裂子代的成对规律，枚举 35 个出生批次，所有相容解均指向 588 次普通克隆。对应的直接分裂与地面区域专用增密均为零。</p></div>
+<div class="card"><h3>重置之后仍可累积</h3><p>12K 把不透明度上限设为 1%。588 个点中 503 个在此后出生。它们在最终图里的合成贡献达 65.1%，单点很淡也能形成厚遮挡。</p></div></div>
+<div class="note warn"><b>两个存活条件</b>　普通增密在大投影剪枝之前清零了屏幕半径。合成测试中，半径 50 px 的点在阈值 5 px 时仍存活。左前有基础深度监督，但冲突区会屏蔽深度，且没有沿射线约束前方自由空间。两条训练分支都有这两个条件。</div>
+</section>
+<section id="rule"><span class="idx">03　 /　自由空间证据</span><h2>单点不透明度中位数 0.74%，单束叠加中位数 354 个</h2>
+<div class="duo"><div class="panel"><h3>按近到远累加每束不透明度</h3><canvas class="plot" id="cumulative" width="960" height="510"></canvas>
+<p class="small">横轴按原始 589 个贡献点的相机深度排序。每束先计算 1 − ∏(1 − αᵢ)，再对 51 束取平均。近场近似与 GPU 全静态贡献分别为 83.57% 和 83.80%。</p></div>
+<div class="panel"><h3>最强的五个遮挡点</h3><div class="detail" id="uids"></div>
+<p>UID 3816516 的中心被 17 个训练时刻的 247 束激光近距离穿过，最近实测回波仍相距 0.769 米。已用独立算法逐束复核。</p>
+<p class="small">保留的 89 个里，45 个触发柱状结构保护，其余 44 个未满足全部穿越要求。每束仍有中位 69 个近场点，累计遮挡约 30.61%。</p></div></div>
+<details class="space"><summary>核验范围、灵敏度和保护条件</summary><p>只用 160 个训练时刻的车顶激光雷达，按束补偿位姿。候选中心需在 2.5–35 m 射线段内，轴距 ≤ 6 cm，且距离最近回波或膨胀交通参与者框入口至少 0.4 m + 2σ。无回波不投票。至少 12 束穿越、4 个各有两束以上的时刻、3 个不同半米网格位置、3 m 观测基线及 15° 方向差。</p><p>任一真实回波距中心不超过 15 cm + 3σ，或把垂直距离缩为三分之一后不超过 12 cm + 2σ，或最大标准差超过 20 cm 均保留。对 raw044 单独改变轴距到 4、6、8 cm，分别通过 396、500、540 个。独立的 24 个竖向结构与 32 个路面控制点均保留。</p></details></section><section id="safety"><span class="idx">04　 /　副作用检查</span><h2>真实杆件仍有支撑，部分背景露出覆盖不足</h2>
+<div class="trio"><div class="tile"><b>raw045 · 实拍</b><canvas id="hole0" width="512" height="336"></canvas></div><div class="tile"><b>H15 · 累计不透明度</b><canvas id="hole1" width="512" height="336"></canvas></div><div class="tile"><b>抑制后 · 43 个像素标红</b><canvas id="hole2" width="512" height="336"></canvas></div></div>
+<p>左前坐标 x 447–462、y 339–349 的一个连通区域，平均不透明度从 0.908 降到 0.480，a11 贡献始终为零。这里有地形与车辆边缘，只有一个对齐采样点有静态深度参考。该点参考 62.35 m，合成深度 1.96 → 15.46 m。</p>
+<div class="panel space"><div class="row"><h3>连续 16 帧 · 选择时刻查看三目变化</h3><small>青色为 RGB 有变化，橙色为高覆盖跌破 0.5</small></div>
+<div id="times" class="sparks"></div><div class="detail" id="views"></div><div class="small" id="match"></div>
+<p class="small">raw039–054 中 15 个时刻有足够 a11 共视点，13 → 14 次配准成功。共同成功的 13 个时刻平均偏移 1.566 → 1.567 px。左前相邻帧同像素 RGB 增量相对实拍的误差为 8.648 → 8.583，未做光流补偿。</p></div>
+<h3 class="space">实际受影响的像素 · 960 图上与 480 对齐的偶数坐标</h3>
+<div class="detail" id="classes"></div>
+<p class="small">校色后 RGB 有变化且传感器有效的 129,688 个采样格中，1,415 个跌破 0.5，未见低于 0.1 的新空洞。21,518 个格子有对应深度参考。误差只在共同覆盖上比较，达标数包含失去覆盖的格子。静态采用排除动态框的回波，车辆使用有目标归属、运动补偿后的车顶激光回波。</p>
+<div class="duo space"><div class="panel"><h3>raw044 车前白杆</h3><p>真实杆件核心的 69 个激光参考点，覆盖维持 69/69。平均不透明度 0.999 → 0.997。参考深度均值 12.51 m，绝对误差 9.98 → 6.46 m。</p></div>
+<div class="panel"><h3>原有 13 路路面和删车对照</h3><p>既有可见路面双目达标维持 690/890。删除 a3 后，正前、右前与后段受支持区域分别维持 3,046/4,434、3,892/5,133、9,767/12,163。后段单列。</p></div></div>
+</section>
+<section id="next"><span class="idx">05　 /　决策</span><h2>保留 H15 原始状态，清理规则继续独立验证</h2>
+<div class="duo"><div class="panel"><h3>近场遮挡 · 训练侧</h3><p>优先在普通克隆前，按同源点群的累计遮挡与多帧自由空间证据筛查新增点。同步记录父子 UID、克隆前梯度、屏幕半径和剪枝原因。保护观测支持的表面，检查新增点被拒绝后真实深度附近是否仍有覆盖。</p></div>
+<div class="panel"><h3>模糊与拖影 · 步数对照</h3><p>35K 续训入口已完成无卡预检。保留原模型与增密日历，只增加训练步数。15K 后不再增密和重置。先做真实短跑与恢复，再比较 20K、25K、30K、35K 的 a7 车尾、a3 偏移、a11 和双目深度。</p></div></div>
+<p>本轮共 12 路离散对照、48 路连续对照及 13 路路面检查。离散帧与短片重叠的 12 路所有输出逐项一致。每次恢复不透明度后重渲染，所有输出逐值一致，原检查点保持不变。</p>
+</section>
+<footer><div class="flex space"><a href="README.md">复现实验</a><a href="records/trace.json">家族变化</a><a href="training/clone_proof.json">克隆判定</a><a href="lidar/summary.json">激光证据</a><a href="records/comparison.json">逐路结果</a><a href="control/clip_depth.json">覆盖明细</a><a href="records/road_check.json">删车测试</a><a href="scale/cpu.json">续训预检</a></div>
+<p class="legal"><b>免责声明</b>　本轮针对已知失败案例选择候选，激光穿越核验只用训练帧。四个时刻为定点诊断，连续片段混合训练和留出时刻，不能据此推断全场增益。OmniRe 40K 拟合全部时刻。UID 证据只确定直接出生方式，无法还原每一代父点。原始路面高度偏差、屏幕剪枝失效与自由空间监督缺口需各自干预才能确定因果。未进行全场清理、35K 训练、扩散或下游驾驶评测。</p></footer>
+</main><script>const D=__DATA__;</script><script src="viewer.js"></script></body></html>
