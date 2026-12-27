@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三目几何诊断 · Scene 065</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1119;--fg:#edf4fa;--sub:#a0b2c5;--line:#2b3a4a;--box:#131e2a;--ok:#61dfcc;--bad:#ff858c;--amber:#f6be74;--blue:#91baff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;font:15px/1.7 'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+main,nav>div{max-width:1240px;padding:0 32px;margin:auto}nav{position:sticky;top:0;background:#0c1119f7;border-bottom:1px solid var(--line);z-index:5}nav>div{display:flex;gap:22px;align-items:center;min-height:50px;white-space:nowrap;overflow:auto;font-size:14px}nav strong{margin-right:auto;letter-spacing:.1em}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,3.25vw,44px);line-height:1.28;letter-spacing:-.03em;margin-top:14px}h2{font-size:25px;line-height:1.4;margin:8px 0 14px}h3{font-size:18px}p:last-child{margin-bottom:0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+section{border-bottom:1px solid var(--line);padding:35px 0}header{padding:42px 0 0}.eyebrow,small,.note{font-size:13px;color:var(--sub)}.eyebrow{color:var(--ok);font-weight:bold;letter-spacing:.12em}strong{color:#fff}.intro{font-size:17px;color:#c2cfde;max-width:980px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--amber)}.muted{color:var(--sub)}.blue{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--box);min-width:0}.num{font-weight:650;font-size:29px;line-height:1.35;margin:6px 0}.panel p{color:#bdccdc}.panel a{display:inline-block;margin-top:8px}.wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{white-space:nowrap;text-align:right;padding:8px 10px;border-bottom:1px solid #253241}th{font-weight:500;color:var(--sub)}td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{padding-right:5px}tr:last-child td{border:0}tbody tr:hover{background:#203141}
+.flow{display:flex;gap:10px;align-items:center;margin:20px 0 0;text-align:center;color:var(--sub);font-size:14px}.flow>span{background:#172432;flex:1;padding:12px 6px;border-radius:7px;color:#d8e8f7}.flow>b{font-size:18px;color:var(--ok)}
+button,select{font:inherit;font-size:14px;border:1px solid #3a4b60;border-radius:7px;background:#172432;color:var(--fg);padding:6px 10px;cursor:pointer;max-width:100%}button:hover,select:hover{background:#263b50}.active,button[aria-pressed=true]{background:#123c40;border-color:var(--ok);color:#88f0df}button:disabled{opacity:.45;cursor:auto}
+.tools,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}.line{justify-content:space-between}.strip{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.strip button{font:13px/1.4 Consolas,monospace;padding:5px 7px}.strip button.active{outline:2px solid white;outline-offset:1px}
+.case{padding:16px 18px;background:var(--box);border:1px solid #304259;border-radius:12px}
+.case h3{margin:0}.labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-weight:bold;margin:8px 0 6px}
+.imagebox{position:relative;background:#111925}.imagebox img{display:block;width:100%;height:auto}.imagebox .points{position:absolute;inset:0;pointer-events:none}.imagebox .points[hidden],[hidden]{display:none!important}.imagebox:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49.8%,#111925 49.8% 50.2%,transparent 50.2%),repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#111925 calc(25% - 2px) 25%);pointer-events:none}
+#cost{margin:9px auto 0;max-width:840px}#cost img{image-rendering:pixelated}.zoom{cursor:zoom-in}.result{border-left:3px solid var(--amber);padding:9px 12px;background:#202b37;margin:14px 0;color:#f0dbb9}
+#roadimage{display:block;width:100%;height:auto;border-radius:7px}input[type=range]{accent-color:var(--ok);width:min(300px,55%)}details{margin:13px 0}summary{cursor:pointer;color:var(--blue)}.links{display:flex;flex-wrap:wrap;gap:6px 16px}footer{color:var(--sub);padding:24px 0 42px;font-size:13px}code{font-family:Consolas,monospace}.bar{height:13px;display:flex;border-radius:3px;overflow:hidden;background:#2b3548;margin:6px 0 12px}.bar i:first-child{background:#6487b6}.bar i:last-child{background:var(--ok)}.graph{display:grid;grid-template-columns:75px auto 100px;align-items:center;gap:10px;margin:10px 0}.graph b{text-align:right;font-weight:500}.graph span{height:12px;border-radius:3px;background:#263746}.graph i{display:block;height:100%;border-radius:3px}.graph em{font-style:normal}
+dialog{border:1px solid var(--line);background:#111b27;color:var(--fg);padding:12px;border-radius:12px;width:min(97vw,1650px)}dialog::backdrop{background:#000d}dialog img{width:100%;display:block}dialog .imagebox{min-width:900px}.small{font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:14px}
+@media(max-width:850px){.grid,.two{grid-template-columns:1fr;gap:10px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .panel{padding:11px}.num{font-size:22px}main,nav>div{padding:0 16px}.flow{gap:5px;font-size:12px}section{padding:26px 0}.case{padding:12px}.labels{font-size:13px}nav>div{gap:14px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.grid .panel{padding:14px}.flow{flex-wrap:wrap}.flow>span{flex:1 1 37%}.flow b:nth-of-type(2){display:none}nav strong{display:none}nav>div{font-size:13px;gap:12px}h2{font-size:21px}header{padding:24px 0 0}.panel{padding:13px}.intro{font-size:15px}th,td{padding:6px;font-size:13px}.labels{font-size:11px}.case{padding:8px}.case h3{font-size:16px}.tools{gap:6px}#pick{width:100%}#match{font-size:13px}}
+</style>
+<nav><div><strong>SCENE 065</strong><a href="#findings">结论</a><a href="#inspect">逐例看图</a><a href="#actor">车辆分解</a><a href="#road">路面</a><a href="#method">统计口径</a></div></nav>
+<main>
+<header id="findings"><div class="eyebrow">HYPORENDER　/　SCENE 065　　·　　三目原轨　　·　　2026.12.27</div>
+<h1>右前白皮卡难配准，左前远车被遮挡</h1>
+<p class="intro">高分辨率训练后，车辆配准少成功 1 次。逐束对照发现，配准差距主要集中在白皮卡 a7，合成深度误差的增长则集中在远车 a11。两项需要分别处理。</p>
+<div class="grid">
+<div class="panel"><small>双向匹配成功 · 共 48 例</small><div class="num">32 → <span class="warn">31</span>　<span class="ok">41</span></div><p>D15 → H15，绿色为 OmniRe 40K。H15 新失败 3 例，恢复 2 例。</p><button data-jump="159_FR_a7">看右前 a7 ↗</button></div>
+<div class="panel"><small>共同成功的 28 例 · 平均偏移</small><div class="num">3.12 → 3.00 <small>px</small></div><p>OmniRe 为 1.06 px。黑色轿车 a3 全部通过，H15 平均仍偏 4.75 px。</p><button data-jump="079_FR_a3">看大偏移 a3 ↗</button></div>
+<div class="panel"><small>合成深度 MAE · 48 例等权</small><div class="num">1.71 → <span class="bad">2.12</span> <small>m</small></div><p>剔除 a11 四例后为 0.960 → 0.947 m。单独渲染车身时两组均约 0.304 m。</p><button data-jump="044_LF_a11">看误遮挡 a11 ↗</button></div>
+</div>
+<p class="note">D15 和 H15 共用 D 10K 断点，最后 5K 分别用 480 和 960 宽的 RGB 监督。三套模型均原生渲染 960 × 640。39 个时刻为 S1 留出集，OmniRe 40K 在全部 199 个时刻拟合。</p>
+<div class="flow"><span>实拍与三套模型<br>同机位 RGB、深度</span><b>→</b><span>曝光与车辆运动补偿<br>同束 LiDAR 共视点</span><b>→</b><span>双向灰度配准<br>合成深度与车身分层</span><b>→</b><span>逐车定位偏移<br>区分遮挡与外观</span></div>
+</header>
+<section id="inspect">
+<div class="eyebrow">01　/　逐例复核</div><h2>54 个共视样本，48 个进入配准</h2>
+<div class="tools"><select id="filter" aria-label="按结果选择"></select><select id="actorPick" aria-label="筛选车辆"></select><button id="prev" aria-label="上一例">←</button><button id="next" aria-label="下一例">→</button><select id="pick" aria-label="选择时刻"></select><span class="note" id="count"></span></div>
+<div id="chips" class="strip"></div>
+<div class="case" id="comparison">
+<div class="line"><h3 id="caseTitle"></h3><button id="toggle" aria-pressed="false">叠加共视点</button></div>
+<div id="caption" class="note"></div>
+<div class="labels"><span>实拍</span><span>D15</span><span class="blue">H15</span><span>OmniRe 40K</span></div>
+<div class="imagebox zoom" id="board"><img id="rgb" alt="同一时刻四种来源的双目裁切"><img id="dots" class="points" hidden alt="共视激光点投影"></div>
+<div class="result" id="why"></div>
+<div id="tested">
+<div class="wrap" id="match"></div>
+<div class="note">峰值和峰差取两个方向中的较小值。失败时保留候选位置供排查，统计均值只纳入通过样本。深度 MAE 取三种模型、两路相机均有覆盖的同束光轴深度。</div>
+<details id="maps" open><summary>双向匹配热图与明细</summary>
+<p class="note">上排为正前固定、搜索侧视，下排反向。每格 1 px，蓝十字为零位，白框为最佳位置，红圈为邻域外次峰。颜色按各自峰值向下 0.07 映射，亮区越宽，位置越难确定。</p>
+<div id="cost"><div class="labels"><span>实拍</span><span>D15</span><span>H15</span><span>OmniRe 40K</span></div><div class="imagebox zoom" id="hot"><img id="heat" alt="双向相关系数热图"></div></div>
+<div class="wrap" id="directions"></div></details>
+<details><summary>两路实测深度、车身贡献、姿态变化</summary><div class="wrap" id="depth"></div><p class="note" id="motion"></p></details>
+</div></div>
+</section>
+<section id="actor"><div class="eyebrow">02　/　定位差距</div><h2>同一辆车的多个时刻可能重复失分</h2>
+<p>H15 的 17 次失败中，12 次仅 OmniRe 通过，5 次两者均失败。另有 2 次仅 H15 通过。剔除 a7 后，两者均为 24 / 31。H15 的 31 次成功里仍有 10 次偏移超过 3 px。</p>
+<div class="wrap" id="actorTable"></div>
+<div class="two"><div class="panel"><h3>合成深度误差　<small>48 例等权 · 米 ↓</small></h3><div id="zbars"></div></div>
+<div class="panel"><h3>双目同时达标　<small>共 6,359 束 ↑</small></h3><div id="abars"></div></div></div>
+<p>全部车辆净少 51 束双目深度达标，其中 a7 少 41 束。a7 的逐束双路平均绝对误差中位数由 0.237 增至 0.245 m，OmniRe 为 0.107 m。a11 则主要拉高深度误差的均值。两者的优化优先级取决于关注覆盖率还是大幅错误。</p><p class="note">点击车名逐例复查。成功数按时刻、相机对和车辆各计一次。偏移只看实拍与三套模型共同通过的样本。最后一列为 S1 和 OmniRe 在同一批共视点中双相机深度同时达标的激光束数。</p>
+<div class="two">
+<div class="panel"><h3>右前 a7　尾灯与车尾边缘模糊</h3>
+<p>17 个时刻中，H15 仅 7 个通过，OmniRe 全部通过。H15 的 10 次失败都因峰差不足。raw159 和 raw179 的最小峰差分别为 0.014958 和 0.014774，门槛为 0.015。</p>
+<div id="pairs"></div>
+<p>仅替换右前图像，17 例全部恢复。把正前换成 OmniRe，仍只有 7 例通过。H15 右前梯度均方根为 9.41，低于 D15 的 10.23 和 OmniRe 的 12.85。将 OmniRe 右前做 σ=3 px 模糊后仍有 17 例通过，均匀模糊不足以复现问题。</p>
+<button data-jump="179_FR_a7">查看 raw179 的峰差</button></div>
+<div class="panel"><h3>左前 a11　近处静态层遮住远车</h3>
+<p>raw044 左前 51 条射线实测平均深度 62.83 m。只渲染车辆，D15 与 H15 的深度误差为 0.237 和 0.234 m。合成后误差升至 38.23 和 51.68 m。</p>
+<div id="weights"></div>
+<p>按高斯投影估算，离左前相机 0.2–3 米的静态层贡献从 61.6% 升至 83.6%。完整 GPU 静态贡献为 62.1% 和 83.8%。实拍中可见窄杆，模型遮挡扩展到车身。raw049 同车匹配通过，合成深度仍有 13.69 m 误差。</p>
+<button data-jump="044_LF_a11">检查 raw044 的遮挡</button></div>
+</div>
+<div class="two">
+<div class="panel"><h3>a3 与 a17　成功率容易遗漏的偏移</h3><p>a3 六例全部可匹配，H15 与 OmniRe 的平均偏移为 4.75 和 2.43 px，双目深度同时达标 590 和 859 束，共 1,055 束。a17 的 raw049 和 raw054 触及搜索边界。在同一内部点集上把窗口扩至 ±16 px，H15 仍失败。两例 OmniRe 在原窗口也失败。</p><button data-jump="049_FR_a17">看触边样本</button></div>
+<div class="panel"><h3>为什么换一个读出方式，排名会改变</h3><div class="wrap" id="path"></div><p>表中仅 S1 应用校色。保持各自几何不变，仅切换校色，D15 多通过 4 例，H15 少通过 1 例。D15 与 H15 在全部 96 个车辆观测中的姿态改变量最大为 4.50 毫米和 0.143°，无法据此推断绝对位置误差。</p></div></div>
+<h3>改变峰差门槛，观察匹配稳定性</h3>
+<div class="tools"><input type="range" id="threshold" min="0" max="300" value="150" step="1" aria-label="最小峰差"><code id="tau"></code><button id="reset">恢复原值</button></div>
+<div class="wrap" id="sweep"></div>
+<p class="note">此处仅改变最小峰差。上方所有原始统计保持冻结。加入偏移上限的累计通过数供诊断使用，未写入原判定。</p></section><section id="road">
+<div class="eyebrow">03　/　静态路面</div><h2>双目同时达标少 9 束，净损失集中在 raw069</h2>
+<p>890 束中，两版都通过 681 束，新失分 18 束，恢复 9 束，两版都失败 182 束。新增失败全部仍有双目覆盖。16 束偏远，2 束偏近，越过容差的中位幅度为 3.85 厘米。</p>
+<div id="rtabs" class="tools"></div>
+<div class="legend"><span class="ok">● 持续通过</span><span class="bad">● 新失分</span><span style="color:#7bff88">● 恢复</span><span class="warn">● 持续失败</span></div>
+<div class="labels" style="grid-template-columns:1fr 1fr"><span>正前 · 实拍</span><span>右前 · 实拍</span></div>
+<img id="roadimage" class="zoom" alt="正前与右前在同一时刻的路面激光束状态">
+<div class="line" id="rdesc"></div>
+<div class="two"><div class="panel"><h3>30 米以外，两个视角一起偏远</h3><p>raw069 正前深度 ≥30 m 的 106 束中，正前平均有符号误差由 +0.64 增至 +0.77 m，右前由 +0.82 增至 +0.87 m。剔除 raw069，其他时刻两组均为 488 / 504。</p>
+<p>同束空间差变小仍可能离真值更远。更换像素取整方式后，18 束新增失败中有 6 束仍表现为新增失败。</p></div>
+<div class="panel"><h3>近处错误贡献减弱，远处偏差显现</h3><p>16 束偏远对应 17 个超差相机观测。将渲染贡献按相对实测面的深度分段，近侧超差层平均权重由 6.35% 降至 4.72%，它抵消的远偏由 24.76 降至 16.00 厘米。</p>
+<p>平均有符号偏差增加 12.46 厘米，其中 8.76 厘米来自近侧抵消减少。真实表面带权重仅从 41.99% 升至 42.41%。下一步应检查表面带后的残留权重。</p></div></div>
+<details><summary>27 束变化明细 · 按选定时刻</summary><div id="rtable" class="wrap"></div></details></section>
+<section id="method"><div class="eyebrow">04　/　复现</div><h2>什么算一次配准成功</h2>
+<div class="two"><div>
+<h3>固定共视区域</h3><p>原轨 39 个留出时刻，使用相机标定、读出时间、运动补偿和第一回波，按实测可见性与同一车辆身份选点。图像缩放至 832 × 555，纵向裁为 832 × 480。54 个样本至少有 30 个共视点，两图各留 11 px 边界后有 48 个仍满足条件。</p>
+<h3>双向独立搜索</h3><p>灰度图经 5 × 5、σ=1 的高斯滤波。固定正前，平移侧视，在同一批投影点计算 17 × 17 个位置的零均值归一化互相关，再交换方向。两个方向均须峰值 ≥0.55、峰差 ≥0.015、灰度标准差 ≥5，且峰不得落在 ±8 px 边界。次峰在主峰周围 5 × 5 之外寻找。</p></div>
+<div><h3>偏移与深度分开统计</h3><p>对内部峰做亚像素二次插值，两方向位移向量的长度取平均。原规则没有位移上限，也没有双向闭合条件。原三方共同成功 29 例，D15 与 H15 为 3.193 和 3.084 px。加入 OmniRe 后交集为 28 例。</p>
+<p>同样的 48 例共 6,359 束。深度为透明度归一化的光轴期望值。在三套模型两路均 α≥0.5 的 6,351 束上，先在每例内求平均绝对误差，再对 48 例等权。独立车辆层在 D15 和 H15 同时有覆盖处比较。深度达标数以全部 6,359 束为分母，两路都须 α≥0.5 且 |ΔZ|≤0.15+0.025Z 米。车辆与路面分开统计。</p></div></div>
+<h3>接下来优先验证的单项改动</h3><p>先在冻结模型上仅抑制确有实测自由空间证据的近场静态贡献，检查 a11 重新可见、细杆保留、邻帧稳定和路面完整性。a7 单独检查右前边缘的车身覆盖和尾灯轮廓，同步看偏移、位置可辨性与真实深度。暂不合并训练改动。</p><div class="links"><a href="cases.csv">下载逐例表</a><a href="records/registration.json">双向配准明细</a><a href="records/depth.json">车身深度</a><a href="records/foreground.json">近处静态投影</a><a href="records/checks.json">单路替换与扩大窗口</a><a href="records/pose.json">姿态变化</a><a href="road/road_960.json">路面明细</a><a href="road/weights.json">渲染权重分解</a><a href="records/replay.json">重放回执</a></div>
+</section>
+<footer><b>免责声明</b>　单场景、单种子。OmniRe 训练更长，且见过这些时刻，差距包含训练预算和拟合设置的影响。稀疏回波及其可见性筛选会受遮挡和标定影响。期望深度受前后层混合影响，不能直接当作车体位移。近场分段来自 CPU 投影近似，分层总量以 GPU 实测为准。独立换图与阈值扫描仅用于定位，未验证训练因果或驾驶收益。</footer>
+</main>
+<dialog id="zoom"><div class="line"><strong id="zt"></strong><button id="closeZ">关闭 ×</button></div><div class="wrap" id="zb"></div></dialog>
+<script>const data=__PAYLOAD__</script><script src="viewer.js"></script></html>

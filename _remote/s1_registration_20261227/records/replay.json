@@ -1,0 +1,850 @@
+{
+ "omni": {
+  "sources": {
+   "plan": "9901c539af718c2e4e5177794f1cb412a8715d782ecb65abacc0418098d4ff66",
+   "original": "e5178cbaad4b74cd418462dc734582401b9d643d73a1ba80f0b0bc5f1cf164f6",
+   "binding": "ec825bc7c0472acc23106b5e60f1b67f03e613b94d1eb12e7f4d5086097801ae",
+   "queries": "07df78d129e3b9573dfabbfafae7536dd12f192ed3ad0e760858ed6b2010dacd",
+   "trainer": "4c94df493049ce98fcb98c31209eb3e6e4e616d94e7d961f8fd7c4badfdd509c",
+   "base": "c72ee5cec9240e8ac6a2a48ea87d64ee4920a6d8fddb67ec5eda58efb842bfdb",
+   "rasterizer": "e6fc2ffe4a038d8f874288c59055ddf117ef57450a66f73d4112d26c337df776",
+   "checkpoint": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+   "script": "31687ce7c5186d2182079d0e7893e6789dee1ebc82411ce8da700cc96eccd0bc",
+   "launcher": "46399c6f973d7649d9ad8e5e55f2a26965933a27e045449eebcb577b67b596c9"
+  },
+  "checkpoint": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+  "source": "e59bda4fa681f829dbb1d65f0de582b0f633c450",
+  "camera": "same exposure pose and image index as plan, K960=diag(2,2,1) @ K480",
+  "dynamic_time": "native raw/198",
+  "novel_view": true,
+  "steps": 40000,
+  "trained_on_all_597": true,
+  "split": "S1 held-out 39 times, fitted by OmniRe",
+  "model_updates": 0,
+  "views": 117,
+  "depth": "gsplat RGB+ED, optical-axis expected z in m = sum(T alpha z) / max(sum(T alpha),1e-10)",
+  "opacity": "accumulated Gaussian opacity, sky excluded",
+  "arrays": "float32 [640,960], keys depth and opacity",
+  "camera_sha256": "422f356b0132ac720323a42f3c9a45a8aaed50016d1de6027bfbc6174c7846bc",
+  "gpu": "GPU-29382fec-1fb7-f077-65c8-078accdf3168",
+  "boot": "92dca321-4ddf-4ce3-a26b-3a606df1d8b2",
+  "replay": [
+   {
+    "raw": 44,
+    "camera": "CAM_FRONT",
+    "max": 0,
+    "mae": 0.0,
+    "changed": 0,
+    "source_sha256": "3174f95596c0ac94094450602b2c1fa8c204ed743e221d11da8c524cba2552d9"
+   },
+   {
+    "raw": 44,
+    "camera": "CAM_FRONT_LEFT",
+    "max": 0,
+    "mae": 0.0,
+    "changed": 0,
+    "source_sha256": "8b0fe5e513bc504d454e867e79996a770cc47d4981c139e8715d383383109cf0"
+   },
+   {
+    "raw": 44,
+    "camera": "CAM_FRONT_RIGHT",
+    "max": 0,
+    "mae": 0.0,
+    "changed": 0,
+    "source_sha256": "155354d4e944bc82d272eadc670c7bc7e4ec3e788ce8e4493e50d2cddc3bb648"
+   },
+   {
+    "raw": 159,
+    "camera": "CAM_FRONT",
+    "max": 0,
+    "mae": 0.0,
+    "changed": 0,
+    "source_sha256": "a055944cae356b3dd1db24e5ce854394b7b9df3623a6aa1ab6ab4f3b257f1e18"
+   },
+   {
+    "raw": 159,
+    "camera": "CAM_FRONT_LEFT",
+    "max": 0,
+    "mae": 0.0,
+    "changed": 0,
+    "source_sha256": "3c961473c1f98292fe03c0da4def71c5c6e7c611b1fa3fd488035091a3d708e0"
+   },
+   {
+    "raw": 159,
+    "camera": "CAM_FRONT_RIGHT",
+    "max": 0,
+    "mae": 0.0,
+    "changed": 0,
+    "source_sha256": "d37996fad70627ee6a92b09e95f8a8997397fc75df808497af8b20987f956a60"
+   }
+  ],
+  "calls": 123,
+  "elapsed": 22.114933322,
+  "peak_reserved": 2214592512,
+  "peak_allocated": 1665083392
+ },
+ "proof": {
+  "D15": {
+   "source": "c6f6384336dc24742942cd0d40a71ddd9d7fff5c0b6487a6e83631bdc99c859c",
+   "checkpoint": "299828f2e8a065087772c71a56d7d445286d2d227a1e056231bd4983c5c35bbd",
+   "ray_index": "f71ccb29354ab63c8e0aa000785a88342a769c07f1357ee34d2fac77b5777c7f",
+   "replay": [
+    {
+     "view": "039_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "039_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "039_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "044_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "044_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "044_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "049_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "049_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "049_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "054_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "054_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "054_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "069_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "069_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "074_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "074_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "079_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "079_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "084_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "084_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "089_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "089_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "094_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "094_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "099_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "099_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "104_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "104_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "109_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "109_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "114_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "114_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "114_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "119_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "119_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "119_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "124_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "124_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "124_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "129_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "129_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "134_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "134_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "139_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "139_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "139_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "144_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "144_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "144_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "149_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "149_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "149_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "154_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "154_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "159_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "159_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "164_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "164_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "169_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "169_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "174_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "174_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "179_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "179_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "179_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "184_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "184_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "184_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "189_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "189_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "189_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "194_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "194_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    }
+   ],
+   "elapsed": 85.899932719,
+   "optimizer_updates": 0,
+   "boot": "92dca321-4ddf-4ce3-a26b-3a606df1d8b2",
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "peak": 5484765696
+  },
+  "H15": {
+   "source": "c6f6384336dc24742942cd0d40a71ddd9d7fff5c0b6487a6e83631bdc99c859c",
+   "checkpoint": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+   "ray_index": "f71ccb29354ab63c8e0aa000785a88342a769c07f1357ee34d2fac77b5777c7f",
+   "replay": [
+    {
+     "view": "039_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "039_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "039_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "044_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "044_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "044_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "049_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "049_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "049_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "054_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "054_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "054_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "069_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "069_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "074_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "074_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "079_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "079_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "084_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "084_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "089_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "089_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "094_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "094_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "099_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "099_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "104_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "104_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "109_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "109_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "114_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "114_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "114_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "119_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "119_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "119_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "124_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "124_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "124_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "129_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "129_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "134_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "134_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "139_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "139_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "139_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "144_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "144_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "144_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "149_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "149_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "149_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "154_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "154_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "159_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "159_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "164_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "164_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "169_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "169_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "174_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "174_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "179_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "179_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "179_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "184_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "184_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "184_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "189_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "189_CAM_FRONT_LEFT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "189_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "194_CAM_FRONT",
+     "max": 0,
+     "mae": 0.0
+    },
+    {
+     "view": "194_CAM_FRONT_RIGHT",
+     "max": 0,
+     "mae": 0.0
+    }
+   ],
+   "elapsed": 79.00584782099997,
+   "optimizer_updates": 0,
+   "boot": "92dca321-4ddf-4ce3-a26b-3a606df1d8b2",
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "peak": 5439862784
+  }
+ },
+ "checks": {
+  "D15": "d1ce019cd12904398b31280f6ace9f58da47f5b65e5485d868ed8dd1f6d644cd",
+  "H15": "81efa02a725c8a1395d85b8bdc5b9bdd1e66a197a6a7b3b95232fe3454ee0280"
+ },
+ "omni_proof": "4e53f8878aae5f8788daa05a50dc9b7795d305979792434d2648350ee7ef7f89",
+ "ray_index": "f71ccb29354ab63c8e0aa000785a88342a769c07f1357ee34d2fac77b5777c7f",
+ "segment": "286c3b2f627234a85a67005589b577bf4358e9a6a947aef2c42587807d1a1912",
+ "motion": "f96e8ad24707aa235c7d98c477b20a4c50347eae0b0ba2aaf52e27f800e7d4eb"
+}
