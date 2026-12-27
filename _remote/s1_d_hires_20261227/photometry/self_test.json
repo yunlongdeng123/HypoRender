@@ -1,0 +1,70 @@
+{
+  "source": "40451c45949f5fd2fb501c7130618baebdc499fd133a43179b1f53ae036f955e",
+  "old": "92ccaf882ba68b11f0bde92f9a3a57e3011e9f18fee458d5ea81470ee39c6614",
+  "score": "62d08b7e31d288d4517311c95093e2ab6e2edfa84089b6b6eb88ed1424951c80",
+  "reference_scores": [
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/score_pred",
+      "sha256": "070e553f7e2dde277bc3ffc83d6d2529892e8d11a6c57ab53c8c208f22032feb"
+    },
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/score_color",
+      "sha256": "bb6ed490e2037cdbdc691100d426e713df8eb917578375da02e0790fa9d092e8"
+    },
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_d_scale_20261227/10k/score_pred",
+      "sha256": "fee42964bf9f994249dee7558bbc779b16baa901e961aa60c75a64c3fbb42ad0"
+    },
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_d_scale_20261227/10k/score_color",
+      "sha256": "9f396b382971bc9915f03192760a7e01ee7e72d49fa1593854ece7ef229338f9"
+    },
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_d_scale_20261227/15k/score_pred",
+      "sha256": "b8e18286fca1de5cc6a51437da992ce488bb08310bf8d99588523a24e6b41c30"
+    },
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_d_scale_20261227/15k/score_color",
+      "sha256": "cbe5b7e0f3211d8e05a42ad6aa677105e1171b38ad6babc0a488a7cc6815321e"
+    },
+    {
+      "dir": "/root/autodl-tmp/_wsjob/s1_median_seam_20261226/score_omni40",
+      "sha256": "c3dd834b636c3c3b231565dbe99ed9d1f69c12a325ae3ece7e124d71443e921b"
+    }
+  ],
+  "exact_D10K_parameters": true,
+  "exact_D10K_images": 12,
+  "labels": [
+    "D5K",
+    "D5K+",
+    "D10K",
+    "D10K+",
+    "D15K",
+    "D15K+",
+    "Omni40"
+  ],
+  "psnr": [
+    24.275580274661028,
+    24.531739985852155,
+    25.80832443249366,
+    26.083709063700017,
+    26.8469452664031,
+    27.004606571537078,
+    27.885690770729564
+  ],
+  "registration_probe": {
+    "both": 24,
+    "baseline_only": 0,
+    "trial_only": 9,
+    "neither": 15,
+    "real_and_both": 23
+  },
+  "per_camera_probe": [
+    "CAM_FRONT",
+    "CAM_FRONT_LEFT",
+    "CAM_FRONT_RIGHT"
+  ],
+  "matched_groups": 15,
+  "equal_paired_comparisons": 15,
+  "scope": "CPU D10K refit and held image samples, D5K/D10K/D15K and OmniRe score reaggregation. No H training or H scores."
+}

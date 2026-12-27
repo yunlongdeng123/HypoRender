@@ -1,0 +1,25 @@
+{
+ "parent": "aee512a95d8beb7e08c655ffdf17045a2dd9748b9f49a56624063f6afeebb958",
+ "candidate": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+ "control": "299828f2e8a065087772c71a56d7d445286d2d227a1e056231bd4983c5c35bbd",
+ "high_resolution_candidate": "H15",
+ "retain_control": "D15",
+ "promote_default": false,
+ "steps_added": 5000,
+ "engineering_updates": 474,
+ "training_changes": [
+  "RGB sampling at 960 x 640, including added road RGB and routed gradients",
+  "Exclude out-of-sensor subpixels"
+ ],
+ "gains": [
+  "paired held-out PSNR, Y-SSIM, edges and vehicle RGB residual",
+  "right camera recovery in a3 reveal"
+ ],
+ "open": [
+  "front camera sky seam",
+  "two-camera simultaneous depth and frontal reveal",
+  "resolution-dependent learned appearance"
+ ],
+ "next": "Keep native 960 rendering and compare 960-only with a matched 480/960 RGB mixture on a separate D10 fork. Keep all other terms fixed.",
+ "distillation_updates": 0
+}

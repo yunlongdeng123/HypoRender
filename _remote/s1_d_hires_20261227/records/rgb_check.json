@@ -1,0 +1,94 @@
+{
+ "status": "VERIFIED",
+ "source_py": "92c51c9e72e160deb00a0c8856564bab93f29749f7043b877cf3841c06f58110",
+ "manifest_sha256": "4f38d8ff46a098a46573d4a2b3bf3a991cb03bae562c3531863420c4fe8b096b",
+ "calibration_sha256": "5b35e188afe80a86fb306733217b10af2e82eee7d3c18df21e7f368f0b04197a",
+ "views_sha256": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+ "input_jpeg_digest_camera_then_raw": "e577ecd375ed8694b9db441dad45b2c4bfeddaaf67b8e4f05d16a7e25a32bf52",
+ "source": "/root/autodl-tmp/_wsjob/OmniRe_scene065_pre_gpu_20261208/data/processed/validation/065/images",
+ "legacy_source": "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/runtime/inputs/image/image_0",
+ "cache": "/root/autodl-tmp/_wsjob/s1_d_hires_20261227/rgb",
+ "cache_images": 757,
+ "storage_bytes": 1690214400,
+ "WH": [
+  960,
+  640
+ ],
+ "opencv": "4.10.0",
+ "training_views": 480,
+ "held_views": 117,
+ "stale_views_train_flags_ignored": 60,
+ "original_physical_grid_exact_frames": 597,
+ "physical_valid_pixels": {
+  "CAM_FRONT": 613874,
+  "CAM_FRONT_LEFT": 613979,
+  "CAM_FRONT_RIGHT": 614124
+ },
+ "front_decoded_equal": 199,
+ "legacy_cv2_abs_max_0_1": 0.0,
+ "downsample_2x2_average_vs_original_480_in_8bit": {
+  "physical/train/CAM_FRONT": {
+   "n": 160,
+   "mae": 2.3188385446868165,
+   "rmse_frame_mean": 5.36136009377864,
+   "max_frame_mae": 2.491716237846102,
+   "max_channel_error": 141.75
+  },
+  "legacy/train/CAM_FRONT": {
+   "n": 160,
+   "mae": 1.066084490458171,
+   "rmse_frame_mean": 2.412858680122263,
+   "max_frame_mae": 1.1999616156684028,
+   "max_channel_error": 90.5625
+  },
+  "physical/holdout/CAM_FRONT": {
+   "n": 39,
+   "mae": 2.326776926379163,
+   "rmse_frame_mean": 5.384046285863578,
+   "max_frame_mae": 2.4913817816956927,
+   "max_channel_error": 132.5
+  },
+  "legacy/holdout/CAM_FRONT": {
+   "n": 39,
+   "mae": 1.0688609031394678,
+   "rmse_frame_mean": 2.4248146116304152,
+   "max_frame_mae": 1.194912109375,
+   "max_channel_error": 88.0625
+  },
+  "physical/train/CAM_FRONT_LEFT": {
+   "n": 160,
+   "mae": 2.4421988152398,
+   "rmse_frame_mean": 5.122787364912572,
+   "max_frame_mae": 2.723904079861111,
+   "max_channel_error": 129.0
+  },
+  "physical/holdout/CAM_FRONT_LEFT": {
+   "n": 39,
+   "mae": 2.438909658230947,
+   "rmse_frame_mean": 5.106371556428586,
+   "max_frame_mae": 2.737637261284722,
+   "max_channel_error": 118.0
+  },
+  "physical/train/CAM_FRONT_RIGHT": {
+   "n": 160,
+   "mae": 2.854821490825091,
+   "rmse_frame_mean": 5.7571157900611745,
+   "max_frame_mae": 3.8996885222400333,
+   "max_channel_error": 130.0
+  },
+  "physical/holdout/CAM_FRONT_RIGHT": {
+   "n": 39,
+   "mae": 2.851069133515277,
+   "rmse_frame_mean": 5.762030978578308,
+   "max_frame_mae": 3.891544812396554,
+   "max_channel_error": 122.25
+  }
+ },
+ "notes": [
+  "Legacy front training uses cv2.resize of floating-point sensor RGB, without rectification.",
+  "Physical cameras use the original full-size Waymo JPEG, Brown remap and doubled focal lengths and principal points.",
+  "All physical RGB and validity samples on the even subgrid equal the historical 480 references.",
+  "The 2x2 average error includes a subpixel offset and filtering. It is not a calibration residual.",
+  "Evaluation uses rectification for all three cameras. Training rejects all 39 held times."
+ ]
+}
