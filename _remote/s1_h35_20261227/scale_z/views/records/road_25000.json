@@ -1,0 +1,4167 @@
+{
+ "status": "PASS",
+ "source": "29e416a421017fcc0b21f7da0b00d85a6b76e2653c41db0d39f1df6bf91de96d",
+ "inputs": {
+  "legacy": "a7030134204f0880d52fc99a783d5904fbfe11de6021aef4a3756a09432241c4",
+  "pinned": {
+   "depth_score.py": "998ce314560f3b1893f1992740cd875157fb0ba1e64bc9df0dc782f6765b806a",
+   "hires_reveal.py": "bdc62b4dcf7b1dc8c91fd1a0fc4b419b8c067e16509d14e3d91937c9ed6ac0fc",
+   "records/depth_score.json": "5cb4365b0d9513ee4ee1139ca08af1b7a13d2c9a97964d65a531c26167a0f9d7",
+   "records/hires_reveal.json": "9c81aff801aa2a9407b60b603a0bf750e7903dbc5506153d1722e848f7e73663"
+  },
+  "prior_27": "e05c4341e6b9a9cd34b5c9d20f144ecd8f70030d625e0c5351ca0b8ebfb4c997",
+  "ray_map": "947f8e0b47742a2edad3da732e53b73f4f9e95384c84c9c5fd5acaff2d7d80e7",
+  "baseline_manifest": "64e42b8390334c568ac599f003620f5ad26487fabd63040d7771c22d21ebaedf",
+  "capture": "8e2025823e2b6b05773c505004296cb21f9bb8585804f76c9d5ecb3e8a28ff04"
+ },
+ "manifest_sha256": "9128142ec3cb6963d23f2306495b2d1680c5065439adc4f961f16d73e3734ebd",
+ "labels": [
+  "H15",
+  "Z25"
+ ],
+ "checkpoint": "80059b874abc73895fdfe7e2be8ebb2975a393038342204a86ad0defabc72c30",
+ "baseline_checkpoint": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+ "step": 25000,
+ "views": 13,
+ "visible": {
+  "primary": {
+   "static": {
+    "groups": {
+     "front": {
+      "n": 1991,
+      "intersection": 1988,
+      "by_method": {
+       "H15": {
+        "covered": 1988,
+        "coverage": 0.9984932194876946,
+        "accurate": 1770,
+        "hit_rate": 0.8890005022601708,
+        "hole": 0,
+        "too_near": 173,
+        "too_far": 45,
+        "own_mae_m": 0.35056119103490907,
+        "joint_mae_m": 0.35056119103490907,
+        "joint_p95_m": 1.2500705457941648
+       },
+       "Z25": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1938,
+        "hit_rate": 0.9733802109492717,
+        "hole": 0,
+        "too_near": 51,
+        "too_far": 2,
+        "own_mae_m": 0.17953163485692675,
+        "joint_mae_m": 0.17935452003003485,
+        "joint_p95_m": 0.5437447132975822
+       }
+      },
+      "paired": {
+       "gain": 171,
+       "lost": 3,
+       "retained": 1767
+      }
+     },
+     "right": {
+      "n": 4304,
+      "intersection": 4273,
+      "by_method": {
+       "H15": {
+        "covered": 4273,
+        "coverage": 0.9927973977695167,
+        "accurate": 4014,
+        "hit_rate": 0.9326208178438662,
+        "hole": 0,
+        "too_near": 104,
+        "too_far": 155,
+        "own_mae_m": 0.25613743864145855,
+        "joint_mae_m": 0.25613743864145855,
+        "joint_p95_m": 0.8337744701725484
+       },
+       "Z25": {
+        "covered": 4304,
+        "coverage": 1.0,
+        "accurate": 4295,
+        "hit_rate": 0.9979089219330854,
+        "hole": 0,
+        "too_near": 7,
+        "too_far": 2,
+        "own_mae_m": 0.11098993514644254,
+        "joint_mae_m": 0.11144058578303322,
+        "joint_p95_m": 0.3770811273016589
+       }
+      },
+      "paired": {
+       "gain": 285,
+       "lost": 4,
+       "retained": 4010
+      }
+     },
+     "late": {
+      "n": 12881,
+      "intersection": 12881,
+      "by_method": {
+       "H15": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12881,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.05568379881680486,
+        "joint_mae_m": 0.05568379881680486,
+        "joint_p95_m": 0.15735833576871272
+       },
+       "Z25": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12881,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.040706404903757834,
+        "joint_mae_m": 0.040706404903757834,
+        "joint_p95_m": 0.13136043249627605
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 12881
+      }
+     }
+    },
+    "inside_both": {
+     "n": 890,
+     "intersection": 883,
+     "by_method": {
+      "H15": {
+       "covered": 883,
+       "coverage": 0.9921348314606742,
+       "both_ok": 690,
+       "hit_rate": 0.7752808988764045,
+       "disagreement_m": 0.41569593346286327,
+       "p95_m": 1.3223512258961017,
+       "joint_camera_mae_m": [
+        0.427831470236691,
+        0.4185701272688735
+       ]
+      },
+      "Z25": {
+       "covered": 890,
+       "coverage": 1.0,
+       "both_ok": 846,
+       "hit_rate": 0.950561797752809,
+       "disagreement_m": 0.285000323170769,
+       "p95_m": 0.8516466438072734,
+       "joint_camera_mae_m": [
+        0.2447789373173809,
+        0.16352874101725026
+       ]
+      }
+     },
+     "paired": {
+      "gain": 159,
+      "lost": 3,
+      "retained": 687
+     }
+    },
+    "by_raw": {
+     "069_1": {
+      "n": 790,
+      "intersection": 787,
+      "by_method": {
+       "H15": {
+        "covered": 787,
+        "coverage": 0.9962025316455696,
+        "accurate": 641,
+        "hit_rate": 0.8113924050632911,
+        "hole": 0,
+        "too_near": 108,
+        "too_far": 38,
+        "own_mae_m": 0.4919658894406899,
+        "joint_mae_m": 0.4919658894406899,
+        "joint_p95_m": 1.7644327490577936
+       },
+       "Z25": {
+        "covered": 790,
+        "coverage": 1.0,
+        "accurate": 743,
+        "hit_rate": 0.9405063291139241,
+        "hole": 0,
+        "too_near": 45,
+        "too_far": 2,
+        "own_mae_m": 0.19752419145077438,
+        "joint_mae_m": 0.19714537746592095,
+        "joint_p95_m": 0.7376728910993817
+       }
+      },
+      "paired": {
+       "gain": 105,
+       "lost": 3,
+       "retained": 638
+      }
+     },
+     "069_3": {
+      "n": 484,
+      "intersection": 477,
+      "by_method": {
+       "H15": {
+        "covered": 477,
+        "coverage": 0.9855371900826446,
+        "accurate": 315,
+        "hit_rate": 0.6508264462809917,
+        "hole": 0,
+        "too_near": 51,
+        "too_far": 111,
+        "own_mae_m": 0.5883470360968284,
+        "joint_mae_m": 0.5883470360968284,
+        "joint_p95_m": 1.3559594981769634
+       },
+       "Z25": {
+        "covered": 484,
+        "coverage": 1.0,
+        "accurate": 478,
+        "hit_rate": 0.987603305785124,
+        "hole": 0,
+        "too_near": 4,
+        "too_far": 2,
+        "own_mae_m": 0.15397674392806512,
+        "joint_mae_m": 0.15480127797599566,
+        "joint_p95_m": 0.6586533640720161
+       }
+      },
+      "paired": {
+       "gain": 167,
+       "lost": 4,
+       "retained": 311
+      }
+     },
+     "079_1": {
+      "n": 397,
+      "intersection": 397,
+      "by_method": {
+       "H15": {
+        "covered": 397,
+        "coverage": 1.0,
+        "accurate": 385,
+        "hit_rate": 0.9697732997481109,
+        "hole": 0,
+        "too_near": 12,
+        "too_far": 0,
+        "own_mae_m": 0.22002189008520628,
+        "joint_mae_m": 0.22002189008520628,
+        "joint_p95_m": 0.607978674114969
+       },
+       "Z25": {
+        "covered": 397,
+        "coverage": 1.0,
+        "accurate": 394,
+        "hit_rate": 0.9924433249370277,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.16506951035641054,
+        "joint_mae_m": 0.16506951035641054,
+        "joint_p95_m": 0.47975953249647146
+       }
+      },
+      "paired": {
+       "gain": 9,
+       "lost": 0,
+       "retained": 385
+      }
+     },
+     "079_3": {
+      "n": 839,
+      "intersection": 825,
+      "by_method": {
+       "H15": {
+        "covered": 825,
+        "coverage": 0.9833134684147795,
+        "accurate": 764,
+        "hit_rate": 0.9106078665077473,
+        "hole": 0,
+        "too_near": 31,
+        "too_far": 30,
+        "own_mae_m": 0.32562031947509906,
+        "joint_mae_m": 0.32562031947509906,
+        "joint_p95_m": 0.7599673076958625
+       },
+       "Z25": {
+        "covered": 839,
+        "coverage": 1.0,
+        "accurate": 839,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.11040359852611248,
+        "joint_mae_m": 0.11184592151856101,
+        "joint_p95_m": 0.34917177488172785
+       }
+      },
+      "paired": {
+       "gain": 75,
+       "lost": 0,
+       "retained": 764
+      }
+     },
+     "084_1": {
+      "n": 451,
+      "intersection": 451,
+      "by_method": {
+       "H15": {
+        "covered": 451,
+        "coverage": 1.0,
+        "accurate": 424,
+        "hit_rate": 0.9401330376940134,
+        "hole": 0,
+        "too_near": 20,
+        "too_far": 7,
+        "own_mae_m": 0.32213843391109814,
+        "joint_mae_m": 0.32213843391109814,
+        "joint_p95_m": 0.8495012099793371
+       },
+       "Z25": {
+        "covered": 451,
+        "coverage": 1.0,
+        "accurate": 448,
+        "hit_rate": 0.9933481152993349,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.20586291479480723,
+        "joint_mae_m": 0.20586291479480723,
+        "joint_p95_m": 0.5410096875933803
+       }
+      },
+      "paired": {
+       "gain": 24,
+       "lost": 0,
+       "retained": 424
+      }
+     },
+     "084_3": {
+      "n": 1102,
+      "intersection": 1092,
+      "by_method": {
+       "H15": {
+        "covered": 1092,
+        "coverage": 0.9909255898366606,
+        "accurate": 1056,
+        "hit_rate": 0.9582577132486388,
+        "hole": 0,
+        "too_near": 22,
+        "too_far": 14,
+        "own_mae_m": 0.27006925376895113,
+        "joint_mae_m": 0.27006925376895113,
+        "joint_p95_m": 0.8263611774853608
+       },
+       "Z25": {
+        "covered": 1102,
+        "coverage": 1.0,
+        "accurate": 1099,
+        "hit_rate": 0.9972776769509982,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.12589896028796163,
+        "joint_mae_m": 0.12661709230327386,
+        "joint_p95_m": 0.4810447247972461
+       }
+      },
+      "paired": {
+       "gain": 43,
+       "lost": 0,
+       "retained": 1056
+      }
+     },
+     "094_1": {
+      "n": 353,
+      "intersection": 353,
+      "by_method": {
+       "H15": {
+        "covered": 353,
+        "coverage": 1.0,
+        "accurate": 320,
+        "hit_rate": 0.9065155807365439,
+        "hole": 0,
+        "too_near": 33,
+        "too_far": 0,
+        "own_mae_m": 0.2184288066001252,
+        "joint_mae_m": 0.2184288066001252,
+        "joint_p95_m": 1.0114720709020768
+       },
+       "Z25": {
+        "covered": 353,
+        "coverage": 1.0,
+        "accurate": 353,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.12188839538265268,
+        "joint_mae_m": 0.12188839538265268,
+        "joint_p95_m": 0.25783472323770446
+       }
+      },
+      "paired": {
+       "gain": 33,
+       "lost": 0,
+       "retained": 320
+      }
+     },
+     "094_3": {
+      "n": 1879,
+      "intersection": 1879,
+      "by_method": {
+       "H15": {
+        "covered": 1879,
+        "coverage": 1.0,
+        "accurate": 1879,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.133199228533323,
+        "joint_mae_m": 0.133199228533323,
+        "joint_p95_m": 0.3905625134624628
+       },
+       "Z25": {
+        "covered": 1879,
+        "coverage": 1.0,
+        "accurate": 1879,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.09143515881232735,
+        "joint_mae_m": 0.09143515881232735,
+        "joint_p95_m": 0.3211308906079168
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 1879
+      }
+     },
+     "119_3": {
+      "n": 2561,
+      "intersection": 2561,
+      "by_method": {
+       "H15": {
+        "covered": 2561,
+        "coverage": 1.0,
+        "accurate": 2561,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.07421951004080098,
+        "joint_mae_m": 0.07421951004080098,
+        "joint_p95_m": 0.1775812083154129
+       },
+       "Z25": {
+        "covered": 2561,
+        "coverage": 1.0,
+        "accurate": 2561,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.06801698943594525,
+        "joint_mae_m": 0.06801698943594525,
+        "joint_p95_m": 0.1834321901421312
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2561
+      }
+     },
+     "134_3": {
+      "n": 2573,
+      "intersection": 2573,
+      "by_method": {
+       "H15": {
+        "covered": 2573,
+        "coverage": 1.0,
+        "accurate": 2573,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.043039514887214615,
+        "joint_mae_m": 0.043039514887214615,
+        "joint_p95_m": 0.1373397766829598
+       },
+       "Z25": {
+        "covered": 2573,
+        "coverage": 1.0,
+        "accurate": 2573,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.04153644958421865,
+        "joint_mae_m": 0.04153644958421865,
+        "joint_p95_m": 0.1334477873009881
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2573
+      }
+     },
+     "154_3": {
+      "n": 2542,
+      "intersection": 2542,
+      "by_method": {
+       "H15": {
+        "covered": 2542,
+        "coverage": 1.0,
+        "accurate": 2542,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.04835686452007392,
+        "joint_mae_m": 0.04835686452007392,
+        "joint_p95_m": 0.1354251938797482
+       },
+       "Z25": {
+        "covered": 2542,
+        "coverage": 1.0,
+        "accurate": 2542,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.03213405037827316,
+        "joint_mae_m": 0.03213405037827316,
+        "joint_p95_m": 0.08803734491846443
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2542
+      }
+     },
+     "174_3": {
+      "n": 2601,
+      "intersection": 2601,
+      "by_method": {
+       "H15": {
+        "covered": 2601,
+        "coverage": 1.0,
+        "accurate": 2601,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.05941658738380788,
+        "joint_mae_m": 0.05941658738380788,
+        "joint_p95_m": 0.15885542633407823
+       },
+       "Z25": {
+        "covered": 2601,
+        "coverage": 1.0,
+        "accurate": 2601,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.029789557332203738,
+        "joint_mae_m": 0.029789557332203738,
+        "joint_p95_m": 0.08191184672017648
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2601
+      }
+     },
+     "194_3": {
+      "n": 2604,
+      "intersection": 2604,
+      "by_method": {
+       "H15": {
+        "covered": 2604,
+        "coverage": 1.0,
+        "accurate": 2604,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.0533719209464888,
+        "joint_mae_m": 0.0533719209464888,
+        "joint_p95_m": 0.14927653557453213
+       },
+       "Z25": {
+        "covered": 2604,
+        "coverage": 1.0,
+        "accurate": 2604,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.03229915981452458,
+        "joint_mae_m": 0.03229915981452458,
+        "joint_p95_m": 0.08746130424683826
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2604
+      }
+     }
+    },
+    "cross_by_raw": {
+     "69": {
+      "n": 386,
+      "intersection": 379,
+      "by_method": {
+       "H15": {
+        "covered": 379,
+        "coverage": 0.9818652849740933,
+        "both_ok": 202,
+        "hit_rate": 0.5233160621761658,
+        "disagreement_m": 0.5105932146172321,
+        "p95_m": 1.4518388372960804,
+        "joint_camera_mae_m": [
+         0.6899023861916724,
+         0.6429295638578126
+        ]
+       },
+       "Z25": {
+        "covered": 386,
+        "coverage": 1.0,
+        "both_ok": 342,
+        "hit_rate": 0.8860103626943006,
+        "disagreement_m": 0.3783124476545705,
+        "p95_m": 1.3153918005312049,
+        "joint_camera_mae_m": [
+         0.31305732988087603,
+         0.15030907415517386
+        ]
+       }
+      },
+      "paired": {
+       "gain": 143,
+       "lost": 3,
+       "retained": 199
+      }
+     },
+     "79": {
+      "n": 119,
+      "intersection": 119,
+      "by_method": {
+       "H15": {
+        "covered": 119,
+        "coverage": 1.0,
+        "both_ok": 119,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.40752007847224947,
+        "p95_m": 1.0410825940473067,
+        "joint_camera_mae_m": [
+         0.19676735396845638,
+         0.2693871359504643
+        ]
+       },
+       "Z25": {
+        "covered": 119,
+        "coverage": 1.0,
+        "both_ok": 119,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.2994541589190023,
+        "p95_m": 0.5746282881962901,
+        "joint_camera_mae_m": [
+         0.20104338902339097,
+         0.18776858665888516
+        ]
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 119
+      }
+     },
+     "84": {
+      "n": 164,
+      "intersection": 164,
+      "by_method": {
+       "H15": {
+        "covered": 164,
+        "coverage": 1.0,
+        "both_ok": 151,
+        "hit_rate": 0.9207317073170732,
+        "disagreement_m": 0.4391416915805019,
+        "p95_m": 1.5978560239355983,
+        "joint_camera_mae_m": [
+         0.33012622793786384,
+         0.3611978509971682
+        ]
+       },
+       "Z25": {
+        "covered": 164,
+        "coverage": 1.0,
+        "both_ok": 164,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.25723661159262995,
+        "p95_m": 0.5556167961698227,
+        "joint_camera_mae_m": [
+         0.2874240297756233,
+         0.22763375611538159
+        ]
+       }
+      },
+      "paired": {
+       "gain": 13,
+       "lost": 0,
+       "retained": 151
+      }
+     },
+     "94": {
+      "n": 221,
+      "intersection": 221,
+      "by_method": {
+       "H15": {
+        "covered": 221,
+        "coverage": 1.0,
+        "both_ok": 218,
+        "hit_rate": 0.9864253393665159,
+        "disagreement_m": 0.23995725859899222,
+        "p95_m": 0.6634055011734666,
+        "joint_camera_mae_m": [
+         0.17532202420044518,
+         0.1567131264011921
+        ]
+       },
+       "Z25": {
+        "covered": 221,
+        "coverage": 1.0,
+        "both_ok": 221,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.13779646373825427,
+        "p95_m": 0.28180824446163505,
+        "joint_camera_mae_m": [
+         0.11958990701090287,
+         0.125576205421227
+        ]
+       }
+      },
+      "paired": {
+       "gain": 3,
+       "lost": 0,
+       "retained": 218
+      }
+     }
+    }
+   },
+   "visible": {
+    "groups": {
+     "front": {
+      "n": 1991,
+      "intersection": 1990,
+      "by_method": {
+       "H15": {
+        "covered": 1990,
+        "coverage": 0.9994977398292315,
+        "accurate": 1755,
+        "hit_rate": 0.8814665996986439,
+        "hole": 0,
+        "too_near": 195,
+        "too_far": 40,
+        "own_mae_m": 0.3511295772056061,
+        "joint_mae_m": 0.3511295772056061,
+        "joint_p95_m": 1.2514963191259652
+       },
+       "Z25": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1936,
+        "hit_rate": 0.9723756906077348,
+        "hole": 0,
+        "too_near": 53,
+        "too_far": 2,
+        "own_mae_m": 0.17995004671014517,
+        "joint_mae_m": 0.1798808870297378,
+        "joint_p95_m": 0.5436605153505919
+       }
+      },
+      "paired": {
+       "gain": 185,
+       "lost": 4,
+       "retained": 1751
+      }
+     },
+     "right": {
+      "n": 4304,
+      "intersection": 4280,
+      "by_method": {
+       "H15": {
+        "covered": 4280,
+        "coverage": 0.9944237918215614,
+        "accurate": 3746,
+        "hit_rate": 0.8703531598513011,
+        "hole": 0,
+        "too_near": 397,
+        "too_far": 137,
+        "own_mae_m": 0.3441910982689602,
+        "joint_mae_m": 0.3441910982689602,
+        "joint_p95_m": 1.1088104541593782
+       },
+       "Z25": {
+        "covered": 4304,
+        "coverage": 1.0,
+        "accurate": 4156,
+        "hit_rate": 0.9656133828996283,
+        "hole": 0,
+        "too_near": 146,
+        "too_far": 2,
+        "own_mae_m": 0.1665561446593221,
+        "joint_mae_m": 0.16716872354542342,
+        "joint_p95_m": 0.5394283512286513
+       }
+      },
+      "paired": {
+       "gain": 419,
+       "lost": 9,
+       "retained": 3737
+      }
+     },
+     "late": {
+      "n": 12881,
+      "intersection": 12881,
+      "by_method": {
+       "H15": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 10246,
+        "hit_rate": 0.795435137023523,
+        "hole": 0,
+        "too_near": 2635,
+        "too_far": 0,
+        "own_mae_m": 0.7544959760873128,
+        "joint_mae_m": 0.7544959760873128,
+        "joint_p95_m": 4.742489659352032
+       },
+       "Z25": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 10880,
+        "hit_rate": 0.8446549180964211,
+        "hole": 0,
+        "too_near": 2001,
+        "too_far": 0,
+        "own_mae_m": 0.5423976352405365,
+        "joint_mae_m": 0.5423976352405365,
+        "joint_p95_m": 4.164015996166018
+       }
+      },
+      "paired": {
+       "gain": 634,
+       "lost": 0,
+       "retained": 10246
+      }
+     }
+    },
+    "inside_both": {
+     "n": 890,
+     "intersection": 883,
+     "by_method": {
+      "H15": {
+       "covered": 883,
+       "coverage": 0.9921348314606742,
+       "both_ok": 681,
+       "hit_rate": 0.7651685393258427,
+       "disagreement_m": 0.41857693638947086,
+       "p95_m": 1.3326571433680583,
+       "joint_camera_mae_m": [
+        0.4405411309787099,
+        0.39525836287564514
+       ]
+      },
+      "Z25": {
+       "covered": 890,
+       "coverage": 1.0,
+       "both_ok": 846,
+       "hit_rate": 0.950561797752809,
+       "disagreement_m": 0.2845895137355466,
+       "p95_m": 0.8516466438072734,
+       "joint_camera_mae_m": [
+        0.246893175492068,
+        0.16417466893137075
+       ]
+      }
+     },
+     "paired": {
+      "gain": 168,
+      "lost": 3,
+      "retained": 678
+     }
+    },
+    "by_raw": {
+     "069_1": {
+      "n": 790,
+      "intersection": 789,
+      "by_method": {
+       "H15": {
+        "covered": 789,
+        "coverage": 0.9987341772151899,
+        "accurate": 633,
+        "hit_rate": 0.8012658227848102,
+        "hole": 0,
+        "too_near": 120,
+        "too_far": 36,
+        "own_mae_m": 0.48709235635355586,
+        "joint_mae_m": 0.48709235635355586,
+        "joint_p95_m": 1.762022391760542
+       },
+       "Z25": {
+        "covered": 790,
+        "coverage": 1.0,
+        "accurate": 743,
+        "hit_rate": 0.9405063291139241,
+        "hole": 0,
+        "too_near": 45,
+        "too_far": 2,
+        "own_mae_m": 0.19807099939171358,
+        "joint_mae_m": 0.19791953321765904,
+        "joint_p95_m": 0.7359164698938775
+       }
+      },
+      "paired": {
+       "gain": 113,
+       "lost": 3,
+       "retained": 630
+      }
+     },
+     "069_3": {
+      "n": 484,
+      "intersection": 477,
+      "by_method": {
+       "H15": {
+        "covered": 477,
+        "coverage": 0.9855371900826446,
+        "accurate": 325,
+        "hit_rate": 0.6714876033057852,
+        "hole": 0,
+        "too_near": 51,
+        "too_far": 101,
+        "own_mae_m": 0.5667766006121825,
+        "joint_mae_m": 0.5667766006121825,
+        "joint_p95_m": 1.2603740810192439
+       },
+       "Z25": {
+        "covered": 484,
+        "coverage": 1.0,
+        "accurate": 478,
+        "hit_rate": 0.987603305785124,
+        "hole": 0,
+        "too_near": 4,
+        "too_far": 2,
+        "own_mae_m": 0.15459064781140291,
+        "joint_mae_m": 0.15559110592885725,
+        "joint_p95_m": 0.6586533640720161
+       }
+      },
+      "paired": {
+       "gain": 157,
+       "lost": 4,
+       "retained": 321
+      }
+     },
+     "079_1": {
+      "n": 397,
+      "intersection": 397,
+      "by_method": {
+       "H15": {
+        "covered": 397,
+        "coverage": 1.0,
+        "accurate": 385,
+        "hit_rate": 0.9697732997481109,
+        "hole": 0,
+        "too_near": 12,
+        "too_far": 0,
+        "own_mae_m": 0.2315393650721435,
+        "joint_mae_m": 0.2315393650721435,
+        "joint_p95_m": 0.6386395013205258
+       },
+       "Z25": {
+        "covered": 397,
+        "coverage": 1.0,
+        "accurate": 393,
+        "hit_rate": 0.9899244332493703,
+        "hole": 0,
+        "too_near": 4,
+        "too_far": 0,
+        "own_mae_m": 0.16521638821214865,
+        "joint_mae_m": 0.16521638821214865,
+        "joint_p95_m": 0.4980256024195611
+       }
+      },
+      "paired": {
+       "gain": 9,
+       "lost": 1,
+       "retained": 384
+      }
+     },
+     "079_3": {
+      "n": 839,
+      "intersection": 826,
+      "by_method": {
+       "H15": {
+        "covered": 826,
+        "coverage": 0.9845053635280095,
+        "accurate": 734,
+        "hit_rate": 0.8748510131108462,
+        "hole": 0,
+        "too_near": 68,
+        "too_far": 24,
+        "own_mae_m": 0.3298529161064435,
+        "joint_mae_m": 0.3298529161064435,
+        "joint_p95_m": 0.8356504481237366
+       },
+       "Z25": {
+        "covered": 839,
+        "coverage": 1.0,
+        "accurate": 830,
+        "hit_rate": 0.9892729439809297,
+        "hole": 0,
+        "too_near": 9,
+        "too_far": 0,
+        "own_mae_m": 0.12321747552922478,
+        "joint_mae_m": 0.12435919500695046,
+        "joint_p95_m": 0.37348476042789613
+       }
+      },
+      "paired": {
+       "gain": 98,
+       "lost": 2,
+       "retained": 732
+      }
+     },
+     "084_1": {
+      "n": 451,
+      "intersection": 451,
+      "by_method": {
+       "H15": {
+        "covered": 451,
+        "coverage": 1.0,
+        "accurate": 427,
+        "hit_rate": 0.9467849223946785,
+        "hole": 0,
+        "too_near": 20,
+        "too_far": 4,
+        "own_mae_m": 0.30373630334957175,
+        "joint_mae_m": 0.30373630334957175,
+        "joint_p95_m": 0.8457809303898642
+       },
+       "Z25": {
+        "covered": 451,
+        "coverage": 1.0,
+        "accurate": 448,
+        "hit_rate": 0.9933481152993349,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.20209565530788431,
+        "joint_mae_m": 0.20209565530788431,
+        "joint_p95_m": 0.5410096875933803
+       }
+      },
+      "paired": {
+       "gain": 21,
+       "lost": 0,
+       "retained": 427
+      }
+     },
+     "084_3": {
+      "n": 1102,
+      "intersection": 1098,
+      "by_method": {
+       "H15": {
+        "covered": 1098,
+        "coverage": 0.9963702359346642,
+        "accurate": 982,
+        "hit_rate": 0.8911070780399274,
+        "hole": 0,
+        "too_near": 104,
+        "too_far": 12,
+        "own_mae_m": 0.31338484170581604,
+        "joint_mae_m": 0.31338484170581604,
+        "joint_p95_m": 1.0076271100054675
+       },
+       "Z25": {
+        "covered": 1102,
+        "coverage": 1.0,
+        "accurate": 1061,
+        "hit_rate": 0.9627949183303085,
+        "hole": 0,
+        "too_near": 41,
+        "too_far": 0,
+        "own_mae_m": 0.16855715712328723,
+        "joint_mae_m": 0.16906936267439443,
+        "joint_p95_m": 0.6358613639348083
+       }
+      },
+      "paired": {
+       "gain": 81,
+       "lost": 2,
+       "retained": 980
+      }
+     },
+     "094_1": {
+      "n": 353,
+      "intersection": 353,
+      "by_method": {
+       "H15": {
+        "covered": 353,
+        "coverage": 1.0,
+        "accurate": 310,
+        "hit_rate": 0.8781869688385269,
+        "hole": 0,
+        "too_near": 43,
+        "too_far": 0,
+        "own_mae_m": 0.2422826876257871,
+        "joint_mae_m": 0.2422826876257871,
+        "joint_p95_m": 1.0236453420812763
+       },
+       "Z25": {
+        "covered": 353,
+        "coverage": 1.0,
+        "accurate": 352,
+        "hit_rate": 0.9971671388101983,
+        "hole": 0,
+        "too_near": 1,
+        "too_far": 0,
+        "own_mae_m": 0.12767254055627889,
+        "joint_mae_m": 0.12767254055627889,
+        "joint_p95_m": 0.2641513630481462
+       }
+      },
+      "paired": {
+       "gain": 42,
+       "lost": 0,
+       "retained": 310
+      }
+     },
+     "094_3": {
+      "n": 1879,
+      "intersection": 1879,
+      "by_method": {
+       "H15": {
+        "covered": 1879,
+        "coverage": 1.0,
+        "accurate": 1705,
+        "hit_rate": 0.9073975518893028,
+        "hole": 0,
+        "too_near": 174,
+        "too_far": 0,
+        "own_mae_m": 0.3119906318266259,
+        "joint_mae_m": 0.3119906318266259,
+        "joint_p95_m": 1.380308926598164
+       },
+       "Z25": {
+        "covered": 1879,
+        "coverage": 1.0,
+        "accurate": 1787,
+        "hit_rate": 0.951037786056413,
+        "hole": 0,
+        "too_near": 92,
+        "too_far": 0,
+        "own_mae_m": 0.18781603190746202,
+        "joint_mae_m": 0.18781603190746202,
+        "joint_p95_m": 0.5391863076442958
+       }
+      },
+      "paired": {
+       "gain": 83,
+       "lost": 1,
+       "retained": 1704
+      }
+     },
+     "119_3": {
+      "n": 2561,
+      "intersection": 2561,
+      "by_method": {
+       "H15": {
+        "covered": 2561,
+        "coverage": 1.0,
+        "accurate": 2091,
+        "hit_rate": 0.8164779383053494,
+        "hole": 0,
+        "too_near": 470,
+        "too_far": 0,
+        "own_mae_m": 0.6555784352380387,
+        "joint_mae_m": 0.6555784352380387,
+        "joint_p95_m": 4.536130533605194
+       },
+       "Z25": {
+        "covered": 2561,
+        "coverage": 1.0,
+        "accurate": 2239,
+        "hit_rate": 0.8742678641155799,
+        "hole": 0,
+        "too_near": 322,
+        "too_far": 0,
+        "own_mae_m": 0.45568305199829484,
+        "joint_mae_m": 0.45568305199829484,
+        "joint_p95_m": 3.59485995031476
+       }
+      },
+      "paired": {
+       "gain": 148,
+       "lost": 0,
+       "retained": 2091
+      }
+     },
+     "134_3": {
+      "n": 2573,
+      "intersection": 2573,
+      "by_method": {
+       "H15": {
+        "covered": 2573,
+        "coverage": 1.0,
+        "accurate": 2069,
+        "hit_rate": 0.8041197046249514,
+        "hole": 0,
+        "too_near": 504,
+        "too_far": 0,
+        "own_mae_m": 0.7228295006815799,
+        "joint_mae_m": 0.7228295006815799,
+        "joint_p95_m": 4.637714604535275
+       },
+       "Z25": {
+        "covered": 2573,
+        "coverage": 1.0,
+        "accurate": 2172,
+        "hit_rate": 0.8441507967353284,
+        "hole": 0,
+        "too_near": 401,
+        "too_far": 0,
+        "own_mae_m": 0.5610934948978287,
+        "joint_mae_m": 0.5610934948978287,
+        "joint_p95_m": 4.35451108267419
+       }
+      },
+      "paired": {
+       "gain": 103,
+       "lost": 0,
+       "retained": 2069
+      }
+     },
+     "154_3": {
+      "n": 2542,
+      "intersection": 2542,
+      "by_method": {
+       "H15": {
+        "covered": 2542,
+        "coverage": 1.0,
+        "accurate": 2001,
+        "hit_rate": 0.7871754523996853,
+        "hole": 0,
+        "too_near": 541,
+        "too_far": 0,
+        "own_mae_m": 0.7876667803123837,
+        "joint_mae_m": 0.7876667803123837,
+        "joint_p95_m": 4.710339653716327
+       },
+       "Z25": {
+        "covered": 2542,
+        "coverage": 1.0,
+        "accurate": 2130,
+        "hit_rate": 0.8379228953579858,
+        "hole": 0,
+        "too_near": 412,
+        "too_far": 0,
+        "own_mae_m": 0.5491940852148361,
+        "joint_mae_m": 0.5491940852148361,
+        "joint_p95_m": 4.1027708306179544
+       }
+      },
+      "paired": {
+       "gain": 129,
+       "lost": 0,
+       "retained": 2001
+      }
+     },
+     "174_3": {
+      "n": 2601,
+      "intersection": 2601,
+      "by_method": {
+       "H15": {
+        "covered": 2601,
+        "coverage": 1.0,
+        "accurate": 2038,
+        "hit_rate": 0.7835447904652056,
+        "hole": 0,
+        "too_near": 563,
+        "too_far": 0,
+        "own_mae_m": 0.8060553101748247,
+        "joint_mae_m": 0.8060553101748247,
+        "joint_p95_m": 4.828465544546821
+       },
+       "Z25": {
+        "covered": 2601,
+        "coverage": 1.0,
+        "accurate": 2169,
+        "hit_rate": 0.8339100346020761,
+        "hole": 0,
+        "too_near": 432,
+        "too_far": 0,
+        "own_mae_m": 0.5622532123437473,
+        "joint_mae_m": 0.5622532123437473,
+        "joint_p95_m": 4.1937891467272
+       }
+      },
+      "paired": {
+       "gain": 131,
+       "lost": 0,
+       "retained": 2038
+      }
+     },
+     "194_3": {
+      "n": 2604,
+      "intersection": 2604,
+      "by_method": {
+       "H15": {
+        "covered": 2604,
+        "coverage": 1.0,
+        "accurate": 2047,
+        "hit_rate": 0.7860983102918587,
+        "hole": 0,
+        "too_near": 557,
+        "too_far": 0,
+        "own_mae_m": 0.7991886224130397,
+        "joint_mae_m": 0.7991886224130397,
+        "joint_p95_m": 4.8509724843257835
+       },
+       "Z25": {
+        "covered": 2604,
+        "coverage": 1.0,
+        "accurate": 2170,
+        "hit_rate": 0.8333333333333334,
+        "hole": 0,
+        "too_near": 434,
+        "too_far": 0,
+        "own_mae_m": 0.5827396739905548,
+        "joint_mae_m": 0.5827396739905548,
+        "joint_p95_m": 4.4143544155736265
+       }
+      },
+      "paired": {
+       "gain": 123,
+       "lost": 0,
+       "retained": 2047
+      }
+     }
+    },
+    "cross_by_raw": {
+     "69": {
+      "n": 386,
+      "intersection": 379,
+      "by_method": {
+       "H15": {
+        "covered": 379,
+        "coverage": 0.9818652849740933,
+        "both_ok": 201,
+        "hit_rate": 0.5207253886010362,
+        "disagreement_m": 0.5203431156999373,
+        "p95_m": 1.468734534896692,
+        "joint_camera_mae_m": [
+         0.6871791916396279,
+         0.6175068714021014
+        ]
+       },
+       "Z25": {
+        "covered": 386,
+        "coverage": 1.0,
+        "both_ok": 342,
+        "hit_rate": 0.8860103626943006,
+        "disagreement_m": 0.37951424386372573,
+        "p95_m": 1.3153918005312049,
+        "joint_camera_mae_m": [
+         0.313942918519131,
+         0.15105497288540254
+        ]
+       }
+      },
+      "paired": {
+       "gain": 144,
+       "lost": 3,
+       "retained": 198
+      }
+     },
+     "79": {
+      "n": 119,
+      "intersection": 119,
+      "by_method": {
+       "H15": {
+        "covered": 119,
+        "coverage": 1.0,
+        "both_ok": 119,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.4097364469982763,
+        "p95_m": 1.0584925656122492,
+        "joint_camera_mae_m": [
+         0.2265697775482191,
+         0.2603314452844367
+        ]
+       },
+       "Z25": {
+        "covered": 119,
+        "coverage": 1.0,
+        "both_ok": 119,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.2994541589190023,
+        "p95_m": 0.5746282881962901,
+        "joint_camera_mae_m": [
+         0.20104338902339097,
+         0.18776858665888516
+        ]
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 119
+      }
+     },
+     "84": {
+      "n": 164,
+      "intersection": 164,
+      "by_method": {
+       "H15": {
+        "covered": 164,
+        "coverage": 1.0,
+        "both_ok": 153,
+        "hit_rate": 0.9329268292682927,
+        "disagreement_m": 0.4278509211672609,
+        "p95_m": 1.5978560239355983,
+        "joint_camera_mae_m": [
+         0.33052439613496065,
+         0.33878945511145686
+        ]
+       },
+       "Z25": {
+        "covered": 164,
+        "coverage": 1.0,
+        "both_ok": 164,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.25781602806233306,
+        "p95_m": 0.5556167961698227,
+        "joint_camera_mae_m": [
+         0.2874240297756233,
+         0.22981476944492382
+        ]
+       }
+      },
+      "paired": {
+       "gain": 11,
+       "lost": 0,
+       "retained": 153
+      }
+     },
+     "94": {
+      "n": 221,
+      "intersection": 221,
+      "by_method": {
+       "H15": {
+        "covered": 221,
+        "coverage": 1.0,
+        "both_ok": 208,
+        "hit_rate": 0.9411764705882353,
+        "disagreement_m": 0.2419330575448002,
+        "p95_m": 0.6770980815250645,
+        "joint_camera_mae_m": [
+         0.214430319133078,
+         0.12867473995778905
+        ]
+       },
+       "Z25": {
+        "covered": 221,
+        "coverage": 1.0,
+        "both_ok": 221,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.13366411172195325,
+        "p95_m": 0.29093328666459445,
+        "joint_camera_mae_m": [
+         0.1265185686142969,
+         0.12525933910161977
+        ]
+       }
+      },
+      "paired": {
+       "gain": 13,
+       "lost": 0,
+       "retained": 208
+      }
+     }
+    }
+   },
+   "delete": {
+    "groups": {
+     "front": {
+      "n": 1991,
+      "intersection": 1988,
+      "by_method": {
+       "H15": {
+        "covered": 1988,
+        "coverage": 0.9984932194876946,
+        "accurate": 1770,
+        "hit_rate": 0.8890005022601708,
+        "hole": 0,
+        "too_near": 173,
+        "too_far": 45,
+        "own_mae_m": 0.3505477235033403,
+        "joint_mae_m": 0.3505477235033403,
+        "joint_p95_m": 1.2500705457941648
+       },
+       "Z25": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1938,
+        "hit_rate": 0.9733802109492717,
+        "hole": 0,
+        "too_near": 51,
+        "too_far": 2,
+        "own_mae_m": 0.17953163485692675,
+        "joint_mae_m": 0.17935452003003485,
+        "joint_p95_m": 0.5437447132975822
+       }
+      },
+      "paired": {
+       "gain": 171,
+       "lost": 3,
+       "retained": 1767
+      }
+     },
+     "right": {
+      "n": 4304,
+      "intersection": 4273,
+      "by_method": {
+       "H15": {
+        "covered": 4273,
+        "coverage": 0.9927973977695167,
+        "accurate": 4014,
+        "hit_rate": 0.9326208178438662,
+        "hole": 0,
+        "too_near": 104,
+        "too_far": 155,
+        "own_mae_m": 0.25613743864145855,
+        "joint_mae_m": 0.25613743864145855,
+        "joint_p95_m": 0.8337744701725484
+       },
+       "Z25": {
+        "covered": 4304,
+        "coverage": 1.0,
+        "accurate": 4295,
+        "hit_rate": 0.9979089219330854,
+        "hole": 0,
+        "too_near": 7,
+        "too_far": 2,
+        "own_mae_m": 0.11098993514644254,
+        "joint_mae_m": 0.11144058578303322,
+        "joint_p95_m": 0.3770811273016589
+       }
+      },
+      "paired": {
+       "gain": 285,
+       "lost": 4,
+       "retained": 4010
+      }
+     },
+     "late": {
+      "n": 12881,
+      "intersection": 12881,
+      "by_method": {
+       "H15": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12881,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.05568379881680486,
+        "joint_mae_m": 0.05568379881680486,
+        "joint_p95_m": 0.15735833576871272
+       },
+       "Z25": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12881,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.040706404903757834,
+        "joint_mae_m": 0.040706404903757834,
+        "joint_p95_m": 0.13136043249627605
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 12881
+      }
+     }
+    },
+    "inside_both": {
+     "n": 890,
+     "intersection": 883,
+     "by_method": {
+      "H15": {
+       "covered": 883,
+       "coverage": 0.9921348314606742,
+       "both_ok": 690,
+       "hit_rate": 0.7752808988764045,
+       "disagreement_m": 0.41569593346286327,
+       "p95_m": 1.3223512258961017,
+       "joint_camera_mae_m": [
+        0.427831470236691,
+        0.4185701272688735
+       ]
+      },
+      "Z25": {
+       "covered": 890,
+       "coverage": 1.0,
+       "both_ok": 846,
+       "hit_rate": 0.950561797752809,
+       "disagreement_m": 0.285000323170769,
+       "p95_m": 0.8516466438072734,
+       "joint_camera_mae_m": [
+        0.2447789373173809,
+        0.16352874101725026
+       ]
+      }
+     },
+     "paired": {
+      "gain": 159,
+      "lost": 3,
+      "retained": 687
+     }
+    },
+    "by_raw": {
+     "069_1": {
+      "n": 790,
+      "intersection": 787,
+      "by_method": {
+       "H15": {
+        "covered": 787,
+        "coverage": 0.9962025316455696,
+        "accurate": 641,
+        "hit_rate": 0.8113924050632911,
+        "hole": 0,
+        "too_near": 108,
+        "too_far": 38,
+        "own_mae_m": 0.4919658894406899,
+        "joint_mae_m": 0.4919658894406899,
+        "joint_p95_m": 1.7644327490577936
+       },
+       "Z25": {
+        "covered": 790,
+        "coverage": 1.0,
+        "accurate": 743,
+        "hit_rate": 0.9405063291139241,
+        "hole": 0,
+        "too_near": 45,
+        "too_far": 2,
+        "own_mae_m": 0.19752419145077438,
+        "joint_mae_m": 0.19714537746592095,
+        "joint_p95_m": 0.7376728910993817
+       }
+      },
+      "paired": {
+       "gain": 105,
+       "lost": 3,
+       "retained": 638
+      }
+     },
+     "069_3": {
+      "n": 484,
+      "intersection": 477,
+      "by_method": {
+       "H15": {
+        "covered": 477,
+        "coverage": 0.9855371900826446,
+        "accurate": 315,
+        "hit_rate": 0.6508264462809917,
+        "hole": 0,
+        "too_near": 51,
+        "too_far": 111,
+        "own_mae_m": 0.5883470360968284,
+        "joint_mae_m": 0.5883470360968284,
+        "joint_p95_m": 1.3559594981769634
+       },
+       "Z25": {
+        "covered": 484,
+        "coverage": 1.0,
+        "accurate": 478,
+        "hit_rate": 0.987603305785124,
+        "hole": 0,
+        "too_near": 4,
+        "too_far": 2,
+        "own_mae_m": 0.15397674392806512,
+        "joint_mae_m": 0.15480127797599566,
+        "joint_p95_m": 0.6586533640720161
+       }
+      },
+      "paired": {
+       "gain": 167,
+       "lost": 4,
+       "retained": 311
+      }
+     },
+     "079_1": {
+      "n": 397,
+      "intersection": 397,
+      "by_method": {
+       "H15": {
+        "covered": 397,
+        "coverage": 1.0,
+        "accurate": 385,
+        "hit_rate": 0.9697732997481109,
+        "hole": 0,
+        "too_near": 12,
+        "too_far": 0,
+        "own_mae_m": 0.22002189008520628,
+        "joint_mae_m": 0.22002189008520628,
+        "joint_p95_m": 0.607978674114969
+       },
+       "Z25": {
+        "covered": 397,
+        "coverage": 1.0,
+        "accurate": 394,
+        "hit_rate": 0.9924433249370277,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.16506951035641054,
+        "joint_mae_m": 0.16506951035641054,
+        "joint_p95_m": 0.47975953249647146
+       }
+      },
+      "paired": {
+       "gain": 9,
+       "lost": 0,
+       "retained": 385
+      }
+     },
+     "079_3": {
+      "n": 839,
+      "intersection": 825,
+      "by_method": {
+       "H15": {
+        "covered": 825,
+        "coverage": 0.9833134684147795,
+        "accurate": 764,
+        "hit_rate": 0.9106078665077473,
+        "hole": 0,
+        "too_near": 31,
+        "too_far": 30,
+        "own_mae_m": 0.32562031947509906,
+        "joint_mae_m": 0.32562031947509906,
+        "joint_p95_m": 0.7599673076958625
+       },
+       "Z25": {
+        "covered": 839,
+        "coverage": 1.0,
+        "accurate": 839,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.11040359852611248,
+        "joint_mae_m": 0.11184592151856101,
+        "joint_p95_m": 0.34917177488172785
+       }
+      },
+      "paired": {
+       "gain": 75,
+       "lost": 0,
+       "retained": 764
+      }
+     },
+     "084_1": {
+      "n": 451,
+      "intersection": 451,
+      "by_method": {
+       "H15": {
+        "covered": 451,
+        "coverage": 1.0,
+        "accurate": 424,
+        "hit_rate": 0.9401330376940134,
+        "hole": 0,
+        "too_near": 20,
+        "too_far": 7,
+        "own_mae_m": 0.3220790692708348,
+        "joint_mae_m": 0.3220790692708348,
+        "joint_p95_m": 0.8495012099793371
+       },
+       "Z25": {
+        "covered": 451,
+        "coverage": 1.0,
+        "accurate": 448,
+        "hit_rate": 0.9933481152993349,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.20586291479480723,
+        "joint_mae_m": 0.20586291479480723,
+        "joint_p95_m": 0.5410096875933803
+       }
+      },
+      "paired": {
+       "gain": 24,
+       "lost": 0,
+       "retained": 424
+      }
+     },
+     "084_3": {
+      "n": 1102,
+      "intersection": 1092,
+      "by_method": {
+       "H15": {
+        "covered": 1092,
+        "coverage": 0.9909255898366606,
+        "accurate": 1056,
+        "hit_rate": 0.9582577132486388,
+        "hole": 0,
+        "too_near": 22,
+        "too_far": 14,
+        "own_mae_m": 0.27006925376895113,
+        "joint_mae_m": 0.27006925376895113,
+        "joint_p95_m": 0.8263611774853608
+       },
+       "Z25": {
+        "covered": 1102,
+        "coverage": 1.0,
+        "accurate": 1099,
+        "hit_rate": 0.9972776769509982,
+        "hole": 0,
+        "too_near": 3,
+        "too_far": 0,
+        "own_mae_m": 0.12589896028796163,
+        "joint_mae_m": 0.12661709230327386,
+        "joint_p95_m": 0.4810447247972461
+       }
+      },
+      "paired": {
+       "gain": 43,
+       "lost": 0,
+       "retained": 1056
+      }
+     },
+     "094_1": {
+      "n": 353,
+      "intersection": 353,
+      "by_method": {
+       "H15": {
+        "covered": 353,
+        "coverage": 1.0,
+        "accurate": 320,
+        "hit_rate": 0.9065155807365439,
+        "hole": 0,
+        "too_near": 33,
+        "too_far": 0,
+        "own_mae_m": 0.2184288066001252,
+        "joint_mae_m": 0.2184288066001252,
+        "joint_p95_m": 1.0114720709020768
+       },
+       "Z25": {
+        "covered": 353,
+        "coverage": 1.0,
+        "accurate": 353,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.12188839538265268,
+        "joint_mae_m": 0.12188839538265268,
+        "joint_p95_m": 0.25783472323770446
+       }
+      },
+      "paired": {
+       "gain": 33,
+       "lost": 0,
+       "retained": 320
+      }
+     },
+     "094_3": {
+      "n": 1879,
+      "intersection": 1879,
+      "by_method": {
+       "H15": {
+        "covered": 1879,
+        "coverage": 1.0,
+        "accurate": 1879,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.133199228533323,
+        "joint_mae_m": 0.133199228533323,
+        "joint_p95_m": 0.3905625134624628
+       },
+       "Z25": {
+        "covered": 1879,
+        "coverage": 1.0,
+        "accurate": 1879,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.09143515881232735,
+        "joint_mae_m": 0.09143515881232735,
+        "joint_p95_m": 0.3211308906079168
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 1879
+      }
+     },
+     "119_3": {
+      "n": 2561,
+      "intersection": 2561,
+      "by_method": {
+       "H15": {
+        "covered": 2561,
+        "coverage": 1.0,
+        "accurate": 2561,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.07421951004080098,
+        "joint_mae_m": 0.07421951004080098,
+        "joint_p95_m": 0.1775812083154129
+       },
+       "Z25": {
+        "covered": 2561,
+        "coverage": 1.0,
+        "accurate": 2561,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.06801698943594525,
+        "joint_mae_m": 0.06801698943594525,
+        "joint_p95_m": 0.1834321901421312
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2561
+      }
+     },
+     "134_3": {
+      "n": 2573,
+      "intersection": 2573,
+      "by_method": {
+       "H15": {
+        "covered": 2573,
+        "coverage": 1.0,
+        "accurate": 2573,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.043039514887214615,
+        "joint_mae_m": 0.043039514887214615,
+        "joint_p95_m": 0.1373397766829598
+       },
+       "Z25": {
+        "covered": 2573,
+        "coverage": 1.0,
+        "accurate": 2573,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.04153644958421865,
+        "joint_mae_m": 0.04153644958421865,
+        "joint_p95_m": 0.1334477873009881
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2573
+      }
+     },
+     "154_3": {
+      "n": 2542,
+      "intersection": 2542,
+      "by_method": {
+       "H15": {
+        "covered": 2542,
+        "coverage": 1.0,
+        "accurate": 2542,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.04835686452007392,
+        "joint_mae_m": 0.04835686452007392,
+        "joint_p95_m": 0.1354251938797482
+       },
+       "Z25": {
+        "covered": 2542,
+        "coverage": 1.0,
+        "accurate": 2542,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.03213405037827316,
+        "joint_mae_m": 0.03213405037827316,
+        "joint_p95_m": 0.08803734491846443
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2542
+      }
+     },
+     "174_3": {
+      "n": 2601,
+      "intersection": 2601,
+      "by_method": {
+       "H15": {
+        "covered": 2601,
+        "coverage": 1.0,
+        "accurate": 2601,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.05941658738380788,
+        "joint_mae_m": 0.05941658738380788,
+        "joint_p95_m": 0.15885542633407823
+       },
+       "Z25": {
+        "covered": 2601,
+        "coverage": 1.0,
+        "accurate": 2601,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.029789557332203738,
+        "joint_mae_m": 0.029789557332203738,
+        "joint_p95_m": 0.08191184672017648
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2601
+      }
+     },
+     "194_3": {
+      "n": 2604,
+      "intersection": 2604,
+      "by_method": {
+       "H15": {
+        "covered": 2604,
+        "coverage": 1.0,
+        "accurate": 2604,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.0533719209464888,
+        "joint_mae_m": 0.0533719209464888,
+        "joint_p95_m": 0.14927653557453213
+       },
+       "Z25": {
+        "covered": 2604,
+        "coverage": 1.0,
+        "accurate": 2604,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.03229915981452458,
+        "joint_mae_m": 0.03229915981452458,
+        "joint_p95_m": 0.08746130424683826
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 2604
+      }
+     }
+    },
+    "cross_by_raw": {
+     "69": {
+      "n": 386,
+      "intersection": 379,
+      "by_method": {
+       "H15": {
+        "covered": 379,
+        "coverage": 0.9818652849740933,
+        "both_ok": 202,
+        "hit_rate": 0.5233160621761658,
+        "disagreement_m": 0.5105932146172321,
+        "p95_m": 1.4518388372960804,
+        "joint_camera_mae_m": [
+         0.6899023861916724,
+         0.6429295638578126
+        ]
+       },
+       "Z25": {
+        "covered": 386,
+        "coverage": 1.0,
+        "both_ok": 342,
+        "hit_rate": 0.8860103626943006,
+        "disagreement_m": 0.3783124476545705,
+        "p95_m": 1.3153918005312049,
+        "joint_camera_mae_m": [
+         0.31305732988087603,
+         0.15030907415517386
+        ]
+       }
+      },
+      "paired": {
+       "gain": 143,
+       "lost": 3,
+       "retained": 199
+      }
+     },
+     "79": {
+      "n": 119,
+      "intersection": 119,
+      "by_method": {
+       "H15": {
+        "covered": 119,
+        "coverage": 1.0,
+        "both_ok": 119,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.40752007847224947,
+        "p95_m": 1.0410825940473067,
+        "joint_camera_mae_m": [
+         0.19676735396845638,
+         0.2693871359504643
+        ]
+       },
+       "Z25": {
+        "covered": 119,
+        "coverage": 1.0,
+        "both_ok": 119,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.2994541589190023,
+        "p95_m": 0.5746282881962901,
+        "joint_camera_mae_m": [
+         0.20104338902339097,
+         0.18776858665888516
+        ]
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 0,
+       "retained": 119
+      }
+     },
+     "84": {
+      "n": 164,
+      "intersection": 164,
+      "by_method": {
+       "H15": {
+        "covered": 164,
+        "coverage": 1.0,
+        "both_ok": 151,
+        "hit_rate": 0.9207317073170732,
+        "disagreement_m": 0.4391416915805019,
+        "p95_m": 1.5978560239355983,
+        "joint_camera_mae_m": [
+         0.33012622793786384,
+         0.3611978509971682
+        ]
+       },
+       "Z25": {
+        "covered": 164,
+        "coverage": 1.0,
+        "both_ok": 164,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.25723661159262995,
+        "p95_m": 0.5556167961698227,
+        "joint_camera_mae_m": [
+         0.2874240297756233,
+         0.22763375611538159
+        ]
+       }
+      },
+      "paired": {
+       "gain": 13,
+       "lost": 0,
+       "retained": 151
+      }
+     },
+     "94": {
+      "n": 221,
+      "intersection": 221,
+      "by_method": {
+       "H15": {
+        "covered": 221,
+        "coverage": 1.0,
+        "both_ok": 218,
+        "hit_rate": 0.9864253393665159,
+        "disagreement_m": 0.23995725859899222,
+        "p95_m": 0.6634055011734666,
+        "joint_camera_mae_m": [
+         0.17532202420044518,
+         0.1567131264011921
+        ]
+       },
+       "Z25": {
+        "covered": 221,
+        "coverage": 1.0,
+        "both_ok": 221,
+        "hit_rate": 1.0,
+        "disagreement_m": 0.13779646373825427,
+        "p95_m": 0.28180824446163505,
+        "joint_camera_mae_m": [
+         0.11958990701090287,
+         0.125576205421227
+        ]
+       }
+      },
+      "paired": {
+       "gain": 3,
+       "lost": 0,
+       "retained": 218
+      }
+     }
+    }
+   }
+  },
+  "sensitivity": {
+   "static": {
+    "groups": {
+     "front": {
+      "n": 1991,
+      "intersection": 1990,
+      "by_method": {
+       "H15": {
+        "covered": 1990,
+        "coverage": 0.9994977398292315,
+        "accurate": 1724,
+        "hit_rate": 0.8658965344048217,
+        "hole": 0,
+        "too_near": 146,
+        "too_far": 120,
+        "own_mae_m": 0.38610424803556753,
+        "joint_mae_m": 0.38610424803556753,
+        "joint_p95_m": 1.4082793845030805
+       },
+       "Z25": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1935,
+        "hit_rate": 0.9718734304369664,
+        "hole": 0,
+        "too_near": 45,
+        "too_far": 11,
+        "own_mae_m": 0.18321570939494908,
+        "joint_mae_m": 0.18317896999110359,
+        "joint_p95_m": 0.5424155203858031
+       }
+      },
+      "paired": {
+       "gain": 215,
+       "lost": 4,
+       "retained": 1720
+      }
+     },
+     "right": {
+      "n": 4304,
+      "intersection": 4270,
+      "by_method": {
+       "H15": {
+        "covered": 4270,
+        "coverage": 0.9921003717472119,
+        "accurate": 3908,
+        "hit_rate": 0.9079925650557621,
+        "hole": 0,
+        "too_near": 73,
+        "too_far": 289,
+        "own_mae_m": 0.29574269103286915,
+        "joint_mae_m": 0.29574269103286915,
+        "joint_p95_m": 1.0151088981502676
+       },
+       "Z25": {
+        "covered": 4304,
+        "coverage": 1.0,
+        "accurate": 4279,
+        "hit_rate": 0.9941914498141264,
+        "hole": 0,
+        "too_near": 4,
+        "too_far": 21,
+        "own_mae_m": 0.14750479767772157,
+        "joint_mae_m": 0.1481892008568724,
+        "joint_p95_m": 0.47658242433819586
+       }
+      },
+      "paired": {
+       "gain": 377,
+       "lost": 6,
+       "retained": 3902
+      }
+     },
+     "late": {
+      "n": 12881,
+      "intersection": 12881,
+      "by_method": {
+       "H15": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12881,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.05029755425553186,
+        "joint_mae_m": 0.05029755425553186,
+        "joint_p95_m": 0.1537326716439935
+       },
+       "Z25": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12876,
+        "hit_rate": 0.9996118313795512,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 5,
+        "own_mae_m": 0.06578294709134688,
+        "joint_mae_m": 0.06578294709134688,
+        "joint_p95_m": 0.18354852373520103
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 5,
+       "retained": 12876
+      }
+     }
+    },
+    "inside_both": {
+     "n": 890,
+     "intersection": 882,
+     "by_method": {
+      "H15": {
+       "covered": 882,
+       "coverage": 0.9910112359550561,
+       "both_ok": 644,
+       "hit_rate": 0.7235955056179775,
+       "disagreement_m": 0.3999836378035759,
+       "p95_m": 1.313442178121977,
+       "joint_camera_mae_m": [
+        0.45483416925340703,
+        0.4891398903506333
+       ]
+      },
+      "Z25": {
+       "covered": 890,
+       "coverage": 1.0,
+       "both_ok": 842,
+       "hit_rate": 0.946067415730337,
+       "disagreement_m": 0.26599233220322804,
+       "p95_m": 0.8213373888251717,
+       "joint_camera_mae_m": [
+        0.23412879702333161,
+        0.18745246360295303
+       ]
+      }
+     },
+     "paired": {
+      "gain": 201,
+      "lost": 3,
+      "retained": 641
+     }
+    }
+   },
+   "visible": {
+    "groups": {
+     "front": {
+      "n": 1991,
+      "intersection": 1991,
+      "by_method": {
+       "H15": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1735,
+        "hit_rate": 0.8714213962832748,
+        "hole": 0,
+        "too_near": 161,
+        "too_far": 95,
+        "own_mae_m": 0.3767212515948707,
+        "joint_mae_m": 0.3767212515948707,
+        "joint_p95_m": 1.4078202882198454
+       },
+       "Z25": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1934,
+        "hit_rate": 0.9713711702661979,
+        "hole": 0,
+        "too_near": 46,
+        "too_far": 11,
+        "own_mae_m": 0.18293937457013415,
+        "joint_mae_m": 0.18293937457013415,
+        "joint_p95_m": 0.5423532484043996
+       }
+      },
+      "paired": {
+       "gain": 207,
+       "lost": 8,
+       "retained": 1727
+      }
+     },
+     "right": {
+      "n": 4304,
+      "intersection": 4278,
+      "by_method": {
+       "H15": {
+        "covered": 4278,
+        "coverage": 0.9939591078066915,
+        "accurate": 3695,
+        "hit_rate": 0.858503717472119,
+        "hole": 0,
+        "too_near": 330,
+        "too_far": 253,
+        "own_mae_m": 0.367022396456292,
+        "joint_mae_m": 0.367022396456292,
+        "joint_p95_m": 1.2381746805929046
+       },
+       "Z25": {
+        "covered": 4304,
+        "coverage": 1.0,
+        "accurate": 4147,
+        "hit_rate": 0.9635223048327137,
+        "hole": 0,
+        "too_near": 136,
+        "too_far": 21,
+        "own_mae_m": 0.19719210288918426,
+        "joint_mae_m": 0.19797158060371764,
+        "joint_p95_m": 0.6140473675945086
+       }
+      },
+      "paired": {
+       "gain": 463,
+       "lost": 11,
+       "retained": 3684
+      }
+     },
+     "late": {
+      "n": 12881,
+      "intersection": 12881,
+      "by_method": {
+       "H15": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 10364,
+        "hit_rate": 0.8045959164661128,
+        "hole": 0,
+        "too_near": 2517,
+        "too_far": 0,
+        "own_mae_m": 0.7068081041203351,
+        "joint_mae_m": 0.7068081041203351,
+        "joint_p95_m": 4.596656424790478
+       },
+       "Z25": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 10951,
+        "hit_rate": 0.850166912506793,
+        "hole": 0,
+        "too_near": 1925,
+        "too_far": 5,
+        "own_mae_m": 0.5303802860197828,
+        "joint_mae_m": 0.5303802860197828,
+        "joint_p95_m": 4.0017169094972225
+       }
+      },
+      "paired": {
+       "gain": 592,
+       "lost": 5,
+       "retained": 10359
+      }
+     }
+    },
+    "inside_both": {
+     "n": 890,
+     "intersection": 882,
+     "by_method": {
+      "H15": {
+       "covered": 882,
+       "coverage": 0.9910112359550561,
+       "both_ok": 656,
+       "hit_rate": 0.7370786516853932,
+       "disagreement_m": 0.4045679840911352,
+       "p95_m": 1.3325579364256959,
+       "joint_camera_mae_m": [
+        0.45335729717662837,
+        0.4499005855703249
+       ]
+      },
+      "Z25": {
+       "covered": 890,
+       "coverage": 1.0,
+       "both_ok": 842,
+       "hit_rate": 0.946067415730337,
+       "disagreement_m": 0.2659265438742373,
+       "p95_m": 0.8213373888251717,
+       "joint_camera_mae_m": [
+        0.23548677725741268,
+        0.18606163603125786
+       ]
+      }
+     },
+     "paired": {
+      "gain": 191,
+      "lost": 5,
+      "retained": 651
+     }
+    }
+   },
+   "delete": {
+    "groups": {
+     "front": {
+      "n": 1991,
+      "intersection": 1990,
+      "by_method": {
+       "H15": {
+        "covered": 1990,
+        "coverage": 0.9994977398292315,
+        "accurate": 1724,
+        "hit_rate": 0.8658965344048217,
+        "hole": 0,
+        "too_near": 146,
+        "too_far": 120,
+        "own_mae_m": 0.38609841174546533,
+        "joint_mae_m": 0.38609841174546533,
+        "joint_p95_m": 1.4082793845030805
+       },
+       "Z25": {
+        "covered": 1991,
+        "coverage": 1.0,
+        "accurate": 1935,
+        "hit_rate": 0.9718734304369664,
+        "hole": 0,
+        "too_near": 45,
+        "too_far": 11,
+        "own_mae_m": 0.18310065057649405,
+        "joint_mae_m": 0.18306385335414685,
+        "joint_p95_m": 0.5424155203858031
+       }
+      },
+      "paired": {
+       "gain": 215,
+       "lost": 4,
+       "retained": 1720
+      }
+     },
+     "right": {
+      "n": 4304,
+      "intersection": 4270,
+      "by_method": {
+       "H15": {
+        "covered": 4270,
+        "coverage": 0.9921003717472119,
+        "accurate": 3908,
+        "hit_rate": 0.9079925650557621,
+        "hole": 0,
+        "too_near": 73,
+        "too_far": 289,
+        "own_mae_m": 0.29574269103286915,
+        "joint_mae_m": 0.29574269103286915,
+        "joint_p95_m": 1.0151088981502676
+       },
+       "Z25": {
+        "covered": 4304,
+        "coverage": 1.0,
+        "accurate": 4279,
+        "hit_rate": 0.9941914498141264,
+        "hole": 0,
+        "too_near": 4,
+        "too_far": 21,
+        "own_mae_m": 0.14750479767772157,
+        "joint_mae_m": 0.1481892008568724,
+        "joint_p95_m": 0.47658242433819586
+       }
+      },
+      "paired": {
+       "gain": 377,
+       "lost": 6,
+       "retained": 3902
+      }
+     },
+     "late": {
+      "n": 12881,
+      "intersection": 12881,
+      "by_method": {
+       "H15": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12881,
+        "hit_rate": 1.0,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 0,
+        "own_mae_m": 0.05029755425553186,
+        "joint_mae_m": 0.05029755425553186,
+        "joint_p95_m": 0.1537326716439935
+       },
+       "Z25": {
+        "covered": 12881,
+        "coverage": 1.0,
+        "accurate": 12876,
+        "hit_rate": 0.9996118313795512,
+        "hole": 0,
+        "too_near": 0,
+        "too_far": 5,
+        "own_mae_m": 0.06578294709134688,
+        "joint_mae_m": 0.06578294709134688,
+        "joint_p95_m": 0.18354852373520103
+       }
+      },
+      "paired": {
+       "gain": 0,
+       "lost": 5,
+       "retained": 12876
+      }
+     }
+    },
+    "inside_both": {
+     "n": 890,
+     "intersection": 882,
+     "by_method": {
+      "H15": {
+       "covered": 882,
+       "coverage": 0.9910112359550561,
+       "both_ok": 644,
+       "hit_rate": 0.7235955056179775,
+       "disagreement_m": 0.3999836378035759,
+       "p95_m": 1.313442178121977,
+       "joint_camera_mae_m": [
+        0.45483416925340703,
+        0.4891398903506333
+       ]
+      },
+      "Z25": {
+       "covered": 890,
+       "coverage": 1.0,
+       "both_ok": 842,
+       "hit_rate": 0.946067415730337,
+       "disagreement_m": 0.26599233220322804,
+       "p95_m": 0.8213373888251717,
+       "joint_camera_mae_m": [
+        0.23412879702333161,
+        0.18745246360295303
+       ]
+      }
+     },
+     "paired": {
+      "gain": 201,
+      "lost": 3,
+      "retained": 641
+     }
+    }
+   }
+  }
+ },
+ "same_beam": {
+  "early_four_beams": 890,
+  "primary_change": {
+   "gain": 159,
+   "lost": 3,
+   "retained": 687
+  },
+  "same_change_alternate": {
+   "gain": 138,
+   "lost": 3,
+   "retained": 0
+  },
+  "removed_vs_visible": {
+   "H15": {
+    "gain": 17,
+    "lost": 8,
+    "retained": 673
+   },
+   "Z25": {
+    "gain": 0,
+    "lost": 0,
+    "retained": 846
+   }
+  },
+  "historical_D15_to_H15": {
+   "lost": {
+    "n": 18,
+    "now_pass": 18,
+    "now_pass_alternate": 17
+   },
+   "gained": {
+    "n": 9,
+    "now_pass": 9,
+    "now_pass_alternate": 9
+   }
+  }
+ },
+ "delete": {
+  "summary": {
+   "front": {
+    "core": 17679,
+    "supported": 4434,
+    "all_high": 4434,
+    "by_method": {
+     "H15": {
+      "weak": 354,
+      "weak_supported": 0,
+      "strong_supported": 3046,
+      "high_supported": 4434,
+      "early_supported": 1078,
+      "late_supported": 310,
+      "hit_rate": 0.6869643662607127,
+      "joint_mae_m": 0.4569828577161563,
+      "own_mae_m": 0.4569828577161563,
+      "fine_hit_rate": 0.6824537663509247,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       1196,
+       59,
+       304,
+       63,
+       2812
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 2812
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 2861,
+      "high_supported": 4434,
+      "early_supported": 1351,
+      "late_supported": 222,
+      "hit_rate": 0.6452413170951736,
+      "joint_mae_m": 0.5081986789231913,
+      "own_mae_m": 0.5081986789231913,
+      "fine_hit_rate": 0.6368967072620658,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       1261,
+       51,
+       587,
+       69,
+       2466
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 2466
+     }
+    },
+    "paired": {
+     "lost": 837,
+     "gain": 652,
+     "retained": 2209,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "largest": {
+     "H15": 218,
+     "Z25": 0
+    },
+    "new_weak_core": 0,
+    "restored_core": 354
+   },
+   "right": {
+    "core": 39920,
+    "supported": 5133,
+    "all_high": 4775,
+    "by_method": {
+     "H15": {
+      "weak": 2088,
+      "weak_supported": 0,
+      "strong_supported": 3892,
+      "high_supported": 4775,
+      "early_supported": 225,
+      "late_supported": 658,
+      "hit_rate": 0.7582310539645432,
+      "joint_mae_m": 0.3163367730051965,
+      "own_mae_m": 0.3163367730051965,
+      "fine_hit_rate": 0.7548704461328658,
+      "fine_coverage": 0.9290375998441457,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       1124,
+       33,
+       204,
+       30,
+       3742
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 3742
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 3636,
+      "high_supported": 5131,
+      "early_supported": 87,
+      "late_supported": 1408,
+      "hit_rate": 0.7083576855639977,
+      "joint_mae_m": 0.3656907560519864,
+      "own_mae_m": 0.39287745616727626,
+      "fine_hit_rate": 0.7079680498733684,
+      "fine_coverage": 0.9994155464640561,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       1392,
+       16,
+       178,
+       24,
+       3523
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 3523
+     }
+    },
+    "paired": {
+     "lost": 587,
+     "gain": 331,
+     "retained": 3305,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "largest": {
+     "H15": 1354,
+     "Z25": 0
+    },
+    "new_weak_core": 0,
+    "restored_core": 2088
+   },
+   "late": {
+    "core": 89654,
+    "supported": 12163,
+    "all_high": 11058,
+    "by_method": {
+     "H15": {
+      "weak": 13000,
+      "weak_supported": 0,
+      "strong_supported": 9767,
+      "high_supported": 11062,
+      "early_supported": 307,
+      "late_supported": 988,
+      "hit_rate": 0.803009126037984,
+      "joint_mae_m": 0.18578990787705998,
+      "own_mae_m": 0.1857456858832471,
+      "fine_hit_rate": 0.7994327057469375,
+      "fine_coverage": 0.9090068239743484,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       2208,
+       49,
+       351,
+       77,
+       9478
+      ],
+      "pooled_ok_none_fine": 1,
+      "all_fine_ok": 9478
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 8218,
+      "high_supported": 12102,
+      "early_supported": 0,
+      "late_supported": 3884,
+      "hit_rate": 0.6756556770533585,
+      "joint_mae_m": 0.3258412577900515,
+      "own_mae_m": 0.3439317877449993,
+      "fine_hit_rate": 0.6740730083038724,
+      "fine_coverage": 0.9949642357970895,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       3508,
+       30,
+       850,
+       35,
+       7740
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 7740
+     }
+    },
+    "paired": {
+     "lost": 2386,
+     "gain": 837,
+     "retained": 7381,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "largest": {
+     "H15": 2644,
+     "Z25": 0
+    },
+    "new_weak_core": 0,
+    "restored_core": 13000
+   }
+  },
+  "by_raw": [
+   {
+    "core": 4327,
+    "supported": 1308,
+    "all_high": 1308,
+    "by_method": {
+     "H15": {
+      "weak": 26,
+      "weak_supported": 0,
+      "strong_supported": 879,
+      "high_supported": 1308,
+      "early_supported": 237,
+      "late_supported": 192,
+      "hit_rate": 0.6720183486238532,
+      "joint_mae_m": 0.5639636523648485,
+      "own_mae_m": 0.5639636523648485,
+      "fine_hit_rate": 0.6574923547400612,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       338,
+       23,
+       165,
+       41,
+       741
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 741
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 772,
+      "high_supported": 1308,
+      "early_supported": 388,
+      "late_supported": 148,
+      "hit_rate": 0.5902140672782875,
+      "joint_mae_m": 0.6362081352468201,
+      "own_mae_m": 0.6362081352468201,
+      "fine_hit_rate": 0.5649847094801224,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       419,
+       18,
+       256,
+       34,
+       581
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 581
+     }
+    },
+    "paired": {
+     "lost": 268,
+     "gain": 161,
+     "retained": 611,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 69,
+    "group": "front",
+    "camera": "CAM_FRONT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 26,
+       "largest": 26
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 26
+    }
+   },
+   {
+    "core": 475,
+    "supported": 70,
+    "all_high": 70,
+    "by_method": {
+     "H15": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 19,
+      "high_supported": 70,
+      "early_supported": 4,
+      "late_supported": 47,
+      "hit_rate": 0.2714285714285714,
+      "joint_mae_m": 0.9364904610850191,
+      "own_mae_m": 0.9364904610850191,
+      "fine_hit_rate": 0.3,
+      "fine_coverage": 0.9964285714285714,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       46,
+       0,
+       6,
+       0,
+       18
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 18
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 11,
+      "high_supported": 70,
+      "early_supported": 8,
+      "late_supported": 51,
+      "hit_rate": 0.15714285714285714,
+      "joint_mae_m": 1.092213679176923,
+      "own_mae_m": 1.092213679176923,
+      "fine_hit_rate": 0.15,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       57,
+       0,
+       5,
+       0,
+       8
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 8
+     }
+    },
+    "paired": {
+     "lost": 11,
+     "gain": 3,
+     "retained": 8,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 69,
+    "group": "right",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 0,
+       "largest": 0
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 0
+    }
+   },
+   {
+    "core": 6499,
+    "supported": 1635,
+    "all_high": 1635,
+    "by_method": {
+     "H15": {
+      "weak": 110,
+      "weak_supported": 0,
+      "strong_supported": 854,
+      "high_supported": 1635,
+      "early_supported": 674,
+      "late_supported": 107,
+      "hit_rate": 0.5223241590214067,
+      "joint_mae_m": 0.5746326286256529,
+      "own_mae_m": 0.5746326286256529,
+      "fine_hit_rate": 0.5223241590214067,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       706,
+       28,
+       101,
+       14,
+       786
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 786
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 959,
+      "high_supported": 1635,
+      "early_supported": 613,
+      "late_supported": 63,
+      "hit_rate": 0.5865443425076453,
+      "joint_mae_m": 0.5491710706563608,
+      "own_mae_m": 0.5491710706563608,
+      "fine_hit_rate": 0.5863914373088684,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       541,
+       22,
+       230,
+       15,
+       827
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 827
+     }
+    },
+    "paired": {
+     "lost": 233,
+     "gain": 338,
+     "retained": 621,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 79,
+    "group": "front",
+    "camera": "CAM_FRONT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 110,
+       "largest": 110
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 110
+    }
+   },
+   {
+    "core": 7247,
+    "supported": 1094,
+    "all_high": 1015,
+    "by_method": {
+     "H15": {
+      "weak": 188,
+      "weak_supported": 0,
+      "strong_supported": 750,
+      "high_supported": 1015,
+      "early_supported": 55,
+      "late_supported": 210,
+      "hit_rate": 0.6855575868372943,
+      "joint_mae_m": 0.5174964854856047,
+      "own_mae_m": 0.5174964854856047,
+      "fine_hit_rate": 0.6736745886654479,
+      "fine_coverage": 0.9287020109689214,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       306,
+       7,
+       87,
+       9,
+       685
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 685
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 736,
+      "high_supported": 1094,
+      "early_supported": 25,
+      "late_supported": 333,
+      "hit_rate": 0.6727605118829981,
+      "joint_mae_m": 0.4947341522009949,
+      "own_mae_m": 0.5303216689693487,
+      "fine_hit_rate": 0.6702468007312614,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       347,
+       3,
+       20,
+       6,
+       718
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 718
+     }
+    },
+    "paired": {
+     "lost": 87,
+     "gain": 73,
+     "retained": 663,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 79,
+    "group": "right",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 188,
+       "largest": 188
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 188
+    }
+   },
+   {
+    "core": 5168,
+    "supported": 1368,
+    "all_high": 1368,
+    "by_method": {
+     "H15": {
+      "weak": 218,
+      "weak_supported": 0,
+      "strong_supported": 1190,
+      "high_supported": 1368,
+      "early_supported": 167,
+      "late_supported": 11,
+      "hit_rate": 0.8698830409356725,
+      "joint_mae_m": 0.24478953806554588,
+      "own_mae_m": 0.24478953806554588,
+      "fine_hit_rate": 0.8691520467836257,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       152,
+       8,
+       38,
+       8,
+       1162
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1162
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1007,
+      "high_supported": 1368,
+      "early_supported": 350,
+      "late_supported": 11,
+      "hit_rate": 0.7361111111111112,
+      "joint_mae_m": 0.3657896755214255,
+      "own_mae_m": 0.3657896755214255,
+      "fine_hit_rate": 0.7346491228070176,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       301,
+       11,
+       99,
+       17,
+       940
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 940
+     }
+    },
+    "paired": {
+     "lost": 336,
+     "gain": 153,
+     "retained": 854,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 84,
+    "group": "front",
+    "camera": "CAM_FRONT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 218,
+       "largest": 218
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 218
+    }
+   },
+   {
+    "core": 13245,
+    "supported": 1872,
+    "all_high": 1768,
+    "by_method": {
+     "H15": {
+      "weak": 546,
+      "weak_supported": 0,
+      "strong_supported": 1488,
+      "high_supported": 1768,
+      "early_supported": 80,
+      "late_supported": 200,
+      "hit_rate": 0.7948717948717948,
+      "joint_mae_m": 0.27246693943325917,
+      "own_mae_m": 0.27246693943325917,
+      "fine_hit_rate": 0.7947382478632479,
+      "fine_coverage": 0.9435096153846154,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       351,
+       14,
+       41,
+       9,
+       1457
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1457
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1399,
+      "high_supported": 1872,
+      "early_supported": 35,
+      "late_supported": 438,
+      "hit_rate": 0.7473290598290598,
+      "joint_mae_m": 0.3232116378629021,
+      "own_mae_m": 0.3519141116724898,
+      "fine_hit_rate": 0.7495993589743589,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       436,
+       7,
+       50,
+       10,
+       1369
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1369
+     }
+    },
+    "paired": {
+     "lost": 183,
+     "gain": 94,
+     "retained": 1305,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 84,
+    "group": "right",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 546,
+       "largest": 546
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 546
+    }
+   },
+   {
+    "core": 1685,
+    "supported": 123,
+    "all_high": 123,
+    "by_method": {
+     "H15": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 123,
+      "high_supported": 123,
+      "early_supported": 0,
+      "late_supported": 0,
+      "hit_rate": 1.0,
+      "joint_mae_m": 0.11545608084232255,
+      "own_mae_m": 0.11545608084232255,
+      "fine_hit_rate": 1.0,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       0,
+       0,
+       0,
+       0,
+       123
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 123
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 123,
+      "high_supported": 123,
+      "early_supported": 0,
+      "late_supported": 0,
+      "hit_rate": 1.0,
+      "joint_mae_m": 0.18616036427747304,
+      "own_mae_m": 0.18616036427747304,
+      "fine_hit_rate": 0.9857723577235772,
+      "fine_coverage": 1.0,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       0,
+       0,
+       2,
+       3,
+       118
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 118
+     }
+    },
+    "paired": {
+     "lost": 0,
+     "gain": 0,
+     "retained": 123,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 94,
+    "group": "front",
+    "camera": "CAM_FRONT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 0,
+       "largest": 0
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 0
+    }
+   },
+   {
+    "core": 18953,
+    "supported": 2097,
+    "all_high": 1922,
+    "by_method": {
+     "H15": {
+      "weak": 1354,
+      "weak_supported": 0,
+      "strong_supported": 1635,
+      "high_supported": 1922,
+      "early_supported": 86,
+      "late_supported": 201,
+      "hit_rate": 0.7796852646638054,
+      "joint_mae_m": 0.2278737133912441,
+      "own_mae_m": 0.2278737133912441,
+      "fine_hit_rate": 0.776824034334764,
+      "fine_coverage": 0.9140438721983787,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       421,
+       12,
+       70,
+       12,
+       1582
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1582
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1490,
+      "high_supported": 2095,
+      "early_supported": 19,
+      "late_supported": 586,
+      "hit_rate": 0.7105388650453028,
+      "joint_mae_m": 0.3101587213216596,
+      "own_mae_m": 0.33434088169381454,
+      "fine_hit_rate": 0.709108249880782,
+      "fine_coverage": 0.9985693848354793,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       552,
+       6,
+       103,
+       8,
+       1428
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1428
+     }
+    },
+    "paired": {
+     "lost": 306,
+     "gain": 161,
+     "retained": 1329,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 94,
+    "group": "right",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 1354,
+       "largest": 1354
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 1354
+    }
+   },
+   {
+    "core": 18237,
+    "supported": 2307,
+    "all_high": 2083,
+    "by_method": {
+     "H15": {
+      "weak": 2468,
+      "weak_supported": 0,
+      "strong_supported": 1813,
+      "high_supported": 2083,
+      "early_supported": 75,
+      "late_supported": 195,
+      "hit_rate": 0.7858690940615518,
+      "joint_mae_m": 0.1949512796466494,
+      "own_mae_m": 0.1949512796466494,
+      "fine_hit_rate": 0.7829432162982228,
+      "fine_coverage": 0.9032293021239706,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       453,
+       10,
+       73,
+       15,
+       1756
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1756
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1599,
+      "high_supported": 2297,
+      "early_supported": 0,
+      "late_supported": 698,
+      "hit_rate": 0.6931079323797139,
+      "joint_mae_m": 0.3163759202655069,
+      "own_mae_m": 0.33765364622492144,
+      "fine_hit_rate": 0.6902904204594712,
+      "fine_coverage": 0.9957737321196359,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       626,
+       5,
+       166,
+       7,
+       1503
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1503
+     }
+    },
+    "paired": {
+     "lost": 414,
+     "gain": 200,
+     "retained": 1399,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 119,
+    "group": "late",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 2468,
+       "largest": 2468
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 2468
+    }
+   },
+   {
+    "core": 17952,
+    "supported": 2526,
+    "all_high": 2301,
+    "by_method": {
+     "H15": {
+      "weak": 2644,
+      "weak_supported": 0,
+      "strong_supported": 2020,
+      "high_supported": 2303,
+      "early_supported": 55,
+      "late_supported": 228,
+      "hit_rate": 0.7996832937450514,
+      "joint_mae_m": 0.1888478778599209,
+      "own_mae_m": 0.1887373771542046,
+      "fine_hit_rate": 0.7966152019002375,
+      "fine_coverage": 0.9106294536817102,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       463,
+       12,
+       76,
+       15,
+       1960
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1960
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1718,
+      "high_supported": 2511,
+      "early_supported": 0,
+      "late_supported": 793,
+      "hit_rate": 0.6801266825019794,
+      "joint_mae_m": 0.3215934967337042,
+      "own_mae_m": 0.33978568135208437,
+      "fine_hit_rate": 0.6808194774346793,
+      "fine_coverage": 0.9941607284243864,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       708,
+       8,
+       182,
+       5,
+       1623
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1623
+     }
+    },
+    "paired": {
+     "lost": 472,
+     "gain": 170,
+     "retained": 1548,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 134,
+    "group": "late",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 2644,
+       "largest": 2644
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 2644
+    }
+   },
+   {
+    "core": 17825,
+    "supported": 2467,
+    "all_high": 2249,
+    "by_method": {
+     "H15": {
+      "weak": 2630,
+      "weak_supported": 0,
+      "strong_supported": 1999,
+      "high_supported": 2250,
+      "early_supported": 56,
+      "late_supported": 195,
+      "hit_rate": 0.8102959059586542,
+      "joint_mae_m": 0.18234434666951904,
+      "own_mae_m": 0.182292698182317,
+      "fine_hit_rate": 0.805533036076206,
+      "fine_coverage": 0.9116335630320227,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       437,
+       8,
+       68,
+       11,
+       1943
+      ],
+      "pooled_ok_none_fine": 1,
+      "all_fine_ok": 1943
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1659,
+      "high_supported": 2455,
+      "early_supported": 0,
+      "late_supported": 796,
+      "hit_rate": 0.6724766923388731,
+      "joint_mae_m": 0.3281280435678387,
+      "own_mae_m": 0.3451132149770951,
+      "fine_hit_rate": 0.6693352249695987,
+      "fine_coverage": 0.9951357924604783,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       724,
+       6,
+       171,
+       7,
+       1559
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1559
+     }
+    },
+    "paired": {
+     "lost": 496,
+     "gain": 156,
+     "retained": 1503,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 154,
+    "group": "late",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 2630,
+       "largest": 2630
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 2630
+    }
+   },
+   {
+    "core": 17815,
+    "supported": 2424,
+    "all_high": 2206,
+    "by_method": {
+     "H15": {
+      "weak": 2628,
+      "weak_supported": 0,
+      "strong_supported": 1965,
+      "high_supported": 2206,
+      "early_supported": 62,
+      "late_supported": 179,
+      "hit_rate": 0.8106435643564357,
+      "joint_mae_m": 0.18195560715920636,
+      "own_mae_m": 0.18195560715920636,
+      "fine_hit_rate": 0.8054867986798679,
+      "fine_coverage": 0.9098597359735974,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       423,
+       12,
+       69,
+       20,
+       1900
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1900
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1634,
+      "high_supported": 2412,
+      "early_supported": 0,
+      "late_supported": 778,
+      "hit_rate": 0.6740924092409241,
+      "joint_mae_m": 0.3271459918098178,
+      "own_mae_m": 0.3441491725810863,
+      "fine_hit_rate": 0.6725453795379538,
+      "fine_coverage": 0.9948432343234324,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       708,
+       3,
+       163,
+       8,
+       1542
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1542
+     }
+    },
+    "paired": {
+     "lost": 488,
+     "gain": 157,
+     "retained": 1477,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 174,
+    "group": "late",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 2628,
+       "largest": 2628
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 2628
+    }
+   },
+   {
+    "core": 17825,
+    "supported": 2439,
+    "all_high": 2219,
+    "by_method": {
+     "H15": {
+      "weak": 2630,
+      "weak_supported": 0,
+      "strong_supported": 1970,
+      "high_supported": 2220,
+      "early_supported": 59,
+      "late_supported": 191,
+      "hit_rate": 0.8077080770807709,
+      "joint_mae_m": 0.18132303460654486,
+      "own_mae_m": 0.1812704693004294,
+      "fine_hit_rate": 0.8057605576055761,
+      "fine_coverage": 0.9092865928659286,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       432,
+       7,
+       65,
+       16,
+       1919
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1919
+     },
+     "Z25": {
+      "weak": 0,
+      "weak_supported": 0,
+      "strong_supported": 1608,
+      "high_supported": 2427,
+      "early_supported": 0,
+      "late_supported": 819,
+      "hit_rate": 0.6592865928659286,
+      "joint_mae_m": 0.33551641407325733,
+      "own_mae_m": 0.3527521536884652,
+      "fine_hit_rate": 0.6580565805658056,
+      "fine_coverage": 0.9949774497744978,
+      "fine_weak_rate": 0.0,
+      "fine_hit_histogram": [
+       742,
+       8,
+       168,
+       8,
+       1513
+      ],
+      "pooled_ok_none_fine": 0,
+      "all_fine_ok": 1513
+     }
+    },
+    "paired": {
+     "lost": 516,
+     "gain": 154,
+     "retained": 1454,
+     "new_weak": 0,
+     "restored": 0
+    },
+    "raw": 194,
+    "group": "late",
+    "camera": "CAM_FRONT_RIGHT",
+    "core_integrity": {
+     "by_method": {
+      "H15": {
+       "weak": 2630,
+       "largest": 2630
+      },
+      "Z25": {
+       "weak": 0,
+       "largest": 0
+      }
+     },
+     "new_weak": 0,
+     "restored": 2630
+    }
+   }
+  ]
+ },
+ "protocol": [
+  "Fixed 13 physical views at 960x640. Early front/right use 069,079,084,094. Late right only uses 119,134,154,174,194.",
+  "Original static LiDAR samples and ownership masks. Primary floor(uv+0.5), sensitivity floor(uv). Static layer, initial composite and a3-deleted composite all use this same originally visible road.",
+  "Hit if alpha >= .5 and |optical Z error| <= .15 + .025 Z m. Joint errors condition on both models covering the same samples. 890 paired beams require a hit in each camera. Disagreement uses the norm of the difference of signed error vectors along camera rays.",
+  "Same-beam removed_vs_visible compares before to after deleting a3 within one model. historical_D15_to_H15 is the 27 previously changed static pairs, not a replacement denominator.",
+  "Deletion uses fixed 480 eroded a3 core plus repeated training-road projections. The four 960 subpixels share one proxy. Pool transmittance by mean, depth by alpha-weighted mean. No measured post-deletion depth is implied.",
+  "Weak alpha < .1, largest 8-connected component in the eroded core includes unsupported cells. Supported metrics exclude cells without repeated road evidence."
+ ],
+ "dual_reference": {
+  "source": "fb7799415f507d23b15c693e388121d3f939e400b4e68d67a6e128ab8262c7fc",
+  "base": "0286124580093974cd049fa230f55883ef9b1efd86cc1c1fff37ff82ed44662c",
+  "offsets": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627",
+  "results": {
+   "H15": {
+    "front": {
+     "old": {
+      "n": 4434,
+      "alpha50": 4434,
+      "pass_count": 3046,
+      "mae_if_alpha50": 0.4569828577161563
+     },
+     "new": {
+      "n": 4877,
+      "alpha50": 4872,
+      "pass_count": 3167,
+      "mae_if_alpha50": 0.5071563428482571
+     },
+     "old_common": {
+      "n": 3707,
+      "alpha50": 3707,
+      "pass_count": 2510,
+      "mae_if_alpha50": 0.4806154140102287
+     },
+     "new_common": {
+      "n": 3707,
+      "alpha50": 3707,
+      "pass_count": 2562,
+      "mae_if_alpha50": 0.48579978149151243
+     },
+     "lost": 727,
+     "gained": 1170,
+     "common": 3707,
+     "common_dz_above_15cm": 3418,
+     "common_dz_q50_95": [
+      0.33094519059254957,
+      0.9892481381749963
+     ]
+    },
+    "right": {
+     "old": {
+      "n": 5133,
+      "alpha50": 4775,
+      "pass_count": 3892,
+      "mae_if_alpha50": 0.3163367730051965
+     },
+     "new": {
+      "n": 8838,
+      "alpha50": 7911,
+      "pass_count": 5694,
+      "mae_if_alpha50": 0.3626615279348024
+     },
+     "old_common": {
+      "n": 3331,
+      "alpha50": 3224,
+      "pass_count": 2619,
+      "mae_if_alpha50": 0.33882667889977125
+     },
+     "new_common": {
+      "n": 3331,
+      "alpha50": 3224,
+      "pass_count": 2781,
+      "mae_if_alpha50": 0.2946983973217738
+     },
+     "lost": 1802,
+     "gained": 5507,
+     "common": 3331,
+     "common_dz_above_15cm": 2633,
+     "common_dz_q50_95": [
+      0.27698431004009194,
+      1.330368741808222
+     ]
+    },
+    "late": {
+     "old": {
+      "n": 12163,
+      "alpha50": 11062,
+      "pass_count": 9767,
+      "mae_if_alpha50": 0.1857456858832471
+     },
+     "new": {
+      "n": 19892,
+      "alpha50": 17390,
+      "pass_count": 10723,
+      "mae_if_alpha50": 0.37262240711045413
+     },
+     "old_common": {
+      "n": 7030,
+      "alpha50": 6823,
+      "pass_count": 6077,
+      "mae_if_alpha50": 0.17873968142105504
+     },
+     "new_common": {
+      "n": 7030,
+      "alpha50": 6823,
+      "pass_count": 5173,
+      "mae_if_alpha50": 0.3034467238811663
+     },
+     "lost": 5133,
+     "gained": 12862,
+     "common": 7030,
+     "common_dz_above_15cm": 5946,
+     "common_dz_q50_95": [
+      0.3090357167115485,
+      0.8237137713228083
+     ]
+    }
+   },
+   "trial": {
+    "front": {
+     "old": {
+      "n": 4434,
+      "alpha50": 4434,
+      "pass_count": 2861,
+      "mae_if_alpha50": 0.5081986789231913
+     },
+     "new": {
+      "n": 4877,
+      "alpha50": 4877,
+      "pass_count": 4477,
+      "mae_if_alpha50": 0.2508329128010754
+     },
+     "old_common": {
+      "n": 3707,
+      "alpha50": 3707,
+      "pass_count": 2474,
+      "mae_if_alpha50": 0.5070038119984538
+     },
+     "new_common": {
+      "n": 3707,
+      "alpha50": 3707,
+      "pass_count": 3458,
+      "mae_if_alpha50": 0.2344871606128237
+     },
+     "lost": 727,
+     "gained": 1170,
+     "common": 3707,
+     "common_dz_above_15cm": 3418,
+     "common_dz_q50_95": [
+      0.33094519059254957,
+      0.9892481381749963
+     ]
+    },
+    "right": {
+     "old": {
+      "n": 5133,
+      "alpha50": 5131,
+      "pass_count": 3636,
+      "mae_if_alpha50": 0.39287745616727626
+     },
+     "new": {
+      "n": 8838,
+      "alpha50": 8827,
+      "pass_count": 8467,
+      "mae_if_alpha50": 0.16512168757979026
+     },
+     "old_common": {
+      "n": 3331,
+      "alpha50": 3330,
+      "pass_count": 2503,
+      "mae_if_alpha50": 0.3790225561250298
+     },
+     "new_common": {
+      "n": 3331,
+      "alpha50": 3330,
+      "pass_count": 3278,
+      "mae_if_alpha50": 0.14417690400766228
+     },
+     "lost": 1802,
+     "gained": 5507,
+     "common": 3331,
+     "common_dz_above_15cm": 2633,
+     "common_dz_q50_95": [
+      0.27698431004009194,
+      1.330368741808222
+     ]
+    },
+    "late": {
+     "old": {
+      "n": 12163,
+      "alpha50": 12102,
+      "pass_count": 8218,
+      "mae_if_alpha50": 0.3439317877449993
+     },
+     "new": {
+      "n": 19892,
+      "alpha50": 19757,
+      "pass_count": 19243,
+      "mae_if_alpha50": 0.08546990052000808
+     },
+     "old_common": {
+      "n": 7030,
+      "alpha50": 7021,
+      "pass_count": 5002,
+      "mae_if_alpha50": 0.3263292884570853
+     },
+     "new_common": {
+      "n": 7030,
+      "alpha50": 7021,
+      "pass_count": 7010,
+      "mae_if_alpha50": 0.059952275624368216
+     },
+     "lost": 5133,
+     "gained": 12862,
+     "common": 7030,
+     "common_dz_above_15cm": 5946,
+     "common_dz_q50_95": [
+      0.3090357167115485,
+      0.8237137713228083
+     ]
+    }
+   }
+  },
+  "protocol": "Same fixed 480 a3 core and 2x2 pooled predictions evaluated against both original and Z-shifted training-supported proxies. Common refers to support in both projections. No measured deletion depth."
+ },
+ "tag": "25000",
+ "scorer": "a8869bdeecbe3b4064714943800ef27e1554f67112b743500ea5a398239963ee",
+ "capture": "8e2025823e2b6b05773c505004296cb21f9bb8585804f76c9d5ecb3e8a28ff04",
+ "binding": "333d7c2627e55ca577ff3ac557a9f7cad0938451dc37e5d2b287ebebb4c6d51b",
+ "offsets": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627",
+ "plan": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+ "calibration_checkpoint": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+ "optimizer_updates": 0
+}

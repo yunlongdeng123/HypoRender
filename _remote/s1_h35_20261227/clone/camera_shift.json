@@ -1,0 +1,50 @@
+{
+ "if_pca_recomputed": {
+  "rotation_deg": 3.990697818679931,
+  "scale_before_after": [
+   0.018849925866127507,
+   0.018850471732543235
+  ],
+  "old_norm_max_abs_replay": 1.0878409284487134e-11,
+  "train_extent_if_frozen_PCA": [
+   0.9108505737394772,
+   0.9108772303848663
+  ]
+ },
+ "world_z_to_model_vector_per_m": [
+  -0.00013959383427653818,
+  0.004414623809445404,
+  -0.01832515526103422
+ ],
+ "raw_holdout_interpolation": "Diagnostic linear raw interpolation only. Does not add test LiDAR evidence.",
+ "views": 796,
+ "projected_pairs": 215796,
+ "max_same_raw_uv_delta_480_px": 3.410605131648481e-13,
+ "max_same_raw_optical_z_delta_m": 1.4210854715202004e-14,
+ "f32_position_only_uv480_median95max_px": [
+  6.817e-06,
+  2.9922e-05,
+  0.000189169
+ ],
+ "omit_shift_one_side_uv480_median95max_px": [
+  7.559224351,
+  26.48587527,
+  51.880540607
+ ],
+ "discrepancy_raw_vs_exposure_lerp_median95max_m": [
+  0.001354652,
+  0.007909137,
+  0.022547489
+ ],
+ "early_discrepancy_median95max_m": [
+  0.004222351,
+  0.014302668,
+  0.022547489
+ ],
+ "illustrative_visible_box_centers_if_lerp_mismatch_uv480_median95max_px": [
+  0.025181951,
+  0.141068113,
+  0.755891275
+ ],
+ "notes": "Project original static seeds and tracked centers with optical Z>2m. Float32 check only casts corrected centers and points. Mismatch illustration uses real raw box centers as range probes, not moving-actor poses. Recomputed PCA changes scale, orientation and downstream extents."
+}

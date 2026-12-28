@@ -1,0 +1,92 @@
+{
+ "status": "CPU_CHECKED",
+ "scripts": {
+  "clone_guard.py": "d450131e8e47a1a46cde4eacc567c78c7b2b3563aebdbc0cf4c95fb237bc7714",
+  "prepare.py": "6f8f52bf5aeefd98e249cdb15606dacf126a054c4e12317e9b3ed35bb63113df",
+  "cpu_data.py": "8b7548c4ccc90ae266b20b6b97ec4753ba741f728cf980f96b8921cf615e6789",
+  "guard_test.py": "351f9f9c26106955ba2d0286dbf4d0b13023c126aac1494b669b045a5d468b25"
+ },
+ "native_sha": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+ "old_plan": "56b234907e8a8c37fbfd700ea2c2b8b051decdf99c1016f961a88ef4b385136a",
+ "old_checkpoint": "1163bcb483e9c8bf3c0768a505ad55768c0e69c0905071d8a9995821fc47d4ac",
+ "counts": {
+  "all": {
+   "n": 1854,
+   "roots": 153,
+   "new_on_step": 478
+  },
+  "raw": {
+   "n": 1076,
+   "roots": 127,
+   "new_on_step": 282
+  },
+  "adjusted": {
+   "n": 1654,
+   "roots": 127,
+   "new_on_step": 456
+  },
+  "both": {
+   "n": 1076,
+   "roots": 127,
+   "new_on_step": 282
+  },
+  "near_or_column_veto": {
+   "n": 751,
+   "roots": 58,
+   "new_on_step": 217
+  },
+  "center_evidence": {
+   "n": 326,
+   "roots": 103,
+   "new_on_step": 57
+  },
+  "expanded_veto_evidence": {
+   "n": 0,
+   "roots": 0,
+   "new_on_step": 0
+  }
+ },
+ "D05_replayed_uid_intersection": 259,
+ "SH_continuation_mask_check": true,
+ "actual_gpu_resume_test": false,
+ "trigger": "ordinary static clone mask only after R 2K, no inheritance",
+ "tests": [
+  {
+   "step": 2100,
+   "rows": 526,
+   "would_clone": 415,
+   "enabled_clones": 160,
+   "split_candidates": 70,
+   "tracked_split_candidates": 45,
+   "vetoed": 255
+  },
+  {
+   "step": 2200,
+   "rows": 502,
+   "would_clone": 397,
+   "enabled_clones": 310,
+   "split_candidates": 66,
+   "tracked_split_candidates": 17,
+   "vetoed": 87
+  },
+  {
+   "step": 2300,
+   "rows": 326,
+   "would_clone": 257,
+   "enabled_clones": 257,
+   "split_candidates": 43,
+   "tracked_split_candidates": 0,
+   "vetoed": 0
+  }
+ ],
+ "negative": [
+  "double_install",
+  "non_boolean",
+  "foreign_state",
+  "wrong_lineage",
+  "duplicate_step",
+  "finished_session"
+ ],
+ "artifact": "real D02 geometry and 160 raw training sweeps; synthetic CPU gradient fixtures and split observer; no CUDA, rendering, optimizer updates or learned result",
+ "cpu_threads": 1
+}

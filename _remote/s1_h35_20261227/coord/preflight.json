@@ -1,0 +1,51 @@
+{
+ "status": "CPU_PLAN_VERIFIED",
+ "pins": {
+  "source": "b85427275086a7ff3aaf4b3c6ff8064cc521ccd306310023593dcc817a70fff1",
+  "plan": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+  "base": "d5b6991f4aaf037419a27fbb2807c069f6f57bfa2c2e18bac4c64e45ebdc3dc7",
+  "export": "908a53da11deffa478c79ca110b14ace10b8eb84f5d79dcb140f2a6b9f38af9b",
+  "fixed": "bc999d24ea85baf94a5d320ef5c94bb127201951d58916598e79fb21dd09a3ee",
+  "readout": "07894b2d21393efe0b622fe8d257e96590bef830ef8883d6849f0a2611b578e9",
+  "offsets": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627"
+ },
+ "rows_after": 441232,
+ "cfg": {
+  "base": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+  "change": [
+   "base_code/ablation_models.py",
+   "base_code/confidence.py",
+   "base_code/editable_models.py",
+   "code/components.py",
+   "code/handoff.py",
+   "code/median_depth.py",
+   "code/rendering.py",
+   "code/shadow_objectives.py",
+   "config_C.json",
+   "engine/scene/waymo_loader2.py",
+   "evidence/shadow_evidence.json"
+  ],
+  "cfg": [
+   "capture_box_mask",
+   "capture_box_receipt",
+   "editable_contract",
+   "editable_observations",
+   "editable_root",
+   "front3_views",
+   "front3_views_sha256",
+   "source_path"
+  ],
+  "refs": {
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/scene/views.json": "e5a2d1a900294e6e388faab5b7374a7aadd95b9e91706945a0c7e443617fb38b",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/scene/native_capture_mask.npz": "589dd49e4af7160f868f12a18061d267fdff5abf98c93d0daee3de31e5fcf3fe",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/scene/native_selection.json": "8a7b6155728166f68916e8e32e086595e28b50a53fd5dd176ab69f4d8c546a2e",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/cache/road_map.npz": "9d8bc19af4e690d3a7399b01ad63ad18c733ae48a0cb0a042d4b97f18501402f",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/cache/shadow_reference.npz": "2fb08f78c613e10599fec10e978ac77b454dd7cbda9464c8182107c3b7482233",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/scene/offsets.json": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627",
+   "/root/HypoRender/_remote/s1_h35_20261227/clone/space.json": "ce1b37c764f0484dc94433e7c6b309999fe40736ba58d0105b60f5e910c738ca"
+  }
+ },
+ "control": "D 480x320 at 5K with original scale initializer. One per-frame Z applied to all sources before fitting. No radius rule.",
+ "training_updates": 0,
+ "series": "World Z only. Only the earlier paired comparison used sigma rescaling."
+}

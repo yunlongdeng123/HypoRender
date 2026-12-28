@@ -1,0 +1,2458 @@
+{
+ "source": "9796764f5f0213d46bf98db24cf236f86afc004bddf0d12bf256cf43b140603d",
+ "inputs": [
+  {
+   "manifest": "fdcb8fb6f52128fcc4c3b57ed80c86e1bff323d9257d9d88d2cf74e4af690033",
+   "checkpoint": "c8fa1a8924b6aeb763dc636a43e21a947cfa02992cbab70e3224ecd391c3d8cc",
+   "views": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+   "capture_row_lookup": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+   "physical_loader": "0ecdf4460ddac5d63483df7967e66bcafacb9d1540ad1b7d410fc4b285021d2d",
+   "w2c": "7740c51487eb8d180ab51c17608e7650fe0c204cc35d53cf62b664ec93158bfa",
+   "transform": "cc7302a647322d0f3c75034fe43b770eb0c36d54207149c20439b1e2232bd38e",
+   "map": "1ec93315e3d2dfb0239a2b6c55bb2528289c8a4c108ab0be78bd46b80b505777"
+  },
+  {
+   "manifest": "d14a571f0c680c48cbc2a90bc62246d3d13a09d4df4b3ef291f8d3775a5258f4",
+   "checkpoint": "90257e3df873db8dd7dc57d307d13f4f5da877183b05f63dfcb0ec65e98a5fd3",
+   "views": "e5a2d1a900294e6e388faab5b7374a7aadd95b9e91706945a0c7e443617fb38b",
+   "capture_row_lookup": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+   "physical_loader": "0ecdf4460ddac5d63483df7967e66bcafacb9d1540ad1b7d410fc4b285021d2d",
+   "w2c": "7740c51487eb8d180ab51c17608e7650fe0c204cc35d53cf62b664ec93158bfa",
+   "transform": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+   "map": "9d8bc19af4e690d3a7399b01ad63ad18c733ae48a0cb0a042d4b97f18501402f"
+  }
+ ],
+ "fixed_road": "c359660cc279d0a516b6604bc592d5c8b0c1e539b6994cc36ba00dd1424de4bd",
+ "dual_source": "e0808b7f08890e299ea9833ebb2298b33e456d7866090084978e46de5197869f",
+ "offsets": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627",
+ "methods": [
+  "D05",
+  "Z05"
+ ],
+ "layer_reproduction": "Full equality of primary and alternate summaries for all three layers",
+ "projection_max": {
+  "camera_center_m": 4.777194322712811e-07,
+  "roundtrip_px": 8.43876001681565e-05,
+  "optical_z_m": 1.4336950542315208e-06
+ },
+ "same_beam": {
+  "n": 890,
+  "main": {
+   "gain": 5,
+   "lost": 165,
+   "retained": 537
+  },
+  "alternate": {
+   "gain": 23,
+   "lost": 134,
+   "retained": 519
+  },
+  "change_same_direction": {
+   "gain": 4,
+   "lost": 129,
+   "retained": 0
+  },
+  "deletion_vs_unedited": {
+   "D05": {
+    "gain": 271,
+    "lost": 12,
+    "retained": 431
+   },
+   "Z05": {
+    "gain": 228,
+    "lost": 0,
+    "retained": 314
+   }
+  }
+ },
+ "paired": {
+  "static": {
+   "69": {
+    "n": 386,
+    "intersection": 324,
+    "by_method": {
+     "D05": {
+      "covered": 340,
+      "coverage": 0.8808290155440415,
+      "both_ok": 200,
+      "hit_rate": 0.5181347150259067,
+      "disagreement_m": 0.21942415062234488,
+      "p95_m": 0.599405363286975,
+      "joint_camera_mae_m": [
+       0.6105239629510733,
+       0.5959311224240779
+      ]
+     },
+     "Z05": {
+      "covered": 325,
+      "coverage": 0.8419689119170984,
+      "both_ok": 38,
+      "hit_rate": 0.09844559585492228,
+      "disagreement_m": 0.4409059180690579,
+      "p95_m": 1.2639997717303963,
+      "joint_camera_mae_m": [
+       1.5657395467617312,
+       1.9755859726469007
+      ]
+     }
+    },
+    "paired": {
+     "gain": 3,
+     "lost": 165,
+     "retained": 35
+    },
+    "loss_detail": {
+     "loss_coverage": 4,
+     "covered_failed": 161,
+     "near_either": 161,
+     "near_both": 147,
+     "far_either": 0
+    },
+    "front": [
+     {
+      "n": 386,
+      "optical_z_median": 21.479464884666356,
+      "covered": 342,
+      "good": 241,
+      "near": 27,
+      "far": 74,
+      "mean_signed": 0.3881306416277618,
+      "median_signed": 0.3689710374397084,
+      "common_mae": 0.6107421737847,
+      "implied_height_median": -0.03301655081538128,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.06609951399693065,
+        0.12176299478335952
+       ],
+       "map_minus_point_height_q10_50_90": [
+        0.003287497142951068,
+        0.06109375075033263,
+        0.11261309784879892
+       ],
+       "nearest_views": 2.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.06320658229277853,
+        0.11429176278189698
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.01898909989696591,
+        0.0615695867678685,
+        0.1442744111389811
+       ],
+       "nearest_views": 2.0
+      }
+     },
+     {
+      "n": 386,
+      "optical_z_median": 21.479464884666356,
+      "covered": 328,
+      "good": 49,
+      "near": 279,
+      "far": 0,
+      "mean_signed": -1.5719671063182972,
+      "median_signed": -1.5729429529428867,
+      "common_mae": 1.5672278019631924,
+      "implied_height_median": 0.14313017151055618,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07603227173063318,
+        0.1204824207610811
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.005989073881936591,
+        0.007945452589829927,
+        0.03210716128153379
+       ],
+       "nearest_views": 4.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07633061034533296,
+        0.12686188861580333
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.18161433422855353,
+        -0.13122025914733904,
+        -0.06461297373627986
+       ],
+       "nearest_views": 3.0
+      }
+     }
+    ],
+    "right": [
+     {
+      "n": 386,
+      "optical_z_median": 21.648070494017862,
+      "covered": 344,
+      "good": 243,
+      "near": 17,
+      "far": 84,
+      "mean_signed": 0.4307968324138165,
+      "median_signed": 0.5537940415941129,
+      "common_mae": 0.5952641159443546,
+      "implied_height_median": -0.03745381103302323,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.0715591325505669,
+        0.12753226297733397
+       ],
+       "map_minus_point_height_q10_50_90": [
+        0.009443162442332564,
+        0.055522044462579245,
+        0.12249606194016138
+       ],
+       "nearest_views": 2.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.06584013623906793,
+        0.12274426818035647
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.014504517059112123,
+        0.07748014853453888,
+        0.1597187310084717
+       ],
+       "nearest_views": 2.0
+      }
+     },
+     {
+      "n": 386,
+      "optical_z_median": 21.648070494017862,
+      "covered": 326,
+      "good": 42,
+      "near": 284,
+      "far": 0,
+      "mean_signed": -1.9733147941063813,
+      "median_signed": -1.920700784999859,
+      "common_mae": 1.972869957389186,
+      "implied_height_median": 0.17474978800739077,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07886292331026988,
+        0.12144343038674484
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.00224845467690038,
+        0.01174883745726163,
+        0.03466496755228121
+       ],
+       "nearest_views": 4.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.08232989378085134,
+        0.12913573789317392
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.20812181502156513,
+        -0.1510152110752081,
+        -0.07485876350621368
+       ],
+       "nearest_views": 4.0
+      }
+     }
+    ]
+   },
+   "79": {
+    "n": 119,
+    "intersection": 119,
+    "by_method": {
+     "D05": {
+      "covered": 119,
+      "coverage": 1.0,
+      "both_ok": 119,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.3086498348027257,
+      "p95_m": 0.7259306652178558,
+      "joint_camera_mae_m": [
+       0.16102871385822934,
+       0.30256620913757487
+      ]
+     },
+     "Z05": {
+      "covered": 119,
+      "coverage": 1.0,
+      "both_ok": 119,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.29883512407150187,
+      "p95_m": 0.6809621578475824,
+      "joint_camera_mae_m": [
+       0.2325423905357819,
+       0.1699420735866233
+      ]
+     }
+    },
+    "paired": {
+     "gain": 0,
+     "lost": 0,
+     "retained": 119
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    },
+    "front": [
+     {
+      "n": 119,
+      "optical_z_median": 32.289445733782316,
+      "covered": 119,
+      "good": 119,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.032562572581979726,
+      "median_signed": 0.05692453899850847,
+      "common_mae": 0.16102871385822934,
+      "implied_height_median": -0.003508322995532922,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07434420798085843,
+        0.10634486942652066
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.01683814302779609,
+        0.018004625320632073,
+        0.043491566021563705
+       ],
+       "nearest_views": 3.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.08055235501729147,
+        0.12120697575586915
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.011283520568858308,
+        0.016731330865592753,
+        0.08801860693119679
+       ],
+       "nearest_views": 2.0
+      }
+     },
+     {
+      "n": 119,
+      "optical_z_median": 32.289445733782316,
+      "covered": 119,
+      "good": 119,
+      "near": 0,
+      "far": 0,
+      "mean_signed": -0.186807828624157,
+      "median_signed": -0.16587125391263413,
+      "common_mae": 0.2325423905357819,
+      "implied_height_median": 0.010677731343149886,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07458392319405317,
+        0.11015874280086699
+       ],
+       "map_minus_point_height_q10_50_90": [
+        0.006750493810610436,
+        0.024187956984402348,
+        0.04362316637044117
+       ],
+       "nearest_views": 6.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.0773442617752737,
+        0.12157974182319017
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.004861915436351438,
+        0.011671677319192497,
+        0.02858748985692685
+       ],
+       "nearest_views": 3.0
+      }
+     }
+    ],
+    "right": [
+     {
+      "n": 119,
+      "optical_z_median": 32.65381117490644,
+      "covered": 119,
+      "good": 119,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.29504405167429976,
+      "median_signed": 0.2815936023582992,
+      "common_mae": 0.30256620913757487,
+      "implied_height_median": -0.020608682152416454,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.06944627708862863,
+        0.10707578410790085
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.029134466469166398,
+        0.002410408141507503,
+        0.030336816614577353
+       ],
+       "nearest_views": 3.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07771051976879018,
+        0.11845784836290896
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.005977161521413165,
+        0.020900671212860544,
+        0.07665643202833863
+       ],
+       "nearest_views": 3.0
+      }
+     },
+     {
+      "n": 119,
+      "optical_z_median": 32.65381117490644,
+      "covered": 119,
+      "good": 119,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.06570780194613704,
+      "median_signed": 0.059467892899427,
+      "common_mae": 0.1699420735866233,
+      "implied_height_median": -0.0043099477072972795,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07320631793269251,
+        0.1082782607522892
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.00966871573554684,
+        0.007721595361971367,
+        0.023968039685934885
+       ],
+       "nearest_views": 5.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.06847694746592546,
+        0.12518398795268587
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.00372177542868144,
+        0.011398111547517686,
+        0.0254070704295593
+       ],
+       "nearest_views": 4.0
+      }
+     }
+    ]
+   },
+   "84": {
+    "n": 164,
+    "intersection": 164,
+    "by_method": {
+     "D05": {
+      "covered": 164,
+      "coverage": 1.0,
+      "both_ok": 163,
+      "hit_rate": 0.9939024390243902,
+      "disagreement_m": 0.36083344347696716,
+      "p95_m": 0.9499131067956114,
+      "joint_camera_mae_m": [
+       0.3214017439092674,
+       0.2778009427919038
+      ]
+     },
+     "Z05": {
+      "covered": 164,
+      "coverage": 1.0,
+      "both_ok": 164,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.29500148321064656,
+      "p95_m": 0.7924486813610754,
+      "joint_camera_mae_m": [
+       0.22149804004248258,
+       0.20603611570443742
+      ]
+     }
+    },
+    "paired": {
+     "gain": 1,
+     "lost": 0,
+     "retained": 163
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    },
+    "front": [
+     {
+      "n": 164,
+      "optical_z_median": 29.333294235287724,
+      "covered": 164,
+      "good": 164,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.23378079269244875,
+      "median_signed": 0.24064409719389523,
+      "common_mae": 0.3214017439092674,
+      "implied_height_median": -0.018385679563563163,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.0724493626545846,
+        0.14221160157475207
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.0318574870891208,
+        0.03646798243945959,
+        0.13116000790107665
+       ],
+       "nearest_views": 2.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07839046635922339,
+        0.137975255213158
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.011361538551365766,
+        0.03468402218224931,
+        0.1134192097412374
+       ],
+       "nearest_views": 2.0
+      }
+     },
+     {
+      "n": 164,
+      "optical_z_median": 29.333294235287724,
+      "covered": 164,
+      "good": 164,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.11463843479643476,
+      "median_signed": 0.09457409371543513,
+      "common_mae": 0.22149804004248258,
+      "implied_height_median": -0.00802808278050608,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07451625881571367,
+        0.12019910035267739
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.011691401278001123,
+        0.007135581260415691,
+        0.030613879161712692
+       ],
+       "nearest_views": 3.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07690467439518953,
+        0.12930408897971038
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.007591269330684368,
+        0.012488740885855165,
+        0.042568088123675484
+       ],
+       "nearest_views": 3.0
+      }
+     }
+    ],
+    "right": [
+     {
+      "n": 164,
+      "optical_z_median": 29.468974841501232,
+      "covered": 164,
+      "good": 163,
+      "near": 1,
+      "far": 0,
+      "mean_signed": -0.03006782851284263,
+      "median_signed": -0.0016486139632334584,
+      "common_mae": 0.2778009427919038,
+      "implied_height_median": 0.00010924527212020018,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07940979193634007,
+        0.13840965902477287
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.009229202098256195,
+        0.061698063149721705,
+        0.15454349256972474
+       ],
+       "nearest_views": 2.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.06806939592734287,
+        0.12293032409873333
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.013341317892066584,
+        0.04310498674149166,
+        0.13342304429133273
+       ],
+       "nearest_views": 2.0
+      }
+     },
+     {
+      "n": 164,
+      "optical_z_median": 29.468974841501232,
+      "covered": 164,
+      "good": 164,
+      "near": 0,
+      "far": 0,
+      "mean_signed": -0.08699681206163502,
+      "median_signed": -0.04590101514053302,
+      "common_mae": 0.20603611570443742,
+      "implied_height_median": 0.0033269275675513257,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.08438504819051812,
+        0.1292352360478153
+       ],
+       "map_minus_point_height_q10_50_90": [
+        0.007826957112534316,
+        0.022735932441399598,
+        0.047072836671985745
+       ],
+       "nearest_views": 3.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07909289910996298,
+        0.12373111449092263
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.002979715907981628,
+        0.017901596909664974,
+        0.03690528709907462
+       ],
+       "nearest_views": 3.0
+      }
+     }
+    ]
+   },
+   "94": {
+    "n": 221,
+    "intersection": 221,
+    "by_method": {
+     "D05": {
+      "covered": 221,
+      "coverage": 1.0,
+      "both_ok": 220,
+      "hit_rate": 0.995475113122172,
+      "disagreement_m": 0.1365006922498625,
+      "p95_m": 0.36111705244258824,
+      "joint_camera_mae_m": [
+       0.11945947815293262,
+       0.15022425350850374
+      ]
+     },
+     "Z05": {
+      "covered": 221,
+      "coverage": 1.0,
+      "both_ok": 221,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.13623747836030042,
+      "p95_m": 0.3343520163896482,
+      "joint_camera_mae_m": [
+       0.12034039172167083,
+       0.12688821999404837
+      ]
+     }
+    },
+    "paired": {
+     "gain": 1,
+     "lost": 0,
+     "retained": 220
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    },
+    "front": [
+     {
+      "n": 221,
+      "optical_z_median": 19.070798598763023,
+      "covered": 221,
+      "good": 220,
+      "near": 0,
+      "far": 1,
+      "mean_signed": 0.03351798908831053,
+      "median_signed": 0.03446850152827352,
+      "common_mae": 0.11945947815293262,
+      "implied_height_median": -0.004288038051454093,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07844487694785447,
+        0.12392047070532673
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.007129965005532313,
+        0.00789751982300757,
+        0.04310660930939747
+       ],
+       "nearest_views": 4.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07398512134803299,
+        0.11490765894587772
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.002695130892032438,
+        0.015465031319234157,
+        0.10481159861631184
+       ],
+       "nearest_views": 4.0
+      }
+     },
+     {
+      "n": 221,
+      "optical_z_median": 19.070798598763023,
+      "covered": 221,
+      "good": 221,
+      "near": 0,
+      "far": 0,
+      "mean_signed": -0.0038241428586501948,
+      "median_signed": -0.026625973273350922,
+      "common_mae": 0.12034039172167083,
+      "implied_height_median": 0.0033372120215690248,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.08910849493872045,
+        0.12581091568368802
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.004372797234079684,
+        0.005191987004916854,
+        0.015340097555512244
+       ],
+       "nearest_views": 5.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.08046381907337756,
+        0.12089074118473361
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.014605922918409675,
+        0.0038125021684933813,
+        0.032086142871389
+       ],
+       "nearest_views": 5.0
+      }
+     }
+    ],
+    "right": [
+     {
+      "n": 221,
+      "optical_z_median": 19.250453441552043,
+      "covered": 221,
+      "good": 221,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.11834077013472778,
+      "median_signed": 0.12805164786816547,
+      "common_mae": 0.15022425350850374,
+      "implied_height_median": -0.014410608657506744,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.06985615121600068,
+        0.11426081003916541
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.004109310600121319,
+        0.008751867787449186,
+        0.08799652570275995
+       ],
+       "nearest_views": 4.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07315290058695015,
+        0.11177451862106959
+       ],
+       "map_minus_point_height_q10_50_90": [
+        0.010100822964080436,
+        0.024256995760623568,
+        0.05027151321874612
+       ],
+       "nearest_views": 4.0
+      }
+     },
+     {
+      "n": 221,
+      "optical_z_median": 19.250453441552043,
+      "covered": 221,
+      "good": 221,
+      "near": 0,
+      "far": 0,
+      "mean_signed": 0.08770183371651379,
+      "median_signed": 0.08204900258369108,
+      "common_mae": 0.12688821999404837,
+      "implied_height_median": -0.009248737759708433,
+      "lidar": {
+       "near_xy_q50_90": [
+        0.07606371380516354,
+        0.11099857241546877
+       ],
+       "map_minus_point_height_q10_50_90": [
+        -0.003793588891312538,
+        0.00577784813818738,
+        0.020012889657031963
+       ],
+       "nearest_views": 5.0
+      },
+      "expected_depth": {
+       "near_xy_q50_90": [
+        0.07880533193653823,
+        0.1209533689486195
+       ],
+       "map_minus_point_height_q10_50_90": [
+        0.004047258538872001,
+        0.016176401276030816,
+        0.038885275006673936
+       ],
+       "nearest_views": 5.0
+      }
+     }
+    ]
+   },
+   "excluding_069": {
+    "n": 504,
+    "intersection": 504,
+    "by_method": {
+     "D05": {
+      "covered": 504,
+      "coverage": 1.0,
+      "both_ok": 502,
+      "hit_rate": 0.996031746031746,
+      "disagreement_m": 0.2501441826566797,
+      "p95_m": 0.7423282317843886,
+      "joint_camera_mae_m": [
+       0.19498580877390326,
+       0.22770693160837888
+      ]
+     },
+     "Z05": {
+      "covered": 504,
+      "coverage": 1.0,
+      "both_ok": 504,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.22628989231881178,
+      "p95_m": 0.6525017442287943,
+      "joint_camera_mae_m": [
+       0.17974890795875884,
+       0.16280818720440596
+      ]
+     }
+    },
+    "paired": {
+     "gain": 2,
+     "lost": 0,
+     "retained": 502
+    }
+   }
+  },
+  "visible": {
+   "69": {
+    "n": 386,
+    "intersection": 324,
+    "by_method": {
+     "D05": {
+      "covered": 344,
+      "coverage": 0.8911917098445595,
+      "both_ok": 159,
+      "hit_rate": 0.4119170984455959,
+      "disagreement_m": 0.3524527926071623,
+      "p95_m": 1.182570103703655,
+      "joint_camera_mae_m": [
+       0.8380482203335481,
+       0.693494037921803
+      ]
+     },
+     "Z05": {
+      "covered": 325,
+      "coverage": 0.8419689119170984,
+      "both_ok": 35,
+      "hit_rate": 0.09067357512953368,
+      "disagreement_m": 0.42181392741170304,
+      "p95_m": 1.2711480402872282,
+      "joint_camera_mae_m": [
+       1.9949504127008364,
+       2.311136843071336
+      ]
+     }
+    },
+    "paired": {
+     "gain": 0,
+     "lost": 124,
+     "retained": 35
+    },
+    "loss_detail": {
+     "loss_coverage": 4,
+     "covered_failed": 120,
+     "near_either": 120,
+     "near_both": 106,
+     "far_either": 0
+    }
+   },
+   "79": {
+    "n": 119,
+    "intersection": 119,
+    "by_method": {
+     "D05": {
+      "covered": 119,
+      "coverage": 1.0,
+      "both_ok": 90,
+      "hit_rate": 0.7563025210084033,
+      "disagreement_m": 0.39256104004827336,
+      "p95_m": 1.0300896372987443,
+      "joint_camera_mae_m": [
+       0.47799671405962185,
+       0.45850760105808597
+      ]
+     },
+     "Z05": {
+      "covered": 119,
+      "coverage": 1.0,
+      "both_ok": 86,
+      "hit_rate": 0.7226890756302521,
+      "disagreement_m": 0.37152788729301905,
+      "p95_m": 1.0281348139278879,
+      "joint_camera_mae_m": [
+       0.6024847580776361,
+       0.4297701580109434
+      ]
+     }
+    },
+    "paired": {
+     "gain": 2,
+     "lost": 6,
+     "retained": 84
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 6,
+     "near_either": 6,
+     "near_both": 1,
+     "far_either": 0
+    }
+   },
+   "84": {
+    "n": 164,
+    "intersection": 164,
+    "by_method": {
+     "D05": {
+      "covered": 164,
+      "coverage": 1.0,
+      "both_ok": 112,
+      "hit_rate": 0.6829268292682927,
+      "disagreement_m": 0.5214525513458652,
+      "p95_m": 1.2851432552027047,
+      "joint_camera_mae_m": [
+       0.9415630375665288,
+       0.9011497549609847
+      ]
+     },
+     "Z05": {
+      "covered": 164,
+      "coverage": 1.0,
+      "both_ok": 111,
+      "hit_rate": 0.676829268292683,
+      "disagreement_m": 0.4400484259770096,
+      "p95_m": 1.0643590753577763,
+      "joint_camera_mae_m": [
+       0.8742849407124083,
+       0.879734918160942
+      ]
+     }
+    },
+    "paired": {
+     "gain": 3,
+     "lost": 4,
+     "retained": 108
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 4,
+     "near_either": 4,
+     "near_both": 1,
+     "far_either": 0
+    }
+   },
+   "94": {
+    "n": 221,
+    "intersection": 221,
+    "by_method": {
+     "D05": {
+      "covered": 221,
+      "coverage": 1.0,
+      "both_ok": 82,
+      "hit_rate": 0.37104072398190047,
+      "disagreement_m": 0.41659495122404955,
+      "p95_m": 1.3218566557726934,
+      "joint_camera_mae_m": [
+       0.9547043591539908,
+       0.9834042882366667
+      ]
+     },
+     "Z05": {
+      "covered": 221,
+      "coverage": 1.0,
+      "both_ok": 82,
+      "hit_rate": 0.37104072398190047,
+      "disagreement_m": 0.3446375234649425,
+      "p95_m": 1.1556619153381846,
+      "joint_camera_mae_m": [
+       0.9915811395641322,
+       1.0459354511946408
+      ]
+     }
+    },
+    "paired": {
+     "gain": 0,
+     "lost": 0,
+     "retained": 82
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    }
+   },
+   "excluding_069": {
+    "n": 504,
+    "intersection": 504,
+    "by_method": {
+     "D05": {
+      "covered": 504,
+      "coverage": 1.0,
+      "both_ok": 284,
+      "hit_rate": 0.5634920634920635,
+      "disagreement_m": 0.44504060795035993,
+      "p95_m": 1.250916534937939,
+      "joint_camera_mae_m": [
+       0.8378722430695192,
+       0.8327049842059863
+      ]
+     },
+     "Z05": {
+      "covered": 504,
+      "coverage": 1.0,
+      "both_ok": 279,
+      "hit_rate": 0.5535714285714286,
+      "disagreement_m": 0.38203304193224435,
+      "p95_m": 1.1052763513751902,
+      "joint_camera_mae_m": [
+       0.8615433498645771,
+       0.8463708533645087
+      ]
+     }
+    },
+    "paired": {
+     "gain": 5,
+     "lost": 10,
+     "retained": 274
+    }
+   }
+  },
+  "delete": {
+   "69": {
+    "n": 386,
+    "intersection": 324,
+    "by_method": {
+     "D05": {
+      "covered": 340,
+      "coverage": 0.8808290155440415,
+      "both_ok": 200,
+      "hit_rate": 0.5181347150259067,
+      "disagreement_m": 0.21942415062234488,
+      "p95_m": 0.599405363286975,
+      "joint_camera_mae_m": [
+       0.6105239629510733,
+       0.5959311224240779
+      ]
+     },
+     "Z05": {
+      "covered": 325,
+      "coverage": 0.8419689119170984,
+      "both_ok": 38,
+      "hit_rate": 0.09844559585492228,
+      "disagreement_m": 0.4409059180690579,
+      "p95_m": 1.2639997717303963,
+      "joint_camera_mae_m": [
+       1.5657395467617312,
+       1.9755859726469007
+      ]
+     }
+    },
+    "paired": {
+     "gain": 3,
+     "lost": 165,
+     "retained": 35
+    },
+    "loss_detail": {
+     "loss_coverage": 4,
+     "covered_failed": 161,
+     "near_either": 161,
+     "near_both": 147,
+     "far_either": 0
+    }
+   },
+   "79": {
+    "n": 119,
+    "intersection": 119,
+    "by_method": {
+     "D05": {
+      "covered": 119,
+      "coverage": 1.0,
+      "both_ok": 119,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.3086498348027257,
+      "p95_m": 0.7259306652178558,
+      "joint_camera_mae_m": [
+       0.16102871385822934,
+       0.30256620913757487
+      ]
+     },
+     "Z05": {
+      "covered": 119,
+      "coverage": 1.0,
+      "both_ok": 119,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.29883512407150187,
+      "p95_m": 0.6809621578475824,
+      "joint_camera_mae_m": [
+       0.2325423905357819,
+       0.1699420735866233
+      ]
+     }
+    },
+    "paired": {
+     "gain": 0,
+     "lost": 0,
+     "retained": 119
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    }
+   },
+   "84": {
+    "n": 164,
+    "intersection": 164,
+    "by_method": {
+     "D05": {
+      "covered": 164,
+      "coverage": 1.0,
+      "both_ok": 163,
+      "hit_rate": 0.9939024390243902,
+      "disagreement_m": 0.36083344347696716,
+      "p95_m": 0.9499131067956114,
+      "joint_camera_mae_m": [
+       0.3214017439092674,
+       0.2778009427919038
+      ]
+     },
+     "Z05": {
+      "covered": 164,
+      "coverage": 1.0,
+      "both_ok": 164,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.29500148321064656,
+      "p95_m": 0.7924486813610754,
+      "joint_camera_mae_m": [
+       0.22149804004248258,
+       0.20603611570443742
+      ]
+     }
+    },
+    "paired": {
+     "gain": 1,
+     "lost": 0,
+     "retained": 163
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    }
+   },
+   "94": {
+    "n": 221,
+    "intersection": 221,
+    "by_method": {
+     "D05": {
+      "covered": 221,
+      "coverage": 1.0,
+      "both_ok": 220,
+      "hit_rate": 0.995475113122172,
+      "disagreement_m": 0.1365006922498625,
+      "p95_m": 0.36111705244258824,
+      "joint_camera_mae_m": [
+       0.11945947815293262,
+       0.15022425350850374
+      ]
+     },
+     "Z05": {
+      "covered": 221,
+      "coverage": 1.0,
+      "both_ok": 221,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.13623747836030042,
+      "p95_m": 0.3343520163896482,
+      "joint_camera_mae_m": [
+       0.12034039172167083,
+       0.12688821999404837
+      ]
+     }
+    },
+    "paired": {
+     "gain": 1,
+     "lost": 0,
+     "retained": 220
+    },
+    "loss_detail": {
+     "loss_coverage": 0,
+     "covered_failed": 0,
+     "near_either": 0,
+     "near_both": 0,
+     "far_either": 0
+    }
+   },
+   "excluding_069": {
+    "n": 504,
+    "intersection": 504,
+    "by_method": {
+     "D05": {
+      "covered": 504,
+      "coverage": 1.0,
+      "both_ok": 502,
+      "hit_rate": 0.996031746031746,
+      "disagreement_m": 0.2501441826566797,
+      "p95_m": 0.7423282317843886,
+      "joint_camera_mae_m": [
+       0.19498580877390326,
+       0.22770693160837888
+      ]
+     },
+     "Z05": {
+      "covered": 504,
+      "coverage": 1.0,
+      "both_ok": 504,
+      "hit_rate": 1.0,
+      "disagreement_m": 0.22628989231881178,
+      "p95_m": 0.6525017442287943,
+      "joint_camera_mae_m": [
+       0.17974890795875884,
+       0.16280818720440596
+      ]
+     }
+    },
+    "paired": {
+     "gain": 2,
+     "lost": 0,
+     "retained": 502
+    }
+   }
+  }
+ },
+ "static_all_13": {
+  "069_1": [
+   {
+    "n": 790,
+    "optical_z_median": 14.70665630348136,
+    "covered": 746,
+    "good": 539,
+    "near": 115,
+    "far": 92,
+    "mean_signed": 0.07437246340776228,
+    "median_signed": -0.012925590331752446,
+    "common_mae": 0.5878626206966588,
+    "implied_height_median": 0.0026704943886980007,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.06255893240017076,
+      0.11364748501765701
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.039678943125911914,
+      0.034308929077042194,
+      0.10977481756575572
+     ],
+     "nearest_views": 3.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.06573814229053071,
+      0.11200344269091023
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.07115377102791065,
+      0.026927025221977985,
+      0.10969212449230703
+     ],
+     "nearest_views": 3.0
+    }
+   },
+   {
+    "n": 790,
+    "optical_z_median": 14.70665630348136,
+    "covered": 732,
+    "good": 317,
+    "near": 399,
+    "far": 16,
+    "mean_signed": -1.0807860703478986,
+    "median_signed": -0.6312147054883397,
+    "common_mae": 1.1472141133868599,
+    "implied_height_median": 0.101930570513901,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.07388313665666235,
+      0.1148031746180741
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.005985484220022386,
+      0.0036452117552574492,
+      0.024160025344580664
+     ],
+     "nearest_views": 8.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.07869093010616719,
+      0.12428400819692005
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.1857811472519039,
+      -0.09442717713224447,
+      0.02357234409070194
+     ],
+     "nearest_views": 7.0
+    }
+   }
+  ],
+  "069_3": [
+   {
+    "n": 484,
+    "optical_z_median": 21.34217452246941,
+    "covered": 427,
+    "good": 312,
+    "near": 19,
+    "far": 96,
+    "mean_signed": 0.394496830650857,
+    "median_signed": 0.4871510574838531,
+    "common_mae": 0.5587116067782557,
+    "implied_height_median": -0.03333311238844024,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.0715591325505669,
+      0.1317251949964151
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.009701852137932933,
+      0.05828199576818349,
+      0.12534668344029817
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.06779995934499604,
+      0.12864928507659032
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.015501754738311035,
+      0.07540213712174904,
+      0.161100404711862
+     ],
+     "nearest_views": 2.0
+    }
+   },
+   {
+    "n": 484,
+    "optical_z_median": 21.34217452246941,
+    "covered": 403,
+    "good": 60,
+    "near": 343,
+    "far": 0,
+    "mean_signed": -1.9464725351025283,
+    "median_signed": -1.8856060957233716,
+    "common_mae": 1.9460461316396118,
+    "implied_height_median": 0.17490149074565634,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.0779849928802659,
+      0.12259294459541838
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0022667686264842496,
+      0.01174883745726163,
+      0.03615411015335893
+     ],
+     "nearest_views": 4.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.08133816370607785,
+      0.13066788597936718
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.21332088458440665,
+      -0.15123408162975238,
+      -0.06962869543231065
+     ],
+     "nearest_views": 4.0
+    }
+   }
+  ],
+  "079_1": [
+   {
+    "n": 397,
+    "optical_z_median": 30.035450179234385,
+    "covered": 397,
+    "good": 344,
+    "near": 53,
+    "far": 0,
+    "mean_signed": -0.22437334869902323,
+    "median_signed": -0.013147207565497254,
+    "common_mae": 0.3534464555093631,
+    "implied_height_median": 0.0015900910665003825,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.06638934515125774,
+      0.10365003964916411
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.03692065296795448,
+      0.004875877005304119,
+      0.06188372083694633
+     ],
+     "nearest_views": 5.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.06990183864093914,
+      0.10966727659954713
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.1298384168723075,
+      0.0024413083644674316,
+      0.08632034503968322
+     ],
+     "nearest_views": 3.0
+    }
+   },
+   {
+    "n": 397,
+    "optical_z_median": 30.035450179234385,
+    "covered": 388,
+    "good": 346,
+    "near": 24,
+    "far": 18,
+    "mean_signed": -0.14578579402797678,
+    "median_signed": -0.07938094922324979,
+    "common_mae": 0.2912549880260492,
+    "implied_height_median": 0.006008615057683098,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.06942838737341338,
+      0.1059576737761369
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0026865086113730284,
+      0.012060035075087683,
+      0.034127690813282645
+     ],
+     "nearest_views": 9.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.07261628729852837,
+      0.11413023399801277
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.013253341012270424,
+      0.009798629399938363,
+      0.03733034021286983
+     ],
+     "nearest_views": 8.0
+    }
+   }
+  ],
+  "079_3": [
+   {
+    "n": 839,
+    "optical_z_median": 18.912959413062158,
+    "covered": 715,
+    "good": 685,
+    "near": 25,
+    "far": 5,
+    "mean_signed": 0.12456293862450721,
+    "median_signed": 0.1824798524540867,
+    "common_mae": 0.32962667687747893,
+    "implied_height_median": -0.014973940844937854,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.07396570605066392,
+      0.1286812961474292
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.009338759210733375,
+      0.10761214461396307,
+      0.1623360296136966
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.07412429328059326,
+      0.13924345593992293
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.01004787698346874,
+      0.08979541163432003,
+      0.17129197045250139
+     ],
+     "nearest_views": 2.0
+    }
+   },
+   {
+    "n": 839,
+    "optical_z_median": 18.912959413062158,
+    "covered": 628,
+    "good": 628,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.07170491407584836,
+    "median_signed": 0.05359346888109329,
+    "common_mae": 0.1371269662785644,
+    "implied_height_median": -0.006044437402759584,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.0775816811698418,
+      0.1281963858417194
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.005347532692750434,
+      0.006996991104216477,
+      0.018555919658388834
+     ],
+     "nearest_views": 3.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.07771611598724609,
+      0.12850147524529923
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0024203746356096898,
+      0.012568825725475463,
+      0.025919840847491608
+     ],
+     "nearest_views": 3.0
+    }
+   }
+  ],
+  "084_1": [
+   {
+    "n": 451,
+    "optical_z_median": 25.559071675965956,
+    "covered": 451,
+    "good": 380,
+    "near": 69,
+    "far": 2,
+    "mean_signed": -0.07017082017391746,
+    "median_signed": 0.09126273911123306,
+    "common_mae": 0.4611957738043638,
+    "implied_height_median": -0.010301120948310925,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.0671380817692404,
+      0.12590991612464839
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.038424507617939696,
+      0.00937637275792369,
+      0.11209269684255929
+     ],
+     "nearest_views": 3.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.07321276323057732,
+      0.12510879182771856
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.16633467720608408,
+      0.00953296544974691,
+      0.08408617182723077
+     ],
+     "nearest_views": 3.0
+    }
+   },
+   {
+    "n": 451,
+    "optical_z_median": 25.559071675965956,
+    "covered": 420,
+    "good": 383,
+    "near": 33,
+    "far": 4,
+    "mean_signed": -0.007034366880887619,
+    "median_signed": 0.06993403053810532,
+    "common_mae": 0.2652468004310128,
+    "implied_height_median": -0.006126806263122083,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.06859136847322775,
+      0.11573029284459128
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.012447948747848159,
+      0.0011447121014107609,
+      0.020273863880927223
+     ],
+     "nearest_views": 6.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.07254442258488453,
+      0.1239076481722691
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.029709455416148237,
+      0.005775700334922362,
+      0.04018039787570019
+     ],
+     "nearest_views": 5.0
+    }
+   }
+  ],
+  "084_3": [
+   {
+    "n": 1102,
+    "optical_z_median": 18.29173311852158,
+    "covered": 1040,
+    "good": 1027,
+    "near": 13,
+    "far": 0,
+    "mean_signed": -0.03300083214838562,
+    "median_signed": -0.06595115609654378,
+    "common_mae": 0.2524530864680399,
+    "implied_height_median": 0.005932732685290875,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.07940979193634007,
+      0.16020399701535154
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.05750578770312025,
+      0.1443102987112166,
+      0.1975713850168912
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.0737429339529519,
+      0.15658919084072223
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.034383070709268895,
+      0.11831007545401029,
+      0.19612142792075282
+     ],
+     "nearest_views": 2.0
+    }
+   },
+   {
+    "n": 1102,
+    "optical_z_median": 18.29173311852158,
+    "covered": 866,
+    "good": 862,
+    "near": 3,
+    "far": 1,
+    "mean_signed": -0.0017196794677977402,
+    "median_signed": -0.008879903763018504,
+    "common_mae": 0.1539769114390976,
+    "implied_height_median": 0.0012718429723033694,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08629446220527207,
+      0.15149629995485628
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.0011455898182166635,
+      0.012875272662006054,
+      0.02972173572464349
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.08106052943149542,
+      0.15695368970064844
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.00100780078700069,
+      0.012807517216588238,
+      0.0370043946572256
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ],
+  "094_1": [
+   {
+    "n": 353,
+    "optical_z_median": 14.154294376793692,
+    "covered": 353,
+    "good": 310,
+    "near": 42,
+    "far": 1,
+    "mean_signed": -0.16076105223278503,
+    "median_signed": -0.010361834457626173,
+    "common_mae": 0.24022877367140194,
+    "implied_height_median": 0.0010928379759626743,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.07590258526288098,
+      0.12346159760761705
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0182516642036731,
+      0.0026548077293426786,
+      0.048471219899424524
+     ],
+     "nearest_views": 6.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.06755358340667927,
+      0.10859017909237348
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.12188019995649028,
+      0.008524182428352844,
+      0.0909025172129205
+     ],
+     "nearest_views": 5.0
+    }
+   },
+   {
+    "n": 353,
+    "optical_z_median": 14.154294376793692,
+    "covered": 263,
+    "good": 250,
+    "near": 13,
+    "far": 0,
+    "mean_signed": -0.04639019155379531,
+    "median_signed": -0.026625973273350922,
+    "common_mae": 0.15124398872295639,
+    "implied_height_median": 0.003437752517526282,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08683801070655216,
+      0.12352832859481803
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0055921865662497796,
+      0.003314348991036553,
+      0.014139651580245528
+     ],
+     "nearest_views": 10.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.08063589771789229,
+      0.12078911450074375
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.02023570405717976,
+      0.0034688370541005042,
+      0.03181504315168553
+     ],
+     "nearest_views": 6.0
+    }
+   }
+  ],
+  "094_3": [
+   {
+    "n": 1879,
+    "optical_z_median": 16.08706164415878,
+    "covered": 1879,
+    "good": 1877,
+    "near": 1,
+    "far": 1,
+    "mean_signed": 0.01116553064731803,
+    "median_signed": 0.0014293768242517046,
+    "common_mae": 0.12067299885357634,
+    "implied_height_median": -0.00017461860563440352,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08481277520993674,
+      0.16925282169008188
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.015089967164379917,
+      0.17202929425945612,
+      0.22075237321723834
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.08655536751129289,
+      0.18533688019231634
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.030895053831763875,
+      0.15863752210140802,
+      0.21825229726461473
+     ],
+     "nearest_views": 2.0
+    }
+   },
+   {
+    "n": 1879,
+    "optical_z_median": 16.08706164415878,
+    "covered": 1878,
+    "good": 1878,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.047522893571348,
+    "median_signed": 0.020357487454122136,
+    "common_mae": 0.09466283298207895,
+    "implied_height_median": -0.003119574514829468,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08622087105474334,
+      0.15481549310985332
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0031250530140226815,
+      0.00820123305769016,
+      0.020637368158264738
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.0891140451175834,
+      0.1585071070965037
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0015744999695524338,
+      0.010259566818278998,
+      0.03008671567451308
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ],
+  "119_3": [
+   {
+    "n": 2561,
+    "optical_z_median": 14.00773731895342,
+    "covered": 2561,
+    "good": 2561,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.019676028543816115,
+    "median_signed": 0.014931688899032736,
+    "common_mae": 0.06703965281183537,
+    "implied_height_median": -0.0023361695514957414,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.09325121494296261,
+      0.242904354134797
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.026962579125246577,
+      0.18909310458086637,
+      0.2447630414242603
+     ],
+     "nearest_views": 1.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09843314557138175,
+      0.24816670993071913
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.034044616675551254,
+      0.18873077669282523,
+      0.24074855040388243
+     ],
+     "nearest_views": 1.0
+    }
+   },
+   {
+    "n": 2561,
+    "optical_z_median": 14.00773731895342,
+    "covered": 2521,
+    "good": 2520,
+    "near": 0,
+    "far": 1,
+    "mean_signed": 0.06365337218107704,
+    "median_signed": 0.04368829104862115,
+    "common_mae": 0.07532317013692978,
+    "implied_height_median": -0.0072200232881771565,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08961727635048189,
+      0.1875499319747482
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.010289978830037683,
+      0.0028644043148382536,
+      0.013302622662081376
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09301583268659978,
+      0.19571451899271441
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0011971794944400926,
+      0.009035874451168269,
+      0.020407950530401564
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ],
+  "134_3": [
+   {
+    "n": 2573,
+    "optical_z_median": 14.079663463216063,
+    "covered": 2573,
+    "good": 2573,
+    "near": 0,
+    "far": 0,
+    "mean_signed": -0.01737134716348185,
+    "median_signed": -0.019693021607679384,
+    "common_mae": 0.05075505997402508,
+    "implied_height_median": 0.0030516325316605046,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.09364312982615929,
+      0.2450893060697803
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.032920756003382935,
+      0.19100079411882476,
+      0.24472711293881205
+     ],
+     "nearest_views": 1.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09501059511467881,
+      0.2500714525668385
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.03409032315382844,
+      0.18611116317692122,
+      0.23588427015479996
+     ],
+     "nearest_views": 1.0
+    }
+   },
+   {
+    "n": 2573,
+    "optical_z_median": 14.079663463216063,
+    "covered": 2539,
+    "good": 2539,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.04381250259076764,
+    "median_signed": 0.028198193973754115,
+    "common_mae": 0.05906744074745119,
+    "implied_height_median": -0.004627033711905859,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.09031876972585413,
+      0.18655047100685507
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.00881467588597502,
+      0.0034505228997225856,
+      0.014766279749611045
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09040360009643829,
+      0.18985496729583365
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.002297086381017976,
+      0.008372697729011946,
+      0.01881418115040888
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ],
+  "154_3": [
+   {
+    "n": 2542,
+    "optical_z_median": 14.067251652769842,
+    "covered": 2542,
+    "good": 2542,
+    "near": 0,
+    "far": 0,
+    "mean_signed": -0.05092516305371433,
+    "median_signed": -0.05231771366141835,
+    "common_mae": 0.06395146667904558,
+    "implied_height_median": 0.008302969492203834,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.09276654811126385,
+      0.24917744409381826
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.04285710651779766,
+      0.1962380627722684,
+      0.24814428343899878
+     ],
+     "nearest_views": 1.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09498179005437432,
+      0.25215600692740603
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.03803253474577133,
+      0.18832571351700444,
+      0.23572984751822545
+     ],
+     "nearest_views": 1.0
+    }
+   },
+   {
+    "n": 2542,
+    "optical_z_median": 14.067251652769842,
+    "covered": 2512,
+    "good": 2512,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.032220635640309456,
+    "median_signed": 0.025523821182388495,
+    "common_mae": 0.048876198857811505,
+    "implied_height_median": -0.004165300477380812,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08901598708883904,
+      0.19013121572004738
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.008048070477303425,
+      0.004225796187240505,
+      0.015499026094683543
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09244573681123472,
+      0.19105880530786143
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.002854440796215485,
+      0.008217962695729497,
+      0.018238822571749226
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ],
+  "174_3": [
+   {
+    "n": 2601,
+    "optical_z_median": 14.159432819373666,
+    "covered": 2601,
+    "good": 2601,
+    "near": 0,
+    "far": 0,
+    "mean_signed": -0.06972227106107123,
+    "median_signed": -0.07182544367945276,
+    "common_mae": 0.07872689086202496,
+    "implied_height_median": 0.011544101595619805,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.0932608400904124,
+      0.24800842698637313
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.05886449196318466,
+      0.20090265471723256,
+      0.2532820908937303
+     ],
+     "nearest_views": 1.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09726312090310027,
+      0.25397408201748234
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.04731606148706291,
+      0.19007654026571785,
+      0.23980075584768556
+     ],
+     "nearest_views": 1.0
+    }
+   },
+   {
+    "n": 2601,
+    "optical_z_median": 14.159432819373666,
+    "covered": 2569,
+    "good": 2569,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.011522432915340292,
+    "median_signed": 0.007473754135830291,
+    "common_mae": 0.042185874874272195,
+    "implied_height_median": -0.001191571520510475,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08880781649972738,
+      0.18827533173705757
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.0048164690758483175,
+      0.007375926952136069,
+      0.020239856175834348
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09174117447504901,
+      0.1921296828751785
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.001900367598888408,
+      0.008967019430908607,
+      0.019884792156548772
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ],
+  "194_3": [
+   {
+    "n": 2604,
+    "optical_z_median": 14.186691056504744,
+    "covered": 2604,
+    "good": 2604,
+    "near": 0,
+    "far": 0,
+    "mean_signed": -0.06118423709041868,
+    "median_signed": -0.06273006601576725,
+    "common_mae": 0.07094158771045608,
+    "implied_height_median": 0.009923695284420615,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.09240763753891232,
+      0.24679691541294516
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.04639599160722376,
+      0.19888386439325423,
+      0.24954593620947138
+     ],
+     "nearest_views": 1.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09624564995445614,
+      0.2502418670916559
+     ],
+     "map_minus_point_height_q10_50_90": [
+      0.04039291283962534,
+      0.18915481726824446,
+      0.23775596424571824
+     ],
+     "nearest_views": 1.0
+    }
+   },
+   {
+    "n": 2604,
+    "optical_z_median": 14.186691056504744,
+    "covered": 2571,
+    "good": 2571,
+    "near": 0,
+    "far": 0,
+    "mean_signed": 0.029518579201803907,
+    "median_signed": 0.023487835273186874,
+    "common_mae": 0.047888260447505125,
+    "implied_height_median": -0.003932682496149199,
+    "lidar": {
+     "near_xy_q50_90": [
+      0.08874134442729883,
+      0.18649547572406563
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.00795559489943436,
+      0.0045820605067437015,
+      0.01704552379976967
+     ],
+     "nearest_views": 2.0
+    },
+    "expected_depth": {
+     "near_xy_q50_90": [
+      0.09167315124196089,
+      0.18808699181609603
+     ],
+     "map_minus_point_height_q10_50_90": [
+      -0.00258330196246348,
+      0.00838442923740601,
+      0.018829791688069974
+     ],
+     "nearest_views": 2.0
+    }
+   }
+  ]
+ },
+ "revealed_a3": {
+  "D05": {
+   "front": {
+    "old": {
+     "n": 4434,
+     "alpha50": 4418,
+     "pass_count": 3787,
+     "mae_if_alpha50": 0.3633150774569791
+    },
+    "new": {
+     "n": 4877,
+     "alpha50": 4833,
+     "pass_count": 3461,
+     "mae_if_alpha50": 0.5134496092575559
+    },
+    "old_common": {
+     "n": 3707,
+     "alpha50": 3705,
+     "pass_count": 3197,
+     "mae_if_alpha50": 0.360495443548208
+    },
+    "new_common": {
+     "n": 3707,
+     "alpha50": 3705,
+     "pass_count": 2546,
+     "mae_if_alpha50": 0.5488698984685245
+    },
+    "lost": 727,
+    "gained": 1170,
+    "common": 3707,
+    "common_dz_above_15cm": 3418,
+    "common_dz_q50_95": [
+     0.33094519059254957,
+     0.9892481381749963
+    ]
+   },
+   "right": {
+    "old": {
+     "n": 5133,
+     "alpha50": 3972,
+     "pass_count": 3322,
+     "mae_if_alpha50": 0.3266462172839234
+    },
+    "new": {
+     "n": 8838,
+     "alpha50": 6305,
+     "pass_count": 5531,
+     "mae_if_alpha50": 0.3159522321166919
+    },
+    "old_common": {
+     "n": 3331,
+     "alpha50": 2841,
+     "pass_count": 2350,
+     "mae_if_alpha50": 0.354874979745117
+    },
+    "new_common": {
+     "n": 3331,
+     "alpha50": 2841,
+     "pass_count": 2636,
+     "mae_if_alpha50": 0.3105047397901278
+    },
+    "lost": 1802,
+    "gained": 5507,
+    "common": 3331,
+    "common_dz_above_15cm": 2633,
+    "common_dz_q50_95": [
+     0.27698431004009194,
+     1.330368741808222
+    ]
+   },
+   "late": {
+    "old": {
+     "n": 12163,
+     "alpha50": 8349,
+     "pass_count": 7771,
+     "mae_if_alpha50": 0.14862628746358253
+    },
+    "new": {
+     "n": 19892,
+     "alpha50": 12090,
+     "pass_count": 9752,
+     "mae_if_alpha50": 0.300306952249348
+    },
+    "old_common": {
+     "n": 7030,
+     "alpha50": 5520,
+     "pass_count": 5150,
+     "mae_if_alpha50": 0.14930116770952787
+    },
+    "new_common": {
+     "n": 7030,
+     "alpha50": 5520,
+     "pass_count": 4793,
+     "mae_if_alpha50": 0.28424107458631404
+    },
+    "lost": 5133,
+    "gained": 12862,
+    "common": 7030,
+    "common_dz_above_15cm": 5946,
+    "common_dz_q50_95": [
+     0.3090357167115485,
+     0.8237137713228083
+    ]
+   }
+  },
+  "Z05": {
+   "front": {
+    "old": {
+     "n": 4434,
+     "alpha50": 4193,
+     "pass_count": 2869,
+     "mae_if_alpha50": 0.5963784309859125
+    },
+    "new": {
+     "n": 4877,
+     "alpha50": 4700,
+     "pass_count": 3343,
+     "mae_if_alpha50": 0.3892687927405938
+    },
+    "old_common": {
+     "n": 3707,
+     "alpha50": 3605,
+     "pass_count": 2554,
+     "mae_if_alpha50": 0.562161147199353
+    },
+    "new_common": {
+     "n": 3707,
+     "alpha50": 3605,
+     "pass_count": 2666,
+     "mae_if_alpha50": 0.36217537582007037
+    },
+    "lost": 727,
+    "gained": 1170,
+    "common": 3707,
+    "common_dz_above_15cm": 3418,
+    "common_dz_q50_95": [
+     0.33094519059254957,
+     0.9892481381749963
+    ]
+   },
+   "right": {
+    "old": {
+     "n": 5133,
+     "alpha50": 3473,
+     "pass_count": 2722,
+     "mae_if_alpha50": 0.3623907662445932
+    },
+    "new": {
+     "n": 8838,
+     "alpha50": 5554,
+     "pass_count": 5409,
+     "mae_if_alpha50": 0.1824589618100495
+    },
+    "old_common": {
+     "n": 3331,
+     "alpha50": 2712,
+     "pass_count": 2161,
+     "mae_if_alpha50": 0.3637623536715995
+    },
+    "new_common": {
+     "n": 3331,
+     "alpha50": 2712,
+     "pass_count": 2674,
+     "mae_if_alpha50": 0.15493221459794954
+    },
+    "lost": 1802,
+    "gained": 5507,
+    "common": 3331,
+    "common_dz_above_15cm": 2633,
+    "common_dz_q50_95": [
+     0.27698431004009194,
+     1.330368741808222
+    ]
+   },
+   "late": {
+    "old": {
+     "n": 12163,
+     "alpha50": 7972,
+     "pass_count": 5590,
+     "mae_if_alpha50": 0.336360247957523
+    },
+    "new": {
+     "n": 19892,
+     "alpha50": 11936,
+     "pass_count": 11929,
+     "mae_if_alpha50": 0.051718919904194804
+    },
+    "old_common": {
+     "n": 7030,
+     "alpha50": 5665,
+     "pass_count": 4018,
+     "mae_if_alpha50": 0.33312923096683067
+    },
+    "new_common": {
+     "n": 7030,
+     "alpha50": 5665,
+     "pass_count": 5665,
+     "mae_if_alpha50": 0.048209719962372076
+    },
+    "lost": 5133,
+    "gained": 12862,
+    "common": 7030,
+    "common_dz_above_15cm": 5946,
+    "common_dz_q50_95": [
+     0.3090357167115485,
+     0.8237137713228083
+    ]
+   }
+  }
+ },
+ "notes": [
+  "Per-arm array order D05, Z05. Raw 1 front, 3 front right. Positive signed error is behind LiDAR. Near/far counts use alpha>=.5 and tolerance .15+.025 Z.",
+  "CPU reproduces physical camera arguments with the actual loader, archived setup transform and float32 getWorld2View2. No CUDA construction or rendering. Roundtrip uses archived sample ray centers, not new measured pixel correspondences.",
+  "Each same-frame physical camera and surface receives the same world vertical translation. Pixel and optical Z reference stay unchanged. Old views hash in the capture is the row lookup. Runtime camera creation reads the transformed views file.",
+  "Map check uses nearest five training-map XY cells, not a new target. Implied heights use expected alpha-normalized optical depth, not a measurement of the first opaque surface.",
+  "Deletion references are cross-frame projections of training-road proxies. Compare both models against the same projection. This does not modify same-frame visible LiDAR."
+ ]
+}

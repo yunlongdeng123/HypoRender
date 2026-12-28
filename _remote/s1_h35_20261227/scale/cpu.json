@@ -1,0 +1,70 @@
+{
+ "status": "CPU_ONLY",
+ "boot": "d1247cae-7234-4b9b-bdb6-fa2ba445a88c",
+ "sources": {
+  "source": "2212e4509b4727020533e3b0e3b070ba7cc26b570d9d4fae53efd52c860d000f",
+  "prior": "96ba5e4c9278be253b058844f1f91b9f22f86a538b85db813e7cb0d03d956db4",
+  "build": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+  "baseline": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+  "rgb": "4f38d8ff46a098a46573d4a2b3bf3a991cb03bae562c3531863420c4fe8b096b",
+  "dual": "bcb3f9b4daee3ac40be71caa525bdc859aa4949bfbabbd892803c76b6addaa17"
+ },
+ "source_code": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+ "arms": "D SH domain, 960 RGB / 480 geometry. H15 unchanged state. No point edits or teacher.",
+ "plan": {
+  "smoke": [
+   15000,
+   15111,
+   600
+  ],
+  "replay": [
+   15100,
+   15111,
+   0
+  ],
+  "20000": [
+   15000,
+   20000,
+   0
+  ],
+  "25000": [
+   20000,
+   25000,
+   0
+  ],
+  "30000": [
+   25000,
+   30000,
+   0
+  ],
+  "35000": [
+   30000,
+   35000,
+   0
+  ]
+ },
+ "parent": "/root/autodl-tmp/_wsjob/s1_d_hires_20261227/15k/job/formal_SH/complete_015000.pt",
+ "held_frames": 39,
+ "cache_verified": 757,
+ "free_bytes": 32768094208,
+ "tested": [
+  "six compiled entry points and no-GPU guard",
+  "35001 rejection",
+  "missing gate and replay parent rejection",
+  "training target isolation",
+  "native no-densify/no-reset including 18000 and 30000",
+  "position LR clamp at 30000"
+ ],
+ "schedule": "Independent from old config iterations=10000. Generic densification, opacity reset and SGCM end before step 15000. No LR retiming.",
+ "risks": [
+  "GPU smoke and CPU/GPU repeated state validation pending. Use one GPU session. Existing stage directories are never overwritten.",
+  "Permanent and rolling checkpoints, restore probes and evaluation PNGs remain on SSD. Check space before each stage.",
+  "Evaluation is native uncalibrated RGB PSNR and deletion plumbing only. Calibrated consistency, LiDAR and edit checks are separate."
+ ],
+ "pending": [
+  "Real 600 CUDA-second smoke, checkpoint at 15100, independent cold replay to 15111, native 9-view evaluation and deletion",
+  "Formal 20000, 25000, 30000, 35000 stages with 117-view evaluation each. Archive closed checkpoints separately."
+ ],
+ "training_updates": 0,
+ "gpu_forwards": 0
+}

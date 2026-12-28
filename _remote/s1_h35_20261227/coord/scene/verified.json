@@ -1,0 +1,102 @@
+{
+ "status": "PASS_CPU_COORDINATES",
+ "script": "62c52f88fa1d4fa3d111fa79dcd5c81f72b73daeb373b25813e9973b3dba8f38",
+ "source": {
+  "scene_inputs.py": "dfdcfbbcdf44172cbc3481a91e40dcb94bf5e90c956e8faa0f8296c4f43f4fc0",
+  "scene_ground.py": "c4283aff54e60d23c0c799ef80df8a6e9dd92dc6cec694204c27fc0fe3d3cc92",
+  "scene_mask.py": "e1b899306b5fc5c2ea01422e212143af80e500e8524959111cb3184cd8b0a460",
+  "install.py": "82ac9af98bc44e6bf9a55116e7a22244a578a7dc4f66b1c345be7702760fd568",
+  "verify.py": "62c52f88fa1d4fa3d111fa79dcd5c81f72b73daeb373b25813e9973b3dba8f38"
+ },
+ "files": {
+  "geometry.json": "5c8b063f2712bacae5ac54270f5363710151cf85981ebedb5030cc1374d3497b",
+  "native_selection.json": "8a7b6155728166f68916e8e32e086595e28b50a53fd5dd176ab69f4d8c546a2e",
+  "offsets.json": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627",
+  "views.json": "e5a2d1a900294e6e388faab5b7374a7aadd95b9e91706945a0c7e443617fb38b",
+  "sources.json": "47957e4b3432e71ef2c0052a501c095883c0c22192a34870e6d58711c4b6966f",
+  "plane.json": "96cdba2d5c66c70f91dc4b1471dc82e95b9cb6b5b7f66bc5ef76c4c9fe44d93d",
+  "seed_rows.npz": "0eae9f44d421118551adbeacb665cb2ce6cc7d5754234ab64f74b7a6c3ab499a"
+ },
+ "rule": "Add dz_m at source frame only. Keep old T. At camera raw i evaluating t, post-interpolation add delta_model[i] - lerp(delta_model,t). No map offset.",
+ "cache": {
+  "source": "c4283aff54e60d23c0c799ef80df8a6e9dd92dc6cec694204c27fc0fe3d3cc92",
+  "inputs": "47957e4b3432e71ef2c0052a501c095883c0c22192a34870e6d58711c4b6966f",
+  "plane": "96cdba2d5c66c70f91dc4b1471dc82e95b9cb6b5b7f66bc5ef76c4c9fe44d93d",
+  "fusion": "094f1e2baaccaa8b3e4720765e63e0070a14b1f2323f9ee20f9487dfb901db73",
+  "projection": "4aba8cc1a107771a08d90aa008a7fc9a1fa52a75c3d9070e02cf3a7a526e7ca4",
+  "cameras": 199,
+  "targets": 160,
+  "road_points": 1323471,
+  "cells": 75328,
+  "multiview": 54792,
+  "usable": 54790,
+  "counts": {
+   "visible": 461557,
+   "under_vehicle": 54657,
+   "unknown_rejected": 0
+  },
+  "bytes": 132300711
+ },
+ "bank": {
+  "raw_center_max_m": 6.261363109210596e-06,
+  "body_sample_max_m": 6.246465008443588e-06,
+  "camera_delta_max_m": 1.7763568394002505e-15,
+  "queries": 597,
+  "modes": [
+   {
+    "residual": false,
+    "n_views": 796,
+    "pose_max_m": 1.7566888175114907e-05,
+    "neighbor_query_max_m": 1.836283181313684e-05,
+    "base_pose_max_m": 1.7566888175114907e-05,
+    "unbridged_max_m": 0.02192008348717859
+   },
+   {
+    "residual": true,
+    "n_views": 796,
+    "pose_max_m": 1.7566888175114907e-05,
+    "neighbor_query_max_m": 1.836283181313684e-05,
+    "base_pose_max_m": 1.7566888175114907e-05,
+    "unbridged_max_m": 0.02192008348717859
+   }
+  ],
+  "identity_time_unchanged": true,
+  "residual_grad_finite_nonzero": true
+ },
+ "camera": {
+  "count": 199,
+  "legacy_w2c_vs_cache_max": 2.976872859328239e-08,
+  "world_to_model_sha256": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+  "norm_scale": 0.018849925866127507,
+  "original_extent": 0.9108505321772661
+ },
+ "capture": {
+  "pre_capture": 456460,
+  "ordinary": 440111,
+  "roads": 16349,
+  "removed": 15228,
+  "kept": 441232,
+  "map_429812": {
+   "old": 394304,
+   "new": 391761,
+   "kept": true,
+   "raw": 1
+  },
+  "f32_pre_capture_bitwise": true,
+  "canonical_point_rounding_max_m": 9.466552734560738e-07
+ },
+ "installed_sources": {
+  "base_code/editable_models.py": "30615c55880e615e7c1e4181a84350d20024bd4a6e96d98dd7ea96a606aebe14",
+  "engine/scene/waymo_loader2.py": "f0ba1c7732facb1462934e6ee40f7f7af40bf92ed512aee4c9361c7129005a81",
+  "base_code/ablation_models.py": "cb16dd84bc62089e734653734e730f86ee4807b9f3f91c8713401a9e6efd437f",
+  "base_code/confidence.py": "7abf13e934c39325e5feda5362b0cd9c977b1bf5870765e9fbcf14f12cf6d761",
+  "code/components.py": "fef84dfb1e0fc844318ad0d9757f0437d73ae0c313a7381296ba34b7ac365b1b",
+  "code/handoff.py": "619687746c3293eea5fc37f0cd3ce0ab975a3682bcc49436560c80e3d2039ffc",
+  "code/shadow_objectives.py": "10aa8391899d7219ecee547864de8c7beb8d40d907fd0d09cb84c1ffcd7aa67a",
+  "code/rendering.py": "ef666039431cf1a238acad2e4d85e92e5efb21e754386c668df70947a3728468"
+ },
+ "seconds": 9.0543,
+ "peak_kib": 670160,
+ "gpu": false,
+ "limitations": "NumPy and CPU PyTorch including real TrackBank code with device substitution. No CUDA rasterization, full runtime optimizer or learned model loaded."
+}

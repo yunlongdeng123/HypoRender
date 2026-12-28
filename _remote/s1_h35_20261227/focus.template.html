@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>车辆共视诊断 · scene-065</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1016;--line:#27323e;--mute:#9eafc0;--fg:#ecf2f9;--cyan:#67e6cb;--warn:#ffc681;--a:#141c26}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1310px;margin:auto;padding:25px 4vw 70px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(27px,3.35vw,44px);line-height:1.25;margin:13px 0}h2{font-size:23px;line-height:1.35;margin-bottom:12px}h3{font-size:16px;margin:20px 0 8px}p{color:#bdcbd9;margin:7px 0;max-width:95ch}a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}.cap{font-size:12px;letter-spacing:1.6px;color:var(--cyan);font-weight:600}header,.row,.tabs,.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}.tabs{gap:4px}button,select{border:1px solid #354456;border-radius:7px;background:#151f2b;color:var(--fg);font:inherit;padding:6px 12px;cursor:pointer}button:is(:hover,:focus-visible),select:focus-visible{border-color:var(--cyan)}button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#071917;font-weight:600}
+.controls{margin:19px 0 11px;gap:12px}section{padding:25px 0;border-bottom:1px solid var(--line)}section:first-of-type{padding-top:4px}.sub,small,footer,.legend{font-size:13px;color:var(--mute)}.legend{margin-bottom:11px;display:flex;gap:8px 16px;flex-wrap:wrap}.legend b:before{content:"";background:var(--c);display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}.panel{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--a)}
+.caption{display:flex;gap:4px;justify-content:space-between;align-items:center;padding:8px 11px;font-size:14px}.caption strong{color:var(--cyan)}
+canvas{display:block;width:100%;height:auto}.notes{padding:8px 11px;line-height:1.6;font-size:13px;color:#cedae6}
+.notes div{display:flex;justify-content:space-between;gap:3px}.warning{color:var(--warn)}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}.card{padding:15px 18px;background:#121b25;border-radius:10px;border-top:2px solid var(--cyan)}.card:last-child{border-color:#efaa76}.card strong{font-size:18px}.card p{font-size:14px;margin:3px 0}.summary{font-size:15px;color:#d7e5ef}
+.flow{display:flex;gap:10px;align-items:center;margin:17px 0 12px;justify-content:space-between;color:var(--cyan)}.flow div{background:#141e29;border:1px solid #293846;border-radius:8px;padding:9px 12px;flex:1;color:#e0e9f1;text-align:center;line-height:1.5}.flow small{display:block}.scroll{overflow-x:auto}
+table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:9px 14px}th{font-size:13px;color:var(--mute);font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:6px}td:last-child,th:last-child{padding-right:6px}td strong{color:var(--cyan)}.detail{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:12px}.detail>*{min-width:0}summary{cursor:pointer;color:var(--cyan)}details{margin:14px 0}footer{padding-top:20px}.tiny{font-size:12px;color:var(--mute)}
+@media(min-width:1350px){main{padding-inline:35px}}@media(max-width:930px){.detail{display:block}.caption,.notes{font-size:12px;padding:6px}.grid{gap:8px}.flow{font-size:13px;gap:5px}.flow div{padding:6px 4px}.flow small{font-size:11px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){main{padding-inline:15px}.cards{grid-template-columns:1fr;gap:9px}.flow{display:grid;grid-template-columns:1fr 18px 1fr}.flow i:nth-child(4){display:none}.controls{gap:9px}.grid{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:9px;padding-bottom:9px}.panel{min-width:81%;scroll-snap-align:start}.tabs{flex-wrap:nowrap;overflow:auto;width:100%}.tabs button{flex-shrink:0}button,select{font-size:14px;padding:7px 10px}h2{font-size:20px}.caption,.notes{font-size:14px}.cards{margin:12px 0}.card{padding:11px 14px}}
+</style></head><body><main>
+<header><span class="cap">SCENE 065　/　FRONT × FRONT RIGHT</span><a href="index.html">完整实验报告 ↗</a></header>
+<h1>两辆车，两种共视误差</h1>
+<p class="summary" id="heading"></p>
+<div class="cards" id="cards"></div>
+<section>
+<div class="controls">
+<div class="row" id="actors"></div><div class="tabs" id="raw"></div>
+<label class="sub">查看 <select id="mode"><option value="photo">原图</option><option value="view">单目深度偏差</option><option value="pair">双目与单车分解</option><option value="gap">与 OmniRe 的交集</option></select></label>
+<label class="sub">诊断阶段 <select id="stage"></select></label>
+</div>
+<div class="legend" id="legend"></div><div class="grid" id="photos"></div>
+<p id="selected"></p><div class="scroll" id="mix"></div>
+<details><summary>逐方向查看配准拒绝原因</summary><div class="scroll" id="reject"></div><p class="sub">双向零均值归一化互相关，窗口 ±8 px。任一方向峰值 &lt; 0.55、主次峰差 &lt; 0.015、纹理幅值 &lt; 5 或最优位置触边即拒绝。失败方向保留候选位置，排除在有效偏移均值外。</p></details>
+</section>
+<section>
+<div class="cap">01　/　SAME BEAMS</div><h2>固定共视点，分离图像与深度问题</h2>
+<div class="flow"><div>实拍与物理渲染<small>同一相机、同一时刻</small></div><i>→</i><div>同一束激光<small>曝光与运动补偿</small></div><i>→</i><div>双向配准 ＋ 双目深度<small>分别计算偏移与达标数</small></div><i>→</i><div>单车重放<small>分离遮挡、位姿、表面</small></div></div>
+<p class="sub">39 个留出时刻中，两车共有 10 组达到 30 束门槛。a3 的 raw099 只有 20 束。每束要求两路 α 均不低于 0.5，光轴深度误差各不超过 0.15 m + 2.5% × 实测深度。偏移取三者同一成功交集，每组等权。</p>
+<div id="overview" class="scroll"></div>
+<div class="detail"><div><h3>仅 OmniRe 达标的光束</h3><div id="reasons" class="scroll"></div><p id="far"></p></div><div><h3>同一 CPU 光栅器，替换车辆位姿</h3><div id="poses" class="scroll"></div><p id="poseNote"></p></div></div>
+<h3>逐列曝光与画面位置</h3><div class="scroll" id="roll"></div><p id="rollnote"></p>
+</section>
+<section id="pipeline"><div class="cap">02　/　TRAINING SIGNAL</div><h2>正前错误背景监督与侧前深度缺失</h2>
+<div class="flow"><div>训练激光<small>含车辆回波</small></div><i>→</i><div>剔除扩框内点<small>三维框外扩 20 cm</small></div><i>→</i><div>侧视静态深度<small>车辆表面缺失</small></div><i>→</i><div>合成图逆深度损失<small>仍可接收背景深度</small></div></div>
+<div id="train" class="scroll"></div><p id="trainnote"></p><div id="masks"></div><div class="row"><a href="diagnosis/planning/contract.json">实验设计 ↗</a><a href="diagnosis/planning/train_front.json">正前审计 ↗</a><a href="diagnosis/planning/side/train_side.json">侧前审计 ↗</a><a href="diagnosis/masks/diagnosis.json">逐车监督 ↗</a></div>
+</section>
+<section><div class="cap">03　/　DENSITY</div><h2>增密在第 1,200 步提前停止</h2>
+<p>配置允许动态高斯增密到 15K。训练日志记录了第 600 至 1,200 步的 7 次动态增密，数量由 672,078 达到上限 997,952。条件要求总数低于上限，后续训练仅继续优化已有车辆高斯。高分辨率 RGB 从第 10,001 步接入。</p>
+<div class="row" id="mapactor"></div><div class="grid" id="maps" style="margin-top:12px"></div>
+<p class="sub">俯视图采用同一车辆局部坐标，右侧为车头，格长 10 cm。橙点是实测表面，青色越亮表示格内高斯不透明度之和越大，统一对数色标。每车按原始轨迹 ID 对齐，图中不应用学习到的姿态残差。</p>
+<div class="scroll" id="density"></div><p class="sub">距离取每束实测点到单粒不透明度 ≥ 5% 的最近车身高斯中心，再取中位数。中心密度仅用于定位分布差异，表面质量另看同束渲染误差。</p>
+<details open><summary>只提高目标不透明度，会发生什么</summary><div id="opacity" class="scroll"></div><p id="opacityNote"></p></details></section>
+<section><div class="cap">04　/　NEXT TEST</div><h2>下一轮只改训练监督</h2><div id="future"></div><div class="row" id="links"></div></section>
+<footer>免责声明　场景 065 单次训练。S1 使用 160 个时刻拟合，OmniRe-noSMPL 40K 拟合全部 199 个时刻。诊断中的位姿替换、搜索中心调整和不透明度变化均未写入模型。两车局部结果不直接代表其他车辆或闭环驾驶表现。</footer></main>
+<script id="payload" type="application/json">__FOCUS__</script><script src="focus.js"></script></body></html>

@@ -1,0 +1,54 @@
+{
+ "inputs_static": 482771,
+ "inputs_dynamic": 672078,
+ "nactors": 16,
+ "raws_static": 160,
+ "raws_dynamic": 160,
+ "raws_nontraining": 0,
+ "time_note": "All nx==time. Model timestamps round to capture raw with abs error <6e-8. PLY row mapping retained even for duplicate xyz positions.",
+ "source_script": "e40636e4e52df184e60ae85eb1a3dec7c0d6a13fdefa2a74f3b882dd262e44e5",
+ "transform": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+ "offsets": "ce1b37c764f0484dc94433e7c6b309999fe40736ba58d0105b60f5e910c738ca",
+ "runtime_source": "bc8cfda919aeba6b5f6dd086da802c0dfe61f79235b4dcff3331219c85fdc060",
+ "original_replay_max_abs_error_model": 1.1909478558891351e-07,
+ "dynamic_no_box": 0,
+ "dynamic_3NN_sigma_change_gt1mm": 298401,
+ "dynamic_3NN_sigma_change_gt1cm": 35316,
+ "capture_removed": 54764,
+ "training_body_boxes": 1788,
+ "stages": {
+  "after_dynamic_nn": {
+   "original": 460271,
+   "rebased": 458728,
+   "lost": 3349,
+   "gained": 1806
+  },
+  "after_all_body_boxes": {
+   "original": 442971,
+   "rebased": 440111,
+   "lost": 6077,
+   "gained": 3217
+  },
+  "after_source_capture": {
+   "original": 427152,
+   "rebased": 424883,
+   "lost": 3069,
+   "gained": 800
+  }
+ },
+ "target_before_after": [
+  {
+   "kept": true,
+   "index_pre_capture": 394304
+  },
+  {
+   "kept": true,
+   "index_pre_capture": 391761
+  }
+ ],
+ "caveats": [
+  "Ordinary rows only. Road supplements must be regenerated. Reuses rigid-invariant original capture-row flags, not the old native mask.",
+  "Pre-capture indices are relative to the new native order. No cross-run identity via UID. Only original PLY row and raw are stable.",
+  "Dynamic scales measured before canonicalization, using float64 metric kNN; runtime CUDA float32 and clamp may differ."
+ ]
+}

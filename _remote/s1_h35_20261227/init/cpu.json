@@ -1,0 +1,125 @@
+{
+ "status": "CPU_PLAN_VERIFIED",
+ "pins": {
+  "build": "cc0c56660dee0375c2b7d5ada99b0dc6859eb0ceaac8b2fc36691eb89b3374e0",
+  "files": {
+   "initlib.py": "71ac9fa8d6596b34d6d723e00a87e1a6393c9e366c1100c9ee043fc343544e44",
+   "sigma_only.py": "760691d845431998f98a183e927a870b8c62be80d60b3b5c07b315a12aacf686",
+   "driver.py": "017874c2243685d1e94226ad052b33da58294d71cdf39ee57e8e5adea563c030",
+   "train_stage.py": "d8dd225252d373f185e2c87acb7d92bb67fc3d9e5c13c43b22741713e97b8a04",
+   "check_cpu.py": "00ce0c497ef762174f117b973acdf1c4c79edc636bcabb39293817f3ba073ada",
+   "run.sh": "45f9ea9431d276bd2625479e943f6b87dd25d7596d5f3a382c35ce179461837c"
+  },
+  "selection": "c5438076d5987b84a66292265eb9511b13ff9d93011b6633dbff5ce6b419cdbb",
+  "mask": "57f84b0069191be6df89b888c1b5e5a830982887c5e28508d21fd26dd6317d42",
+  "source": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+  "baseline": {
+   "formal_R/loaded_protocol.json": "d4ba8fafd0cd34f09e41a8f403314c499acdaed219eeb9618591889689022587",
+   "formal_R/capture_box_initialization.json": "7fafc737d44f0546955bfa07d36dd5bbb4a3ce605e6c2cc6ec5f62b179a76cf2",
+   "formal_R/steps.jsonl": "1aaab5700edb5253b9135f2f7f9c7970b77f2e0eaeb91ba532a6b5f56c3de07c",
+   "formal_R/sgcm.jsonl": "4fde1efeff6b34168932f7cc4fbd257e6425af0b139c5a59aa9f7d519ad8b8e6",
+   "formal_R/finished.json": "2293a9493b1034a6b4382112f5190528d83ee0b2145e6143e387bf94902761ac",
+   "formal_SH/steps.jsonl": "2a2ed357437435d0622101ac702a5a3f03e1843932be2aedb50d177a572c780a",
+   "formal_SH/sgcm.jsonl": "7df77e6944b147238ea10f02695c4eb6105de43ed3fef3023d20b005f60264f3",
+   "formal_SH/finished.json": "b18a9f94ba5448afe784d05873acc78a4ff873faf7d6b12a38a429e6c2e71771"
+  },
+  "transform": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+  "threading": "Native 2 CPU threads in GPU training. One thread in CPU checks.",
+  "plan": "5989d3f9b5deec55adecdfb5d12aea9bd7a52619bb896227853f0c2f32e4747d",
+  "selection_plan": "f2743756d259548ef43e9e28b36da7334f8cf4e7f9ce7cc5350fb44561d0d349"
+ },
+ "simulation": {
+  "negative_tests": [
+   "height",
+   "duplicate_id",
+   "unknown_id",
+   "zero_scale",
+   "scale_dtype",
+   "missing_shape",
+   "old_field",
+   "stale_xyz",
+   "checksum",
+   "missing_smoke_gate",
+   "invalid_attempt",
+   "implicit_gpu_entry",
+   "resume_reapply",
+   "double_apply",
+   "already_started"
+  ],
+  "actual_mask_filter": true,
+  "rows_before": 458898,
+  "rows_after": 443079,
+  "ordinary_before": 442971,
+  "supplementary_protected": 15927,
+  "model": "Real seed positions. Pre-filter full-cloud RMS from cKDTree on CPU. Unselected scales and non-position groups simulated.",
+  "probe": {
+   "uid": 394304,
+   "before_m": 0.3655168249058771,
+   "after_m": 0.07744417538767313
+  },
+  "changed": 232,
+  "before_m": [
+   0.2003482082283385,
+   0.24172626657357066,
+   0.297584075063684,
+   0.3962011610073006,
+   0.5066717060354544
+  ],
+  "after_m": [
+   0.01855234288617208,
+   0.04313752275477874,
+   0.07452209579362179,
+   0.14201693028567927,
+   0.27985872789779004
+  ],
+  "rng_equal": true,
+  "lineage_equal": true,
+  "unchanged_xyz": true,
+  "nonselected_scales_equal": true,
+  "changed_groups": [
+   "scaling"
+  ],
+  "mock_restore": {
+   "mock": true,
+   "exact": true,
+   "formal_exclusions": [
+    "method",
+    "origin",
+    "shadow_contract"
+   ],
+   "early_shadow_exclusions": [
+    "method",
+    "origin",
+    "receiver_cache",
+    "road_cache",
+    "shadow_contract"
+   ],
+   "perturbation_blocked": true
+  }
+ },
+ "parser": [
+  "test_R",
+  "replay",
+  "test_SH",
+  "formal_R",
+  "formal_SH"
+ ],
+ "archived_log_test": {
+  "archived_steps": 5000,
+  "draws": "729c6ad00187ae9d85c07ecf2a4773eb7540c23ee84990f1b679833630364005",
+  "sgcm_events": 45,
+  "perturbed_example_detected": true
+ },
+ "python": "3.9.25",
+ "torch": "2.2.2+cu118",
+ "cpu_threads": 1,
+ "training_updates": 0,
+ "gpu_initialized": false,
+ "prior": "./../plan.json",
+ "pending": [
+  "Actual native CUDA step-zero sigma values",
+  "600+ CUDA seconds, full-state replay and cold evaluation",
+  "Independent formal training from seed 0 to 2K then 5K, original 480x320 tricam holdout",
+  "Separate matched geometry, editing and consistency checks"
+ ]
+}

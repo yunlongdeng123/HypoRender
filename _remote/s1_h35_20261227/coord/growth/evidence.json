@@ -1,0 +1,1697 @@
+{
+ "algorithm": "12c572344b6db7bf1ce7f8523d69692041a4e69492a891c545f9e0dcf7262795",
+ "source_sha": {
+  "/root/HypoRender/_remote/s1_nearfield_20261227/lidar/score.py": "0d6e5ef63f39eaa87f7a424d7941c32762ff2dce68dc6960ce59aea76b0c88ae",
+  "/root/HypoRender/_remote/s1_h35_20261227/clone/cross.py": "a628de84dd4eb3614c8de9612294596d17346b72d63ca11983fada72e8990f94",
+  "/root/autodl-tmp/_wsjob/s1_nearfield_20261227/D02.npz": "eabfa01902e99e5e7471463e7b868613ea3c93fa2d3e58877db00938d0f46274",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/clone/seeds.npz": "d13dfb6e54f193a77291c69697befe00fab4614847bfe8d672de64d0006e9655",
+  "/root/HypoRender/_remote/s1_h35_20261227/clone/space.json": "ce1b37c764f0484dc94433e7c6b309999fe40736ba58d0105b60f5e910c738ca",
+  "/root/autodl-tmp/_wsjob/s1_nearfield_20261227/lidar/sweeps.json": "51056ffe505f39e9d90c1ab904bab69702932648cbfbd95295e4464d70ff90ba"
+ },
+ "method": "D02 descendants above source by >0.50m in road-core (9x9, no pole/light/sign) or supplemental source. TOP first-valid train beam crossing 6 cm cylinder before first return and expanded OBB, +40 cm margin, [2.5,35]m, raw gap>=5. Require >=12 beams, >=4 frames with >=2, >=3 half-metre origin bins, >=3m baseline, >=15deg spread, in BOTH original and source-offset sensitivity geometry. Veto any first/second return <=15 cm center or <=12 cm in z/3 space under either geometry; strict variant adds 3 and 2 max-axis sigmas respectively to veto distances, same fixed center crossing rule. Keep only unambiguous capture origin. Supplemental and pole controls never targeted. No actual intervention.",
+ "cohorts": {
+  "core_lift": {
+   "all": {
+    "n": 1854,
+    "roots": 153,
+    "new_on_step": 478
+   },
+   "raw": {
+    "n": 1076,
+    "roots": 127,
+    "new_on_step": 282
+   },
+   "adjusted": {
+    "n": 1654,
+    "roots": 127,
+    "new_on_step": 456
+   },
+   "both": {
+    "n": 1076,
+    "roots": 127,
+    "new_on_step": 282
+   },
+   "near_or_column_veto": {
+    "n": 751,
+    "roots": 58,
+    "new_on_step": 217
+   },
+   "center_evidence": {
+    "n": 326,
+    "roots": 103,
+    "new_on_step": 57
+   },
+   "expanded_veto_evidence": {
+    "n": 0,
+    "roots": 0,
+    "new_on_step": 0
+   }
+  },
+  "supplement_lift": {
+   "all": {
+    "n": 1698,
+    "roots": 80,
+    "new_on_step": 386
+   },
+   "raw": {
+    "n": 358,
+    "roots": 46,
+    "new_on_step": 81
+   },
+   "adjusted": {
+    "n": 334,
+    "roots": 46,
+    "new_on_step": 77
+   },
+   "both": {
+    "n": 327,
+    "roots": 45,
+    "new_on_step": 75
+   },
+   "near_or_column_veto": {
+    "n": 1066,
+    "roots": 34,
+    "new_on_step": 194
+   },
+   "center_evidence": {
+    "n": 239,
+    "roots": 34,
+    "new_on_step": 52
+   },
+   "expanded_veto_evidence": {
+    "n": 2,
+    "roots": 2,
+    "new_on_step": 0
+   }
+  },
+  "road_control": {
+   "all": {
+    "n": 256,
+    "roots": 253,
+    "new_on_step": 3
+   },
+   "raw": {
+    "n": 60,
+    "roots": 60,
+    "new_on_step": 0
+   },
+   "adjusted": {
+    "n": 49,
+    "roots": 49,
+    "new_on_step": 0
+   },
+   "both": {
+    "n": 25,
+    "roots": 25,
+    "new_on_step": 0
+   },
+   "near_or_column_veto": {
+    "n": 256,
+    "roots": 253,
+    "new_on_step": 3
+   },
+   "center_evidence": {
+    "n": 0,
+    "roots": 0,
+    "new_on_step": 0
+   },
+   "expanded_veto_evidence": {
+    "n": 0,
+    "roots": 0,
+    "new_on_step": 0
+   }
+  },
+  "pole_control": {
+   "all": {
+    "n": 256,
+    "roots": 189,
+    "new_on_step": 21
+   },
+   "raw": {
+    "n": 16,
+    "roots": 15,
+    "new_on_step": 1
+   },
+   "adjusted": {
+    "n": 20,
+    "roots": 19,
+    "new_on_step": 1
+   },
+   "both": {
+    "n": 15,
+    "roots": 14,
+    "new_on_step": 1
+   },
+   "near_or_column_veto": {
+    "n": 153,
+    "roots": 139,
+    "new_on_step": 2
+   },
+   "center_evidence": {
+    "n": 1,
+    "roots": 1,
+    "new_on_step": 0
+   },
+   "expanded_veto_evidence": {
+    "n": 1,
+    "roots": 1,
+    "new_on_step": 0
+   }
+  }
+ },
+ "sample_seed": 6527,
+ "train_frames": 160,
+ "backing": "D02 centre snapshot; source-offset sensitivity is approximate for a trained centre.",
+ "core_roots": {
+  "2695": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "7357": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "8612": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "9996": {
+   "all": 2,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "11246": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "13439": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "14317": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "15696": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "17782": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "18517": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "22687": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "26906": {
+   "all": 2,
+   "raw": 2,
+   "adjusted": 2,
+   "both": 2,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "27088": {
+   "all": 3,
+   "raw": 3,
+   "adjusted": 3,
+   "both": 3,
+   "near_or_column_veto": 0,
+   "center_evidence": 3,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "31478": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "32953": {
+   "all": 3,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 3,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "35081": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "42566": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "43749": {
+   "all": 7,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "43829": {
+   "all": 2,
+   "raw": 2,
+   "adjusted": 2,
+   "both": 2,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "49208": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "51101": {
+   "all": 2,
+   "raw": 2,
+   "adjusted": 2,
+   "both": 2,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "57221": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "59716": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "61090": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "66535": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "70941": {
+   "all": 5,
+   "raw": 5,
+   "adjusted": 5,
+   "both": 5,
+   "near_or_column_veto": 5,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "78884": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "78973": {
+   "all": 25,
+   "raw": 25,
+   "adjusted": 25,
+   "both": 25,
+   "near_or_column_veto": 7,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "79116": {
+   "all": 4,
+   "raw": 4,
+   "adjusted": 4,
+   "both": 4,
+   "near_or_column_veto": 0,
+   "center_evidence": 4,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 2
+  },
+  "79478": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "80184": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "81291": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "82047": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "85599": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "86757": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "86797": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "95033": {
+   "all": 3,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "97192": {
+   "all": 2,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "98733": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "99622": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "104043": {
+   "all": 22,
+   "raw": 14,
+   "adjusted": 14,
+   "both": 14,
+   "near_or_column_veto": 10,
+   "center_evidence": 9,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 2
+  },
+  "106913": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "108638": {
+   "all": 5,
+   "raw": 5,
+   "adjusted": 5,
+   "both": 5,
+   "near_or_column_veto": 1,
+   "center_evidence": 4,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "115733": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "122721": {
+   "all": 2,
+   "raw": 2,
+   "adjusted": 2,
+   "both": 2,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "124925": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "126999": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "127060": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "130133": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "132002": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "136503": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "139278": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "140556": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "142309": {
+   "all": 3,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "142829": {
+   "all": 209,
+   "raw": 158,
+   "adjusted": 190,
+   "both": 158,
+   "near_or_column_veto": 154,
+   "center_evidence": 4,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "144558": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "145843": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "149140": {
+   "all": 675,
+   "raw": 53,
+   "adjusted": 566,
+   "both": 53,
+   "near_or_column_veto": 43,
+   "center_evidence": 17,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "151684": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "152731": {
+   "all": 8,
+   "raw": 8,
+   "adjusted": 8,
+   "both": 8,
+   "near_or_column_veto": 8,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "153775": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "162611": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "163168": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "164909": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "165931": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "166809": {
+   "all": 2,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "167083": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "167538": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "171569": {
+   "all": 30,
+   "raw": 30,
+   "adjusted": 30,
+   "both": 30,
+   "near_or_column_veto": 6,
+   "center_evidence": 24,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 11
+  },
+  "174549": {
+   "all": 3,
+   "raw": 3,
+   "adjusted": 3,
+   "both": 3,
+   "near_or_column_veto": 3,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "175240": {
+   "all": 72,
+   "raw": 72,
+   "adjusted": 72,
+   "both": 72,
+   "near_or_column_veto": 17,
+   "center_evidence": 55,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 16
+  },
+  "184284": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "184822": {
+   "all": 20,
+   "raw": 20,
+   "adjusted": 20,
+   "both": 20,
+   "near_or_column_veto": 9,
+   "center_evidence": 11,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 2
+  },
+  "186425": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "187071": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "190753": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "194061": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "194286": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "200892": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "202591": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "204778": {
+   "all": 4,
+   "raw": 4,
+   "adjusted": 4,
+   "both": 4,
+   "near_or_column_veto": 4,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "207221": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "207912": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "209821": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "217497": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "217853": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "220120": {
+   "all": 80,
+   "raw": 68,
+   "adjusted": 80,
+   "both": 68,
+   "near_or_column_veto": 65,
+   "center_evidence": 3,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "229383": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "232358": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "234920": {
+   "all": 34,
+   "raw": 34,
+   "adjusted": 34,
+   "both": 34,
+   "near_or_column_veto": 10,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "240388": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "244761": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "249156": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "249303": {
+   "all": 4,
+   "raw": 4,
+   "adjusted": 4,
+   "both": 4,
+   "near_or_column_veto": 3,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "252162": {
+   "all": 140,
+   "raw": 140,
+   "adjusted": 140,
+   "both": 140,
+   "near_or_column_veto": 111,
+   "center_evidence": 29,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "252325": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "252842": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "254728": {
+   "all": 8,
+   "raw": 8,
+   "adjusted": 8,
+   "both": 8,
+   "near_or_column_veto": 4,
+   "center_evidence": 4,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 2
+  },
+  "255629": {
+   "all": 2,
+   "raw": 2,
+   "adjusted": 2,
+   "both": 2,
+   "near_or_column_veto": 0,
+   "center_evidence": 2,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "261140": {
+   "all": 3,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "261773": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "263534": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "264806": {
+   "all": 12,
+   "raw": 7,
+   "adjusted": 7,
+   "both": 7,
+   "near_or_column_veto": 1,
+   "center_evidence": 6,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 2
+  },
+  "275683": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "276966": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "289387": {
+   "all": 26,
+   "raw": 26,
+   "adjusted": 26,
+   "both": 26,
+   "near_or_column_veto": 26,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "289742": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "293288": {
+   "all": 2,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "300851": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "304563": {
+   "all": 2,
+   "raw": 2,
+   "adjusted": 2,
+   "both": 2,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "312724": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "317044": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "318635": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "319932": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 0,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "322172": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "323321": {
+   "all": 19,
+   "raw": 19,
+   "adjusted": 19,
+   "both": 19,
+   "near_or_column_veto": 5,
+   "center_evidence": 14,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 6
+  },
+  "327389": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "331047": {
+   "all": 4,
+   "raw": 4,
+   "adjusted": 4,
+   "both": 4,
+   "near_or_column_veto": 0,
+   "center_evidence": 4,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "336195": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "344326": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "348123": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "351811": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "354072": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "355063": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "359716": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "359908": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "360478": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "362993": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "372824": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "374429": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "375555": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "377571": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "381106": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "385383": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "394304": {
+   "all": 49,
+   "raw": 49,
+   "adjusted": 49,
+   "both": 49,
+   "near_or_column_veto": 24,
+   "center_evidence": 25,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 3
+  },
+  "397021": {
+   "all": 8,
+   "raw": 8,
+   "adjusted": 8,
+   "both": 8,
+   "near_or_column_veto": 8,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "400338": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "401512": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "402198": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "402331": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "406276": {
+   "all": 2,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 2,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "408900": {
+   "all": 206,
+   "raw": 185,
+   "adjusted": 206,
+   "both": 185,
+   "near_or_column_veto": 170,
+   "center_evidence": 22,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 3
+  },
+  "409559": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "410302": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "412506": {
+   "all": 13,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 3,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "414320": {
+   "all": 1,
+   "raw": 0,
+   "adjusted": 0,
+   "both": 0,
+   "near_or_column_veto": 1,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "415812": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "426249": {
+   "all": 4,
+   "raw": 4,
+   "adjusted": 4,
+   "both": 4,
+   "near_or_column_veto": 4,
+   "center_evidence": 0,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "427048": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "429920": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "438269": {
+   "all": 1,
+   "raw": 1,
+   "adjusted": 1,
+   "both": 1,
+   "near_or_column_veto": 0,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  },
+  "442716": {
+   "all": 8,
+   "raw": 6,
+   "adjusted": 6,
+   "both": 6,
+   "near_or_column_veto": 4,
+   "center_evidence": 2,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 1
+  },
+  "442883": {
+   "all": 6,
+   "raw": 6,
+   "adjusted": 6,
+   "both": 6,
+   "near_or_column_veto": 5,
+   "center_evidence": 1,
+   "expanded_veto_evidence": 0,
+   "born2000_center_evidence": 0
+  }
+ }
+}

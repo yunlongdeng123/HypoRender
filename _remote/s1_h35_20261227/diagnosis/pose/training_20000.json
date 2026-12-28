@@ -1,0 +1,61 @@
+{
+ "script": "8e1bf0fc6b09a9a0b5f088f37e70fb58d281c668482f5f5e38ed0d3e8edce1c0",
+ "views": "e5a2d1a900294e6e388faab5b7374a7aadd95b9e91706945a0c7e443617fb38b",
+ "source": "30615c55880e615e7c1e4181a84350d20024bd4a6e96d98dd7ea96a606aebe14",
+ "stages": {
+  "2000": "122a1168bd33f148cca59948bd34ba4924fd37cc243666df8bd648d8180a421e",
+  "5000": "0daa31f0cc18962fbfce315f8403595e02ddd8d0e971de7ee1d5d693b99ce4f8",
+  "10000": "98ecefbaa15d4c2d50ab85691fd3c9c170a600127115ee8f87a356387a7b6b79",
+  "15000": "c7518a8c52f53aab81e5ee381f934a8768b3bca050997515eaaae33c69a92184",
+  "20000": "363b9ba384a8546498ca5db2e2088906ed3cf024fcd17d6f0365f0557b10c324"
+ },
+ "through": 20000,
+ "cameras": {
+  "CAM_FRONT": {
+   "n": 6669,
+   "model_relative_raw_ms": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_minus_physical_time_ms": [
+    -55.78351020812944,
+    -55.30209541320877,
+    -55.104541778565604
+   ],
+   "time_shift_sampler_calls": 3330
+  },
+  "CAM_FRONT_LEFT": {
+   "n": 6673,
+   "model_relative_raw_ms": [
+    35.10384559631375,
+    35.297155380249556,
+    35.78448295593284
+   ],
+   "train_minus_physical_time_ms": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_shift_sampler_calls": 3356
+  },
+  "CAM_FRONT_RIGHT": {
+   "n": 6658,
+   "model_relative_raw_ms": [
+    65.10405540466336,
+    65.30160903930762,
+    65.78183174133278
+   ],
+   "train_minus_physical_time_ms": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "time_shift_sampler_calls": 3405
+  }
+ },
+ "notes": [
+  "Raw and exposure are the time arguments in S1 normalization (0.02 model units per nominal 100 ms). Observed values cover every formal update through this stage. Percentiles [0,50,100].",
+  "The sampler time_shift field is logged separately. The rigid actor forward uses pose_for(cam) without passing time_shift. The original TRAIN front time is raw; physical EVAL uses model_timestamp from the per-camera physical view. Actor pose and actual sensor readout are distinct."
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "status": "CPU_VALIDATED_NO_TRAINING",
+ "files": {
+  "clone_guard.py": "d450131e8e47a1a46cde4eacc567c78c7b2b3563aebdbc0cf4c95fb237bc7714",
+  "cpu_data.py": "8b7548c4ccc90ae266b20b6b97ec4753ba741f728cf980f96b8921cf615e6789",
+  "global_eval.py": "742b8eddc0c7b008aa748fd66eec07989eabf6d7572e9a17f2c03c7cb2707725",
+  "guard_test.py": "351f9f9c26106955ba2d0286dbf4d0b13023c126aac1494b669b045a5d468b25",
+  "prepare.py": "6f8f52bf5aeefd98e249cdb15606dacf126a054c4e12317e9b3ed35bb63113df",
+  "run_guard.sh": "4b656e4170ceb7319fd0f91cf8c8aaf39897ac5817d6bafe697251932af330e7",
+  "verify_mask.py": "b8208a74b252400a9435d060ee749b50ed5fe4f97b5955708d7ee44631a633c3"
+ },
+ "selfcheck": "6cb45350bc266a47049e2511fd0c753569a3efc93de57f89f2819c314a369ed4",
+ "weights_stay_remote": true,
+ "reference_replay": {
+  "script": "b8208a74b252400a9435d060ee749b50ed5fe4f97b5955708d7ee44631a633c3",
+  "status": "CPU_MASK_REPLAY_BITWISE_EQUAL",
+  "uid_count": 326,
+  "label": "D02",
+  "mask": "56b234907e8a8c37fbfd700ea2c2b8b051decdf99c1016f961a88ef4b385136a",
+  "fields": [
+   "beam_adjusted",
+   "beam_raw",
+   "birth",
+   "column_m",
+   "dz_seed_m",
+   "lineage",
+   "near_m",
+   "raw",
+   "row",
+   "uid",
+   "xyz"
+  ],
+  "checkpoint": "1163bcb483e9c8bf3c0768a505ad55768c0e69c0905071d8a9995821fc47d4ac",
+  "selection_script": "6f8f52bf5aeefd98e249cdb15606dacf126a054c4e12317e9b3ed35bb63113df",
+  "manifest": "ffa4bdbf62cc2d2c4a1b2b2158d9d6e53335027907f035dec1c403d074cca7ba"
+ },
+ "commands": {
+  "replay_original": "bash run_guard.sh reference",
+  "fixture": "bash run_guard.sh cpu",
+  "fresh_corrected": "bash run_guard.sh corrected --label z1",
+  "fresh_smoke": "bash run_guard.sh corrected --label z1_smoke --checkpoint /root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/test_R/complete_002000.pt",
+  "verify_existing": "bash run_guard.sh verify z1",
+  "heldout": "bash run_guard.sh eval D05 H20 I05 Z05",
+  "custom_corrected": "bash run_guard.sh eval TAG --checkpoint ABSOLUTE_SH_FILE --step 5000 --corrected"
+ },
+ "install": "from clone_guard import install\nhandle=install(b.static,anchor=cli.resume,mask=MASK_PATH,output=out,enabled=True)\n# Run native trainer. After the last optimizer update call\nhandle.finish()",
+ "location": "Call after restore on the exact static model, before the first update. Pass prefix=ORIGINAL_R_2K_PATH only for continuation from a later SH state. Only one instance is wrapped. No source patch on disk.",
+ "mask_root": "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/guard",
+ "logs": [
+  "clone_guard.json",
+  "clone_guard_events.jsonl",
+  "clone_guard_finished.json"
+ ],
+ "freeze": "Operates on surviving UIDs fixed at 2K, reindexes after append/prune and does not inherit to any new child. No geometry rescan after 2K. The sole native clone boolean is filtered. No physical deletion or opacity, gradient, split, SGCM, existing parameter update, or learned-rate changes.",
+ "risk": "Only initial negative selection is verified. A 2001-step SH transition does not exercise ordinary cloning. Include 2100 or later in real smoke, compare control and trial, verify actual trigger count, full checkpoint, cold restore, physical views and road/edit outcomes. Zero active candidates means no intervention.",
+ "generated_reports": {
+  "D05": "2f8ea1b2f7fb20f9656520292d624a181981b80a01e3956bbe9c08686d8add1d",
+  "H20": "35783e8df807898fab3778f4bbf16ac86bb62e9288b8fccd41a54d200814f6db"
+ }
+}

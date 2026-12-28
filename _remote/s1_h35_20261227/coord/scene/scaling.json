@@ -1,0 +1,195 @@
+{
+ "status": "STATIC_SCALING_REVIEW",
+ "as_of_utc": "2026-12-27T17:01:44.732026+00:00",
+ "runtime": "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime",
+ "job": "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job",
+ "observed_formal": [
+  {
+   "method": "R",
+   "phase": "warmup",
+   "step": 1050,
+   "shadow_active": false,
+   "shadow_objective": "legacy",
+   "static_points": 455702,
+   "dynamic_points": 951178
+  }
+ ],
+ "formal_5k_receipt_exists": false,
+ "expected_5k": "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/formal_SH/complete_005000.pt",
+ "prior_engineering": {
+  "cuda_s": 796.2596455230711,
+  "loss_max_abs": 9.5367431640625e-06,
+  "transition_step": 2001,
+  "replay_n": 11,
+  "completed": "2026-12-27T16:54:30.217176+00:00"
+ },
+ "flow": "原始场景统一逐帧高程 → 冻结 T 与新缓存 → R 2K → SH 5K → 480 RGB 10K → 960 RGB ＋ 480 几何 15K → 冻结拓扑 20/25/30/35K",
+ "decision": "现有训练正文支持续训。现有启动器锁定旧世界的身份、缓存和输出目录，不能直接续用。只在新进程组装续训适配层，保留已冻结的训练目录。",
+ "stage_5000": [
+  "init/initlib.py OPS 规定 R warmup 0→2000 仅此一次共享给 SH formal 2001→5000。code/train.py 33–61、141–153，rendering.py 37/58、route.py 7–16 和 checkpoint.py restore 决定实际启用状态。正式阶段从 501 启用轨迹残差，4000 启用域阴影，删除权重在 3000 完成爬升，球谐阶数 2000/4000/6000 分别到 1/2/3，5K 应为 2。SH 是带阴影的实验分支，球谐阶数单独检查。",
+  "5K 预期物理 FOV、三目路面监督与右前 D 中位深度和表面覆盖启用。无 handoff、C 的透明度梯度隔离、E 的自由空间项、额外初始尺度规则或教师。5K 原生评测 fit=None。相机响应、天空方向和连续性若应用，作为单独拟合与评测分支记录。",
+  "工程 test_SH 为恢复自 R 2000 的单步，replay 使 shadow_start=400，不能证明正式 4000 激活。最终必须核查 formal_SH 步 3999/4000、5000 日志、完整状态、formal 根记录及其 SHA。仅用最终选定的新世界正式检查点。"
+ ],
+ "minimal_changes": [
+  "以 coord/run_coord.py child() 返回的 install(root,out) 为统一入口。复用新的 R、phase_barrier、models.atomic、fx.loaders(out) 重定向，每个训练或冷评估阶段使用新的独立目录及进程。对模块名 fixed/extend/reset_probe 的同名导入做路径断言。S/Q extend、native_eval 与 scale/continue35 使用 from fixed import 预绑定，后改 f.R 不会更新旧全局。显式绑定 R、D、G、START、PIN、PLAN、ROOT、GATE、目录和无卡预检；保留原有 SHA 校验，换用新构建清单。",
+  "每段按 --method SH --phase formal --shadow-geometry R --shadow-objective domain --checkpoint-only --resume <新父状态>。去掉 --shared，续段不再调用初始捕获和尺度钩子。即使工程短跑也沿用 formal 日历，防止 smoke/replay 轮换 C/D/E 及提前激活阴影。恢复后对比完整保存状态、父 SHA、来源、计数、采样器及 RNG，冷评估独立跑。不要使用 code/evaluate.py export 的 OLD witness 引用。",
+  "从 5001 到 10000 采用 Q/extend.py 低分辨率训练正文。10001 起采用 S/extend.py 编译后的 dual 训练正文和 960 真图，一直到 35000。仅适配阶段上限、里程碑、恢复断言、时长与审计，勿改 config_C.json 的 iterations=10000、resolution_scales=[4] 或已冻结源码。config_hash 只排除 model_path。原脚本 after_restore 内的 cache、cold、save(...preflight.json) 均要重新绑定，避免旧归档、确认书和硬链。",
+  "每次恢复时从新数据重建 confidence 和 witness，按新世界正式 SH 同名文件核对，再按需同盘去重。Q/fixed.py cache 用旧 START.parent，S/fixed.py cache 用旧 SCALE/10k。置信度和 witness 已实测变化。恢复路径还需核验新世界 road_map、camera、road_target、shadow_evidence 及 targets/records/targets.json 的 SHA，checkpoint 内的 road_cache、receiver_cache 不能替代外部清单。",
+  "新世界 15K 的优化器计数、静态和动态点数、增密事件数才是 15K 之后的冻结约束。移除旧世界 continue35.py stage 硬编码 1812464/997952/151 的依赖，按新父状态实测替换。通用增密条件包含 cap 且 step<15000，末次机会 14900，SGCM 末次 14950。5K 后静态重置 6000、9000、12000；XYZ 仍按 30K 调度，30K 后保持末值。"
+ ],
+ "camera": [
+  "新旧 597 个视图只变化三组变换矩阵的世界 Z。正前训练仍是历史 raw、历史 RGB，侧视训练及三目物理评测用曝光相机和原 model_timestamp。忽略旧 views.train，按 raw%5==4 留出。动态轨迹、速度及阴影保留 pose_for(cam,t)，恢复时重建非持久 _frame_delta。时刻 t 只补 Δ_model[raw] − lerp(Δ_model,t)，不再对相机、点云或恢复后车辆加偏移。",
+  "waymo_loader2.py 542–547 保留原 T，通过 fx.loaders(out) 单次导出到新目录，核对数值差 <1e-9、float32 完全相同。禁止重新拟合 PCA。dual.hi_camera 浅拷贝相机，宽高和 fx/fy/cx/cy 同比翻倍，重建 grid，保留 raw、曝光时间、投影、位姿和 FOV。dual.paired 共享三维状态及 shift，额外环境随机采样在 preserve_rng 内。几何监督、路面、删除、影子、可见性和半径仍走 480，NDC 梯度合并，RGB 使用 960 真观测，掩码最近邻扩展。",
+  "native_rgb 的 RGB 缓存可复用，保留原脚本和 manifest，加载时逐图 SHA 验证。native_eval.hi_camera 仅校验 K 和时间，n.cap.views() 默认旧元数据，不能据此证明外参已校正。评测相机由新 b.scene.get_physical 创建。另存新 views SHA、T SHA、offsets SHA，在冷评估核对三目新相机外参。原单帧固定光束可作配对诊断，跨帧融合的遮挡背景按 dual_reference.py 同时报旧参考和新参考。"
+ ],
+ "gates": "新方案使用单独的真实 GPU 短跑和冷恢复验收。进入 10K、15K、35K 的前置条件分别检查低分辨率续训、高分辨率双网格和拓扑冻结。可沿用各段起点+100 切断、再重放 11 步，并照原要求跑足 600 CUDA 秒，核对采样序列、损失、梯度、保存、冷评估、删除、分层重组和下一入口。原预检记录不能直接充当新世界门禁。",
+ "static_compile": {
+  "LR/smoke": {
+   "dual": false,
+   "compile_only": true
+  },
+  "LR/replay": {
+   "dual": false,
+   "compile_only": true
+  },
+  "LR/10k": {
+   "dual": false,
+   "compile_only": true
+  },
+  "HR/smoke": {
+   "dual": true,
+   "compile_only": true
+  },
+  "HR/replay": {
+   "dual": true,
+   "compile_only": true
+  },
+  "HR/15k": {
+   "dual": true,
+   "compile_only": true
+  },
+  "H35/smoke": {
+   "dual": true,
+   "compile_only": true
+  },
+  "H35/replay": {
+   "dual": true,
+   "compile_only": true
+  },
+  "H35/35000": {
+   "dual": true,
+   "compile_only": true
+  }
+ },
+ "pose_checks": {
+  "views": 597,
+  "changed_views": 594,
+  "changed_keys": [
+   "T_world_from_camera",
+   "T_world_from_ego_exposure",
+   "T_source_world_from_camera"
+  ],
+  "max_abs_matrix_error": 1.7763568394002505e-15,
+  "reference_raw": 30,
+  "T_old_new_sha": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+  "export": {
+   "source": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+   "export": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+   "max_abs": 0.0,
+   "float32_equal": true
+  },
+  "stale_train_flags": 60,
+  "targets": 1242669,
+  "targets_train_raw": 160
+ },
+ "rgb": {
+  "keys": 757,
+  "bytes": 1690214400,
+  "scope": "Manifest SHA, every expected key and file size, original path identities and 597 old vs new metadata rows. Individual payload digest remains enforced by native_rgb on load."
+ },
+ "cache_receipts": {
+  "current_formal_R_and_tests": {
+   "map_sha256": "c484539bb7000f754e8008b09c9912b5748e96110d0a8a4ad36b670d711f7ebe",
+   "observations": 480,
+   "heldout_frames_used": 0,
+   "repeated_agreements": 14051980,
+   "repeated_observations": 14409499,
+   "source_observed_points": 24358,
+   "witness_pixels": 101,
+   "frames": 56
+  },
+  "archived_D_formal_SH": {
+   "map_sha256": "69452e1e2102b400604777695524f26e01e5bff44e740be87425b90dc6422a3e",
+   "observations": 480,
+   "heldout_frames_used": 0,
+   "repeated_agreements": 14092207,
+   "repeated_observations": 14462885,
+   "source_observed_points": 16690,
+   "witness_pixels": 67,
+   "frames": 48
+  }
+ },
+ "runbook": [
+  "Record non-volatile source SHA-256 values below. Verify 5K from actual formal_SH/finished.json and complete_005000.pt.json when closed.",
+  "For each raw/camera compare original and corrected view dictionaries. Subtract dz_m[raw] from [2,3] of the 3 corrected T matrices, compare all elements with tolerance 1e-8. Assert all other fields, including K and time, exactly equal.",
+  "Compare confidence_receipt and observed_witnesses JSON in current formal_R/test_R/test_SH against previous D/formal_SH. For each restart verify newly generated files against the actual current formal_SH parent.",
+  "For compile checks isolate compile_main + after_restore AST definitions in Q or S. For H35 run only its adapter with S definitions. Bind R to current runtime and compile each main with legacy TRAIN digest without invoking it."
+ ],
+ "files_sha256": {
+  "/root/HypoRender/_remote/s1_h35_20261227/coord/run_coord.py": "b85427275086a7ff3aaf4b3c6ff8064cc521ccd306310023593dcc817a70fff1",
+  "/root/HypoRender/_remote/s1_h35_20261227/coord/assemble.py": "a8c9e7699f4475f8c0c4160ef28a875e6bef477c814648c3005a82379e546e50",
+  "/root/HypoRender/_remote/s1_h35_20261227/coord/readout_coord.py": "07894b2d21393efe0b622fe8d257e96590bef830ef8883d6849f0a2611b578e9",
+  "/root/HypoRender/_remote/s1_h35_20261227/init/initlib.py": "71ac9fa8d6596b34d6d723e00a87e1a6393c9e366c1100c9ee043fc343544e44",
+  "/root/HypoRender/_remote/s1_h35_20261227/init/train_stage.py": "d8dd225252d373f185e2c87acb7d92bb67fc3d9e5c13c43b22741713e97b8a04",
+  "/root/HypoRender/_remote/s1_h35_20261227/init_eval/capture.py": "b83ab81264304a65593e3c6bcbff0866d851181f8e2825f2ec7b2e6ea6d5c31a",
+  "/root/HypoRender/_remote/s1_h35_20261227/scale/continue35.py": "2212e4509b4727020533e3b0e3b070ba7cc26b570d9d4fae53efd52c860d000f",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/build.json": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+  "/root/HypoRender/_remote/s1_h35_20261227/coord/scene/verified.json": "3612dbc16706c1e839491415aeaa30dbc4e3800fecc210fabfe13f934d1b269b",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/passed.json": "77ad7c44cf685a94a48dd830cebc87be5b3e2ab6144300ed076f95ddbb4426b5",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/targets/records/targets.json": "e33fb6ee89ed627513bd8f5a42ec5c76ef6b3cc106bd284457437362e197e9d9",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/dual.py": "bcb3f9b4daee3ac40be71caa525bdc859aa4949bfbabbd892803c76b6addaa17",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/native_rgb.py": "92c51c9e72e160deb00a0c8856564bab93f29749f7043b877cf3841c06f58110",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/native_eval.py": "5871d1dcce86d658ee7cd0021326a084c1f4d580eb9e136a80d0b0911b3e9cda",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/records/rgb_check.json": "d1bfe76560b9a9d12877cf2c40761af428a1814f1f15ad3b6c161af2416920c7",
+  "/root/autodl-tmp/_wsjob/s1_d_hires_20261227/rgb/manifest.json": "4f38d8ff46a098a46573d4a2b3bf3a991cb03bae562c3531863420c4fe8b096b",
+  "/root/HypoRender/_remote/s1_d_scale_20261227/fixed.py": "a96d33f1b51d5aee0123cc5196d746fb52d4360b56e3ffc251ee48eb43367604",
+  "/root/HypoRender/_remote/s1_d_scale_20261227/extend.py": "07a0308d345b1befe268d34f44528c3a377466777e06fe0b5263bb956fab3445",
+  "/root/HypoRender/_remote/s1_d_scale_20261227/reset_probe.py": "3b3214284f153f57b42bd26082253faba4412b3bdd5226114bcde3c3d4fdd150",
+  "/root/HypoRender/_remote/s1_d_scale_20261227/launch.py": "e53be6d8f3278ea780c359bdc6c74a6829e0778471bd0c22b66cac6afa79492f",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/fixed.py": "bc999d24ea85baf94a5d320ef5c94bb127201951d58916598e79fb21dd09a3ee",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/extend.py": "bdae0fd6663b379c03d776564e013fd810825681994bfcc4ed0585507142b953",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/reset_probe.py": "0bc4197839ffebaa12024d9bbde8991d9dd27907f9d6f9ea2bdcd6e5644943e4",
+  "/root/HypoRender/_remote/s1_d_hires_20261227/launch.py": "b57d0810b2cf851bd6f9938197d949623f79dc3b4f21311a4e1e48281e9f0721",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/train.py": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/checkpoint.py": "930832aabeb6e3e275e2efb6e5909c214d6fa197893a14820db737e1bfb897fc",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/route.py": "cde293dda2516b47c4a3f51154a9acdce8009f0b589c683dbe7b17ba8490437d",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/rendering.py": "ef666039431cf1a238acad2e4d85e92e5efb21e754386c668df70947a3728468",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/evaluate.py": "5bc2d5f4a3d0f228aa3ad26d4581c4d98af73986572871948eb2155c3677f913",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/median_depth.py": "44af440ca687ad2a0344bb33be5c9dac653334fd0eccbd8aa73cea24dd36c8c1",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/base_code/train_pair.py": "013ddd85226612776784aab41d8f4ade845a44598ac786d0b6ddeed1b8ba8326",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/base_code/front3_data.py": "0ecdf4460ddac5d63483df7967e66bcafacb9d1540ad1b7d410fc4b285021d2d",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/base_code/editable_models.py": "30615c55880e615e7c1e4181a84350d20024bd4a6e96d98dd7ea96a606aebe14",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/engine/scene/gaussian_model.py": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/engine/scene/waymo_loader2.py": "f0ba1c7732facb1462934e6ee40f7f7af40bf92ed512aee4c9361c7129005a81",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/engine/scene/paper_sgcm.py": "a125907f17e918f43d0060e49f67c42d8b9bf1f7471eabb2b90580b183af2be4",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/engine/utils/general_utils.py": "81bf915d817f2b6759f72c7e192d2fce5f634b2de755e97373b1df343dccbc11",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/config_C.json": "d3c5a3399a306599a0786ff35ed9ccfa81da50a2abd4fb02996b0d931dc73578",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/protocol.json": "199c387c9374960f86d6d8543f50454f9c828a9b1dd0eab71c9ba6212478ae73",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/evidence/shadow_evidence.json": "065539c89e700fe62978a051e71519de5d80980cde28db5361998db4428c7d36",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/inputs/transform_matrix.txt": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+  "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/job/formal_SH/confidence_receipt.json": "e66d9c0edbf6b06b7d5f7ac7ab5a86e3cd0bb02b89d7a9d27c878413b492b7dd",
+  "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/job/formal_SH/observed_witnesses.json": "d25bd45360b605f6f25108f66907899a7b60c0f3b2d9c7a614e88c90fc10e5d5",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/formal_R/confidence_receipt.json": "4392f496349fe82d810773567ee132dd211723688388955062b00ed4cbb6984c",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/formal_R/observed_witnesses.json": "4b63341b58151b53b71e48e54bd33ecae4cdcf465dc91c84168274cd171136a4",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/test_R/confidence_receipt.json": "4392f496349fe82d810773567ee132dd211723688388955062b00ed4cbb6984c",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/test_R/observed_witnesses.json": "4b63341b58151b53b71e48e54bd33ecae4cdcf465dc91c84168274cd171136a4",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/test_SH/confidence_receipt.json": "4392f496349fe82d810773567ee132dd211723688388955062b00ed4cbb6984c",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/test_SH/observed_witnesses.json": "4b63341b58151b53b71e48e54bd33ecae4cdcf465dc91c84168274cd171136a4",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/scene/views.json": "e5a2d1a900294e6e388faab5b7374a7aadd95b9e91706945a0c7e443617fb38b",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/scene/offsets.json": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627",
+  "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared/views.json": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+  "/root/autodl-tmp/_wsjob/s1_multiview_a9_20261204/data/calibration.json": "5b35e188afe80a86fb306733217b10af2e82eee7d3c18df21e7f368f0b04197a",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/trials/z1/job/formal_R/transform.json": "b3a6f8d1b902b654b1b17a35ce4c3321c73c214cd89ea8d9aeaab70df4ad335e"
+ },
+ "limitations": "CPU metadata and compiled function definitions only. No training, torch import, checkpoint read, new rendering, payload transfer or power actions. Formal snapshot may be superseded by later logs."
+}

@@ -1,0 +1,1831 @@
+{
+ "script": "056c8973c9f12c1913ec9b5ddbb69f20c29d42bc06a29d4611ff996e6dcf2f96",
+ "step": 25000,
+ "inputs": {
+  "reference": "f71ccb29354ab63c8e0aa000785a88342a769c07f1357ee34d2fac77b5777c7f",
+  "trial": "80059b874abc73895fdfe7e2be8ebb2975a393038342204a86ad0defabc72c30",
+  "H15": "1eea6c0cc2b2a48d542d68c899b43fedf537574e65c64bc7bd0c8b24b6cc0209",
+  "metric": "e6fe0c822ecdb0560882ac96322d8dc5368de765a6bf7b884329f7c09fbae4bd",
+  "contract": "333d7c2627e55ca577ff3ac557a9f7cad0938451dc37e5d2b287ebebb4c6d51b",
+  "alignment": "44a2b7a1a637c0ea8b0556aea53e609e90a0ffc085b33e7890f9fbf001defc65",
+  "depth": "6007612996d67641c51bb9416fc69402c17c1b006fb283cca2117fc5bbd5a72a",
+  "capture": "8e2025823e2b6b05773c505004296cb21f9bb8585804f76c9d5ecb3e8a28ff04",
+  "manifest": "9128142ec3cb6963d23f2306495b2d1680c5065439adc4f961f16d73e3734ebd"
+ },
+ "engine": "d0ce4061e56966db15247e122e859157ba9ab96be646ec946b76342951c607de",
+ "omni": {
+  "checkpoint": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+  "config_source": "c72ee5cec9240e8ac6a2a48ea87d64ee4920a6d8fddb67ec5eda58efb842bfdb",
+  "split": [
+   597,
+   0
+  ],
+  "instances": "e362703d1d320557e9283c60454149fe5cfd35f28a9989414f446447820393f5",
+  "mapping": {
+   "a3": {
+    "node": 1,
+    "n": 54400
+   },
+   "a17": {
+    "node": 5,
+    "n": 57788
+   }
+  },
+  "train_camera": "b8f28dff2d2659f37170372d5bde64c2c5d0cf76883781adb589f2bff3279cd4",
+  "camera_module": "7c1fa0b7d305f9591657c3801bf89137402c77acece4c93ca67cf80c9a07b72d",
+  "rigid_module": "c5e7ccc9c0e78a6ccb68dd1d24a7541e93c91e88587c951b2e25dc3f414d2f10",
+  "pose_optim": {
+   "ins_rotation": {
+    "lr": 1e-05,
+    "lr_final": 5e-06
+   },
+   "ins_translation": {
+    "lr": 0.0005,
+    "lr_final": 0.0001
+   }
+  },
+  "affine_embeddings": [
+   597,
+   4
+  ],
+  "camera_embeddings": [
+   597,
+   9
+  ]
+ },
+ "units": {
+  "039_FR_a17": {
+   "n": 116,
+   "common": 73,
+   "label_pose_common": 75,
+   "modes": {
+    "Z_stock": {
+     "good": 54,
+     "covered": 80,
+     "mae_m": [
+      0.29045,
+      0.364289
+     ],
+     "bias_m": [
+      0.29045,
+      0.364289
+     ],
+     "alpha_mean": [
+      0.864366,
+      0.691867
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 116,
+     "covered": 116,
+     "mae_m": [
+      0.077926,
+      0.122526
+     ],
+     "bias_m": [
+      0.056351,
+      0.10995
+     ],
+     "alpha_mean": [
+      0.993033,
+      0.977873
+     ],
+     "same_pose_mae_m": [
+      0.07851,
+      0.122007
+     ]
+    },
+    "Omni_learned": {
+     "good": 61,
+     "covered": 93,
+     "mae_m": [
+      0.345918,
+      0.232861
+     ],
+     "bias_m": [
+      -0.345918,
+      -0.232861
+     ],
+     "alpha_mean": [
+      0.926524,
+      0.800718
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 66,
+     "covered": 75,
+     "mae_m": [
+      0.296904,
+      0.181866
+     ],
+     "bias_m": [
+      -0.296904,
+      -0.181052
+     ],
+     "alpha_mean": [
+      0.8635,
+      0.671298
+     ],
+     "same_pose_mae_m": [
+      0.302152,
+      0.186274
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 113,
+     "covered": 114,
+     "mae_m": [
+      0.084435,
+      0.133017
+     ],
+     "bias_m": [
+      0.073506,
+      0.124355
+     ],
+     "alpha_mean": [
+      0.986718,
+      0.949054
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.0031552405562251806,
+     "train_campose_angle_deg": 0.1757356946785467,
+     "train_to_eval_projection_xy": [
+      4.643202,
+      3.903309
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -1.620969,
+      -2.883481
+     ],
+     "omni_object_projection_xy": [
+      5.642472,
+      7.146926
+     ],
+     "z_object_projection_xy": [
+      -11.164405,
+      -2.222553
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.004132085479795933,
+     "train_campose_angle_deg": 0.3899155799514316,
+     "train_to_eval_projection_xy": [
+      5.868924,
+      4.111337
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.185707,
+      -2.77558
+     ],
+     "omni_object_projection_xy": [
+      5.656205,
+      6.690611
+     ],
+     "z_object_projection_xy": [
+      -13.127529,
+      -1.48291
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.09798635899248659,
+   "omni_pose_angle_deg": 0.208694983733408,
+   "z_pose_displacement_m": 0.03258778463559758,
+   "z_pose_angle_deg": 0.3469503850790766
+  },
+  "044_FR_a17": {
+   "n": 406,
+   "common": 404,
+   "label_pose_common": 406,
+   "modes": {
+    "Z_stock": {
+     "good": 162,
+     "covered": 405,
+     "mae_m": [
+      0.223147,
+      0.309266
+     ],
+     "bias_m": [
+      -0.02408,
+      0.183561
+     ],
+     "alpha_mean": [
+      0.987839,
+      0.98808
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 271,
+     "covered": 406,
+     "mae_m": [
+      0.217605,
+      0.255692
+     ],
+     "bias_m": [
+      -0.138406,
+      0.049785
+     ],
+     "alpha_mean": [
+      0.993942,
+      0.995431
+     ],
+     "same_pose_mae_m": [
+      0.219381,
+      0.25705
+     ]
+    },
+    "Omni_learned": {
+     "good": 324,
+     "covered": 404,
+     "mae_m": [
+      0.22648,
+      0.150799
+     ],
+     "bias_m": [
+      -0.220482,
+      -0.085601
+     ],
+     "alpha_mean": [
+      0.995885,
+      0.993203
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 269,
+     "covered": 406,
+     "mae_m": [
+      0.320285,
+      0.189592
+     ],
+     "bias_m": [
+      -0.320285,
+      -0.17603
+     ],
+     "alpha_mean": [
+      0.99953,
+      0.999012
+     ],
+     "same_pose_mae_m": [
+      0.321643,
+      0.19116
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 279,
+     "covered": 406,
+     "mae_m": [
+      0.205602,
+      0.234104
+     ],
+     "bias_m": [
+      -0.125072,
+      0.06158
+     ],
+     "alpha_mean": [
+      0.981455,
+      0.98877
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.005730585195124149,
+     "train_campose_angle_deg": 0.1803335856270546,
+     "train_to_eval_projection_xy": [
+      5.103912,
+      4.538788
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -1.52345,
+      -3.451954
+     ],
+     "omni_object_projection_xy": [
+      5.308652,
+      8.048433
+     ],
+     "z_object_projection_xy": [
+      -3.077373,
+      -0.50974
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.00625250767916441,
+     "train_campose_angle_deg": 0.36488675367022816,
+     "train_to_eval_projection_xy": [
+      6.907121,
+      4.273162
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.178343,
+      -2.73406
+     ],
+     "omni_object_projection_xy": [
+      5.14047,
+      7.614519
+     ],
+     "z_object_projection_xy": [
+      -4.260193,
+      -0.658168
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.09021058965099554,
+   "omni_pose_angle_deg": 0.4153824629024651,
+   "z_pose_displacement_m": 0.02826500033559451,
+   "z_pose_angle_deg": 1.4262388698185173
+  },
+  "049_FR_a17": {
+   "n": 259,
+   "common": 251,
+   "label_pose_common": 251,
+   "modes": {
+    "Z_stock": {
+     "good": 107,
+     "covered": 259,
+     "mae_m": [
+      0.190091,
+      0.380491
+     ],
+     "bias_m": [
+      0.06598,
+      0.272466
+     ],
+     "alpha_mean": [
+      0.986503,
+      0.988587
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 86,
+     "covered": 251,
+     "mae_m": [
+      0.215586,
+      0.402357
+     ],
+     "bias_m": [
+      0.090994,
+      0.288589
+     ],
+     "alpha_mean": [
+      0.963197,
+      0.977933
+     ],
+     "same_pose_mae_m": [
+      0.215586,
+      0.402357
+     ]
+    },
+    "Omni_learned": {
+     "good": 206,
+     "covered": 259,
+     "mae_m": [
+      0.269938,
+      0.248823
+     ],
+     "bias_m": [
+      -0.267156,
+      -0.246127
+     ],
+     "alpha_mean": [
+      0.999473,
+      0.999769
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 100,
+     "covered": 259,
+     "mae_m": [
+      0.386229,
+      0.363467
+     ],
+     "bias_m": [
+      -0.386229,
+      -0.363467
+     ],
+     "alpha_mean": [
+      0.999624,
+      0.99976
+     ],
+     "same_pose_mae_m": [
+      0.386229,
+      0.363467
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 81,
+     "covered": 259,
+     "mae_m": [
+      0.217422,
+      0.409671
+     ],
+     "bias_m": [
+      0.097718,
+      0.296718
+     ],
+     "alpha_mean": [
+      0.982955,
+      0.991668
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.008871260099112988,
+     "train_campose_angle_deg": 0.1399202405409355,
+     "train_to_eval_projection_xy": [
+      5.620825,
+      4.167332
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -1.66462,
+      -2.851498
+     ],
+     "omni_object_projection_xy": [
+      4.727579,
+      2.783878
+     ],
+     "z_object_projection_xy": [
+      -2.497439,
+      -3.86771
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.0028102616779506207,
+     "train_campose_angle_deg": 0.33638609372465206,
+     "train_to_eval_projection_xy": [
+      8.034222,
+      4.454648
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.030632,
+      -2.550487
+     ],
+     "omni_object_projection_xy": [
+      4.646014,
+      2.321201
+     ],
+     "z_object_projection_xy": [
+      -3.83184,
+      -4.131206
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.05723501241180121,
+   "omni_pose_angle_deg": 0.25358722940771733,
+   "z_pose_displacement_m": 0.058070292366280606,
+   "z_pose_angle_deg": 1.4120174815252675
+  },
+  "054_FR_a17": {
+   "n": 82,
+   "common": 20,
+   "label_pose_common": 51,
+   "modes": {
+    "Z_stock": {
+     "good": 15,
+     "covered": 32,
+     "mae_m": [
+      0.169893,
+      0.326008
+     ],
+     "bias_m": [
+      0.169893,
+      0.326008
+     ],
+     "alpha_mean": [
+      0.357035,
+      0.68482
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 47,
+     "covered": 51,
+     "mae_m": [
+      0.072543,
+      0.203063
+     ],
+     "bias_m": [
+      0.068015,
+      0.203063
+     ],
+     "alpha_mean": [
+      0.607693,
+      0.904321
+     ],
+     "same_pose_mae_m": [
+      0.11779,
+      0.152323
+     ]
+    },
+    "Omni_learned": {
+     "good": 56,
+     "covered": 82,
+     "mae_m": [
+      0.136989,
+      0.206935
+     ],
+     "bias_m": [
+      -0.12842,
+      -0.068876
+     ],
+     "alpha_mean": [
+      0.960892,
+      0.980727
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 19,
+     "covered": 82,
+     "mae_m": [
+      0.249196,
+      0.202274
+     ],
+     "bias_m": [
+      -0.249196,
+      -0.177519
+     ],
+     "alpha_mean": [
+      0.973172,
+      0.983241
+     ],
+     "same_pose_mae_m": [
+      0.247308,
+      0.296713
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 11,
+     "covered": 20,
+     "mae_m": [
+      0.147168,
+      0.299414
+     ],
+     "bias_m": [
+      0.147168,
+      0.299414
+     ],
+     "alpha_mean": [
+      0.227301,
+      0.491573
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.00786713045090437,
+     "train_campose_angle_deg": 0.1275497274643005,
+     "train_to_eval_projection_xy": [
+      5.286624,
+      4.400888
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -1.622058,
+      -2.763367
+     ],
+     "omni_object_projection_xy": [
+      0.262983,
+      3.495789
+     ],
+     "z_object_projection_xy": [
+      10.067844,
+      3.649797
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.006502860691398382,
+     "train_campose_angle_deg": 0.27796327880418215,
+     "train_to_eval_projection_xy": [
+      7.137073,
+      4.962559
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.226607,
+      -2.399986
+     ],
+     "omni_object_projection_xy": [
+      -0.010117,
+      3.332792
+     ],
+     "z_object_projection_xy": [
+      8.622841,
+      1.473189
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.15606375088968258,
+   "omni_pose_angle_deg": 0.5932928905152817,
+   "z_pose_displacement_m": 0.07862328017605606,
+   "z_pose_angle_deg": 1.6841527474975873
+  },
+  "069_FR_a3": {
+   "n": 45,
+   "common": 19,
+   "label_pose_common": 19,
+   "modes": {
+    "Z_stock": {
+     "good": 34,
+     "covered": 36,
+     "mae_m": [
+      0.029641,
+      0.139221
+     ],
+     "bias_m": [
+      0.017556,
+      0.139221
+     ],
+     "alpha_mean": [
+      0.944607,
+      0.768914
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 35,
+     "covered": 37,
+     "mae_m": [
+      0.028897,
+      0.124162
+     ],
+     "bias_m": [
+      0.006778,
+      0.124162
+     ],
+     "alpha_mean": [
+      0.949381,
+      0.784273
+     ],
+     "same_pose_mae_m": [
+      0.028897,
+      0.124162
+     ]
+    },
+    "Omni_learned": {
+     "good": 32,
+     "covered": 32,
+     "mae_m": [
+      0.13397,
+      0.033533
+     ],
+     "bias_m": [
+      -0.13397,
+      0.014095
+     ],
+     "alpha_mean": [
+      0.956052,
+      0.708888
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 19,
+     "covered": 19,
+     "mae_m": [
+      0.115731,
+      0.047242
+     ],
+     "bias_m": [
+      -0.115731,
+      0.034048
+     ],
+     "alpha_mean": [
+      0.7699,
+      0.439887
+     ],
+     "same_pose_mae_m": [
+      0.115731,
+      0.047242
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 35,
+     "covered": 37,
+     "mae_m": [
+      0.03009,
+      0.134121
+     ],
+     "bias_m": [
+      0.015841,
+      0.134121
+     ],
+     "alpha_mean": [
+      0.950469,
+      0.784358
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.003195154247805476,
+     "train_campose_angle_deg": 0.06823056769515905,
+     "train_to_eval_projection_xy": [
+      2.000974,
+      1.412658
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.64273,
+      -0.950033
+     ],
+     "omni_object_projection_xy": [
+      4.503522,
+      1.585367
+     ],
+     "z_object_projection_xy": [
+      -0.052898,
+      0.436644
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.0036953489761799574,
+     "train_campose_angle_deg": 0.0825795226869819,
+     "train_to_eval_projection_xy": [
+      2.430149,
+      1.522016
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.248943,
+      -0.791162
+     ],
+     "omni_object_projection_xy": [
+      4.595358,
+      1.177778
+     ],
+     "z_object_projection_xy": [
+      -0.198413,
+      0.46622
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.05061498950121212,
+   "omni_pose_angle_deg": 0.3153162169791026,
+   "z_pose_displacement_m": 0.022380771635101153,
+   "z_pose_angle_deg": 0.3846266433271323
+  },
+  "074_FR_a3": {
+   "n": 297,
+   "common": 276,
+   "label_pose_common": 277,
+   "modes": {
+    "Z_stock": {
+     "good": 245,
+     "covered": 285,
+     "mae_m": [
+      0.183969,
+      0.265398
+     ],
+     "bias_m": [
+      0.030883,
+      0.164195
+     ],
+     "alpha_mean": [
+      0.974519,
+      0.957706
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 248,
+     "covered": 286,
+     "mae_m": [
+      0.182112,
+      0.263867
+     ],
+     "bias_m": [
+      0.017208,
+      0.149678
+     ],
+     "alpha_mean": [
+      0.978237,
+      0.960746
+     ],
+     "same_pose_mae_m": [
+      0.181564,
+      0.263245
+     ]
+    },
+    "Omni_learned": {
+     "good": 266,
+     "covered": 290,
+     "mae_m": [
+      0.142304,
+      0.091365
+     ],
+     "bias_m": [
+      -0.094169,
+      0.001457
+     ],
+     "alpha_mean": [
+      0.99228,
+      0.970377
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 259,
+     "covered": 283,
+     "mae_m": [
+      0.137672,
+      0.09123
+     ],
+     "bias_m": [
+      -0.109539,
+      0.002542
+     ],
+     "alpha_mean": [
+      0.978756,
+      0.954955
+     ],
+     "same_pose_mae_m": [
+      0.138431,
+      0.091416
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 245,
+     "covered": 285,
+     "mae_m": [
+      0.183288,
+      0.264165
+     ],
+     "bias_m": [
+      0.029846,
+      0.162868
+     ],
+     "alpha_mean": [
+      0.975108,
+      0.958749
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.011238088831305504,
+     "train_campose_angle_deg": 0.024367030257152974,
+     "train_to_eval_projection_xy": [
+      1.162248,
+      0.559624
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -1.162248,
+      -0.559624
+     ],
+     "omni_object_projection_xy": [
+      4.018885,
+      1.77536
+     ],
+     "z_object_projection_xy": [
+      1.471948,
+      0.959808
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.0028793595265597105,
+     "train_campose_angle_deg": 0.09328987045314154,
+     "train_to_eval_projection_xy": [
+      1.768649,
+      1.135632
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.322107,
+      -0.802196
+     ],
+     "omni_object_projection_xy": [
+      3.986565,
+      1.368855
+     ],
+     "z_object_projection_xy": [
+      1.433415,
+      0.721766
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.040351986770326746,
+   "omni_pose_angle_deg": 0.1956443696084469,
+   "z_pose_displacement_m": 0.021078620872228223,
+   "z_pose_angle_deg": 0.9112531099512117
+  },
+  "079_FR_a3": {
+   "n": 313,
+   "common": 302,
+   "label_pose_common": 313,
+   "modes": {
+    "Z_stock": {
+     "good": 118,
+     "covered": 302,
+     "mae_m": [
+      0.281727,
+      0.397699
+     ],
+     "bias_m": [
+      0.267328,
+      0.395522
+     ],
+     "alpha_mean": [
+      0.963203,
+      0.971185
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 143,
+     "covered": 313,
+     "mae_m": [
+      0.244793,
+      0.367523
+     ],
+     "bias_m": [
+      0.230737,
+      0.3611
+     ],
+     "alpha_mean": [
+      0.989554,
+      0.990759
+     ],
+     "same_pose_mae_m": [
+      0.245454,
+      0.366216
+     ]
+    },
+    "Omni_learned": {
+     "good": 260,
+     "covered": 313,
+     "mae_m": [
+      0.166673,
+      0.15129
+     ],
+     "bias_m": [
+      -0.028738,
+      0.080237
+     ],
+     "alpha_mean": [
+      0.998848,
+      0.998706
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 254,
+     "covered": 313,
+     "mae_m": [
+      0.178429,
+      0.162039
+     ],
+     "bias_m": [
+      -0.019998,
+      0.079251
+     ],
+     "alpha_mean": [
+      0.998725,
+      0.999154
+     ],
+     "same_pose_mae_m": [
+      0.181128,
+      0.162606
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 118,
+     "covered": 308,
+     "mae_m": [
+      0.277778,
+      0.392649
+     ],
+     "bias_m": [
+      0.263221,
+      0.39054
+     ],
+     "alpha_mean": [
+      0.969912,
+      0.977438
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.0022752699442207813,
+     "train_campose_angle_deg": 0.04160012913164833,
+     "train_to_eval_projection_xy": [
+      2.153073,
+      1.109363
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.744272,
+      -0.68856
+     ],
+     "omni_object_projection_xy": [
+      4.936174,
+      1.323943
+     ],
+     "z_object_projection_xy": [
+      6.007273,
+      1.773939
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.007454013451933861,
+     "train_campose_angle_deg": 0.07098629538479678,
+     "train_to_eval_projection_xy": [
+      2.415483,
+      1.239997
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.597138,
+      -0.601579
+     ],
+     "omni_object_projection_xy": [
+      4.924601,
+      0.784988
+     ],
+     "z_object_projection_xy": [
+      6.077622,
+      0.994585
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.039026657177967015,
+   "omni_pose_angle_deg": 0.28946773957403316,
+   "z_pose_displacement_m": 0.037652626431321695,
+   "z_pose_angle_deg": 1.223299672584259
+  },
+  "084_FR_a3": {
+   "n": 217,
+   "common": 217,
+   "label_pose_common": 217,
+   "modes": {
+    "Z_stock": {
+     "good": 84,
+     "covered": 217,
+     "mae_m": [
+      0.221483,
+      0.343951
+     ],
+     "bias_m": [
+      0.043304,
+      0.279762
+     ],
+     "alpha_mean": [
+      0.997669,
+      0.998719
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 87,
+     "covered": 217,
+     "mae_m": [
+      0.208967,
+      0.325543
+     ],
+     "bias_m": [
+      0.019587,
+      0.254728
+     ],
+     "alpha_mean": [
+      0.998174,
+      0.998761
+     ],
+     "same_pose_mae_m": [
+      0.208967,
+      0.325543
+     ]
+    },
+    "Omni_learned": {
+     "good": 186,
+     "covered": 217,
+     "mae_m": [
+      0.136806,
+      0.124024
+     ],
+     "bias_m": [
+      -0.06817,
+      -0.046586
+     ],
+     "alpha_mean": [
+      0.994438,
+      0.997177
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 182,
+     "covered": 217,
+     "mae_m": [
+      0.15791,
+      0.174351
+     ],
+     "bias_m": [
+      -0.122268,
+      -0.102628
+     ],
+     "alpha_mean": [
+      0.995373,
+      0.998033
+     ],
+     "same_pose_mae_m": [
+      0.15791,
+      0.174351
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 82,
+     "covered": 217,
+     "mae_m": [
+      0.215178,
+      0.335681
+     ],
+     "bias_m": [
+      0.03133,
+      0.267222
+     ],
+     "alpha_mean": [
+      0.997774,
+      0.998715
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.003475657431408763,
+     "train_campose_angle_deg": 0.05159028758191599,
+     "train_to_eval_projection_xy": [
+      1.630342,
+      0.931761
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.214756,
+      -0.259901
+     ],
+     "omni_object_projection_xy": [
+      4.191909,
+      1.710332
+     ],
+     "z_object_projection_xy": [
+      5.39547,
+      3.845239
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.004186163190752268,
+     "train_campose_angle_deg": 0.013398849074435526,
+     "train_to_eval_projection_xy": [
+      2.134074,
+      0.877025
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.652192,
+      0.164201
+     ],
+     "omni_object_projection_xy": [
+      4.205782,
+      1.275469
+     ],
+     "z_object_projection_xy": [
+      5.610947,
+      3.466522
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.030276248242219177,
+   "omni_pose_angle_deg": 0.2797097412405316,
+   "z_pose_displacement_m": 0.06115235836602303,
+   "z_pose_angle_deg": 1.0268115227735206
+  },
+  "089_FR_a3": {
+   "n": 124,
+   "common": 115,
+   "label_pose_common": 118,
+   "modes": {
+    "Z_stock": {
+     "good": 55,
+     "covered": 124,
+     "mae_m": [
+      0.304105,
+      0.314882
+     ],
+     "bias_m": [
+      0.048261,
+      0.267456
+     ],
+     "alpha_mean": [
+      0.993369,
+      0.998087
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 54,
+     "covered": 124,
+     "mae_m": [
+      0.303825,
+      0.324327
+     ],
+     "bias_m": [
+      0.041792,
+      0.280625
+     ],
+     "alpha_mean": [
+      0.995129,
+      0.998084
+     ],
+     "same_pose_mae_m": [
+      0.301548,
+      0.321668
+     ]
+    },
+    "Omni_learned": {
+     "good": 106,
+     "covered": 116,
+     "mae_m": [
+      0.137917,
+      0.095819
+     ],
+     "bias_m": [
+      -0.069162,
+      -0.034223
+     ],
+     "alpha_mean": [
+      0.895468,
+      0.938019
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 108,
+     "covered": 118,
+     "mae_m": [
+      0.140554,
+      0.106159
+     ],
+     "bias_m": [
+      -0.086506,
+      -0.049953
+     ],
+     "alpha_mean": [
+      0.917622,
+      0.943587
+     ],
+     "same_pose_mae_m": [
+      0.140073,
+      0.105205
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 55,
+     "covered": 124,
+     "mae_m": [
+      0.304537,
+      0.315207
+     ],
+     "bias_m": [
+      0.049021,
+      0.267992
+     ],
+     "alpha_mean": [
+      0.992886,
+      0.997985
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.0016027038218453526,
+     "train_campose_angle_deg": 0.02420053451528914,
+     "train_to_eval_projection_xy": [
+      1.832736,
+      0.320154
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.528431,
+      0.191859
+     ],
+     "omni_object_projection_xy": [
+      1.690136,
+      1.191613
+     ],
+     "z_object_projection_xy": [
+      1.411016,
+      1.127629
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.003309047082439065,
+     "train_campose_angle_deg": 0.03419085156428777,
+     "train_to_eval_projection_xy": [
+      2.197287,
+      0.759252
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      0.11614,
+      -0.041187
+     ],
+     "omni_object_projection_xy": [
+      1.721482,
+      0.995707
+     ],
+     "z_object_projection_xy": [
+      1.492215,
+      0.9927
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.015000847538983909,
+   "omni_pose_angle_deg": 0.31314226485752467,
+   "z_pose_displacement_m": 0.01848314132239493,
+   "z_pose_angle_deg": 0.6841814161744695
+  },
+  "094_FR_a3": {
+   "n": 59,
+   "common": 58,
+   "label_pose_common": 58,
+   "modes": {
+    "Z_stock": {
+     "good": 16,
+     "covered": 59,
+     "mae_m": [
+      0.348155,
+      0.457405
+     ],
+     "bias_m": [
+      0.104704,
+      0.192719
+     ],
+     "alpha_mean": [
+      0.98947,
+      0.993697
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 15,
+     "covered": 59,
+     "mae_m": [
+      0.374503,
+      0.485281
+     ],
+     "bias_m": [
+      0.140306,
+      0.229761
+     ],
+     "alpha_mean": [
+      0.98753,
+      0.992242
+     ],
+     "same_pose_mae_m": [
+      0.374503,
+      0.485281
+     ]
+    },
+    "Omni_learned": {
+     "good": 34,
+     "covered": 58,
+     "mae_m": [
+      0.307578,
+      0.351518
+     ],
+     "bias_m": [
+      -0.004569,
+      -0.018693
+     ],
+     "alpha_mean": [
+      0.919769,
+      0.915189
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 35,
+     "covered": 58,
+     "mae_m": [
+      0.312886,
+      0.352862
+     ],
+     "bias_m": [
+      -0.018899,
+      -0.034819
+     ],
+     "alpha_mean": [
+      0.918813,
+      0.921678
+     ],
+     "same_pose_mae_m": [
+      0.312886,
+      0.352862
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 17,
+     "covered": 59,
+     "mae_m": [
+      0.348442,
+      0.458057
+     ],
+     "bias_m": [
+      0.107211,
+      0.194273
+     ],
+     "alpha_mean": [
+      0.988222,
+      0.99308
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "camera": [
+    {
+     "camera": "CAM_FRONT",
+     "train_campose_translation_m": 0.0013324019964784384,
+     "train_campose_angle_deg": 0.017639856232943812,
+     "train_to_eval_projection_xy": [
+      1.19686,
+      0.298025
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.283953,
+      0.150311
+     ],
+     "omni_object_projection_xy": [
+      0.223213,
+      0.285687
+     ],
+     "z_object_projection_xy": [
+      -2.033066,
+      0.42494
+     ]
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "train_campose_translation_m": 0.0032567528542131186,
+     "train_campose_angle_deg": 0.049309481308756564,
+     "train_to_eval_projection_xy": [
+      2.030192,
+      0.747058
+     ],
+     "train_pose_learned_minus_raw_xy": [
+      -0.277089,
+      -0.045925
+     ],
+     "omni_object_projection_xy": [
+      0.248313,
+      0.261636
+     ],
+     "z_object_projection_xy": [
+      -1.986525,
+      0.710575
+     ]
+    }
+   ],
+   "omni_pose_displacement_m": 0.010491030208055835,
+   "omni_pose_angle_deg": 0.18134321289015257,
+   "z_pose_displacement_m": 0.026098250492267883,
+   "z_pose_angle_deg": 0.8235790071414439
+  }
+ },
+ "groups": {
+  "a3": {
+   "n": 1055,
+   "common": 987,
+   "label_pose_common": 1002,
+   "modes": {
+    "Z_stock": {
+     "good": 552,
+     "covered": 1023,
+     "mae_m": [
+      0.242804,
+      0.337769
+     ],
+     "bias_m": [
+      0.112067,
+      0.273611
+     ],
+     "alpha_mean": [
+      0.977699,
+      0.968847
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 582,
+     "covered": 1036,
+     "mae_m": [
+      0.229733,
+      0.32651
+     ],
+     "bias_m": [
+      0.092964,
+      0.256937
+     ],
+     "alpha_mean": [
+      0.986969,
+      0.976092
+     ],
+     "same_pose_mae_m": [
+      0.229859,
+      0.325998
+     ]
+    },
+    "Omni_learned": {
+     "good": 884,
+     "covered": 1026,
+     "mae_m": [
+      0.157592,
+      0.131574
+     ],
+     "bias_m": [
+      -0.06102,
+      0.009901
+     ],
+     "alpha_mean": [
+      0.977693,
+      0.966251
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 857,
+     "covered": 1008,
+     "mae_m": [
+      0.164802,
+      0.147438
+     ],
+     "bias_m": [
+      -0.077049,
+      -0.004815
+     ],
+     "alpha_mean": [
+      0.968652,
+      0.951762
+     ],
+     "same_pose_mae_m": [
+      0.165848,
+      0.147535
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 552,
+     "covered": 1030,
+     "mae_m": [
+      0.240094,
+      0.334039
+     ],
+     "bias_m": [
+      0.108091,
+      0.269014
+     ],
+     "alpha_mean": [
+      0.98,
+      0.971607
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "train_to_eval_projection_xy": {
+    "right_minus_front": [
+     0.499934,
+     0.274899
+    ],
+    "mean_norm": 0.5993993703845916
+   },
+   "train_pose_learned_minus_raw_xy": {
+    "right_minus_front": [
+     0.765268,
+     -0.000317
+    ],
+    "mean_norm": 0.828547746754726
+   },
+   "omni_object_projection_xy": {
+    "right_minus_front": [
+     0.01971,
+     -0.334645
+    ],
+    "mean_norm": 0.338819843484144
+   },
+   "z_object_projection_xy": {
+    "right_minus_front": [
+     0.038253,
+     -0.202638
+    ],
+    "mean_norm": 0.34245972445804235
+   },
+   "omni_pose_displacement_m": [
+    0.010491030208055835,
+    0.034651452710093095,
+    0.05061498950121212
+   ],
+   "omni_pose_angle_deg": [
+    0.18134321289015257,
+    0.2845887404072824,
+    0.3153162169791026
+   ],
+   "z_pose_displacement_m": [
+    0.01848314132239493,
+    0.024239511063684518,
+    0.06115235836602303
+   ],
+   "z_pose_angle_deg": [
+    0.3846266433271323,
+    0.8674160585463278,
+    1.223299672584259
+   ]
+  },
+  "a17": {
+   "n": 863,
+   "common": 748,
+   "label_pose_common": 783,
+   "modes": {
+    "Z_stock": {
+     "good": 338,
+     "covered": 776,
+     "mae_m": [
+      0.217199,
+      0.338984
+     ],
+     "bias_m": [
+      0.042024,
+      0.234841
+     ],
+     "alpha_mean": [
+      0.910904,
+      0.919602
+     ],
+     "same_pose_mae_m": null
+    },
+    "Z_raw_label": {
+     "good": 520,
+     "covered": 824,
+     "mae_m": [
+      0.199417,
+      0.290504
+     ],
+     "bias_m": [
+      -0.036902,
+      0.139889
+     ],
+     "alpha_mean": [
+      0.947892,
+      0.979163
+     ],
+     "same_pose_mae_m": [
+      0.198054,
+      0.283873
+     ]
+    },
+    "Omni_learned": {
+     "good": 647,
+     "covered": 838,
+     "mae_m": [
+      0.250326,
+      0.193202
+     ],
+     "bias_m": [
+      -0.245924,
+      -0.153392
+     ],
+     "alpha_mean": [
+      0.984314,
+      0.968115
+     ],
+     "same_pose_mae_m": null
+    },
+    "Omni_raw_label": {
+     "good": 454,
+     "covered": 822,
+     "mae_m": [
+      0.338231,
+      0.247523
+     ],
+     "bias_m": [
+      -0.338231,
+      -0.239456
+     ],
+     "alpha_mean": [
+      0.978769,
+      0.953689
+     ],
+     "same_pose_mae_m": [
+      0.335638,
+      0.252802
+     ]
+    },
+    "Z_raw_learned": {
+     "good": 484,
+     "covered": 799,
+     "mae_m": [
+      0.196181,
+      0.284898
+     ],
+     "bias_m": [
+      -0.023653,
+      0.152969
+     ],
+     "alpha_mean": [
+      0.910955,
+      0.937059
+     ],
+     "same_pose_mae_m": null
+    }
+   },
+   "z_stock_flips": 0,
+   "train_to_eval_projection_xy": {
+    "right_minus_front": [
+     1.823194,
+     0.197847
+    ],
+    "mean_norm": 1.8575428291421427
+   },
+   "train_pose_learned_minus_raw_xy": {
+    "right_minus_front": [
+     1.747781,
+     0.372547
+    ],
+    "mean_norm": 1.8006087564677984
+   },
+   "omni_object_projection_xy": {
+    "right_minus_front": [
+     -0.127279,
+     -0.378976
+    ],
+    "mean_norm": 0.427435916267609
+   },
+   "z_object_projection_xy": {
+    "right_minus_front": [
+     -1.481337,
+     -0.462222
+    ],
+    "mean_norm": 1.815674657785996
+   },
+   "omni_pose_displacement_m": [
+    0.05723501241180121,
+    0.09409847432174107,
+    0.15606375088968258
+   ],
+   "omni_pose_angle_deg": [
+    0.208694983733408,
+    0.3344848461550912,
+    0.5932928905152817
+   ],
+   "z_pose_displacement_m": [
+    0.02826500033559451,
+    0.0453290385009391,
+    0.07862328017605606
+   ],
+   "z_pose_angle_deg": [
+    0.3469503850790766,
+    1.4191281756718923,
+    1.6841527474975873
+   ]
+  }
+ },
+ "notes": [
+  "Ten units, 1918 fixed FRONT/RIGHT beam pairs. Isolated S1 and Omni rigid nodes share the S1 CPU conic evaluator, ray pixels and physical camera pose. Discrepancies from native gsplat are not controlled. Native Omni full depth is not used as a solo measurement.",
+  "Z_stock is the stock S1 actor trajectory at camera time with learned residual. Z_raw_learned queries the trajectory AND residual at raw. Omni_learned is the stored fitted rigid transform at raw. Both *_raw_label arms use the SAME unoptimized actor pose. No foreign coordinates used without verifying identical base transform.",
+  "Same-label comparison isolates remaining differences in learned canonical geometry, opacity, density and any compensations baked into each representation. They are not guaranteed to share an identical learned rest frame. Translation and angle summaries are min/median/max over the ten selected units by actor.",
+  "Omni has a fitted camera pose parameter for each training image, enabled during training and bypassed at novel_view=True physical evaluation. Object trajectory stays enabled. Projection shifts are the first-order diagnostic on backprojected physical reference rays, not actual rendered correspondence. Poses use the same raw identity and the Omni physical camera input was verified.",
+  "There are 597 fitting images in Omni vs 480 in S1. Training data, method, rasterization during training and duration are confounded. Do not attribute the residual to a unique training component."
+ ]
+}

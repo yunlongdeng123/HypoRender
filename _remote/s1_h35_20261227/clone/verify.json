@@ -1,0 +1,128 @@
+{
+ "runtime": "/root/autodl-tmp/envs/hyporender-cpu/bin/python -Bu",
+ "order": [
+  "initial",
+  "returns",
+  "audit",
+  "temporal",
+  "cross",
+  "space",
+  "align",
+  "verify"
+ ],
+ "output_arrays_remote_only": "/root/autodl-tmp/_wsjob/s1_h35_20261227/clone",
+ "no_train_no_gpu": true,
+ "inputs": {
+  "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/runtime/config_C.json": "285304815b739942e77794f3516aa8e3299b63e44ee9aacb23787f1b2b5d1f53",
+  "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/runtime/inputs/points3d.ply": "a0f96534d4b91dfe8c5801965ba5330f4a647502dcc1b804d50d967cb470de93",
+  "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/runtime/inputs/transform_matrix.txt": "0c4731e2d3b60d88570ec9e9744fa5b518654fc9afcfe3afa20d2c5e3d700ce6",
+  "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/checks/native_capture_mask.npz": "57f84b0069191be6df89b888c1b5e5a830982887c5e28508d21fd26dd6317d42",
+  "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared/views.json": "193e3c0afe11e9d551db21a22bf2f7697a6fcb7dc96e2943cd0b534cae2a69f4",
+  "/root/autodl-tmp/_wsjob/s1_nearfield_20261227/lidar/sweeps.json": "51056ffe505f39e9d90c1ab904bab69702932648cbfbd95295e4464d70ff90ba",
+  "/root/HypoRender/_remote/s1_nearfield_20261227/lidar/score.py": "0d6e5ef63f39eaa87f7a424d7941c32762ff2dce68dc6960ce59aea76b0c88ae",
+  "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/runtime/cache/road_map.npz": "1ec93315e3d2dfb0239a2b6c55bb2528289c8a4c108ab0be78bd46b80b505777"
+ },
+ "files": {
+  "initial.py": "2897fb71d9df86ee23af265bdd209138c3a228c0c741ee898e4987c8f9b478d6",
+  "returns.py": "70a4a89505f652cbba460bbfbe309c80293f12586e960b92aef522d1197b3454",
+  "audit.py": "128ef4dc4e3ca8dca232adf79eec3894346c18d3c606f0dde3ed06a542eba12c",
+  "temporal.py": "a9cf60b9c582a24c3c48103eca811df70be1f3f65610a4d2a626439dd07258c1",
+  "cross.py": "a628de84dd4eb3614c8de9612294596d17346b72d63ca11983fada72e8990f94",
+  "space.py": "d7f45ec36f677da5260a12fc0062c2053db85869930dc3edf337e06151c4a3f9",
+  "align.py": "4515d406ade762a658f5411a830fce67dfe7635fdf4bb884b15894e01f062ca2",
+  "verify.py": "bde8b0bfbb35dabd184809300e3cad5161454892a261764f2d9c3e6cf2c5bdf0",
+  "summary.json": "a055d0ac36bd30860c5002a43823ebdfd0c88429ab236b4bb61be185a8fa7167",
+  "temporal.json": "14cd7c37ebc10eb9fcb47c2c67ba30a1771e264fe61620e54cd94ecc4005e5a2",
+  "cross.json": "4b4ac2fa756e477db17d6f54242139942e0aef731f3cccf805738d9b9fc71189",
+  "space.json": "ce1b37c764f0484dc94433e7c6b309999fe40736ba58d0105b60f5e910c738ca",
+  "align.json": "1113a98b2dc39fe8a9cc1cd8bca1921e98c6d32a9eabec5c82f6ae0421bc8da2"
+ },
+ "ordinary_after": 427152,
+ "unique": 419217,
+ "ambiguous": 7935,
+ "cross_check": "All first and second returns. Brute force point-to-beam distances, same OBB slab helper. 160 rows before and after. Skip capture +/- 4 inclusive.",
+ "free_counts_mismatch": 0,
+ "target_minimum_endpoint_m": [
+  0.1348,
+  0.01502
+ ],
+ "by_time_bins": [
+  0,
+  5,
+  10,
+  15,
+  25,
+  35,
+  55,
+  75,
+  199
+ ],
+ "by_time": {
+  "road_9x9": [
+   35,
+   66,
+   124,
+   532,
+   1299,
+   3243,
+   4646,
+   25540
+  ],
+  "high_and_wide": [
+   34,
+   48,
+   43,
+   49,
+   45,
+   54,
+   0,
+   0
+  ],
+  "review": [
+   30,
+   41,
+   41,
+   44,
+   36,
+   40,
+   0,
+   0
+  ]
+ },
+ "review_and_crossing": {
+  "n": 171,
+  "alive": 154,
+  "h15_ge10": 18,
+  "h15_ge100": 7,
+  "h15_ge1000": 3,
+  "h15_max": 19252,
+  "survivor_sums": {
+   "D02": 2933,
+   "D05": 11188,
+   "D10": 18814,
+   "H14": 23862,
+   "H15": 26792
+  }
+ },
+ "review_and_crossing_other": {
+  "n": 170,
+  "alive": 153,
+  "h15_ge10": 17,
+  "h15_ge100": 6,
+  "h15_ge1000": 2,
+  "h15_max": 4751,
+  "survivor_sums": {
+   "D02": 2863,
+   "D05": 9099,
+   "D10": 8373,
+   "H14": 7438,
+   "H15": 7540
+  }
+ },
+ "h15_fraction_target_of_highwide": 0.589847,
+ "caveats": [
+  "Surviving family size is not a ground-truth error label. Semantic poles and road proxies are not manual labels. Thresholds are descriptive.",
+  "Offset testing is spatial on the same training scans, not temporal holdout. Framewise shifts may absorb other errors; no absolute gauge or pose cause is implied.",
+  "A consistency test in a translated point/ray frame is not a corrected reconstruction. Camera/actor/world synchronization, depth supervision, editing and simulation remain untested."
+ ]
+}

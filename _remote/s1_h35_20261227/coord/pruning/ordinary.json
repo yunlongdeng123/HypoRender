@@ -1,0 +1,1576 @@
+{
+ "status": "PASS",
+ "source": "6088f7fb94075f70cc045be60a2c4af74543f1b876220ebf47b8de12f3957d65",
+ "inputs": {
+  "runtime": "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime",
+  "build": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+  "modules": {
+   "engine/scene/gaussian_model.py": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+   "engine/scene/hybrid_sgcm_helpers.py": "d01cb8a13c81a13f561bfa07671ae197cd81c4bad3a93e5ac0bd99c3273673d2",
+   "engine/scene/paper_sgcm.py": "a125907f17e918f43d0060e49f67c42d8b9bf1f7471eabb2b90580b183af2be4",
+   "base_code/train_pair.py": "013ddd85226612776784aab41d8f4ade845a44598ac786d0b6ddeed1b8ba8326",
+   "code/models.py": "76f42b9637219a33b7a8e1954ba5e91dc3e905ff7990892f9ce31fc2bf76c465",
+   "base_code/ablation_models.py": "cb16dd84bc62089e734653734e730f86ee4807b9f3f91c8713401a9e6efd437f",
+   "base_code/editable_models.py": "30615c55880e615e7c1e4181a84350d20024bd4a6e96d98dd7ea96a606aebe14",
+   "base_code/confidence.py": "7abf13e934c39325e5feda5362b0cd9c977b1bf5870765e9fbcf14f12cf6d761",
+   "code/train.py": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+   "config_C.json": "d3c5a3399a306599a0786ff35ed9ccfa81da50a2abd4fb02996b0d931dc73578"
+  },
+  "equal_methods_vs_D05": {
+   "engine/scene/gaussian_model.py": 8,
+   "base_code/train_pair.py": 1,
+   "code/models.py": 4,
+   "base_code/editable_models.py": 1,
+   "base_code/confidence.py": 5
+  }
+ },
+ "cpu": true,
+ "gpu": false,
+ "checkpoint_reads": 0,
+ "optimizer_steps": 0,
+ "synthetic": [
+  "UID 0 represents a correct surface. UID 1 is in front of it. Their widths and depths differ by a factor of two, giving the same synthetic projected radius.",
+  "UID 2 tests the independent world-size limit, UID 3 low opacity, UID 4 equals 5 px, UID 5 clones, UID 6 splits.",
+  "The raw radius inputs are supplied, not rendered. 12 px is retained from the previous step. New births have fixed acceptable confidence and no body veto. CPU tensors, zero Adam moments, no update.",
+  "The dynamic 3100 run is a below-cap control. The prune_only case is a diagnostic and is not called by the deployed training loop."
+ ],
+ "schedule": {
+  "densify_from_iter": 500,
+  "densification_interval": 100,
+  "opacity_reset_interval": 3000,
+  "densify_until_iter": 15000,
+  "dynamic_densify_until_iter": 15000,
+  "densify_until_num_points": 2997952,
+  "dynamic_densify_until_num_points": 997952,
+  "prune_big_point": 1,
+  "size_threshold": 20,
+  "big_point_threshold": 0.1,
+  "contract": true,
+  "thresh_opa_prune": 0.005
+ },
+ "resolution_scales": [
+  4
+ ],
+ "effective_threshold_px": 5,
+ "trace": [
+  {
+   "step": 600,
+   "branch": "static",
+   "mode": "empty",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": null
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "after_clone",
+     "line": 700,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "after_split",
+     "line": 665,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screen": null,
+     "world": null,
+     "rejected": [
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 3000,
+   "branch": "static",
+   "mode": "empty",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": null
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "after_clone",
+     "line": 700,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "after_split",
+     "line": 665,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screen": null,
+     "world": null,
+     "rejected": [
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 3100,
+   "branch": "static",
+   "mode": "empty",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": 5
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "after_clone",
+     "line": 700,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 0
+    },
+    {
+     "stage": "after_split",
+     "line": 665,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screen": [],
+     "world": [
+      2
+     ],
+     "rejected": [
+      2,
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 3100,
+   "branch": "static",
+   "mode": "births",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": 5
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "added": 1
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 1
+    },
+    {
+     "stage": "after_clone",
+     "line": 700,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 2
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 2
+    },
+    {
+     "stage": "after_split",
+     "line": 665,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screen": [],
+     "world": [
+      2
+     ],
+     "rejected": [
+      2,
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 14900,
+   "branch": "static",
+   "mode": "births",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": 5
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "added": 1
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 1
+    },
+    {
+     "stage": "after_clone",
+     "line": 700,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 2
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 2
+    },
+    {
+     "stage": "after_split",
+     "line": 665,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screen": [],
+     "world": [
+      2
+     ],
+     "rejected": [
+      2,
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 15000,
+   "branch": "static",
+   "mode": "empty",
+   "events": [],
+   "final_uid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 3100,
+   "branch": "dynamic",
+   "mode": "births",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": 5
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "added": 1
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 1
+    },
+    {
+     "stage": "after_clone",
+     "line": 700,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "append_in",
+     "line": 549,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 2
+    },
+    {
+     "stage": "append_out",
+     "line": 580,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "added": 2
+    },
+    {
+     "stage": "after_split",
+     "line": 665,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "radii": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "screen": [],
+     "world": [
+      2
+     ],
+     "rejected": [
+      2,
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "mro": [
+    "ResearchActors",
+    "UniqueRows",
+    "ConstrainedActors",
+    "LocalStateMixin",
+    "CanonicalActors",
+    "Dynamic_GaussianModel",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  },
+  {
+   "step": 3100,
+   "branch": "static",
+   "mode": "prune_only",
+   "events": [
+    {
+     "stage": "before",
+     "line": 707,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "threshold": 5
+    },
+    {
+     "stage": "readout",
+     "line": 734,
+     "uid": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "radii": [
+      12.0,
+      12.0,
+      2.0,
+      1.0,
+      5.0,
+      1.0,
+      4.0
+     ],
+     "screen": [
+      0,
+      1
+     ],
+     "world": [
+      2
+     ],
+     "rejected": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "opacity": [
+      3
+     ]
+    }
+   ],
+   "final_uid": [
+    4,
+    5,
+    6
+   ],
+   "mro": [
+    "RoadStatic",
+    "UniqueRows",
+    "ConstrainedStatic",
+    "LocalStateMixin",
+    "WorldStatic",
+    "GaussianModel",
+    "object"
+   ],
+   "t_grad": false,
+   "no_time_split": true
+  }
+ ],
+ "history": {
+  "source": "Historical D05, D10, H15 and H20 training logs. No world-Z results inferred.",
+  "hashes": {
+   "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/job/formal_R/run.log": "d789b15b064d800ea67a8377a777e83350e92fbafd2a5ce16120a3d7da7df63e",
+   "/root/autodl-tmp/_wsjob/s1_surface_20261226/D/job/formal_SH/run.log": "5c1d0f3e8cbcebbcc7a43c219c672cda3a17b9d05c077fb1b53c4c154d539c02",
+   "/root/autodl-tmp/_wsjob/s1_d_scale_20261227/10k/job/10k.log": "7cf4bbcd2b857acdb075b3b0ff1b295a7501030febbdb051c0729676462c6b58",
+   "/root/autodl-tmp/_wsjob/s1_d_hires_20261227/15k/job/15k.log": "c740069fdcb07560b50fc7e4ae6c286e5fcf146305039d1eca15d38765799457",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/scale/20000/train.log": "55be4c4e91619239e4c7ceec241dc5cc2d39717b7789ac2660bd9b8bd3762cd6"
+  },
+  "all_events": 151,
+  "by_branch": {
+   "static": {
+    "events": 144,
+    "first": 600,
+    "last": 14900,
+    "last_points": 1805295,
+    "screen_enabled": 119,
+    "screen_first_last": [
+     3100,
+     14900
+    ]
+   },
+   "dynamic": {
+    "events": 7,
+    "first": 600,
+    "last": 1200,
+    "last_points": 997952,
+    "screen_enabled": 0,
+    "screen_first_last": []
+   }
+  },
+  "D05_static": {
+   "events": 45,
+   "first": 600,
+   "last": 5000,
+   "last_points": 1039588,
+   "screen_enabled": 20,
+   "screen_first_last": [
+    3100,
+    5000
+   ]
+  }
+ },
+ "decision": "No global screen-pruning training arm yet. Check overlap with supported surfaces first. The existing world-size and opacity filters remain active. SGCM uses current rendered radii and preserves statistics."
+}

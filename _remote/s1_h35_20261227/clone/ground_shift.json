@@ -1,0 +1,103 @@
+{
+ "offsets": "ce1b37c764f0484dc94433e7c6b309999fe40736ba58d0105b60f5e910c738ca",
+ "fitter": "a125907f17e918f43d0060e49f67c42d8b9bf1f7471eabb2b90580b183af2be4",
+ "roadmap": "1ec93315e3d2dfb0239a2b6c55bb2528289c8a4c108ab0be78bd46b80b505777",
+ "old": {
+  "candidate_points": 110802,
+  "lower_envelope_cells": 3968,
+  "inlier_cells": 3339,
+  "inlier_fraction": 0.8414818548387096,
+  "rmse_m": 0.06099464455458649,
+  "tilt_from_first_vehicle_up_deg": 0.5935842403731467,
+  "inlier_xy_span_m": [
+   118.2634040814155,
+   56.66083281651936
+  ],
+  "plane_anchor": [
+   -0.009974747489292154,
+   0.002798242288348798,
+   0.9999463356863811,
+   0.4854176011880825
+  ]
+ },
+ "new": {
+  "candidate_points": 109259,
+  "lower_envelope_cells": 3967,
+  "inlier_cells": 3570,
+  "inlier_fraction": 0.8999243761028485,
+  "rmse_m": 0.03260622756343095,
+  "tilt_from_first_vehicle_up_deg": 0.8429017782581363,
+  "inlier_xy_span_m": [
+   118.26679022499775,
+   59.31886338618506
+  ],
+  "plane_anchor": [
+   -0.013794974964010574,
+   0.005109664893642475,
+   0.9998917891404135,
+   0.07535433143702194
+  ]
+ },
+ "planes_model": [
+  [
+   -0.007295324383269933,
+   0.24832249277241603,
+   -0.9686499459688398,
+   0.040609933213097825
+  ],
+  [
+   -0.011118538133417262,
+   0.24607853570157642,
+   -0.9691861185431536,
+   0.03586821341699473
+  ],
+  [
+   -0.007295324467122555,
+   0.2483224868774414,
+   -0.9686499238014221,
+   0.0406099334359169
+  ]
+ ],
+ "original_vs_cached_max": 2.2167417679241908e-08,
+ "selection_fields": [
+  "old",
+  "new",
+  "lost",
+  "gained"
+ ],
+ "selected": {
+  "early": [
+   202858,
+   485362,
+   6517,
+   289021
+  ],
+  "late": [
+   831959,
+   838109,
+   8181,
+   14331
+  ],
+  "all": [
+   1034817,
+   1323471,
+   14698,
+   303352
+  ]
+ },
+ "voxels": [
+  {
+   "cells": 65100,
+   "multiview": 40148
+  },
+  {
+   "cells": 75328,
+   "multiview": 54792
+  }
+ ],
+ "old_cache": [
+  65100,
+  40148
+ ],
+ "notes": "Uses cached 480x320 legacy masks and foreground labels, original camera coordinates, fresh PLY SGCM fit, same 25 cm eligibility and 20 cm voxel rules. Counts only. Requires all fused attributes and witnesses to be regenerated."
+}

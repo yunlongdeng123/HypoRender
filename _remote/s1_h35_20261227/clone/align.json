@@ -1,0 +1,141 @@
+{
+ "method": "The same 785 centers as cross.json. Preserves ray directions/relative objects, translates beam origins and seeds by negative source-frame offsets (world z). No training touched. Sigma proxies here use only the same 419217 uniquely matched post-filter ordinary seeds, no supplementary points. Offset estimates exclude target 3m and checkerboard holdout. Other rows may contribute to alignment, so also report spatial test subset.",
+ "target": {
+  "crossing_beams": [
+   204,
+   2
+  ],
+  "crossing_frames_ge2": [
+   54,
+   0
+  ],
+  "support12": [
+   0,
+   17
+  ],
+  "support15": [
+   1,
+   22
+  ],
+  "sigma_proxy_m": [
+   0.36857,
+   0.07809
+  ]
+ },
+ "groups": {
+  "road_near": {
+   "n": 256,
+   "passed": [
+    21,
+    1
+   ],
+   "support12_median": [
+    60.5,
+    65.5
+   ],
+   "sigma_median": [
+    0.07004,
+    0.0586
+   ],
+   "support_ge2": [
+    256,
+    256
+   ]
+  },
+  "pole_near": {
+   "n": 256,
+   "passed": [
+    18,
+    15
+   ],
+   "support12_median": [
+    98.0,
+    103.0
+   ],
+   "sigma_median": [
+    0.0898,
+    0.08369
+   ],
+   "support_ge2": [
+    256,
+    256
+   ]
+  },
+  "high_and_wide": {
+   "n": 273,
+   "passed": [
+    190,
+    5
+   ],
+   "support12_median": [
+    1.0,
+    23.0
+   ],
+   "sigma_median": [
+    0.31629,
+    0.07809
+   ],
+   "support_ge2": [
+    43,
+    273
+   ]
+  },
+  "review": {
+   "n": 232,
+   "passed": [
+    171,
+    5
+   ],
+   "support12_median": [
+    0.0,
+    23.0
+   ],
+   "sigma_median": [
+    0.32126,
+    0.07868
+   ],
+   "support_ge2": [
+    3,
+    232
+   ]
+  },
+  "review_space_test": {
+   "n": 126,
+   "passed": [
+    94,
+    4
+   ],
+   "support12_median": [
+    0.0,
+    22.5
+   ],
+   "sigma_median": [
+    0.33141,
+    0.08358
+   ],
+   "support_ge2": [
+    1,
+    126
+   ]
+  },
+  "highwide_space_test": {
+   "n": 148,
+   "passed": [
+    109,
+    4
+   ],
+   "support12_median": [
+    0.0,
+    22.5
+   ],
+   "sigma_median": [
+    0.32078,
+    0.08302
+   ],
+   "support_ge2": [
+    23,
+    148
+   ]
+  }
+ }
+}

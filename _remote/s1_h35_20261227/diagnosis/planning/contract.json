@@ -1,0 +1,169 @@
+{
+ "status": "CPU_PLANNING_ONLY_GPU_PAUSED",
+ "scene": 65,
+ "training_times": 160,
+ "held_out_times": 39,
+ "inputs": {
+  "diagnosis/planning/train_front.json": "0290135b5c59fceb182703c9eca51eacaa51ccf20a3f1b9657ff886142a315de",
+  "diagnosis/planning/side/train_side.json": "22094c6c9649f158fedabc7f1eaabb00c97f88ce55d0a288c83bbf9e4697c209",
+  "diagnosis/masks/diagnosis.json": "a6248de9c8e38528070622cfafae4cd1aada7be5397cc7e0307c0cfa1df22d0c",
+  "diagnosis/masks/verify.json": "51427e833a7055fce1a01f6b2a546150d1fd5fee58c5a4457830c405b535d97f",
+  "diagnosis/masks/front.json": "4471631d322d3bea002de8748a5bca30421002e00c66b407d9e6b380b175363a",
+  "observed.json": "ba82df163f5df8004b81bbcec1ba15a274978f8fa2f392377385266bc3654c1b",
+  "paused.json": "a19e8861518991e39978cadfb154af7f85ed8b3292018c1e2c74a27e8eca1dbf"
+ },
+ "baseline_25k": "80059b874abc73895fdfe7e2be8ebb2975a393038342204a86ad0defabc72c30",
+ "partial_updates": 630,
+ "resume_old_queue": false,
+ "front": {
+  "rays": 766060,
+  "consensus": 354221,
+  "supported": 348180,
+  "negative": 7844,
+  "also_background_anchor": 2809,
+  "frames": 1483,
+  "changed_frames": 488
+ },
+ "focus": {
+  "a3": {
+   "rays": 38153,
+   "consensus": 18020,
+   "supported": 17869,
+   "negative": 1511,
+   "also_background_anchor": 1256,
+   "frames": 92,
+   "changed_frames": 32
+  },
+  "a17": {
+   "rays": 36017,
+   "consensus": 26032,
+   "supported": 25867,
+   "negative": 1491,
+   "also_background_anchor": 1221,
+   "frames": 46,
+   "changed_frames": 31
+  }
+ },
+ "side": {
+  "CAM_FRONT_LEFT": {
+   "views_guarded": 89,
+   "guarded": 69628,
+   "guarded_empty": 68495,
+   "guarded_old_far": 1131,
+   "guarded_old_same": 2,
+   "guarded_floor_same_pixel": 17020,
+   "vehicles": {
+    "a11": 1302,
+    "a10": 8917,
+    "a1": 41640,
+    "a19": 16254,
+    "a23": 1515
+   }
+  },
+  "CAM_FRONT_RIGHT": {
+   "views_guarded": 130,
+   "guarded": 287270,
+   "guarded_empty": 286345,
+   "guarded_old_far": 925,
+   "guarded_old_same": 0,
+   "guarded_floor_same_pixel": 71642,
+   "vehicles": {
+    "a17": 31183,
+    "a19": 17388,
+    "a23": 655,
+    "a3": 226763,
+    "a7": 11281
+   }
+  }
+ },
+ "front_windows": {
+  "a3_F_69": {
+   "ref": 3114,
+   "ref_suppressed": 15
+  },
+  "a3_F_74": {
+   "ref": 3991,
+   "ref_suppressed": 31
+  },
+  "a3_F_79": {
+   "ref": 3689,
+   "ref_suppressed": 1291
+  },
+  "a3_F_84": {
+   "ref": 2517,
+   "ref_suppressed": 89
+  },
+  "a3_F_89": {
+   "ref": 1333,
+   "ref_suppressed": 160
+  },
+  "a3_F_94": {
+   "ref": 757,
+   "ref_suppressed": 4
+  },
+  "a17_F_39": {
+   "ref": 4811,
+   "ref_suppressed": 86
+  },
+  "a17_F_44": {
+   "ref": 5286,
+   "ref_suppressed": 1224
+  },
+  "a17_F_49": {
+   "ref": 2984,
+   "ref_suppressed": 250
+  },
+  "a17_F_54": {
+   "ref": 766,
+   "ref_suppressed": 394
+  }
+ },
+ "native_grid": [
+  480,
+  320
+ ],
+ "meter_scale": 0.018849925866127507,
+ "planned": [
+  {
+   "name": "A",
+   "only": "no change, reproduce opaqueness and gradients on identical samples",
+   "reference": "Z05"
+  },
+  {
+   "name": "F1",
+   "only": "exclude trusted front conflicts only from the negative dynamic opacity MSE, keep full image denominator",
+   "reference": "A"
+  },
+  {
+   "name": "F2",
+   "only": "exclude the subset entering static geometry anchors only",
+   "reference": "A"
+  },
+  {
+   "name": "S1_mask",
+   "only": "exclude side depth at trusted measured conflicts only",
+   "reference": "A"
+  },
+  {
+   "name": "S2_depth",
+   "only": "populate empty same-owner visible side grid cells with measured depth, leave existing cells untouched",
+   "reference": "S1_mask"
+  },
+  {
+   "name": "S3_replace",
+   "only": "replace invalidated side depths at paired cells, retaining all other labels",
+   "reference": "S2_depth"
+  }
+ ],
+ "constraints": [
+  "Original initialization at step zero for comparisons. Match sampler, update horizon, checkpoints, camera, resolution, growth, masks outside intervention, RGB and deletion losses. Do not alter registration or test split.",
+  "Check pre-mask pixel-center transformation through native raster and source remap, depth scale, ownership and z-buffer. Compare old and new non-target pixels and per-loss gradients on the same real batches. No images from evaluation used for supervising.",
+  "S1_mask is a side-depth experiment label. Keep original loss weighting on the first depth trial. For S2 compare to a paired mask-only reference including when not selected. Later actor balancing is a separate intervention.",
+  "Inspect early trajectory at 600,1200,2000,5000. Do not promote changes without separately checking actor-equal and beam-pooled errors, static road and paired deletions, vehicle coverage and registration including failures."
+ ],
+ "measures": [
+  "Per camera and actor by time. Track per-actor mean, micro counts and leave-one-actor-out; a3-heavy side supervision.",
+  "Same 48 eligible pairs and 6359 beams, 54 total. Retain failures, success and <=2px over all eligible, mean and P95 on shared successes.",
+  "RGB signed residual against real, target-only and composed depths, near/surface/far mass and alpha. 890 static road rays and synchronized a3 removal."
+ ]
+}
