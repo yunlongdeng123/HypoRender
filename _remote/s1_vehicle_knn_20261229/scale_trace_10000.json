@@ -1,0 +1,1173 @@
+{
+ "step": 10000,
+ "protocol": "Roots are the original ordered seed IDs in each run. CPU RMS 3-NN approximates the CUDA initial isotropic sigma, with its native 1e-7 minimum squared distance in model coordinates. world_cm pools all actors in world space; same_actor_world_cm excludes other actors; body_cm is the CPU within-vehicle estimate in canonical box-clipped coordinates. initial_cm is measured local_sigma.npy for K, CPU pooled-world estimate for L and Z. The high group is frozen on the original world vs body CPU comparison, including K. world_le5cm_of_wide and world_le10cm_of_wide always refer to original world estimates. initial_le5cm_of_wide and initial_le10cm_of_wide use each arm own seed scales. actual_cm is max principal sigma at the checkpoint. high means world_cm > 2*body_cm. Rows include inherited lineages irrespective of present opacity. Original and descendant are defined by birth. All mass shares are relative to total target vehicle T*alpha on the same valid shared beams in both cameras with all occluders present; weighted scales are conditional on the group. Not a full-image or causal effect. Front/side each use own total. wide means actual_cm > 10. Fractions ending _of_wide use only wide mass as denominator.",
+ "initial": {
+  "a17": {
+   "n": 29135,
+   "high": 19775,
+   "fraction": 0.6787369143641668,
+   "mixed": 526,
+   "world_cm_p50": 5.72113,
+   "body_cm_p50": 2.14887
+  },
+  "a3": {
+   "n": 29955,
+   "high": 4611,
+   "fraction": 0.1539308963445168,
+   "mixed": 526,
+   "world_cm_p50": 2.16444,
+   "body_cm_p50": 2.01288
+  },
+  "a7": {
+   "n": 203363,
+   "high": 2151,
+   "fraction": 0.010577145301751056,
+   "mixed": 109,
+   "world_cm_p50": 1.67761,
+   "body_cm_p50": 1.67761
+  }
+ },
+ "source": "d72457bd93b600f389cf18a73cf65d0c4b8d66e3dfe390f04cf0588ceeb6dbb9",
+ "pins": {
+  "usage.py": "52a6c7c2818b81cfe6ee4abaf1531268b2ea3d31dd498e2f901aeb5069cf46e7",
+  "seed_lineage.py": "20d08bf7c523aeb59aa881170ccf32909466b4cb916bef8faeb03e75933b850c",
+  "seed_lineage.json": "dee5cbbf30db50506d6110bc405639360fc05cf41bc6cb0c5ec91adffd28f755",
+  "replay.py": "d0ce4061e56966db15247e122e859157ba9ab96be646ec946b76342951c607de",
+  "road_sparse.py": "0a1f75adacdda558ebfb5a8a605c06108d39e05830106d409fcdbe44898b7312",
+  "index.json": "f71ccb29354ab63c8e0aa000785a88342a769c07f1357ee34d2fac77b5777c7f",
+  "config_C.json": "d3c5a3399a306599a0786ff35ed9ccfa81da50a2abd4fb02996b0d931dc73578",
+  "train.py": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+  "train_pair.py": "013ddd85226612776784aab41d8f4ade845a44598ac786d0b6ddeed1b8ba8326",
+  "confidence.py": "7abf13e934c39325e5feda5362b0cd9c977b1bf5870765e9fbcf14f12cf6d761"
+ },
+ "baseline_sha256": "be340de2eff6a97480fc8f1456ac96edb946666282c0ef71cf30d217e6d4fc3d",
+ "high_ids_sha256": {
+  "a17": "f49176b362484964947c7741b5c3afb7dd94d74436e87209b1564bccb7c5cba3",
+  "a3": "3040b0e6b1317116fa67f0212a2581c464bb5fb5f8b99d58dd9b7de82c16b364",
+  "a7": "548cd059cc2cc6b770349b2eaa3339e55ec69efcfb6391c3f964f7f3b7e5fc2e"
+ },
+ "actor_scale": {
+  "code": "79ec3b085eec038a89d38c41376ac47d291ee3cc73d888b6117f642fb9792b74",
+  "receipt": "7e410a49f66f4a31a608d34792112021f76d3c57436319bd368669ff7bfda20b",
+  "local_sigma_sha256": "8d22f9b1aa485e2e3dd5b52c4513ce59041603da08b3331c114a91eecb58d627",
+  "only_scaling": true,
+  "before": "cdeaffb82723d1258acc5ef9f6882a72b2248a1fc18cfa2b43dd96c137dcb1e8",
+  "after": "85fe586fda35da56f16b9f9c8e3ba57ef9ae97a0210e249ba74cd9032529e6a7",
+  "seed_xyz": "354f7ac26382b90f2bdbde27ef50f0ff4215dad827985c27a42208b51cb846d7",
+  "seed_actor_id": "aff38f046d08bf71d4347192e3282c9f92a42c0fc4ca28abb358c178f570f4ca",
+  "n": 672078,
+  "sigma_cm": [
+   1.677608,
+   1.677608,
+   3.265697
+  ],
+  "delta_cpu_cm": [
+   0.0,
+   0.0,
+   3.3e-05
+  ],
+  "max_delta_cpu_cm": 0.0005524278790108861,
+  "per_actor": {
+   "a17": {
+    "n": 29135,
+    "high_n": 19775,
+    "sigma_cm": [
+     1.677608,
+     2.148855,
+     3.517689
+    ],
+    "mean_delta_cpu_cm": 6.884526290065261e-06
+   },
+   "a3": {
+    "n": 29955,
+    "high_n": 4611,
+    "sigma_cm": [
+     1.677608,
+     2.012889,
+     3.603341
+    ],
+    "mean_delta_cpu_cm": 1.2827206334631973e-05
+   },
+   "a7": {
+    "n": 203363,
+    "high_n": 2151,
+    "sigma_cm": [
+     1.677608,
+     1.677608,
+     1.846125
+    ],
+    "mean_delta_cpu_cm": 2.6087213542813944e-06
+   }
+  }
+ },
+ "paired": {
+  "order": [
+   "L10",
+   "K10"
+  ],
+  "actors": {
+   "a17": {
+    "high_mass": [
+     0.8527555110329491,
+     0.5642969323578645
+    ],
+    "high_initial_cm": [
+     7.977705577294351,
+     2.420579067512693
+    ],
+    "high_actual_cm": [
+     13.501453377698214,
+     7.947958383660767
+    ],
+    "high_visible_rows": [
+     35397,
+     31375
+    ],
+    "high_descendant_mass": [
+     0.4465148596831596,
+     0.42768006381689405
+    ],
+    "high_descendant_initial_cm": [
+     8.305034617019077,
+     2.413760162314842
+    ],
+    "high_descendant_actual_cm": [
+     16.370087134371126,
+     9.202647057419256
+    ],
+    "high_descendant_visible_rows": [
+     21362,
+     20937
+    ],
+    "high_original_mass": [
+     0.4062406513497894,
+     0.13661686854097038
+    ],
+    "high_original_initial_cm": [
+     7.6179255312618315,
+     2.4419256979934207
+    ],
+    "high_original_actual_cm": [
+     10.348426729362401,
+     4.02014670275958
+    ],
+    "high_original_visible_rows": [
+     14035,
+     10438
+    ],
+    "wide_mass": [
+     0.5616095538694796,
+     0.3509627784292055
+    ],
+    "wide_initial_cm": [
+     8.882391921523357,
+     4.349951782147848
+    ],
+    "wide_actual_cm": [
+     17.20004566617708,
+     17.466680618630708
+    ],
+    "wide_visible_rows": [
+     18868,
+     4907
+    ],
+    "all_mass": [
+     1.0,
+     1.0
+    ],
+    "all_initial_cm": [
+     7.522939269297238,
+     3.1691501466096326
+    ],
+    "all_actual_cm": [
+     12.8701924439742,
+     9.667411578342504
+    ],
+    "all_visible_rows": [
+     44274,
+     49103
+    ],
+    "mean_owner": [
+     0.9149456936986774,
+     0.9082234507020314
+    ],
+    "high_front": [
+     0.8631751404263222,
+     0.5636476287686936
+    ],
+    "high_side": [
+     0.8425207220124813,
+     0.5649322623672061
+    ],
+    "high_of_wide": [
+     0.9208757651824234,
+     0.43688665872718985
+    ],
+    "initial_le5cm_of_wide": [
+     0.0993182297576807,
+     0.8260271426615295
+    ],
+    "initial_le10cm_of_wide": [
+     0.7465158434443515,
+     0.943994271952929
+    ]
+   },
+   "a3": {
+    "high_mass": [
+     0.47199649754613593,
+     0.15788054625420803
+    ],
+    "high_initial_cm": [
+     11.321042207784547,
+     2.730395425577483
+    ],
+    "high_actual_cm": [
+     19.84290156845244,
+     10.25871703436374
+    ],
+    "high_visible_rows": [
+     15817,
+     8813
+    ],
+    "high_descendant_mass": [
+     0.23655457896381846,
+     0.10648657320993672
+    ],
+    "high_descendant_initial_cm": [
+     10.775573219653948,
+     2.72567030615597
+    ],
+    "high_descendant_actual_cm": [
+     22.73177364720896,
+     12.781059602750622
+    ],
+    "high_descendant_visible_rows": [
+     11367,
+     5248
+    ],
+    "high_original_mass": [
+     0.2354419185823175,
+     0.051393973044271284
+    ],
+    "high_original_initial_cm": [
+     11.869088994023842,
+     2.740185713142353
+    ],
+    "high_original_actual_cm": [
+     16.940377148054225,
+     5.032508577241768
+    ],
+    "high_original_visible_rows": [
+     4450,
+     3565
+    ],
+    "wide_mass": [
+     0.5373913837241283,
+     0.35639157671584065
+    ],
+    "wide_initial_cm": [
+     10.160895344960265,
+     4.292889647989919
+    ],
+    "wide_actual_cm": [
+     19.990203832818825,
+     17.069852929072585
+    ],
+    "wide_visible_rows": [
+     16993,
+     5784
+    ],
+    "all_mass": [
+     1.0,
+     1.0
+    ],
+    "all_initial_cm": [
+     6.855138329790593,
+     3.121057599504657
+    ],
+    "all_actual_cm": [
+     13.411341357487196,
+     9.685067036181858
+    ],
+    "all_visible_rows": [
+     47629,
+     53381
+    ],
+    "mean_owner": [
+     0.9757594124760484,
+     0.9530869761154422
+    ],
+    "high_front": [
+     0.48702489815400724,
+     0.15736526454692507
+    ],
+    "high_side": [
+     0.45681685990253673,
+     0.1584005061710925
+    ],
+    "high_of_wide": [
+     0.7952473156409365,
+     0.1701282444076163
+    ],
+    "initial_le5cm_of_wide": [
+     0.1743346853156748,
+     0.7647920383558129
+    ],
+    "initial_le10cm_of_wide": [
+     0.4767448673002876,
+     0.9299522175385737
+    ]
+   },
+   "a7": {
+    "high_mass": [
+     0.12705002564751475,
+     0.041988594371629336
+    ],
+    "high_initial_cm": [
+     13.977497961391334,
+     3.9782862814561626
+    ],
+    "high_actual_cm": [
+     28.498845170996145,
+     18.827797638511374
+    ],
+    "high_visible_rows": [
+     1582,
+     260
+    ],
+    "high_descendant_mass": [
+     0.08056618862629243,
+     0.029488946861190742
+    ],
+    "high_descendant_initial_cm": [
+     12.624087192462424,
+     4.271411719703705
+    ],
+    "high_descendant_actual_cm": [
+     27.900224113677698,
+     21.004379220987143
+    ],
+    "high_descendant_visible_rows": [
+     1133,
+     116
+    ],
+    "high_original_mass": [
+     0.04648383702122233,
+     0.012499647510438593
+    ],
+    "high_original_initial_cm": [
+     16.323241219388724,
+     3.2867499429373055
+    ],
+    "high_original_actual_cm": [
+     29.53638036839323,
+     13.692844947159651
+    ],
+    "high_original_visible_rows": [
+     449,
+     144
+    ],
+    "wide_mass": [
+     0.35040479659182144,
+     0.3457752871338232
+    ],
+    "wide_initial_cm": [
+     6.222153853542347,
+     3.6020768913321253
+    ],
+    "wide_actual_cm": [
+     24.067539541178842,
+     21.73839625463932
+    ],
+    "wide_visible_rows": [
+     2205,
+     1214
+    ],
+    "all_mass": [
+     1.0,
+     1.0
+    ],
+    "all_initial_cm": [
+     3.3481155508288043,
+     2.422979405277577
+    ],
+    "all_actual_cm": [
+     11.48265496262245,
+     10.381036257453173
+    ],
+    "all_visible_rows": [
+     22549,
+     20130
+    ],
+    "mean_owner": [
+     0.8856086185365537,
+     0.8838316351010849
+    ],
+    "high_front": [
+     0.07312719614271633,
+     0.022173282499236644
+    ],
+    "high_side": [
+     0.17961564606334263,
+     0.06152558270660967
+    ],
+    "high_of_wide": [
+     0.35444815022742804,
+     0.09544457449171634
+    ],
+    "initial_le5cm_of_wide": [
+     0.6930406405596244,
+     0.8761979563236969
+    ],
+    "initial_le10cm_of_wide": [
+     0.7164641701973966,
+     0.9108068442547316
+    ]
+   }
+  }
+ },
+ "Z10": {
+  "manifest": "ba7ed9d46e4b449cecc5171acbc10ef20c6c401fc03829b9ba5617e915dfee58",
+  "checkpoint": "613d119eb51c89db2d77b295a1d4efa64d3b20d3274c2504aaa29da36ee40228",
+  "receipt": "14df4f2d4d08cfb8eaee9c52fec37546016e19e259688e558465c599aa192805",
+  "lr": 0.00016,
+  "actors": {
+   "a17": {
+    "rays": 1726,
+    "mean_owner": 0.9280166462804574,
+    "high_front": 0.9323873829653763,
+    "high_side": 0.9302930889070204,
+    "mixed_mass": 0.013101872010691861,
+    "wide_mass": 0.8539371569594626,
+    "high_of_wide": 0.9578216853171276,
+    "world_le10cm_of_wide": 0.3927346204123805,
+    "world_le5cm_of_wide": 0.02144006234241745,
+    "all": {
+     "rows": 100582,
+     "roots": 29134,
+     "visible_rows": 32713,
+     "mass": 1.0,
+     "world_cm": 14.052671179618882,
+     "same_actor_world_cm": 14.072994546519597,
+     "body_cm": 3.035543537973025,
+     "actual_cm": 25.63592101741325,
+     "initial_cm": 14.052671179618882
+    },
+    "high": {
+     "rows": 79556,
+     "roots": 19775,
+     "visible_rows": 28352,
+     "mass": 0.9313361154090103,
+     "world_cm": 14.464763437631516,
+     "same_actor_world_cm": 14.482236198450344,
+     "body_cm": 2.8269655578469823,
+     "actual_cm": 26.445544656943078,
+     "initial_cm": 14.464763437631516
+    },
+    "high_original": {
+     "rows": 19775,
+     "roots": 19775,
+     "visible_rows": 8568,
+     "mass": 0.3975683667959249,
+     "world_cm": 10.541794845008965,
+     "same_actor_world_cm": 10.557291079812003,
+     "body_cm": 2.547653130130216,
+     "actual_cm": 19.860141612946943,
+     "initial_cm": 10.541794845008965
+    },
+    "high_descendant": {
+     "rows": 59781,
+     "roots": 17130,
+     "visible_rows": 19784,
+     "mass": 0.5337677486130853,
+     "world_cm": 17.386723822861192,
+     "same_actor_world_cm": 17.405668767456707,
+     "body_cm": 3.0350069503846484,
+     "actual_cm": 31.350576741960055,
+     "initial_cm": 17.386723822861192
+    },
+    "other": {
+     "rows": 21026,
+     "roots": 9359,
+     "visible_rows": 4361,
+     "mass": 0.06866388459098978,
+     "world_cm": 8.463176716062366,
+     "same_actor_world_cm": 8.522164839707917,
+     "body_cm": 5.864632030818587,
+     "actual_cm": 14.654431405012733,
+     "initial_cm": 8.463176716062366
+    },
+    "wide": {
+     "rows": 34741,
+     "roots": 6951,
+     "visible_rows": 17567,
+     "mass": 0.8539371569594626,
+     "world_cm": 15.47484507899087,
+     "same_actor_world_cm": 15.497213535742414,
+     "body_cm": 3.173187826666882,
+     "actual_cm": 28.712282489878444,
+     "initial_cm": 15.47484507899087
+    },
+    "initial_le5cm_of_wide": 0.02144006234241745,
+    "initial_le10cm_of_wide": 0.3927346204123805
+   },
+   "a3": {
+    "rays": 2110,
+    "mean_owner": 0.9774112192558493,
+    "high_front": 0.8655910561741971,
+    "high_side": 0.8495265793142092,
+    "mixed_mass": 0.07300212868123568,
+    "wide_mass": 0.8847217661160367,
+    "high_of_wide": 0.9274470989146725,
+    "world_le10cm_of_wide": 0.2451684447886782,
+    "world_le5cm_of_wide": 0.03897417950196849,
+    "all": {
+     "rows": 73349,
+     "roots": 29947,
+     "visible_rows": 32222,
+     "mass": 1.0,
+     "world_cm": 12.050894288537972,
+     "same_actor_world_cm": 12.417016086436325,
+     "body_cm": 2.862488195276229,
+     "actual_cm": 25.453173042712386,
+     "initial_cm": 12.050894288537972
+    },
+    "high": {
+     "rows": 35620,
+     "roots": 4611,
+     "visible_rows": 21566,
+     "mass": 0.8575837412271805,
+     "world_cm": 13.263845562524999,
+     "same_actor_world_cm": 13.630104323134073,
+     "body_cm": 2.6343184194930274,
+     "actual_cm": 27.59380889196308,
+     "initial_cm": 13.263845562524999
+    },
+    "high_original": {
+     "rows": 4611,
+     "roots": 4611,
+     "visible_rows": 4322,
+     "mass": 0.4143394556966452,
+     "world_cm": 13.354498583250091,
+     "same_actor_world_cm": 13.769207761284358,
+     "body_cm": 2.7091391633409145,
+     "actual_cm": 30.11572225647662,
+     "initial_cm": 13.354498583250091
+    },
+    "high_descendant": {
+     "rows": 31009,
+     "roots": 4462,
+     "visible_rows": 17244,
+     "mass": 0.44324428553053524,
+     "world_cm": 13.17910420320995,
+     "same_actor_world_cm": 13.500072093209827,
+     "body_cm": 2.564376883205325,
+     "actual_cm": 25.23635444781627,
+     "initial_cm": 13.17910420320995
+    },
+    "other": {
+     "rows": 37729,
+     "roots": 25336,
+     "visible_rows": 10656,
+     "mass": 0.14241625877281958,
+     "world_cm": 4.746901749797035,
+     "same_actor_world_cm": 5.112198803421905,
+     "body_cm": 4.236451334297196,
+     "actual_cm": 12.562969943543546,
+     "initial_cm": 4.746901749797035
+    },
+    "wide": {
+     "rows": 34186,
+     "roots": 5101,
+     "visible_rows": 21217,
+     "mass": 0.8847217661160367,
+     "world_cm": 13.001768944265764,
+     "same_actor_world_cm": 13.380397682255586,
+     "body_cm": 2.904276064582799,
+     "actual_cm": 27.906991508818148,
+     "initial_cm": 13.001768944265764
+    },
+    "initial_le5cm_of_wide": 0.03897417950196849,
+    "initial_le10cm_of_wide": 0.2451684447886782
+   },
+   "a7": {
+    "rays": 3786,
+    "mean_owner": 0.8501226919179615,
+    "high_front": 0.7215611842343043,
+    "high_side": 0.7844456368798327,
+    "mixed_mass": 0.047105754021070374,
+    "wide_mass": 0.8871036254667136,
+    "high_of_wide": 0.843146003511564,
+    "world_le10cm_of_wide": 0.13785274964039088,
+    "world_le5cm_of_wide": 0.11560338264709548,
+    "all": {
+     "rows": 226035,
+     "roots": 195474,
+     "visible_rows": 1594,
+     "mass": 1.0,
+     "world_cm": 14.224500273715813,
+     "same_actor_world_cm": 14.299338583184701,
+     "body_cm": 3.1832898062564094,
+     "actual_cm": 26.261311654747985,
+     "initial_cm": 14.224500273715813
+    },
+    "high": {
+     "rows": 17266,
+     "roots": 2150,
+     "visible_rows": 888,
+     "mass": 0.7538815463206653,
+     "world_cm": 17.35872008731812,
+     "same_actor_world_cm": 17.457990735119672,
+     "body_cm": 3.0008041574898585,
+     "actual_cm": 29.62337317788106,
+     "initial_cm": 17.35872008731812
+    },
+    "high_original": {
+     "rows": 2088,
+     "roots": 2088,
+     "visible_rows": 397,
+     "mass": 0.3330942245171792,
+     "world_cm": 16.655123752122375,
+     "same_actor_world_cm": 16.743117498998185,
+     "body_cm": 2.792465588291152,
+     "actual_cm": 28.718572417570762,
+     "initial_cm": 16.655123752122375
+    },
+    "high_descendant": {
+     "rows": 15178,
+     "roots": 1865,
+     "visible_rows": 491,
+     "mass": 0.4207873218034862,
+     "world_cm": 17.91568524168797,
+     "same_actor_world_cm": 18.0238826569423,
+     "body_cm": 3.165724464135102,
+     "actual_cm": 30.339611267722713,
+     "initial_cm": 17.91568524168797
+    },
+    "other": {
+     "rows": 208769,
+     "roots": 193324,
+     "visible_rows": 706,
+     "mass": 0.24611845367933463,
+     "world_cm": 4.62412108936631,
+     "same_actor_world_cm": 4.62412108936631,
+     "body_cm": 3.7422587133693215,
+     "actual_cm": 15.9630341302716,
+     "initial_cm": 4.62412108936631
+    },
+    "wide": {
+     "rows": 20653,
+     "roots": 3615,
+     "visible_rows": 1044,
+     "mass": 0.8871036254667136,
+     "world_cm": 15.71326534750225,
+     "same_actor_world_cm": 15.7976278811685,
+     "body_cm": 3.3056375347904545,
+     "actual_cm": 28.72827558009174,
+     "initial_cm": 15.71326534750225
+    },
+    "initial_le5cm_of_wide": 0.11560338264709548,
+    "initial_le10cm_of_wide": 0.13785274964039088
+   }
+  },
+  "observations": 12718,
+  "owner_error_mean": 1.6868191004340713e-06,
+  "owner_error_max": 0.0037421177237582093
+ },
+ "L10": {
+  "manifest": "22cd8d6f7244fd9a626e53669a40bd6b94acb561396abc02030e290575991e3a",
+  "checkpoint": "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98",
+  "receipt": "04fdd09b72b99061e059e4af220e207330e262d31e83a47bc2536e084f6b44b1",
+  "lr": 3.447095504051014e-05,
+  "actors": {
+   "a17": {
+    "rays": 1726,
+    "mean_owner": 0.9149456936986774,
+    "high_front": 0.8631751404263222,
+    "high_side": 0.8425207220124813,
+    "mixed_mass": 0.016856527823853863,
+    "wide_mass": 0.5616095538694796,
+    "high_of_wide": 0.9208757651824234,
+    "world_le10cm_of_wide": 0.7465158434443515,
+    "world_le5cm_of_wide": 0.0993182297576807,
+    "all": {
+     "rows": 72578,
+     "roots": 29135,
+     "visible_rows": 44274,
+     "mass": 1.0,
+     "world_cm": 7.522939269297238,
+     "same_actor_world_cm": 7.545590825102277,
+     "body_cm": 2.339038366166935,
+     "actual_cm": 12.8701924439742,
+     "initial_cm": 7.522939269297238
+    },
+    "high": {
+     "rows": 53197,
+     "roots": 19775,
+     "visible_rows": 35397,
+     "mass": 0.8527555110329491,
+     "world_cm": 7.977705577294351,
+     "same_actor_world_cm": 7.995364372442947,
+     "body_cm": 2.19448745525956,
+     "actual_cm": 13.501453377698214,
+     "initial_cm": 7.977705577294351
+    },
+    "high_original": {
+     "rows": 19775,
+     "roots": 19775,
+     "visible_rows": 14035,
+     "mass": 0.4062406513497894,
+     "world_cm": 7.6179255312618315,
+     "same_actor_world_cm": 7.632474764012713,
+     "body_cm": 2.126400211613255,
+     "actual_cm": 10.348426729362401,
+     "initial_cm": 7.6179255312618315
+    },
+    "high_descendant": {
+     "rows": 33422,
+     "roots": 12331,
+     "visible_rows": 21362,
+     "mass": 0.4465148596831596,
+     "world_cm": 8.305034617019077,
+     "same_actor_world_cm": 8.325522502009735,
+     "body_cm": 2.2564334478903842,
+     "actual_cm": 16.370087134371126,
+     "initial_cm": 8.305034617019077
+    },
+    "other": {
+     "rows": 19381,
+     "roots": 9360,
+     "visible_rows": 8877,
+     "mass": 0.14724448896705108,
+     "world_cm": 4.889194005911357,
+     "same_actor_world_cm": 4.9407607638738344,
+     "body_cm": 3.1761942201200295,
+     "actual_cm": 9.21429167709783,
+     "initial_cm": 4.889194005911357
+    },
+    "wide": {
+     "rows": 24514,
+     "roots": 9889,
+     "visible_rows": 18868,
+     "mass": 0.5616095538694796,
+     "world_cm": 8.882391921523357,
+     "same_actor_world_cm": 8.914162239411896,
+     "body_cm": 2.4347478816666768,
+     "actual_cm": 17.20004566617708,
+     "initial_cm": 8.882391921523357
+    },
+    "initial_le5cm_of_wide": 0.0993182297576807,
+    "initial_le10cm_of_wide": 0.7465158434443515
+   },
+   "a3": {
+    "rays": 2110,
+    "mean_owner": 0.9757594124760484,
+    "high_front": 0.48702489815400724,
+    "high_side": 0.45681685990253673,
+    "mixed_mass": 0.04585712177517906,
+    "wide_mass": 0.5373913837241283,
+    "high_of_wide": 0.7952473156409365,
+    "world_le10cm_of_wide": 0.4767448673002876,
+    "world_le5cm_of_wide": 0.1743346853156748,
+    "all": {
+     "rows": 69549,
+     "roots": 29953,
+     "visible_rows": 47629,
+     "mass": 1.0,
+     "world_cm": 6.855138329790593,
+     "same_actor_world_cm": 7.170853568103277,
+     "body_cm": 2.5468956491325727,
+     "actual_cm": 13.411341357487196,
+     "initial_cm": 6.855138329790593
+    },
+    "high": {
+     "rows": 17438,
+     "roots": 4611,
+     "visible_rows": 15817,
+     "mass": 0.47199649754613593,
+     "world_cm": 11.321042207784547,
+     "same_actor_world_cm": 11.869270034472361,
+     "body_cm": 2.3358623828648124,
+     "actual_cm": 19.84290156845244,
+     "initial_cm": 11.321042207784547
+    },
+    "high_original": {
+     "rows": 4611,
+     "roots": 4611,
+     "visible_rows": 4450,
+     "mass": 0.2354419185823175,
+     "world_cm": 11.869088994023842,
+     "same_actor_world_cm": 12.393197448522022,
+     "body_cm": 2.387181994304968,
+     "actual_cm": 16.940377148054225,
+     "initial_cm": 11.869088994023842
+    },
+    "high_descendant": {
+     "rows": 12827,
+     "roots": 3623,
+     "visible_rows": 11367,
+     "mass": 0.23655457896381846,
+     "world_cm": 10.775573219653948,
+     "same_actor_world_cm": 11.347806970421532,
+     "body_cm": 2.284784158840169,
+     "actual_cm": 22.73177364720896,
+     "initial_cm": 10.775573219653948
+    },
+    "other": {
+     "rows": 52111,
+     "roots": 25342,
+     "visible_rows": 31812,
+     "mass": 0.5280035024538642,
+     "world_cm": 2.862947029932627,
+     "same_actor_world_cm": 2.970813027021699,
+     "body_cm": 2.7355439480191985,
+     "actual_cm": 7.661997121654332,
+     "initial_cm": 2.862947029932627
+    },
+    "wide": {
+     "rows": 18018,
+     "roots": 6314,
+     "visible_rows": 16993,
+     "mass": 0.5373913837241283,
+     "world_cm": 10.160895344960265,
+     "same_actor_world_cm": 10.600280864015042,
+     "body_cm": 2.6099673780077697,
+     "actual_cm": 19.990203832818825,
+     "initial_cm": 10.160895344960265
+    },
+    "initial_le5cm_of_wide": 0.1743346853156748,
+    "initial_le10cm_of_wide": 0.4767448673002876
+   },
+   "a7": {
+    "rays": 3786,
+    "mean_owner": 0.8856086185365537,
+    "high_front": 0.07312719614271633,
+    "high_side": 0.17961564606334263,
+    "mixed_mass": 0.004764475323278286,
+    "wide_mass": 0.35040479659182144,
+    "high_of_wide": 0.35444815022742804,
+    "world_le10cm_of_wide": 0.7164641701973966,
+    "world_le5cm_of_wide": 0.6930406405596244,
+    "all": {
+     "rows": 256901,
+     "roots": 203078,
+     "visible_rows": 22549,
+     "mass": 1.0,
+     "world_cm": 3.3481155508288043,
+     "same_actor_world_cm": 3.3612563879186927,
+     "body_cm": 1.8014378526467436,
+     "actual_cm": 11.48265496262245,
+     "initial_cm": 3.3481155508288043
+    },
+    "high": {
+     "rows": 7135,
+     "roots": 2144,
+     "visible_rows": 1582,
+     "mass": 0.12705002564751475,
+     "world_cm": 13.977497961391334,
+     "same_actor_world_cm": 14.068486507094574,
+     "body_cm": 2.1176867396041863,
+     "actual_cm": 28.498845170996145,
+     "initial_cm": 13.977497961391334
+    },
+    "high_original": {
+     "rows": 2139,
+     "roots": 2139,
+     "visible_rows": 449,
+     "mass": 0.04648383702122233,
+     "world_cm": 16.323241219388724,
+     "same_actor_world_cm": 16.394371708417584,
+     "body_cm": 2.2882689690907365,
+     "actual_cm": 29.53638036839323,
+     "initial_cm": 16.323241219388724
+    },
+    "high_descendant": {
+     "rows": 4996,
+     "roots": 1459,
+     "visible_rows": 1133,
+     "mass": 0.08056618862629243,
+     "world_cm": 12.624087192462424,
+     "same_actor_world_cm": 12.726533133454549,
+     "body_cm": 2.0192668355554817,
+     "actual_cm": 27.900224113677698,
+     "initial_cm": 12.624087192462424
+    },
+    "other": {
+     "rows": 249766,
+     "roots": 200934,
+     "visible_rows": 20967,
+     "mass": 0.8729499743524852,
+     "world_cm": 1.8011044418807527,
+     "same_actor_world_cm": 1.8029152444136625,
+     "body_cm": 1.7554106685246018,
+     "actual_cm": 9.00610136171253,
+     "initial_cm": 1.8011044418807527
+    },
+    "wide": {
+     "rows": 10647,
+     "roots": 4880,
+     "visible_rows": 2205,
+     "mass": 0.35040479659182144,
+     "world_cm": 6.222153853542347,
+     "same_actor_world_cm": 6.255168470219745,
+     "body_cm": 1.8900911114458854,
+     "actual_cm": 24.067539541178842,
+     "initial_cm": 6.222153853542347
+    },
+    "initial_le5cm_of_wide": 0.6930406405596244,
+    "initial_le10cm_of_wide": 0.7164641701973966
+   }
+  },
+  "observations": 12718,
+  "owner_error_mean": 1.128359639532158e-06,
+  "owner_error_max": 0.0016243932256057025
+ },
+ "K10": {
+  "manifest": "93ba6395e9918143331fe2ffe5d92671e047642e946206655fd1cb2cbc974039",
+  "checkpoint": "f2556541e1e3b3dd38e6bb6fdee4610256dec02357e2984481616df4ac6c4822",
+  "receipt": "fc7447140eda6f9d933ab7f434077ab0a2b2cf3ed8a457483e1144319e4178d7",
+  "lr": 3.447095504051014e-05,
+  "actors": {
+   "a17": {
+    "rays": 1726,
+    "mean_owner": 0.9082234507020314,
+    "high_front": 0.5636476287686936,
+    "high_side": 0.5649322623672061,
+    "mixed_mass": 0.027179936446048984,
+    "wide_mass": 0.3509627784292055,
+    "high_of_wide": 0.43688665872718985,
+    "initial_le5cm_of_wide": 0.8260271426615295,
+    "initial_le10cm_of_wide": 0.943994271952929,
+    "world_le10cm_of_wide": 0.873296657383165,
+    "world_le5cm_of_wide": 0.29215482730703396,
+    "all": {
+     "rows": 93643,
+     "roots": 29068,
+     "visible_rows": 49103,
+     "mass": 1.0,
+     "world_cm": 6.5282237910526035,
+     "same_actor_world_cm": 6.625310013661184,
+     "body_cm": 3.169150556260601,
+     "actual_cm": 9.667411578342504,
+     "initial_cm": 3.1691501466096326
+    },
+    "high": {
+     "rows": 59716,
+     "roots": 19731,
+     "visible_rows": 31375,
+     "mass": 0.5642969323578645,
+     "world_cm": 7.341376027045999,
+     "same_actor_world_cm": 7.354736179395496,
+     "body_cm": 2.42057917572612,
+     "actual_cm": 7.947958383660767,
+     "initial_cm": 2.420579067512693
+    },
+    "high_original": {
+     "rows": 19731,
+     "roots": 19731,
+     "visible_rows": 10438,
+     "mass": 0.13661686854097038,
+     "world_cm": 7.463019086135177,
+     "same_actor_world_cm": 7.47304447316619,
+     "body_cm": 2.4419252197574384,
+     "actual_cm": 4.02014670275958,
+     "initial_cm": 2.4419256979934207
+    },
+    "high_descendant": {
+     "rows": 39985,
+     "roots": 19472,
+     "visible_rows": 20937,
+     "mass": 0.42768006381689405,
+     "world_cm": 7.302518724079401,
+     "same_actor_world_cm": 7.316944124107415,
+     "body_cm": 2.4137604578619536,
+     "actual_cm": 9.202647057419256,
+     "initial_cm": 2.413760162314842
+    },
+    "other": {
+     "rows": 33927,
+     "roots": 9337,
+     "visible_rows": 17728,
+     "mass": 0.4357030676421356,
+     "world_cm": 5.475076943144951,
+     "same_actor_world_cm": 5.680600237039855,
+     "body_cm": 4.138656086649591,
+     "actual_cm": 11.894346009496818,
+     "initial_cm": 4.138655286594482
+    },
+    "wide": {
+     "rows": 5780,
+     "roots": 2700,
+     "visible_rows": 4907,
+     "mass": 0.3509627784292055,
+     "world_cm": 7.206009141251833,
+     "same_actor_world_cm": 7.455985466009052,
+     "body_cm": 4.349952480781932,
+     "actual_cm": 17.466680618630708,
+     "initial_cm": 4.349951782147848
+    }
+   },
+   "a3": {
+    "rays": 2110,
+    "mean_owner": 0.9530869761154422,
+    "high_front": 0.15736526454692507,
+    "high_side": 0.1584005061710925,
+    "mixed_mass": 0.032799257926755004,
+    "wide_mass": 0.35639157671584065,
+    "high_of_wide": 0.1701282444076163,
+    "initial_le5cm_of_wide": 0.7647920383558129,
+    "initial_le10cm_of_wide": 0.9299522175385737,
+    "world_le10cm_of_wide": 0.8443164577007458,
+    "world_le5cm_of_wide": 0.6414411573470277,
+    "all": {
+     "rows": 78827,
+     "roots": 29929,
+     "visible_rows": 53381,
+     "mass": 1.0,
+     "world_cm": 4.2754681710517275,
+     "same_actor_world_cm": 4.474532178350907,
+     "body_cm": 3.1210576250879334,
+     "actual_cm": 9.685067036181858,
+     "initial_cm": 3.121057599504657
+    },
+    "high": {
+     "rows": 12525,
+     "roots": 4608,
+     "visible_rows": 8813,
+     "mass": 0.15788054625420803,
+     "world_cm": 10.742845517043936,
+     "same_actor_world_cm": 11.199404285614024,
+     "body_cm": 2.7303947926713645,
+     "actual_cm": 10.25871703436374,
+     "initial_cm": 2.730395425577483
+    },
+    "high_original": {
+     "rows": 4608,
+     "roots": 4608,
+     "visible_rows": 3565,
+     "mass": 0.051393973044271284,
+     "world_cm": 11.182499974908106,
+     "same_actor_world_cm": 11.509352263097375,
+     "body_cm": 2.7401863701424656,
+     "actual_cm": 5.032508577241768,
+     "initial_cm": 2.740185713142353
+    },
+    "high_descendant": {
+     "rows": 7917,
+     "roots": 4206,
+     "visible_rows": 5248,
+     "mass": 0.10648657320993672,
+     "world_cm": 10.530653607067473,
+     "same_actor_world_cm": 11.04981305059042,
+     "body_cm": 2.72566905069807,
+     "actual_cm": 12.781059602750622,
+     "initial_cm": 2.72567030615597
+    },
+    "other": {
+     "rows": 66302,
+     "roots": 25321,
+     "visible_rows": 44568,
+     "mass": 0.8421194537457919,
+     "world_cm": 3.062964334837578,
+     "same_actor_world_cm": 3.213753227025455,
+     "body_cm": 3.194299088764845,
+     "actual_cm": 9.57751914060858,
+     "initial_cm": 3.1942989397279855
+    },
+    "wide": {
+     "rows": 6026,
+     "roots": 3170,
+     "visible_rows": 5784,
+     "mass": 0.35639157671584065,
+     "world_cm": 5.365693158982378,
+     "same_actor_world_cm": 5.735953744790263,
+     "body_cm": 4.292889548014834,
+     "actual_cm": 17.069852929072585,
+     "initial_cm": 4.292889647989919
+    }
+   },
+   "a7": {
+    "rays": 3786,
+    "mean_owner": 0.8838316351010849,
+    "high_front": 0.022173282499236644,
+    "high_side": 0.06152558270660967,
+    "mixed_mass": 0.008675517727454314,
+    "wide_mass": 0.3457752871338232,
+    "high_of_wide": 0.09544457449171634,
+    "initial_le5cm_of_wide": 0.8761979563236969,
+    "initial_le10cm_of_wide": 0.9108068442547316,
+    "world_le10cm_of_wide": 0.8323210171774316,
+    "world_le5cm_of_wide": 0.801164941492168,
+    "all": {
+     "rows": 239017,
+     "roots": 197046,
+     "visible_rows": 20130,
+     "mass": 1.0,
+     "world_cm": 2.9196940955162742,
+     "same_actor_world_cm": 2.99537391267467,
+     "body_cm": 2.4229797817722822,
+     "actual_cm": 10.381036257453173,
+     "initial_cm": 2.422979405277577
+    },
+    "high": {
+     "rows": 2529,
+     "roots": 1935,
+     "visible_rows": 260,
+     "mass": 0.041988594371629336,
+     "world_cm": 15.396982611129939,
+     "same_actor_world_cm": 15.446257149096397,
+     "body_cm": 3.978297601917262,
+     "actual_cm": 18.827797638511374,
+     "initial_cm": 3.9782862814561626
+    },
+    "high_original": {
+     "rows": 1930,
+     "roots": 1930,
+     "visible_rows": 144,
+     "mass": 0.012499647510438593,
+     "world_cm": 15.831079017720779,
+     "same_actor_world_cm": 15.843162439301238,
+     "body_cm": 3.2867529279267615,
+     "actual_cm": 13.692844947159651,
+     "initial_cm": 3.2867499429373055
+    },
+    "high_descendant": {
+     "rows": 599,
+     "roots": 266,
+     "visible_rows": 116,
+     "mass": 0.029488946861190742,
+     "world_cm": 15.212979700023118,
+     "same_actor_world_cm": 15.278018647872804,
+     "body_cm": 4.2714265733685455,
+     "actual_cm": 21.004379220987143,
+     "initial_cm": 4.271411719703705
+    },
+    "other": {
+     "rows": 236488,
+     "roots": 195111,
+     "visible_rows": 19870,
+     "mass": 0.9580114056283707,
+     "world_cm": 2.3728281571131125,
+     "same_actor_world_cm": 2.4496652888407775,
+     "body_cm": 2.3548118991297993,
+     "actual_cm": 10.010823924594186,
+     "initial_cm": 2.3548120022971983
+    },
+    "wide": {
+     "rows": 5603,
+     "roots": 4173,
+     "visible_rows": 1214,
+     "mass": 0.3457752871338232,
+     "world_cm": 4.797225037141636,
+     "same_actor_world_cm": 5.01502755165777,
+     "body_cm": 3.602078623314887,
+     "actual_cm": 21.73839625463932,
+     "initial_cm": 3.6020768913321253
+    }
+   }
+  },
+  "observations": 12718,
+  "owner_error_mean": 1.6426922657885245e-06,
+  "owner_error_max": 0.0034251434678396475
+ }
+}

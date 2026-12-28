@@ -1,0 +1,33 @@
+{
+ "scene": "065",
+ "method": "K05",
+ "arm": "B1",
+ "base": "B0",
+ "fixed_reference": "Z",
+ "changes": [
+  "Compute isotropic standard deviations on each actor separately after canonicalization and clipping, before training_setup, only on fresh starts. Keep native simple_knn distance and squared floor 1e-7 in model units."
+ ],
+ "same": [
+  "B0 xyz LR starts .00016, ends .0000016 in 30000 steps. TrackBank and static untouched.",
+  "Original seed identities, frame draws, exposure, losses, static initialization, renderer, capacity 997952, densification and resolution schedule. Same seed. Stochastic split counts may differ."
+ ],
+ "labels": {
+  "Z": "Z05/Z10 fixed original 10x dynamic position LR",
+  "B0": "L05/L10 1x dynamic position LR",
+  "B1": "K05/K10 B0 + actor-local 3NN initialization",
+  "B2": "B0 + staged release of dynamic capacity only",
+  "B3": "B0 + per-vehicle allocation only",
+  "B4": "Combine compatible individually supported changes after 20K and 25K paired evaluations."
+ },
+ "baseline_sha256": {
+  "5000": "b91b3fbe75973df153b127f32fe22fc270d5674ef523b1b65f7de5b2f79a6385",
+  "10000": "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98"
+ },
+ "steps": [
+  2000,
+  5000,
+  10000
+ ],
+ "smoke": "Separate fresh 2000 + replay 600..611 + SH entry + cold preview, >=600 CUDA seconds. Separate extension gate from 5000 with >=600 CUDA seconds, replay and preview.",
+ "evaluation": "5K diagnoses training. 10K estimates allocation and convergence. Monitor a17/a3 large axes, a7 growth and a3 deletion. 117 native 960x640 views on 39 held-out times, 377 paired crops, 48 eligible registrations including failures, 6359 stereo rays. No downstream. Pick strategies using 20K and 25K jointly."
+}
