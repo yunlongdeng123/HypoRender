@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HypoRender · 车辆高斯的分配与成像</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0c1016;color:#e5edf4;font:15px/1.65 'Microsoft YaHei UI',system-ui,sans-serif;scroll-behavior:smooth}body{margin:auto;max-width:1280px;padding:26px 42px 72px;font-variant-numeric:tabular-nums}a{color:#9acce9;text-underline-offset:4px}header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:13px/1.65 Consolas,monospace;letter-spacing:.4px}header strong,.pos,.number{color:#61dbbe}header b{color:#7589a3}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.6px;line-height:1.3;margin:40px 0 16px}h2{font-size:22px;margin:0 0 14px;line-height:1.45}h2 i{font:16px Consolas;color:#6b95c1;margin-right:13px}h3{font-size:16px;margin:20px 0 10px}p{color:#acbdcd;margin:9px 0}#lead{font-size:17px;max-width:1080px;color:#d2dfea}section{padding:29px 0;border-top:1px solid #283544}nav{border-top:1px solid #263445;background:#0c1016ef;position:sticky;top:0;z-index:4;padding:12px 0;margin-top:25px}nav a{font-size:13px;text-decoration:none}section{scroll-margin:79px}select,button{background:#192536;color:#d7e6ef;border:1px solid #3d536b;border-radius:7px;padding:7px 11px;font:inherit;cursor:pointer}button:hover{border-color:#67dabe}a:hover{color:#fff}button:disabled{opacity:.4}.sub,small,figcaption{color:#95a7ba;font-size:13px}#flow{display:grid;grid-template-columns:1fr auto 1.3fr auto 1.5fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:25px 0 9px;color:#7094b1}#flow div{text-align:center;padding:11px 6px;background:#151e2b;border:1px solid #293c50;border-radius:7px;color:#e7eff8}#flow div:nth-child(5){border-color:#4cb49c;background:#102c2c;color:#79e1ca}#flow small{display:block}#flow b{text-align:center}
+.scroll{overflow:auto;max-width:100%;border:1px solid #233140;border-radius:9px;margin:12px 0}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}th,td{padding:10px 14px;text-align:right;border-bottom:1px solid #202d3b}th{color:#9baec1;background:#131d28;font-weight:500}tr:last-child td{border:0}tr:hover td{background:#162334}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#121b25}tr.trial td{background:#102b2d;color:#94e5d1}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>*{min-width:0}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.facts div{background:#141e2a;border-left:3px solid #549bc9;padding:15px 18px;border-radius:4px}.facts b{display:block;font-size:24px;font-family:Consolas,monospace;color:#c0e2ff}.facts small{display:block}.caption{margin:10px 0;color:#aac1d4}.hl{color:#6adfc4}.neg{color:#f6aa83}.timeline{height:11px;background:#253346;margin:8px 0 12px;position:relative;border-radius:4px}.timeline b{position:absolute;top:0;height:11px;background:#60cda9;border-radius:3px}.timeline em{position:absolute;top:-5px;height:21px;background:#ffc27a;width:2px}.legend{display:flex;align-items:center;gap:8px;margin:7px 0 14px;flex-wrap:wrap;font-size:13px}.legend i{height:8px;width:18px;border-radius:2px;background:#60cda9}.legend .amber{background:#ffc27a;width:3px;height:15px;margin-left:14px}.legend small{margin-left:auto}#photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0}figure{margin:0}canvas{width:100%;height:auto;display:block;background:#121c25;border-radius:4px}figcaption{font-size:13px;color:#bcd1df;text-align:center;padding:7px 0}#photos figure:nth-child(3) figcaption{color:#63e1c1}#photos.solo:not(.large){grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#photos.solo figure:first-child{grid-column:auto}#photos.large{grid-template-columns:repeat(2,minmax(0,1fr))}#photos.large figure:first-child{grid-column:1/-1;max-width:680px;justify-self:center;width:100%}#cameraBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#caption{overflow-wrap:anywhere}.note{padding:13px 16px;background:#141f29;border-radius:7px;margin:16px 0;color:#bfd1e4}.tight{margin:0}summary{cursor:pointer;color:#acd0eb}footer{font-size:13px;color:#8ca2b9;padding-top:14px;border-top:1px solid #253244}
+@media(max-width:830px){body{padding:18px 16px 36px}.facts{grid-template-columns:1fr}.facts div{padding:10px 14px}.facts b{font-size:22px}#flow{grid-template-columns:1fr;gap:4px}#flow div{padding:5px}#flow b{transform:rotate(90deg);justify-self:center;height:22px}#flow small{display:inline;margin-left:9px}.dual{grid-template-columns:1fr}#photos{grid-template-columns:repeat(2,minmax(0,1fr))}#photos figure:first-child{grid-column:1/-1;max-width:400px;justify-self:center;width:100%}#photos.large{grid-template-columns:1fr}th,td{padding:8px;font-size:13px}nav{position:static;gap:7px}h2{font-size:19px}p{font-size:14px}select,button{font-size:14px}figure{min-width:0}}
+</style>
+<header><strong>HYPORENDER <b>/</b> SCENE 065</strong><span>车辆高斯 · 渲染质量研究　<a href="protocol.md">四层评价协议 ↗</a></span></header>
+<h1 id="title"></h1><p id="lead"></p>
+<div id="flow" aria-label="架构组件与数据流"><div>激光与标注<small>160 个训练时刻</small></div><b>→</b><div>车辆初始化<small>估尺度 · 转车体坐标</small></div><b>→</b><div>车辆增密与剪枝<small>复制或空间分裂</small></div><b>→</b><div>共享场景<small>静态层＋车辆层</small></div><b>→</b><div>三目渲染<small>39 时刻 · 117 图</small></div></div>
+<nav><a href="#trial">01　留出画面</a><a href="#score">02　逐车画质</a><a href="#topo">03　高斯分配</a><a href="#impact">04　成像贡献</a><a href="#check">05　复核</a><label>车辆　<select id="car"></select></label></nav>
+<section id="trial"><h2><i>01</i>同机位对照</h2>
+<div id="cameraBar"><button id="prev">←</button><select id="frame" aria-label="选择画面"></select><button id="next">→</button><button id="layer">查看单车与 α</button><button id="zoom">放大对照</button><button id="marks" hidden>标出采样点</button></div>
+<div id="photos"></div><p id="caption" class="sub"></p><div id="blob"></div><p id="fallback" hidden>精选图保留在实验服务器。本机版需连接同目录 figures 文件夹。下方所有指标可离线查看。</p>
+<p>两组 5K 使用相同的 480×320 训练画布，唯一主动改动是车辆复制与分裂的尺度分界。所有方法在 960×640 的同一物理相机上出图。25K 和 OmniRe 40K 只作参照。OmniRe 训练覆盖此处全部留出图。</p>
+</section>
+<section id="score"><div class="flex"><h2><i>02</i><span class="who"></span> 的画面质量</h2><select id="view" aria-label="选择相机"></select></div>
+<div id="quality"></div><p class="sub">车身区域为物理投影身份与车辆语义的交集。至少 128 个原网格像素，包含截边车辆。PSNR 与 SSIM-Y 在车身区域统计。裁剪 LPIPS 用 AlexNet，框周围保留 12 像素，最小 96×96。误差单位为 0–255 色阶，梯度误差比较亮度梯度向量。</p>
+<h3>全部车辆</h3><div id="allcars"></div><div id="uncertainty"></div><p class="sub">同一画面中的不同车辆分别计数，按车辆和视角筛选后逐观测等权。车均先在每辆车内求均值。a18 未达到面积门槛。</p></section>
+<section id="topo"><h2><i>03</i>什么时候失去增密机会</h2>
+<div class="legend"><i></i> 增密发生区间或允许区间 <i class="amber"></i> 首次 960 训练<small>0 — 40,000 步</small></div><div id="clock"></div>
+<p>原底座起始 672,078 个动态高斯。达到 997,952 个时，梯度统计、增密与剪枝一起停止。OmniRe 最多有 252 次增密检查机会、340 次剪枝检查机会，这里展示代码允许的区间。</p>
+<div id="events"></div><h3><span class="who"></span> 从哪里获得高斯</h3><div class="facts" id="origin"></div><div id="travel"></div><div id="age"></div><div id="life"></div>
+<p class="sub">原训练断点按相同高斯 ID 对齐。初始尺度用三近邻均方根在 CPU 重算。空间分裂会改变不参与学习的时间字段，后代可据此追踪。存活后代数量与历次分裂操作次数分开统计。</p>
+<details><summary>查看 16 辆车的初始点数、监督面积与分配</summary><div id="allocation"></div></details>
+</section>
+<section id="impact"><h2><i>04</i><span class="who"></span> 的成像贡献</h2><div id="visible"></div>
+<p>在两路真实激光对应的采样像素上，按从近到远的透射率乘逐点不透明度计权。全场统计含遮挡与其他车辆。单车统计统一物理相机、标注位姿和 CPU 光栅器。投影尺度为二维高斯最大主轴的一个标准差。</p>
+<div id="single"></div><div id="signal"></div></section>
+<section id="check"><h2><i>05</i>全场与路面复核</h2><div id="full"></div>
+<p>共视外观用 54 组车辆的跨相机有符号色差相对实拍的绝对残差。48 组至少含 30 束共视激光。每束须两路覆盖且深度误差均在 0.15 m + 2.5% 实测深度内，配准失败仍计入深度。删车路面沿用坐标修正后的道路代理点。</p>
+<p><a href="README.md">实验记录与复现</a>　<a href="early.json">中心位移</a>　<a href="blob_origin.json">暗斑贡献</a>　<a href="protocol.md">评价协议</a>　<a href="seed_lineage.json">初始化与后代</a>　<a href="lifetimes.json">低不透明度追踪</a>　<a href="omni_policy.json">OmniRe 配置</a>　<a href="quality.json">逐车指标</a>　<a href="paired.json">配对统计</a></p></section>
+<footer>免责声明　这是一个场景、单次随机种子上的配对研究。车辆区域是投影与语义联合代理，稀疏光束贡献不能代表整车所有像素。OmniRe 的训练时长、数据划分与模型不同。下游感知及闭环尚未执行。</footer>
+<script>const D=/*DATA*/;
+const $=id=>document.getElementById(id),n=(x,d=2)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),i=x=>n(x,0),pct=x=>n(x*100,1)+'%',aName={A:'基线 5K',P05:'分裂 5K',Z25:'原版 25K',Omni:'OmniRe 40K'},viewName={F:'正前',R:'右前',L:'左前','':'所有相机'};
+const all=Object.keys(D.support).sort((a,b)=>+a.slice(1)- +b.slice(1));
+function table(head,body){return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr'+(r[0]===aName.P05?' class="trial"':'')+'>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function fact(t,v){return '<div><b>'+v+'</b><small>'+t+'</small></div>'}
+function delta(x,y){if(x==null||y==null)return '—';return '<span class="'+(y<x?'pos':'neg')+'">'+(y>x?'+':'')+n(y-x,4)+'</span>'}
+function quality(car){
+ const key=car+$('view').value;const group=D.summary[key];
+ const at=(v,k,j,d=2)=>n(v?.[k]?.means[j],d)
+ $('quality').innerHTML=group?.n?table(['方法','观测','车身 PSNR ↑','SSIM-Y ↑','裁剪 LPIPS ↓','车身 MAE ↓','内部 ↓','轮廓 ↓','外圈 ↓','梯度 ↓'],
+ D.branches.map((name,j)=>[aName[name],group.n,at(group,'psnr',j),at(group,'ssim',j,4),at(group,'crop_lpips',j,4),...['mae','core','edge','ring','detail'].map(k=>at(group,k,j))])):'<p>本组没有达到面积门槛的车辆画面。</p>';
+}
+function compare(){
+ const x=D.full?['all','actor_mean',...all]:[];
+ $('allcars').innerHTML=table(['对象','观测','基线 LPIPS ↓','分裂 LPIPS ↓','变化 ↓','改善 / 退步','基线 MAE ↓','分裂 MAE ↓','变化 ↓'],x.map(k=>{
+ let a=D.summary[k];if(!a)return [k,...Array(8).fill('—')];let l=a.crop_lpips,m=a.mae;return [k==='all'?'全部观测':k==='actor_mean'?'车辆等权':k,a.n??(l.n+' 车'),n(l.means[0],4),n(l.means[1],4),delta(...l.means),l.better==null?'—':l.better+' / '+l.worse,n(m.means[0]),n(m.means[1]),delta(...m.means)]}))
+ $('allocation').innerHTML=table(['车辆','初始点数','占初始','监督像素占比','基线 5K','分裂 5K','世界尺度 cm','车体重算 cm','原版 25K 低于 1/255'],all.map(a=>{let s=D.seed[a];return [a,i(s.init),pct(s.init/D.seed.all.init),pct(D.support[a].share),i(s.survivors),i(D.trialseed?.[a].survivors),n(s.world_cm[1]),n(s.canonical_cm[1]),i(D.track.Z25[a].belowCut)]}))
+ if(D.full){
+ let s=D.paired
+ const dist=(u,k=3)=>n(u.mean,k)+(u.p95_interval?'　['+u.p95_interval.map(y=>n(y,k)).join(', ')+']':'')
+ $('uncertainty').innerHTML='<h3>同一画面下的变化与时间波动</h3>'+table(['观测子集','画面','时间块','裁剪 LPIPS 变化 ↓','车身 PSNR 变化 ↑','轮廓 MAE 变化 ↓'],Object.entries(s).map(([k,r])=>[({all:'全部观测',others:'除去 a17 和 a3',without_a19:'除去 a19'})[k]||k,r.n,r.blocks.length,dist(r.crop_lpips,4),dist(r.psnr,2),dist(r.edge,2)]))+'<small>每项为分裂组减基线。将同一秒的车辆和相机一起重采样 5,000 次，括号内为 95% 区间。少于 5 个时间块只报均值。</small>'
+ }
+ const rows=Object.entries(D.scores)
+ $('full').innerHTML=table(['方法','PSNR ↑','SSIM-Y ↑','LPIPS ↓','色差残差 ↓','配准成功 / 48','≤2 px / 48','深度 / 6359','路面 / 890','删车路面 / 33607'],rows.map(([k,v])=>[aName[k],n(v.photo.psnr),n(v.photo.ssim_y,4),n(v.photo.lpips,4),n(v.main.residual),v.main.success,v.main.le2,i(v.main.good),v.road.good,i(v.deleted.good)]))
+ const sums=x=>x.reduce((a,b)=>a+b,0)
+ function clock(name,str,slots,marker){return '<div class="flex"><b>'+name+'</b><small>'+str+'</small></div><div class="timeline">'+slots.map(([a,b])=>'<b style="left:'+a/400+'%;width:'+(b-a+100)/400+'%"></b>').join('')+(marker?'<em style="left:'+marker/400+'%"></em>':'')+'</div>'}
+ $('clock').innerHTML=clock('原版','600–1,200　·　实际 7 次',[[600,1200]],10001)+(D.full?clock('分裂 5K','600–'+i(D.events.at(-1).step)+'　·　实际 '+D.events.length+' 次',[[600,D.events.at(-1).step]],0):'')+clock('OmniRe 40K','600–29,900　·　满足条件时每 100 步',Array.from({length:8},(_,j)=>[600+j*4000,Math.min(3900+j*4000,29900)]),500)
+ if(D.full)$('events').innerHTML=table(['候选组步数','增密前','复制','分裂父点','单轮移除¹','总预算剔除','增密后'],D.events.map(x=>[i(x.step),i(x.n),i(sums(x.clone)),i(sums(x.split)),i(x.n+sums(x.qualified)-sums(x.before_cap)),i(sums(x.before_cap)-sums(x.after)),i(sums(x.after))]))+'<small>¹ 分裂用两个子点替代一个父点。单轮移除扣除了已替换的父点。</small>'
+}
+function select(car){
+ document.querySelectorAll('.who').forEach(e=>e.textContent=car)
+ $('view').replaceChildren(...Object.entries(viewName).filter(([k])=>!k||D.summary[car+k]?.n).reverse().map(([k,v])=>new Option(v,k)))
+ quality(car)
+ let s=D.seed[car]
+ $('origin').innerHTML=fact('初始高斯 · 占全部 '+pct(s.init/D.seed.all.init),i(s.init))+fact('车身标签面积占比 · 训练集',pct(D.support[car].share))+fact('初始尺度中位数 · 世界坐标 → 车体重算',n(s.world_cm[1])+' → '+n(s.canonical_cm[1])+' cm')
+ let e=Object.values(D.early)
+ $('travel').innerHTML='<h3>原始高斯在车体内移动了多远</h3>'+table(['原版','存活原始点','位置学习率换算 cm','相对自身种子 P50 cm','P90 cm','至最近同车种子 P50 cm','位移 > 50 cm'],e.map(z=>{let q=z.actors[car];return [(z.step===600?'工程短跑 ':'正式 ')+i(z.step),i(q.n),n(z.lr_cm),n(q.displacement_cm[1]),n(q.displacement_cm[2]),n(q.nearest_cm[1]),pct(q.moved_over_50cm/q.n)]}))+'<p class="sub">只统计未被替换的原始点，采用车辆局部坐标。学习率列为 Adam 的名义系数，实际位移逐点测量。600 步短跑与正式组共享初始化和前 600 步的相机采样。另用断点内保存的车辆位姿复算初始坐标，最大差 0.0033 mm。</p><h3>不透明度与最大主轴尺度</h3>'
+ let rows=Object.entries(D.stage).map(([k,v])=>['原版 '+k/1000+'K',v[car]])
+ if(D.full)rows.push([aName.P05,D.track.P05[car]])
+ if(D.track.Omni[car])rows.push([aName.Omni,D.track.Omni[car]])
+ $('age').innerHTML=table(['版本','数量','α 中位','α > 5%','α < 0.5%','α < 1/255','尺度 P50 cm','P90 cm'],rows.map(([k,v])=>[k,i(v.n),n(100*v.alpha[1],3)+'%',i(v.above5),i(v.belowHalf),i(v.belowCut),n(v.sigma_cm[1]),n(v.sigma_cm[2])]))+'<p class="note">'+[['基线',s],['分裂组',D.trialseed?.[car]]].filter(x=>x[1]).map(([k,v])=>k+' 2K 存活新生 '+i(v.born)+' 个，其中 '+i(v.split_marker)+' 个可追溯到分裂。').join(' ')+'</p>'
+ let u=D.life[car],p=u.policies
+ const ramp=[[car,u],['全部车辆',D.life.all]]
+ $('life').innerHTML='<h3>低不透明度高斯后来有没有恢复</h3>'+table(['原版','六个断点均在 1% 附近','25K 在 1% 附近','其中 Adam 二阶矩非零','25K 更新倍率 P50'],ramp.map(([k,v])=>[k,i(v.always_near1),i(v.near1_25k),i(v.near1_25k_with_moments),pct(v.gates['25000'].multiplier[1])]))+
+ table(['原版筛选时刻','低于 1/255','后来达到 1/255','低于 0.5%','后来达到 0.5%','后续至少达到 1/255'],Object.entries(p.raster).map(([k,v])=>{let l=p.half[k];return [k,i(v.n),i(v.later_recovered),i(l.n),i(l.later_recovered),i(l.later_reached_raster)]}))+
+ '<p class="sub">用相同高斯 ID 回看 2K 至 25K 的六个断点。1% 附近取 0.9% 至 1.1% 开区间。更新倍率由当步置信度和误差计算，作用在 Adam 更新之后。多个时刻要求同时满足，后续任一断点达到阈值即计一次。表中未实际剪除高斯。</p>'
+ const use=Object.keys(D.mass).filter(k=>D.mass[k][car]);
+ $('visible').innerHTML=use.length?table(['全场合成','有贡献点数','承担 90% 的点数','α > 5% 贡献','尺度 > 10 cm 贡献','初始尺度 > 车体系两倍的贡献'],use.map(k=>{const v=D.mass[k][car];return [aName[k],i(v.ever_nonzero),i(v.cover90),pct(v.mass_above5),pct(v.mass_over10cm),pct(D.origin[k][car].world_double_mass)]})):'<p>该车未进入双目激光固定集。</p>'
+ $('single').innerHTML=D.foot.A[car]?table(['统一位姿单车','共视光束','平均每像素贡献点数','投影尺度 P50（px）','三维尺度 P50（cm）','α > 5% 贡献','双目深度达标'],D.branches.map(k=>{const v=D.foot[k][car];return [aName[k],i(v.pairs),n(v.mean_terms,1),n(v.visible_sigma_px[1]),n(v.visible_sigma_cm[1]),pct(v.above5_share),i(v.hits)]})):''
+ let m=D.matte[car]
+ if(m)$('single').innerHTML+='<h3>精选画面中的单车不透明度</h3>'+table(['原生单车','观测','车身内部 α','车身覆盖','内侧边缘 α','轮廓外圈 α'],['A','P05'].map((k,j)=>[aName[k],m.n,n(m.core_alpha.mean[j],3),pct(m.body_covered.mean[j]),n(m.rim_alpha.mean[j],3),n(m.outside_alpha.mean[j],3)]))+'<small>车身覆盖取 α ≥ 0.5 的面积占比。内侧边缘宽 3 px，外圈距目标 4 至 11 px。此处只取选出的示例，独立车层会显示被其他物体遮挡的区域。</small>'
+ const arms=Object.keys(D.screen)
+ $('signal').innerHTML=arms.length?'<h3>图像分辨率与增密梯度</h3>'+table(['冻结 5K','共同可见','480 过线','960 过线','两路过线','960 独有','480 独有','高梯度前 10% 重合率'],arms.map(k=>{let a=D.screen[k][car].confidence;return [aName[k],i(a.common),i(a.passed[0]),i(a.passed[1]),i(a.both),i(a.gained),i(a.lost),a.top_k?pct(a.overlap/a.top_k):'—']}))+'<small>固定 100 次训练采样，只计算全场 RGB 项对屏幕坐标的梯度。按冻结置信度 ≥ 0.55 筛选。过线计数使用各分辨率自己的可见集，前 10% 在共同可见集内排序。梯度阈值 0.000085。过线指候选资格，高斯数量与权重保持不变。</small>':''
+}
+let seq=0,isolated=false,marked=false
+function patches(key){
+ let list=['A','P05'],have=!!key&&!!D.blob.A[key]
+ $('marks').hidden=!have
+ if(!have){$('blob').replaceChildren();return}
+ let r=[]
+ for(let k of list)for(let m of ['blob','body']){
+   let a=D.blob[k][key][m]
+   r.push([aName[k],m==='blob'?'车外暗斑':'车身对照',i(a.terms),n(a.alpha,3),n(100*a.mean_opacity,2)+'%',pct(a.top5_share),n(a.mean_confidence,3),n(a.nearest_seed_m*100,1),pct(a.over20cm_mass)])
+ }
+ $('blob').innerHTML='<h3>暗斑从哪里来</h3><p>这个暗斑在单车层中仍然可见。点击“标出采样点”，橙圈是暗斑，青圈是同图车身。切换到单车与 α 可查看两组的覆盖形状。</p>'+table(['方法','取样位置','参与点数','合成 α','单点 α','前 5 点贡献','置信度','至种子 cm','超过 20 cm 的贡献'],r)+'<small>两处各采 3×3 束，间隔 4 px。参与点数对九束去重。单点 α、置信度、至最近同车初始点的距离均按贡献加权。两组暗斑中心按图选择，车身对照坐标相同。</small>'
+}
+function show(){
+ const e=D.examples[$('frame').selectedIndex]
+ $('layer').disabled=$('zoom').disabled=!e
+ patches(e?.key);if(!e){seq++;$('photos').replaceChildren();$('caption').textContent=$('car').value+' 无精选画面。可查看下方统计，或从上方选择其他车辆。';$('fallback').hidden=true;return}
+ const request=++seq
+ let [actor,raw,view]=e.key.split('_'),img=new Image()
+ $('photos').replaceChildren()
+ $('fallback').hidden=true
+ $('photos').classList.toggle('solo',isolated)
+ $('caption').textContent=actor+' · raw'+raw+' · '+viewName[view]+(isolated?'　独立车辆层 · 灰色底，右侧是累计不透明度，白色越亮覆盖越高':'　同框对照，数值为裁剪 LPIPS ↓')
+ img.onload=()=>{if(request!==seq)return;let w=img.width/(isolated?4:5),h=img.height
+ ;(isolated?['基线 · 单车','分裂 · 单车','基线 · α','分裂 · α']:['实拍',...D.branches.map(k=>aName[k])]).forEach((k,j)=>{
+ let f=document.createElement('figure'),canvas=document.createElement('canvas'),cap=document.createElement('figcaption')
+ canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,w*j,0,w,h,0,0,w,h)
+ if(marked&&D.blob.A[e.key]){
+   let m=isolated?(j%2?'P05':'A'):(j===1?'A':(j===2?'P05':''))
+   if(m)D.blob[m][e.key].centers.forEach(([x,y],h)=>{
+     let g=canvas.getContext('2d');g.beginPath();g.arc(x,y,11,0,Math.PI*2);g.strokeStyle='#111';g.lineWidth=3.7;g.stroke();g.strokeStyle=h?'#53efdc':'#ff9541';g.lineWidth=2;g.stroke()
+   })
+ }
+ cap.textContent=k+(!isolated&&j?' · '+n(e.lp[j-1],3):'');f.append(canvas,cap);$('photos').append(f)
+ })}
+ img.onerror=()=>{if(request===seq)$('fallback').hidden=false}
+ img.src='figures/'+(isolated?'isolated_':'')+e.file
+}
+function update(){let a=$('frame').value.split('_')[0];$('car').value=a;select(a);show()}
+$('title').textContent=D.verdict.title;$('lead').textContent=D.verdict.summary
+$('car').replaceChildren(...all.map(k=>new Option(k,k)));$('car').value='a17'
+$('car').onchange=()=>{let car=$('car').value;select(car);let j=D.examples.findIndex(q=>q.key.startsWith(car+'_'));$('frame').selectedIndex=j;show()}
+$('view').onchange=()=>quality($('car').value)
+$('frame').replaceChildren(...D.examples.map(q=>{let [a,r,c]=q.key.split('_');return new Option(a+' · raw'+r+' · '+viewName[c],q.key)}))
+$('frame').onchange=update
+$('marks').onclick=()=>{marked=!marked;$('marks').textContent=marked?'隐藏采样点':'标出采样点';show()}
+function move(cmd){let q=$('frame').selectedIndex;$('frame').selectedIndex=((q<0&&cmd<0?0:q)+D.examples.length+cmd)%D.examples.length;update()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('layer').onclick=()=>{isolated=!isolated;$('layer').textContent=isolated?'查看实拍与全场':'查看单车与 α';show()}
+$('zoom').onclick=()=>{$('zoom').textContent=$('photos').classList.toggle('large')?'恢复对照':'放大对照'}
+compare()
+if(D.examples.length){$('frame').value='a17_049_R';update()}else{$('cameraBar').hidden=true;select('a17')}
+</script></html>

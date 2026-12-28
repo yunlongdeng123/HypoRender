@@ -1,0 +1,14 @@
+{
+ "method": "P05",
+ "arm": "Only dynamic model.percent_dense during native spatial clone/split events = 0.05 m * bank.scale. Restore before every subsequent step. No radius cap.",
+ "base": "Z05 corrected original 480x320 RGB + geometry 5K",
+ "baseline_sha256": "90257e3df873db8dd7dc57d307d13f4f5da877183b05f63dfcb0ec65e98a5fd3",
+ "choice": "5 cm corresponds to approx. one training pixel at 25 m for focal length 500 px. Exploratory physical scale, selected before training. No sweep.",
+ "same": "Initial seed files, poses, physical FOV, renderer, frozen confidence and witnesses, camera draws, losses, total limit, static policy, split sampler, training stages. Numbers of points may change; the native random split consumes RNG.",
+ "steps": [
+  2000,
+  5000
+ ],
+ "smoke": "Separate 2000, 600 to 611 full replay, SH entry from 2000, 18 view preview, >=600 training CUDA seconds.",
+ "evaluation": "Compare vehicle appearance in fixed GT-defined supports, a17 and a3 separately; check collateral changes across cars, 39 x3 full renders, dual coverage, geometric agreement and road. No inference about 960 training, scaling or downstream."
+}

@@ -1,0 +1,283 @@
+{
+  "schema": "scene065.rigid_nodes_policy.v1",
+  "source": {
+    "root": "/root/autodl-tmp/_wsjob/scene065_consistency_20261221/omni",
+    "vendor": "/root/autodl-tmp/_wsjob/scene065_consistency_20261221/omni/runtime/vendor/drivestudio",
+    "vendor_verification": {
+      "commit": "e59bda4fa681f829dbb1d65f0de582b0f633c450",
+      "vendor_git_blobs": 185,
+      "all_blobs_match": true,
+      "archive_sha256": "63a6b561516ae306389d9bbf34dc00598a5944aee0669dad02b791857c9d418e"
+    },
+    "checkpoint": "full_040000.pt",
+    "checkpoint_sha256": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+    "checkpoint_sha_source": "transfer.json + plan.json + track_omni.json",
+    "checkpoint_bytes": 2081105238,
+    "track_summary_sha256": "5033a12d598fc44052514e04d67ada5a511bd78d53d9f8c9f8d7d5666da509e3",
+    "plan_sha256": "9901c539af718c2e4e5177794f1cb412a8715d782ecb65abacc0418098d4ff66",
+    "verified_step": 40000
+  },
+  "training": {
+    "frames": 199,
+    "cameras": 3,
+    "fitted_images": 597,
+    "heldout_images": 0,
+    "step_index_origin": 0,
+    "step_end_inclusive": 40000,
+    "updates": 40001,
+    "resolution_first_last_width_height": [
+      [
+        0,
+        249,
+        240,
+        160
+      ],
+      [
+        250,
+        499,
+        480,
+        320
+      ],
+      [
+        500,
+        40000,
+        960,
+        640
+      ]
+    ],
+    "note": "正式训练日历。未计另行重放的 4343 步。"
+  },
+  "initialization": {
+    "instance_max_pts": 5000,
+    "only_moving": true,
+    "traj_length_thres": 1.0,
+    "alpha": 0.1,
+    "algorithm": "在前视相机视野内给激光点赋色。按帧转入车体坐标，取框内点，按车汇总后随机限额。各车局部点合并后以 3 近邻均距初始化各向同性尺度，范围 0.002 到 100 米。"
+  },
+  "optimizer": {
+    "algorithm": "Adam",
+    "epsilon": 1e-15,
+    "opacity_lr": 0.05,
+    "scaling_lr": 0.005
+  },
+  "ctrl": {
+    "warmup_steps": 500,
+    "reset_alpha_interval": 4000,
+    "refine_interval": 100,
+    "sh_degree_interval": 1000,
+    "n_split_samples": 2,
+    "reset_alpha_value": 0.01,
+    "densify_grad_thresh": 0.0002,
+    "densify_size_thresh": 0.002,
+    "cull_alpha_thresh": 0.005,
+    "cull_scale_thresh": 0.1,
+    "cull_screen_size": 0.15,
+    "split_screen_size": 0.05,
+    "stop_screen_size_at": 40000,
+    "stop_split_at": 30000,
+    "sh_degree": 3,
+    "cull_out_of_bound": true
+  },
+  "shape_regularizer": {
+    "w": 1.0,
+    "step_interval": 10,
+    "max_gauss_ratio": 10.0
+  },
+  "scene_radius_m": 58.82399368286133,
+  "schedule": {
+    "rule": "每次检查须满足 step > 500 且 step % 4000 > 597 才进行剪枝。增密还要求 step < 30000。按步数控制等待期。",
+    "grow": {
+      "count": 252,
+      "stride": 100,
+      "inclusive_ranges": [
+        [
+          600,
+          3900
+        ],
+        [
+          4600,
+          7900
+        ],
+        [
+          8600,
+          11900
+        ],
+        [
+          12600,
+          15900
+        ],
+        [
+          16600,
+          19900
+        ],
+        [
+          20600,
+          23900
+        ],
+        [
+          24600,
+          27900
+        ],
+        [
+          28600,
+          29900
+        ]
+      ]
+    },
+    "prune": {
+      "count": 340,
+      "stride": 100,
+      "inclusive_ranges": [
+        [
+          600,
+          3900
+        ],
+        [
+          4600,
+          7900
+        ],
+        [
+          8600,
+          11900
+        ],
+        [
+          12600,
+          15900
+        ],
+        [
+          16600,
+          19900
+        ],
+        [
+          20600,
+          23900
+        ],
+        [
+          24600,
+          27900
+        ],
+        [
+          28600,
+          31900
+        ],
+        [
+          32600,
+          35900
+        ],
+        [
+          36600,
+          39900
+        ]
+      ]
+    },
+    "opacity_reset_steps": [
+      4100,
+      8100,
+      12100,
+      16100,
+      20100,
+      24100,
+      28100,
+      32100,
+      36100
+    ],
+    "reset": "仅当 step % 4000 == 100 且已过预热期，将不透明度压至不超过 0.01，清空其 Adam 一阶和二阶矩。",
+    "interpretation": "根据断点配置和训练代码计算的候选检查机会。单次实际新增和删除点数需逐步日志。首次检查累计的梯度含低分辨率预热。"
+  },
+  "densification": {
+    "grad": "gsplat absgrad 乘各轴像素数的一半，再按可见次数归一。与原 S1 的梯度阈值不可直接等同。",
+    "split_sigma_gt_m": 0.11764798736572266,
+    "split_screen_radius_gt_px_at_960": 48.0,
+    "semantics": "高梯度点满足三维尺度或屏幕半径任一条件即分裂。父点和两个子点的尺度均除以 1.6。复制条件在父点缩小后再次计算，复制和分裂可以重叠。点数按梯度和剪枝规则变化，未查到按车分配的增密配额。"
+  },
+  "pruning": {
+    "conditions": "不透明度低于阈值，或中心超出局部实例框。4000 步后还检查三维尺度与归一化屏幕半径。",
+    "cull_sigma_gt_m": 5.8823993682861335,
+    "cull_screen_radius_gt_px_at_960": 144.0
+  },
+  "crosscheck": {
+    "a17": {
+      "true_instance": 8,
+      "model_instance": 5,
+      "opacity_exactly_5pct": 0,
+      "track_metrics_match": true
+    },
+    "a3": {
+      "true_instance": 1,
+      "model_instance": 1,
+      "opacity_exactly_5pct": 0,
+      "track_metrics_match": true
+    },
+    "definition": "最大主轴的标准差，单位 cm。全点集、按不透明度筛选及激光邻域分别统计。"
+  },
+  "vendor_files": {
+    "configs/omnire_extended_cam.yaml": {
+      "lines": "13-18,34-68,85-112",
+      "sha256": "1ec33279ab704e760a62c8442f68759cc041e20dbc4806f6fc301d0ddaec02fb"
+    },
+    "configs/datasets/waymo/3cams.yaml": {
+      "lines": "3-8,19-23",
+      "sha256": "3c9e2718b144bb5a8f15b349cdee6a01362ccb071498d1f0c100462fec2be9f4"
+    },
+    "datasets/driving_dataset.py": {
+      "lines": "81-82,286-379,631-706",
+      "sha256": "c4bbe3c3ad2e3a4dddaf451fcf7c4882f42ddb6aab62624ed9333ce43a760b49"
+    },
+    "datasets/base/split_wrapper.py": {
+      "lines": "46-47",
+      "sha256": "e0484e05b2e94e7030ecc1791d8489096ac53abf12e053fef1ede5f789d26032"
+    },
+    "models/trainers/base.py": {
+      "lines": "142-166,226,279-297",
+      "sha256": "c72ee5cec9240e8ac6a2a48ea87d64ee4920a6d8fddb67ec5eda58efb842bfdb"
+    },
+    "models/trainers/scene_graph.py": {
+      "lines": "35-50",
+      "sha256": "4c94df493049ce98fcb98c31209eb3e6e4e616d94e7d961f8fd7c4badfdd509c"
+    },
+    "models/gaussians/basics.py": {
+      "lines": "208-223",
+      "sha256": "aaa8a50eb849b67571ebb0c0be9d9ddb5db0588235cae5009a3b2340d8979fdd"
+    },
+    "models/gaussians/vanilla.py": {
+      "lines": "149-191,419-428",
+      "sha256": "9eb8ff8bd6699719d33a2c2d1d06fa99f7617a147423de3a47bed77fb19909a8"
+    },
+    "models/nodes/rigid.py": {
+      "lines": "14,39-99,124-255,257-285,304-313",
+      "sha256": "c5e7ccc9c0e78a6ccb68dd1d24a7541e93c91e88587c951b2e25dc3f414d2f10"
+    }
+  },
+  "runner": {
+    "legacy_deps/gpu_engine.py": {
+      "lines": "40-71,73-82,138-156",
+      "sha256": "b8bd2cbef2ebf6c62ab47b46897d4529bb92a5ed1e466961f73d144f402b089d"
+    }
+  },
+  "s1_comparison": {
+    "root": "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime",
+    "initialization": "全局动态点合并，输入颜色置零，先计算世界空间初始尺度，再把中心移到各自车辆的局部坐标。",
+    "files": {
+      "engine/scene/waymo_loader2.py": {
+        "lines": "301-324,602-607",
+        "sha256": "f0ba1c7732facb1462934e6ee40f7f7af40bf92ed512aee4c9361c7129005a81"
+      },
+      "engine/scene/gaussian_model.py": {
+        "lines": "814-821,870-907",
+        "sha256": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6"
+      },
+      "base_code/train_pair.py": {
+        "lines": "69-82,156-176",
+        "sha256": "013ddd85226612776784aab41d8f4ade845a44598ac786d0b6ddeed1b8ba8326"
+      },
+      "base_code/editable_models.py": {
+        "lines": "200-212",
+        "sha256": "30615c55880e615e7c1e4181a84350d20024bd4a6e96d98dd7ea96a606aebe14"
+      },
+      "config_C.json": {
+        "lines": "64-88,119",
+        "sha256": "d3c5a3399a306599a0786ff35ed9ccfa81da50a2abd4fb02996b0d931dc73578"
+      }
+    }
+  }
+}

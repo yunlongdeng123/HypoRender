@@ -1,0 +1,11 @@
+{
+ "title": "车辆高斯变小了，为什么车身没有更清晰？",
+ "summary": "仅把车辆的分裂门槛从 53.05 cm 调到 5 cm，15 辆车中只有 a7 的平均裁剪 LPIPS 降低。a17 的车外暗斑由数千个低不透明度高斯叠加而成。保留原版，下一项单独验证车辆高斯中心的学习率。",
+ "adopt": false,
+ "only_change": "dynamic clone / split boundary at 5 cm",
+ "baseline": "Z05",
+ "trial": "P05",
+ "scaling": false,
+ "downstream": false,
+ "next": "Original Z05. Isolate the dynamic Gaussian position LR starting coefficient, removing the initial 10x multiplier only. Do not change pose learning rate, initialization, growth schedule or resolution in that comparison."
+}
