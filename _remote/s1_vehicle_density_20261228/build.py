@@ -68,6 +68,15 @@ def main():
         t=val('records/P05')
         obj['events']=t['timeline']
         obj['trialseed']={a:selection(v,fields) for a,v in val('seed_P05')['actors'].items()}
+    st=val('stages')
+    geo=val('stage_geometry')
+    assert st['anchors']==digest(D/'quality.json') and len(st['records'])==377
+    assert [r['key'] for r in st['records']]==[r['key'] for r in q['rows']]
+    assert geo['groups']['all']['good'][0]==scores['A']['main']['good']
+    for e in st['examples']:
+        p=D/'figures'/e['file']
+        if p.is_file():assert digest(p)==e['sha']
+    obj['history']=dict(stage=st['summary'],examples=st['examples'],geom=geo['groups'],rows=geo['rows'])
     text=(D/'page.html').read_text(encoding='utf-8').replace('/*DATA*/',json.dumps(obj,ensure_ascii=False,separators=(',',':'),allow_nan=False))
     assert '/*DATA*/' not in text and '{{' not in text
     (D/'index.html').write_text(text,encoding='utf-8',newline='\n')

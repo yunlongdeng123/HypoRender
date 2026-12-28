@@ -4,11 +4,24 @@
 *{box-sizing:border-box}html{color-scheme:dark;background:#0c1016;color:#e5edf4;font:15px/1.65 'Microsoft YaHei UI',system-ui,sans-serif;scroll-behavior:smooth}body{margin:auto;max-width:1280px;padding:26px 42px 72px;font-variant-numeric:tabular-nums}a{color:#9acce9;text-underline-offset:4px}header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:13px/1.65 Consolas,monospace;letter-spacing:.4px}header strong,.pos,.number{color:#61dbbe}header b{color:#7589a3}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.6px;line-height:1.3;margin:40px 0 16px}h2{font-size:22px;margin:0 0 14px;line-height:1.45}h2 i{font:16px Consolas;color:#6b95c1;margin-right:13px}h3{font-size:16px;margin:20px 0 10px}p{color:#acbdcd;margin:9px 0}#lead{font-size:17px;max-width:1080px;color:#d2dfea}section{padding:29px 0;border-top:1px solid #283544}nav{border-top:1px solid #263445;background:#0c1016ef;position:sticky;top:0;z-index:4;padding:12px 0;margin-top:25px}nav a{font-size:13px;text-decoration:none}section{scroll-margin:79px}select,button{background:#192536;color:#d7e6ef;border:1px solid #3d536b;border-radius:7px;padding:7px 11px;font:inherit;cursor:pointer}button:hover{border-color:#67dabe}a:hover{color:#fff}button:disabled{opacity:.4}.sub,small,figcaption{color:#95a7ba;font-size:13px}#flow{display:grid;grid-template-columns:1fr auto 1.3fr auto 1.5fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:25px 0 9px;color:#7094b1}#flow div{text-align:center;padding:11px 6px;background:#151e2b;border:1px solid #293c50;border-radius:7px;color:#e7eff8}#flow div:nth-child(5){border-color:#4cb49c;background:#102c2c;color:#79e1ca}#flow small{display:block}#flow b{text-align:center}
 .scroll{overflow:auto;max-width:100%;border:1px solid #233140;border-radius:9px;margin:12px 0}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}th,td{padding:10px 14px;text-align:right;border-bottom:1px solid #202d3b}th{color:#9baec1;background:#131d28;font-weight:500}tr:last-child td{border:0}tr:hover td{background:#162334}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#121b25}tr.trial td{background:#102b2d;color:#94e5d1}.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dual>*{min-width:0}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.facts div{background:#141e2a;border-left:3px solid #549bc9;padding:15px 18px;border-radius:4px}.facts b{display:block;font-size:24px;font-family:Consolas,monospace;color:#c0e2ff}.facts small{display:block}.caption{margin:10px 0;color:#aac1d4}.hl{color:#6adfc4}.neg{color:#f6aa83}.timeline{height:11px;background:#253346;margin:8px 0 12px;position:relative;border-radius:4px}.timeline b{position:absolute;top:0;height:11px;background:#60cda9;border-radius:3px}.timeline em{position:absolute;top:-5px;height:21px;background:#ffc27a;width:2px}.legend{display:flex;align-items:center;gap:8px;margin:7px 0 14px;flex-wrap:wrap;font-size:13px}.legend i{height:8px;width:18px;border-radius:2px;background:#60cda9}.legend .amber{background:#ffc27a;width:3px;height:15px;margin-left:14px}.legend small{margin-left:auto}#photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0}figure{margin:0}canvas{width:100%;height:auto;display:block;background:#121c25;border-radius:4px}figcaption{font-size:13px;color:#bcd1df;text-align:center;padding:7px 0}#photos figure:nth-child(3) figcaption{color:#63e1c1}#photos.solo:not(.large){grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#photos.solo figure:first-child{grid-column:auto}#photos.large{grid-template-columns:repeat(2,minmax(0,1fr))}#photos.large figure:first-child{grid-column:1/-1;max-width:680px;justify-self:center;width:100%}#cameraBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#caption{overflow-wrap:anywhere}.note{padding:13px 16px;background:#141f29;border-radius:7px;margin:16px 0;color:#bfd1e4}.tight{margin:0}summary{cursor:pointer;color:#acd0eb}footer{font-size:13px;color:#8ca2b9;padding-top:14px;border-top:1px solid #253244}
 @media(max-width:830px){body{padding:18px 16px 36px}.facts{grid-template-columns:1fr}.facts div{padding:10px 14px}.facts b{font-size:22px}#flow{grid-template-columns:1fr;gap:4px}#flow div{padding:5px}#flow b{transform:rotate(90deg);justify-self:center;height:22px}#flow small{display:inline;margin-left:9px}.dual{grid-template-columns:1fr}#photos{grid-template-columns:repeat(2,minmax(0,1fr))}#photos figure:first-child{grid-column:1/-1;max-width:400px;justify-self:center;width:100%}#photos.large{grid-template-columns:1fr}th,td{padding:8px;font-size:13px}nav{position:static;gap:7px}h2{font-size:19px}p{font-size:14px}select,button{font-size:14px}figure{min-width:0}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}.steps div{padding:12px;background:#151f2a;border:1px solid #26354a;border-radius:6px;font-size:14px;color:#aabcd2}.steps b{display:block;font-size:17px;color:#e0eaf4}.steps div:nth-child(3){background:#0f312d;border-color:#367e74}.steps div:nth-child(3) b{color:#73e6cc}.strip{overflow:auto;border-radius:6px;background:#121c27}#longphotos{min-width:900px}#longphotos.wide{min-width:1950px}#stepsimg{width:100%;display:block}#bins{display:grid;grid-template-columns:repeat(7,1fr);font-size:13px;text-align:center;padding:8px 0}#changes{overflow:auto}#longcap{min-height:21px}@media(max-width:660px){.steps{grid-template-columns:repeat(2,1fr)}.steps div:nth-child(3){grid-column:1 / -1}#longphotos{min-width:940px}}
 </style>
 <header><strong>HYPORENDER <b>/</b> SCENE 065</strong><span>车辆高斯 · 渲染质量研究　<a href="protocol.md">四层评价协议 ↗</a></span></header>
 <h1 id="title"></h1><p id="lead"></p>
 <div id="flow" aria-label="架构组件与数据流"><div>激光与标注<small>160 个训练时刻</small></div><b>→</b><div>车辆初始化<small>估尺度 · 转车体坐标</small></div><b>→</b><div>车辆增密与剪枝<small>复制或空间分裂</small></div><b>→</b><div>共享场景<small>静态层＋车辆层</small></div><b>→</b><div>三目渲染<small>39 时刻 · 117 图</small></div></div>
-<nav><a href="#trial">01　留出画面</a><a href="#score">02　逐车画质</a><a href="#topo">03　高斯分配</a><a href="#impact">04　成像贡献</a><a href="#check">05　复核</a><label>车辆　<select id="car"></select></label></nav>
+<nav><a href="#history">训练阶段</a><a href="#trial">01　留出画面</a><a href="#score">02　逐车画质</a><a href="#topo">03　高斯分配</a><a href="#impact">04　成像贡献</a><a href="#check">05　复核</a><label>5K 车辆　<select id="car"></select></label></nav>
+<section id="history">
+<div class="flex"><h2>训练阶段与选型</h2><a href="protocol.md">消融顺序与评价协议 ↗</a></div>
+<div class="steps"><div><b>5K</b>异常与漂移</div><div><b>10K</b>资源与收敛</div><div><b>20K · 25K</b>策略筛选</div><div><b>35K–40K</b>完整训练</div><div><b>下游仿真</b>感知与编辑</div></div>
+<p>原版 5K 到 25K，双目深度达标净增 923 束。a7 单车增加 961 束，其余车辆合计减少 38 束。下表对照同一条训练轨迹，5 cm 分裂组只跑到 5K。</p>
+<div class="flex"><h3>原版五个断点</h3><select id="longcar" aria-label="选择分阶段统计对象"></select></div>
+<div id="histtable"></div>
+<p class="sub">同一批 377 个裁剪，原生 RGB 重算配准。原版第 10,001 步起使用 960 训练，车辆增密已于 1,200 步停止。全程配准均值只统计五次都成功的观测组。</p>
+<div class="flex"><h3>从 5K 到 25K</h3><select id="longframe" aria-label="选择长训画面"></select><button id="wide">放大阶段对比</button></div>
+<div class="strip"><div id="longphotos"><div id="bins"></div><img id="stepsimg" alt="原版阶段对照，精选图在本机与实验服务器可用"></div></div>
+<p id="longcap" class="sub"></p>
+<details id="drops"><summary>20K 到 25K，哪些配准结果变了</summary><div id="changes"></div></details>
+</section>
 <section id="trial"><h2><i>01</i>同机位对照</h2>
 <div id="cameraBar"><button id="prev">←</button><select id="frame" aria-label="选择画面"></select><button id="next">→</button><button id="layer">查看单车与 α</button><button id="zoom">放大对照</button><button id="marks" hidden>标出采样点</button></div>
 <div id="photos"></div><p id="caption" class="sub"></p><div id="blob"></div><p id="fallback" hidden>精选图保留在实验服务器。本机版需连接同目录 figures 文件夹。下方所有指标可离线查看。</p>
@@ -22,14 +35,14 @@
 <p>原底座起始 672,078 个动态高斯。达到 997,952 个时，梯度统计、增密与剪枝一起停止。OmniRe 最多有 252 次增密检查机会、340 次剪枝检查机会，这里展示代码允许的区间。</p>
 <div id="events"></div><h3><span class="who"></span> 从哪里获得高斯</h3><div class="facts" id="origin"></div><div id="travel"></div><div id="age"></div><div id="life"></div>
 <p class="sub">原训练断点按相同高斯 ID 对齐。初始尺度用三近邻均方根在 CPU 重算。空间分裂会改变不参与学习的时间字段，后代可据此追踪。存活后代数量与历次分裂操作次数分开统计。</p>
-<details><summary>查看 16 辆车的初始点数、监督面积与分配</summary><div id="allocation"></div></details>
+<details id="alloc"><summary>查看 16 辆车的初始点数、监督面积与分配</summary><div id="allocation"></div></details>
 </section>
 <section id="impact"><h2><i>04</i><span class="who"></span> 的成像贡献</h2><div id="visible"></div>
 <p>在两路真实激光对应的采样像素上，按从近到远的透射率乘逐点不透明度计权。全场统计含遮挡与其他车辆。单车统计统一物理相机、标注位姿和 CPU 光栅器。投影尺度为二维高斯最大主轴的一个标准差。</p>
 <div id="single"></div><div id="signal"></div></section>
 <section id="check"><h2><i>05</i>全场与路面复核</h2><div id="full"></div>
 <p>共视外观用 54 组车辆的跨相机有符号色差相对实拍的绝对残差。48 组至少含 30 束共视激光。每束须两路覆盖且深度误差均在 0.15 m + 2.5% 实测深度内，配准失败仍计入深度。删车路面沿用坐标修正后的道路代理点。</p>
-<p><a href="README.md">实验记录与复现</a>　<a href="early.json">中心位移</a>　<a href="blob_origin.json">暗斑贡献</a>　<a href="protocol.md">评价协议</a>　<a href="seed_lineage.json">初始化与后代</a>　<a href="lifetimes.json">低不透明度追踪</a>　<a href="omni_policy.json">OmniRe 配置</a>　<a href="quality.json">逐车指标</a>　<a href="paired.json">配对统计</a></p></section>
+<p><a href="README.md">实验记录与复现</a>　<a href="stages.json">分阶段画质</a>　<a href="stage_geometry.json">分阶段几何</a>　<a href="early.json">中心位移</a>　<a href="blob_origin.json">暗斑贡献</a>　<a href="protocol.md">评价协议</a>　<a href="seed_lineage.json">初始化与后代</a>　<a href="lifetimes.json">低不透明度追踪</a>　<a href="omni_policy.json">OmniRe 配置</a>　<a href="quality.json">逐车指标</a>　<a href="paired.json">配对统计</a></p></section>
 <footer>免责声明　这是一个场景、单次随机种子上的配对研究。车辆区域是投影与语义联合代理，稀疏光束贡献不能代表整车所有像素。OmniRe 的训练时长、数据划分与模型不同。下游感知及闭环尚未执行。</footer>
 <script>const D=/*DATA*/;
 const $=id=>document.getElementById(id),n=(x,d=2)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),i=x=>n(x,0),pct=x=>n(x*100,1)+'%',aName={A:'基线 5K',P05:'分裂 5K',Z25:'原版 25K',Omni:'OmniRe 40K'},viewName={F:'正前',R:'右前',L:'左前','':'所有相机'};
@@ -134,6 +147,29 @@ function move(cmd){let q=$('frame').selectedIndex;$('frame').selectedIndex=((q<0
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
 $('layer').onclick=()=>{isolated=!isolated;$('layer').textContent=isolated?'查看实拍与全场':'查看单车与 α';show()}
 $('zoom').onclick=()=>{$('zoom').textContent=$('photos').classList.toggle('large')?'恢复对照':'放大对照'}
+function historyPanel(){
+ const H=D.history
+ const list=Object.keys(H.geom).filter(a=>H.stage[a])
+ $('longcar').replaceChildren(...list.map(a=>new Option(({all:'全部车辆',LF:'左前与正前',FR:'正前与右前'})[a]||a,a)))
+ function stats(){
+  let key=$('longcar').value,g=H.geom[key],s=H.stage[key]
+  $('histtable').innerHTML=table(['原版','裁剪 LPIPS ↓','车身 PSNR ↑','色差残差 ↓','配准成功 / '+g.eligible,'≤ 2 px / '+g.eligible,'共同配准 px · '+g.common+' 组','深度达标 / '+i(g.rays)],['5K','10K','15K','20K','25K'].map((q,k)=>[q,n(s.crop_lpips.means[k],4),n(s.psnr.means[k]),n(g.residual[k]),g.success[k],g.le2[k],n(g.px_mean?.[k]),i(g.good[k])]))
+ }
+ $('longcar').onchange=stats;stats()
+ $('longframe').replaceChildren(...H.examples.map(x=>{let [a,t,c]=x.key.split('_');return new Option(a+' · raw'+t+' · '+viewName[c],x.key)}))
+ $('bins').innerHTML=['实拍','原版 5K','10K','15K','20K','25K','OmniRe 40K'].map(x=>'<span>'+x+'</span>').join('')
+ function render(){
+  const a=H.examples[$('longframe').selectedIndex]
+  $('stepsimg').src='figures/'+a.file
+  $('longcap').textContent='左起为实拍、五个原版断点、OmniRe 全帧拟合参照。可横向滚动查看。'
+ }
+ $('longframe').onchange=render;render()
+ $('wide').onclick=()=>{$('wide').textContent=$('longphotos').classList.toggle('wide')?'恢复阶段对比':'放大阶段对比'}
+ const hits=x=>x!=null&&x<=2
+ const rows=H.rows.filter(x=>x.px&&hits(x.px[3])!==hits(x.px[4]))
+ $('changes').innerHTML=table(['车辆','时刻','相机对','20K 偏移 px','25K 偏移 px','变化'],rows.map(x=>[x.actor,'raw'+String(x.raw).padStart(3,'0'),x.pair==='FR'?'正前与右前':'左前与正前',n(x.px[3],4),n(x.px[4],4),hits(x.px[4])?'新增达标':x.px[4]==null?'配准拒绝':'超过 2 px']))+'<p>12 组失去达标，1 组新增。a7 有 3 组配准失败，另有 8 组偏移超过 2 px。</p>'
+}
+historyPanel()
 compare()
 if(D.examples.length){$('frame').value='a17_049_R';update()}else{$('cameraBar').hidden=true;select('a17')}
 </script></html>
