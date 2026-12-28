@@ -1,0 +1,230 @@
+{
+ "status": "PASS",
+ "order": [
+  "Z10",
+  "L10"
+ ],
+ "source": "aaa6d6ca1b2645ff2f2b69f653bf45d67ebdd0dfd0f82125c518ab2187dd8a9b",
+ "inputs": [
+  "ba7ed9d46e4b449cecc5171acbc10ef20c6c401fc03829b9ba5617e915dfee58",
+  "22cd8d6f7244fd9a626e53669a40bd6b94acb561396abc02030e290575991e3a"
+ ],
+ "checkpoints": [
+  "613d119eb51c89db2d77b295a1d4efa64d3b20d3274c2504aaa29da36ee40228",
+  "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98"
+ ],
+ "scorers": {
+  "contract5.py": "71dbd0633cfe960c6520a087a0a3f20d21d271c9aac687938ff79e55d4ea06ae",
+  "stage_geometry.json": "6ec8663f4a87719b3aaccc53e5ab3309b05de5d7eabd9da6b9b1a340bfee369d",
+  "photo.py": "5ba48a5a9f4395cab94013d31e1aa0ffeca6bdcbeb7eac86fe31cd4fed2de7f1",
+  "native_eval.py": "5871d1dcce86d658ee7cd0021326a084c1f4d580eb9e136a80d0b0911b3e9cda",
+  "hires_color.py": "e07839d0455b4fb25ad915c37ac6720238e721f11b8706971df82b79149f8b06"
+ },
+ "weights": {
+  "alexnet-owt-7be5be79.pth": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+  "alex.pth": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+ },
+ "rgb": "4f38d8ff46a098a46573d4a2b3bf3a991cb03bae562c3531863420c4fe8b096b",
+ "views": 117,
+ "resolution": [
+  960,
+  640
+ ],
+ "view_metrics_sha256": "8bcdf7f5899303f8842fdf06feb624c516e81a509ee38cf97a42c2e65dfd2cf9",
+ "checks": null,
+ "summary": {
+  "all": {
+   "psnr": {
+    "n": 117,
+    "mean": [
+     25.381538048828993,
+     25.638788207638846
+    ],
+    "delta": 0.2572501588098587,
+    "lower": 27,
+    "higher": 90,
+    "blocks": 20,
+    "ci95": [
+     0.18389546226091477,
+     0.32560994432252927
+    ]
+   },
+   "ssim_y": {
+    "n": 117,
+    "mean": [
+     0.8371329335916577,
+     0.8439170041645175
+    ],
+    "delta": 0.00678407057285944,
+    "lower": 15,
+    "higher": 102,
+    "blocks": 20,
+    "ci95": [
+     0.0050584616630526295,
+     0.008425066658251356
+    ]
+   },
+   "lpips": {
+    "n": 117,
+    "mean": [
+     0.254526772050776,
+     0.2319745157773678
+    ],
+    "delta": -0.022552256273408223,
+    "lower": 96,
+    "higher": 21,
+    "blocks": 20,
+    "ci95": [
+     -0.028268940475054197,
+     -0.01650254968268512
+    ]
+   }
+  },
+  "CAM_FRONT": {
+   "psnr": {
+    "n": 39,
+    "mean": [
+     25.2519034082358,
+     25.543465184921764
+    ],
+    "delta": 0.29156177668596117,
+    "lower": 6,
+    "higher": 33,
+    "blocks": 20,
+    "ci95": [
+     0.19786315858006942,
+     0.3872320848653068
+    ]
+   },
+   "ssim_y": {
+    "n": 39,
+    "mean": [
+     0.8560445637826277,
+     0.8655966501641893
+    ],
+    "delta": 0.009552086381561478,
+    "lower": 0,
+    "higher": 39,
+    "blocks": 20,
+    "ci95": [
+     0.007378042418528889,
+     0.011499826384514834
+    ]
+   },
+   "lpips": {
+    "n": 39,
+    "mean": [
+     0.20628337905957148,
+     0.17210243565913957
+    ],
+    "delta": -0.0341809434004319,
+    "lower": 39,
+    "higher": 0,
+    "blocks": 20,
+    "ci95": [
+     -0.04032801280729473,
+     -0.02709699765779078
+    ]
+   }
+  },
+  "CAM_FRONT_LEFT": {
+   "psnr": {
+    "n": 39,
+    "mean": [
+     26.834571526618838,
+     26.947463357724875
+    ],
+    "delta": 0.11289183110604466,
+    "lower": 17,
+    "higher": 22,
+    "blocks": 20,
+    "ci95": [
+     -0.011028042096751957,
+     0.24538621354074713
+    ]
+   },
+   "ssim_y": {
+    "n": 39,
+    "mean": [
+     0.847873418700639,
+     0.8494000453102017
+    ],
+    "delta": 0.0015266266095623903,
+    "lower": 12,
+    "higher": 27,
+    "blocks": 20,
+    "ci95": [
+     0.00047837355312781355,
+     0.0025976660316043613
+    ]
+   },
+   "lpips": {
+    "n": 39,
+    "mean": [
+     0.2401280815784748,
+     0.24039068856300452
+    ],
+    "delta": 0.00026260698452973977,
+    "lower": 20,
+    "higher": 19,
+    "blocks": 20,
+    "ci95": [
+     -0.0022805384622934534,
+     0.0028353605311559993
+    ]
+   }
+  },
+  "CAM_FRONT_RIGHT": {
+   "psnr": {
+    "n": 39,
+    "mean": [
+     24.05813921163235,
+     24.425436080269915
+    ],
+    "delta": 0.3672968686375702,
+    "lower": 4,
+    "higher": 35,
+    "blocks": 20,
+    "ci95": [
+     0.29189486636938095,
+     0.43484234869357463
+    ]
+   },
+   "ssim_y": {
+    "n": 39,
+    "mean": [
+     0.807480818291707,
+     0.8167543170191615
+    ],
+    "delta": 0.009273498727454452,
+    "lower": 3,
+    "higher": 36,
+    "blocks": 20,
+    "ci95": [
+     0.006499082778869115,
+     0.011950519873088877
+    ]
+   },
+   "lpips": {
+    "n": 39,
+    "mean": [
+     0.3171688555142818,
+     0.2834304231099593
+    ],
+    "delta": -0.033738432404322505,
+    "lower": 37,
+    "higher": 2,
+    "blocks": 20,
+    "ci95": [
+     -0.04314199126301668,
+     -0.023750226858716767
+    ]
+   }
+  }
+ },
+ "protocol": [
+  "39 held instants, three physical cameras, native 960x640. Equal view weighting. No corrected PNGs.",
+  "RGB PSNR on valid pixels. SSIM-Y on the 11x11 eroded mask. LPIPS Alex v0.1 with invalid RGB set to 128.",
+  "Delta is trial minus Z. Paired 95 percent intervals resample raw//10 blocks 5000 times."
+ ]
+}

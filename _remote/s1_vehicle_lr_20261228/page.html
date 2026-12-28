@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>车辆高斯中心学习率 · HypoRender</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f6fb;--muted:#9baec1;--stroke:#2a3b4d;--bg:#0a1018;--panel:#101b28;--cyan:#69e5c0;--amber:#ffb888;--blue:#9fc7ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.7 'Microsoft YaHei UI','PingFang SC',sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}main{max-width:1420px;margin:auto;padding:25px clamp(15px,3.3vw,48px) 40px}a{color:var(--blue);text-underline-offset:4px}header,section,footer{padding:23px 0;border-bottom:1px solid var(--stroke)}header,.flex,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{font-size:13px;letter-spacing:.08em;padding-top:0;color:var(--muted)}header b,.better,.mint{color:var(--cyan)}.worse{color:var(--amber)}.muted,small,footer{color:var(--muted)}.cap{letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);font:600 12px/1.6 Consolas,monospace}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(24px,3vw,38px);line-height:1.35;letter-spacing:-.02em}h2{font-size:22px}h3{font-size:17px}p{max-width:92ch}section>p:last-child{margin-bottom:0}.tiles,.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 10px}.tile,.flow{background:var(--panel);border:1px solid var(--stroke);border-radius:10px;padding:15px 18px}.tile strong{display:block;font:600 clamp(18px,1.8vw,26px)/1.6 Consolas,monospace}.tile span{font-size:13px;color:var(--muted)}
+button,select{background:#132233;color:#dce8f3;font:inherit;padding:6px 14px;border:1px solid #36516b;border-radius:7px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--cyan)}button[aria-pressed=true]{color:#0a191a;background:var(--cyan);border-color:var(--cyan);font-weight:700}button:disabled{cursor:default;opacity:.4}.bar{gap:7px;justify-content:flex-start}.bar .divider{margin:0 4px;border-left:1px solid var(--stroke);height:28px}figure{margin:0;min-width:0;background:#080d14;border:1px solid var(--stroke);border-radius:8px;overflow:hidden;align-self:start}figure:nth-child(3){border-color:#2f987f}figcaption{font-size:13px;padding:7px 10px;background:var(--panel);display:flex;justify-content:space-between;gap:4px}canvas{display:block;width:100%;height:auto}#panels[data-wide=true]{grid-template-columns:repeat(2,minmax(0,1fr))}.data{overflow-x:auto;margin:14px 0}table{border-spacing:0;border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:14px;text-align:right}td,th{padding:9px 13px;border-bottom:1px solid #223242}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:var(--muted);background:var(--panel)}tr:hover{background:#111e2d}td:nth-child(1){color:#dce9f8}td span{color:#768ba1;padding:0 4px}.flow{display:flex;align-items:center;justify-content:space-evenly;gap:8px;margin-top:16px;text-align:center}.node{background:#0a141f;border-radius:7px;border:1px solid #2c465e;padding:10px 17px}i{color:var(--cyan);font-style:normal;font-size:22px}.lineage{display:grid;gap:6px}.flow .new{border-color:#398876;color:var(--cyan)}.compact{font-size:13px;line-height:1.7;color:var(--muted)}.para{padding-top:14px}.fail{border:1px solid var(--amber);padding:12px;margin:14px 0;border-radius:6px}#source{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}.summary{color:#d1dfeb;font-size:16px}details{margin-top:12px}summary{cursor:pointer;color:var(--blue)}
+@media(max-width:1000px){.tiles,.panels{grid-template-columns:repeat(2,minmax(0,1fr))}.node{padding:9px}.flow{font-size:13px}}
+@media(max-width:680px){main{padding-top:16px}.tile{padding:10px}.tile span{font-size:12px}.tile strong{font-size:clamp(14px,4.2vw,20px)}.tiles,.panels{gap:7px}.flow{display:grid;grid-template-columns:1fr;gap:3px;padding:9px}.flow i{transform:rotate(90deg);line-height:1}.node{padding:6px}.bar .divider{display:none}h2{font-size:19px}select,button{padding:6px 10px;font-size:14px}#panels[data-wide=true]{grid-template-columns:1fr}figcaption{padding:6px;font-size:12px}header{font-size:12px;letter-spacing:0}td,th{padding:8px}body{font-size:14px}}
+.raster{display:grid;gap:3px;align-items:center;width:100%;min-width:1020px;padding:6px 0}.raster b{text-align:center;font-size:13px;color:#b3c4d4}.raster label{font-size:13px;white-space:nowrap}.raster button{height:22px;padding:0;border-radius:3px;border:1px solid transparent;font:600 12px/1 Consolas,monospace;color:#0c1824}.raster button:hover,.raster button:focus-visible,.raster button.chosen{border-color:white;outline:1px solid #edf6ff;outline-offset:0}.raster button.rejected{color:#c7cfdf}.raster button.le2{background:#55d8b1}.raster button.above2{background:#edb481}.raster button.rejected{background:#394a60}.raster button.start{margin-left:3px}#rvalue{padding:8px 12px;border-radius:5px;background:#152435;font-size:14px;max-width:none}
+</style></head><body><main>
+<header><div><b>HypoRender</b>　/　Scene-065　·　车辆重建</div><div>原轨三目　·　39 个留出时刻　·　117 张物理相机图</div></header>
+<section><div class="cap">01　/　VEHICLE GAUSSIANS</div>
+<h1>减小车辆高斯中心的学习率，车身会更清晰吗？</h1>
+<p class="summary">%%LEAD%%</p>
+<div class="tiles" id="tiles"></div>
+<p class="compact">原版 → 调低学习率。两组使用同一批初始点、相机、轨迹和增密容量。5K 和 10K 均使用 480 × 320 训练，评测采用 960 × 640 原生图。</p></section>
+<section><div class="flex"><h2>同一机位，看车身和背景</h2><div class="bar"><button id="b5">5K</button><button id="b10">10K</button></div></div>
+<div class="bar"><select id="case" aria-label="车辆与机位"></select><button id="prev" aria-label="上一例">←</button><button id="next" aria-label="下一例">→</button><div class="divider"></div><button id="layer">单车与 α</button><button id="marks">标出暗斑与车身</button><button id="wide">放大</button></div>
+<div id="panels" class="panels"></div><div class="fail" id="fallback" hidden>查看原图请打开本机报告，或根据交付清单从优云挂载 figures 目录。下方数值可离线阅读。</div>
+<p id="note" class="compact"></p><p id="anchor"></p>
+<div id="selected" class="data"></div>
+</section>
+<section><div class="flex"><h2>画质和几何分开看</h2><b id="selectedStage" class="mint"></b></div><p id="reading"></p>
+<div id="geo" class="data"></div>
+<h3>每个竖列对应同一时刻、相机对和车辆</h3>
+<div class="compact"><span class="better">✓ 偏移 ≤ 2 px</span>　　 <span class="worse">＋ 偏移 &gt; 2 px</span>　　 × 配准未通过</div>
+<div class="data"><div class="raster" id="matrix"></div></div>
+<p id="rvalue" aria-live="polite"></p>
+<p class="compact">双目深度达标要求两侧 α ≥ 0.5，且各自深度误差 ≤ 0.15 m + 2.5% × 参考深度。配准成功和 ≤ 2 px 都用全部合格组作分母。偏移只比较双方共同成功组。色差残差比较渲染与实拍在两台相机之间的有符号 RGB 差。</p>
+<h3 class="para">车辆与整图</h3><div id="quality" class="data"></div><p class="compact" id="interval"></p>
+<div id="whole" class="data"></div><details><summary>全部车辆的配对画质</summary><div class="data" id="vehicles"></div></details>
+<details><summary>查看 48 组配准明细和失败原因</summary><div class="data" id="failures"></div></details>
+</section>
+<section>
+<div class="flex"><h2 id="rhead">删车后的路面</h2>
+<div class="bar"><button data-k="5">5K</button><button data-k="10">10K</button><div class="divider"></div><button id="right">右前 119</button><button id="front">正前 079</button></div></div>
+<p id="rtext"></p><div class="data" id="roads"></div>
+<p class="compact">原有覆盖变为缺失用橙红色，新增覆盖用青色。底行是静态层累计 α，暗处覆盖较弱。删车后以 33,607 个固定道路投影格检查隐藏区域。原本可见的 890 束道路激光单独统计。</p>
+<figure><img id="roadPic" style="display:block;width:100%" alt="a3 删除前后、覆盖变化和独立静态层对照"><figcaption id="rcap"></figcaption></figure>
+</section>
+<section>
+<div class="flex"><h2>哪些高斯在形成车身</h2><div class="bar"><button data-k="5">5K</button><button data-k="10">10K</button></div></div>
+<p id="sdesc"></p><div class="data" id="scale"></div>
+<p class="compact">按透射率乘不透明度分配成像权重，计算同车激光共视区域的平均尺度。世界系与车体系均以三近邻估算初始标准差，实际值取断点的最大轴标准差。表中比例为世界系估算值超过车体系两倍的初始点及其后代所占的成像权重。</p>
+</section>
+<section><h2>高斯移动和增密资源</h2>
+<p>%%MECHANISM%%</p><div class="data" id="drift"></div>
+<p class="compact">统计两组共同保留的同一原始高斯 ID，距离单位为厘米。自身位移和最近同车种子距离都在车体坐标系内计算。第 600 步来自独立工程短跑，2K 与 5K 来自正式训练。</p>
+<div class="data" id="budget"></div>
+<p class="compact">α &gt; 5% 为单点计数。实际车身贡献按深度顺序使用透射率乘单点 α 累积。</p>
+</section>
+<section><h2>单变量对照</h2><div class="flow" role="img" aria-label="同一输入只改变车辆高斯初始学习率，分两组渲染三目，比较画质、几何、路面">
+<div class="node">三目图像 · 激光<br>位姿与初始点</div><i>→</i><div class="lineage"><div class="node">原版初始学习率 ×10</div><div class="node new">车辆中心改为 ×1</div></div><i>→</i><div class="node">共享三维场景<br>三台物理相机</div><i>→</i><div class="node">377 个同框裁剪<br>6,359 束共视激光</div><i>→</i><div class="node">画质 · 配准<br>深度 · 删车路面</div></div>
+<p class="para">%%NEXT%%</p><div id="source"><a href="README.md">实验说明</a><a href="design.json">干预定义</a><a href="quality_lr.json">5K 画质</a><a href="quality_lr_L10.json">10K 画质</a><a href="stage_geometry_L05.json">5K 几何</a><a href="stage_geometry_L10.json">10K 几何</a><a href="rescue_road_L10.json">路面覆盖</a><a href="scale_trace_10000.json">尺度追踪</a><a href="usage_10000.json">高斯分配</a><a href="../s1_vehicle_density_20261228/protocol.md">阶段协议</a></div></section>
+<footer><b>免责声明</b>　单场景、单次训练。OmniRe 40K 见过全部 597 张图，仅作外观参照。局部配准衡量二维偏移。裁剪含少量背景，单车层也会显示被遮挡部分。两处暗斑采用上轮选定的位置，独立于新结果。下游感知与驾驶未运行。</footer>
+</main>
+<script>const DATA=%%DATA%%;
+%%JS%%
+</script></body></html>
