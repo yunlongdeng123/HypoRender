@@ -1,0 +1,109 @@
+{
+ "status": "CPU_SYNTHETIC_ONLY",
+ "checks": {
+  "native_depth_exact": true,
+  "identical_moments_reproduce_native_loss": true,
+  "full_denominator": 153600,
+  "lambda_step1200": 0.08607079764250579,
+  "by_mode": {
+   "vehicles": {
+    "changed": 6,
+    "non_target_grad_changes": 0,
+    "target_grad_from_composite": 0,
+    "single_term": 7.268213084898889e-05
+   },
+   "actor": {
+    "changed": 6,
+    "non_target_grad_changes": 0,
+    "target_grad_from_composite": 0,
+    "single_term": 7.268213084898889e-05
+   },
+   "actor_conditional": {
+    "changed": 6,
+    "non_target_grad_changes": 0,
+    "target_grad_from_composite": 0,
+    "single_term": 6.643686356255785e-05
+   }
+  }
+ },
+ "compact": {
+  "z_grad": [
+   0.0,
+   0.30906619589859463,
+   0.23179964692394592,
+   0.0
+  ],
+  "opacity_grad": [
+   0.0,
+   -4.856199001221176,
+   -3.0458430383780613,
+   0.0
+  ],
+  "foreign_or_inactive_changed": false
+ },
+ "example": {
+  "target_z_m": 8.0,
+  "actor_z_m": 7.5,
+  "actor_alpha": 0.5,
+  "second_z_m": 12.0,
+  "second_alpha": 0.5,
+  "background_z_m": 16.0,
+  "background_alpha": 1.0,
+  "observation": "One isolated ray; analytic gradients of existing depth term with original area and step 1200 schedule.",
+  "modes": {
+   "scene": {
+    "predicted_m": 10.749999999999998,
+    "weighted_dL_d_target_z_m": 1.286071689175105e-07,
+    "weighted_dL_d_target_alpha": -1.6718931959276362e-06,
+    "weighted_dL_d_other_z_m": 6.430358445875525e-08,
+    "weighted_dL_d_static_z_m": 6.430358445875525e-08
+   },
+   "vehicles": {
+    "predicted_m": 11.99924605033834,
+    "weighted_dL_d_target_z_m": 1.8348541566534912e-07,
+    "weighted_dL_d_target_alpha": -2.751969953196784e-06,
+    "weighted_dL_d_other_z_m": 9.174270783267456e-08,
+    "weighted_dL_d_static_z_m": 0.0
+   },
+   "actor": {
+    "predicted_m": 14.997644129333297,
+    "weighted_dL_d_target_z_m": 2.642236692716884e-07,
+    "weighted_dL_d_target_alpha": -3.962732464503095e-06,
+    "weighted_dL_d_other_z_m": 0.0,
+    "weighted_dL_d_static_z_m": 0.0
+   },
+   "actor_conditional": {
+    "predicted_m": 7.5,
+    "weighted_dL_d_target_z_m": -5.284099684500023e-07,
+    "weighted_dL_d_target_alpha": 0.0,
+    "weighted_dL_d_other_z_m": 0.0,
+    "weighted_dL_d_static_z_m": 0.0
+   }
+  }
+ },
+ "schedule": {
+  "side_pixels": 347956,
+  "affected_views": 219,
+  "actor_views": 412,
+  "expected_extra_actor_passes_per_480_view_cycle": 412,
+  "expected_extra_union_passes": 0
+ },
+ "source_sha256": {
+  "/root/HypoRender/_remote/s1_vehicle_supervision_20261228/solo/test_cpu.py": "acb9540a4856d9fc37bc84148296f14b83bcc30ec7b2936d3b23f6e9a687f3df",
+  "/root/HypoRender/_remote/s1_vehicle_supervision_20261228/solo/layer_depth.py": "0a28e8694f00a0db58f7bc7abf20902826752d035b54e259a022ef2b1117981f",
+  "/root/HypoRender/_remote/s1_vehicle_supervision_20261228/side/manifest.json": "976607e75c5580fe047933258bde41d1712f9c8be6163805f21c1eae9801d6a4",
+  "/root/HypoRender/_remote/s1_vehicle_supervision_20261228/supervision.py": "2c8db55493c3d12c02d84a6280ef7e55a8e99661c7ac886ca21bd8e57624b62d",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/config_C.json": "d3c5a3399a306599a0786ff35ed9ccfa81da50a2abd4fb02996b0d931dc73578",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/train.py": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/rendering.py": "ef666039431cf1a238acad2e4d85e92e5efb21e754386c668df70947a3728468",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/common.py": "dd83f0b9a072cab5415699a2acf41a888240f007e0721d12c64226d449e8e9f1",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/base_code/editable_models.py": "30615c55880e615e7c1e4181a84350d20024bd4a6e96d98dd7ea96a606aebe14",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/base_code/pair_render.py": "252ece576d1b3d8574ccdb780685fb904c801791d5827d512602e1669c8978cc",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/base_code/pair_losses.py": "4eb6e773316c1f50f0ff559ee3616aacb48b337e863ff6c0d4ace00bd5635b6d",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/engine/utils/paper_losses.py": "c56580cb502c8722c090dc8ae94b432f0ccd81d8811daa90f81b701a350053d8",
+  "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/engine/utils/hybrid30k_losses.py": "f324f08662f02f7ee1e57e738c7cf3262e9c553f401fe6c06d0e9fa8cd15b837",
+  "/root/autodl-tmp/drivingeditor_repro/deps/diff-gaussian-rasterization/cuda_rasterizer/config.h": "f2112ec23236cabbd32ff4e70765fccd7e66bb5ce9664acf40339b0189b4ab62",
+  "/root/autodl-tmp/drivingeditor_repro/deps/diff-gaussian-rasterization/cuda_rasterizer/backward.cu": "ab6bffce4fe0c9faae112db0de6600fc4b17ca0010e5af653ffe113f0f956fc1",
+  "/root/autodl-tmp/drivingeditor_repro/deps/diff-gaussian-rasterization/rasterize_points.cu": "f965ec0d7e75a89dbeff7dbfc8382c15aa4d6feb7cf5adf05bdcb61ce5550874"
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "status": "PASS",
+ "count": 480,
+ "checkpoint_meta": "0a7dd187cdbcbb404482fac40c636ea86dbe62fd54b0ac439ea7b6a23ab62032",
+ "scale": 0.018849925866127507,
+ "targets": {
+  "A": {
+   "n": 0,
+   "masked": 0,
+   "filled": 0,
+   "a3": 0,
+   "a17": 0,
+   "views": 480,
+   "changed": 0
+  },
+  "F1": {
+   "n": 7844,
+   "masked": 0,
+   "filled": 0,
+   "a3": 1511,
+   "a17": 1491,
+   "views": 480,
+   "changed": 148
+  },
+  "F2": {
+   "n": 2809,
+   "masked": 0,
+   "filled": 0,
+   "a3": 1256,
+   "a17": 1221,
+   "views": 480,
+   "changed": 61
+  },
+  "S1": {
+   "n": 1749,
+   "masked": 1749,
+   "filled": 0,
+   "a3": 392,
+   "a17": 478,
+   "views": 480,
+   "changed": 192
+  },
+  "S2": {
+   "n": 347956,
+   "masked": 1749,
+   "filled": 346207,
+   "a3": 221668,
+   "a17": 30607,
+   "views": 480,
+   "changed": 219
+  },
+  "S3": {
+   "n": 347956,
+   "masked": 1749,
+   "filled": 347956,
+   "a3": 221668,
+   "a17": 30607,
+   "views": 480,
+   "changed": 219
+  }
+ },
+ "cases": [
+  {
+   "cam": "CAM_FRONT",
+   "raw": 45,
+   "arm": "baseline",
+   "changed": 0,
+   "loss": 8.748888969421387,
+   "rgb": 0.036717116832733154,
+   "geo": 0.5002864003181458
+  },
+  {
+   "cam": "CAM_FRONT",
+   "raw": 45,
+   "arm": "A",
+   "changed": 0,
+   "loss": 8.748888969421387,
+   "rgb": 0.036717116832733154,
+   "geo": 0.5002864003181458
+  },
+  {
+   "cam": "CAM_FRONT",
+   "raw": 45,
+   "arm": "F1",
+   "changed": 552,
+   "loss": 8.733038902282715,
+   "rgb": 0.036717116832733154,
+   "geo": 0.5002864003181458
+  },
+  {
+   "cam": "CAM_FRONT",
+   "raw": 45,
+   "arm": "F2",
+   "changed": 489,
+   "loss": 8.74437427520752,
+   "rgb": 0.036717116832733154,
+   "geo": 0.49577099084854126
+  },
+  {
+   "cam": "CAM_FRONT_LEFT",
+   "raw": 167,
+   "arm": "baseline",
+   "changed": 0,
+   "loss": 7.926743030548096,
+   "rgb": 0.0338783860206604,
+   "geo": 0.5938908457756042
+  },
+  {
+   "cam": "CAM_FRONT_LEFT",
+   "raw": 167,
+   "arm": "A",
+   "changed": 0,
+   "loss": 7.926743030548096,
+   "rgb": 0.0338783860206604,
+   "geo": 0.5938908457756042
+  },
+  {
+   "cam": "CAM_FRONT_LEFT",
+   "raw": 167,
+   "arm": "S1",
+   "changed": 43,
+   "loss": 7.926691055297852,
+   "rgb": 0.0338783860206604,
+   "geo": 0.5938908457756042
+  },
+  {
+   "cam": "CAM_FRONT_LEFT",
+   "raw": 167,
+   "arm": "S2",
+   "changed": 2146,
+   "loss": 7.927834987640381,
+   "rgb": 0.0338783860206604,
+   "geo": 0.5938908457756042
+  },
+  {
+   "cam": "CAM_FRONT_LEFT",
+   "raw": 167,
+   "arm": "S3",
+   "changed": 2146,
+   "loss": 7.927860736846924,
+   "rgb": 0.0338783860206604,
+   "geo": 0.5938908457756042
+  },
+  {
+   "cam": "CAM_FRONT_RIGHT",
+   "raw": 95,
+   "arm": "baseline",
+   "changed": 0,
+   "loss": 12.712728500366211,
+   "rgb": 0.03677573800086975,
+   "geo": 0.6627938747406006
+  },
+  {
+   "cam": "CAM_FRONT_RIGHT",
+   "raw": 95,
+   "arm": "A",
+   "changed": 0,
+   "loss": 12.712728500366211,
+   "rgb": 0.03677573800086975,
+   "geo": 0.6627938747406006
+  },
+  {
+   "cam": "CAM_FRONT_RIGHT",
+   "raw": 95,
+   "arm": "S1",
+   "changed": 8,
+   "loss": 12.712719917297363,
+   "rgb": 0.03677573800086975,
+   "geo": 0.6627938747406006
+  },
+  {
+   "cam": "CAM_FRONT_RIGHT",
+   "raw": 95,
+   "arm": "S2",
+   "changed": 2948,
+   "loss": 12.723432540893555,
+   "rgb": 0.03677573800086975,
+   "geo": 0.6627938747406006
+  },
+  {
+   "cam": "CAM_FRONT_RIGHT",
+   "raw": 95,
+   "arm": "S3",
+   "changed": 2948,
+   "loss": 12.723457336425781,
+   "rgb": 0.03677573800086975,
+   "geo": 0.6627938747406006
+  }
+ ],
+ "description": "480 actual observations checked across disabled and five settings. Paired loss/gradient CPU replay uses synthetic renderer tensors and real supervision. No CUDA, training or model updates.",
+ "sources": {
+  "validate.py": "dc65986ccece93aaeffad1d8bdc510f96336f30a3ef2f0804b597b11db7ad3bd",
+  "supervision.py": "2c8db55493c3d12c02d84a6280ef7e55a8e99661c7ac886ca21bd8e57624b62d",
+  "front/make.py": "4057bd51a830ece4754e571a3850ab942933adb4f295ebdaa23ce775b9ef16c5",
+  "side/prepare.py": "1afcb1b4ebdbc5fec75075fcd8c7f3eb1be84decb16ebdb80e836fe945cf029c"
+ },
+ "memory_kib": 2878112
+}

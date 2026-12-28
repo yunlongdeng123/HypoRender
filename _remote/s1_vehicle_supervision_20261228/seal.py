@@ -1,0 +1,38 @@
+"""Seal completed remote-only states. Keep active runs and recoverable milestones on SSD."""
+from launch import J,B,ARMS,read,save,sha,sys,base,B9
+import shutil
+sys.path.insert(0,str(B9))
+import archive as a
+a.J=J
+a.disk=lambda:a.mount().parent/B.name
+def seal(tag):
+    assert tag in (*ARMS,'test')
+    folder=J/tag/'job'
+    smoke=tag=='test'
+    stamp=folder/('passed.json' if smoke else 'complete.json')
+    pin=sha(stamp)
+    proofs={}
+    if not smoke:
+        assert read(stamp)['sha256']==read(J/'score'/tag/'manifest.json')['checkpoint']
+        assert read(stamp)['gate']==sha(J/'test/job/passed.json')
+    else:assert read(folder.parent/'coverage.json')['pass_sha']==pin
+    for p in sorted(folder.rglob('*.pt')):
+        if not p.with_suffix('.pt.json').is_file():continue
+        # Only inactive, verified probes and intermediate rolling snapshots
+        # switch to a verified cloud reference, never live rolling states.
+        link=not smoke and (p.parent.name=='rolling' or p.name=='restore_probe_complete.pt')
+        proofs[str(p.relative_to(J))]=a.archive(p,link)
+        print('archived',p,flush=True)
+    assert len(proofs)>3
+    meta=a.disk()/'meta'/pin
+    paths=[stamp,folder/'binding.json',J/'ready.json',B/'launch.py',B/'supervision.py',B/'cpu.json',B/'score/bridge.py',
+           *[B/s/'manifest.json' for s in ('front','side')],*[p for p in folder.glob('*/*') if p.name in (
+          'finished.json','steps.jsonl','confidence_receipt.json','intervention.json','restore.json','init_applied.json','effective_protocol.json','transform.json')]]
+    if not smoke:paths.extend([folder/'timeline.json',J/'score'/tag/'manifest.json'])
+    for p in paths:
+        rel=('code/'+str(p.relative_to(B))) if p.is_relative_to(B) else str(p.relative_to(J))
+        proofs[rel]=a.put(p,meta/rel)
+    path=folder.parent/'archive.json'
+    save(path,dict(stamp=pin,boot=a.boot(),files=proofs,free=shutil.disk_usage(J).free))
+    print('ARCHIVE PASS',tag,sha(path))
+if __name__=='__main__':seal(sys.argv[1])
