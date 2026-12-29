@@ -1,0 +1,1709 @@
+{
+ "status": "PASS",
+ "tag": "U10",
+ "training_only": true,
+ "raw": [
+  197,
+  198
+ ],
+ "views": 6,
+ "resolution": [
+  960,
+  640
+ ],
+ "actor": "a18",
+ "label_id": 19,
+ "track": "ZhAu9aP292jvEwe8VV0kAg",
+ "gaussians": 7,
+ "actor_gaussians_present": true,
+ "max_opacity": 0.015666745603084564,
+ "opacity_above_05": 0,
+ "median_largest_sigma_m": 0.4158124625682831,
+ "shadow_strength": 0.0,
+ "totals": {
+  "full_u8_changed": 602,
+  "actor_u8_changed": 128,
+  "full_max_delta": 0.043658822774887085,
+  "visible_peak": 0.08877310901880264
+ },
+ "rows": [
+  {
+   "raw": 197,
+   "camera": "CAM_FRONT",
+   "train": true,
+   "proxy_xyxy_960": [
+    305,
+    348,
+    343,
+    376
+   ],
+   "actor_mask_480": 54,
+   "projected_label_pixels_480": 90,
+   "lidar_points_in_box": 0,
+   "box_near_far_m": [
+    74.27757872148013,
+    78.66624373053074
+   ],
+   "valid_pixels": 613874,
+   "proxy_in_projected_box": 114,
+   "time": 1.9710296344757081,
+   "gt_sha256": "4ffc808204c689a57dd662f2f0c77e5f0785b0753a941c0cb297d7536338613d",
+   "pose_available": true,
+   "alpha_source": "isolated render",
+   "stats": {
+    "full": {
+     "pixels": 614400,
+     "isolated": {
+      "max": 0.0898304358124733,
+      "sum": 13.19382063485682,
+      "nonzero": 342,
+      "ge01": 308,
+      "ge05": 108,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.08877310901880264,
+      "sum": 10.810183275640156,
+      "nonzero": 342,
+      "ge01": 257,
+      "ge05": 89,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9996359944343567,
+      "sum": 265346.6308596039,
+      "nonzero": 571861,
+      "ge01": 520983,
+      "ge05": 503867,
+      "ge50": 232600
+     },
+     "other_actors": {
+      "max": 0.9999025464057922,
+      "sum": 103129.92889905437,
+      "nonzero": 137117,
+      "ge01": 117323,
+      "ge05": 108727,
+      "ge50": 102981
+     },
+     "full_vs_removed": {
+      "mae": 7.346511976922759e-06,
+      "max": 0.04331204295158386,
+      "sum": 13.541090875864029,
+      "rgb255_mae": 0.0018733605541153035,
+      "rgb255_max": 11.044570952653885,
+      "nonzero_pixels": 342,
+      "ge_one_level": 264,
+      "changed_u8": 294,
+      "max_u8": 11
+     },
+     "body_only": {
+      "mae": 7.346511976922759e-06,
+      "max": 0.04331204295158386,
+      "sum": 13.541090875864029,
+      "rgb255_mae": 0.0018733605541153035,
+      "rgb255_max": 11.044570952653885,
+      "nonzero_pixels": 342,
+      "ge_one_level": 264,
+      "changed_u8": 294,
+      "max_u8": 11
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.017633679644067306,
+      "max": 0.6928819417953491,
+      "sum": 32502.398319944856,
+      "rgb255_mae": 4.496588309237163,
+      "rgb255_max": 176.68489515781403,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 554314,
+      "changed_u8": 603080,
+      "max_u8": 177
+     },
+     "removed_vs_real": {
+      "mae": 0.01764049452284079,
+      "max": 0.6928819417953491,
+      "sum": 32514.959504500148,
+      "rgb255_mae": 4.498326103324402,
+      "rgb255_max": 176.68489515781403,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 554314,
+      "changed_u8": 603080,
+      "max_u8": 177
+     }
+    },
+    "valid": {
+     "pixels": 613874,
+     "isolated": {
+      "max": 0.0898304358124733,
+      "sum": 13.19382063485682,
+      "nonzero": 342,
+      "ge01": 308,
+      "ge05": 108,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.08877310901880264,
+      "sum": 10.810183275640156,
+      "nonzero": 342,
+      "ge01": 257,
+      "ge05": 89,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9996359944343567,
+      "sum": 265075.96756459563,
+      "nonzero": 571335,
+      "ge01": 520457,
+      "ge05": 503341,
+      "ge50": 232320
+     },
+     "other_actors": {
+      "max": 0.9999025464057922,
+      "sum": 103114.84981746746,
+      "nonzero": 136881,
+      "ge01": 117210,
+      "ge05": 108656,
+      "ge50": 102970
+     },
+     "full_vs_removed": {
+      "mae": 7.35280686040025e-06,
+      "max": 0.04331204295158386,
+      "sum": 13.541090875864029,
+      "rgb255_mae": 0.0018749657494020638,
+      "rgb255_max": 11.044570952653885,
+      "nonzero_pixels": 342,
+      "ge_one_level": 264,
+      "changed_u8": 294,
+      "max_u8": 11
+     },
+     "body_only": {
+      "mae": 7.35280686040025e-06,
+      "max": 0.04331204295158386,
+      "sum": 13.541090875864029,
+      "rgb255_mae": 0.0018749657494020638,
+      "rgb255_max": 11.044570952653885,
+      "nonzero_pixels": 342,
+      "ge_one_level": 264,
+      "changed_u8": 294,
+      "max_u8": 11
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.017598499006982408,
+      "max": 0.6928819417953491,
+      "sum": 32409.782938236953,
+      "rgb255_mae": 4.4876172467805135,
+      "rgb255_max": 176.68489515781403,
+      "nonzero_pixels": 613874,
+      "ge_one_level": 553788,
+      "changed_u8": 602554,
+      "max_u8": 177
+     },
+     "removed_vs_real": {
+      "mae": 0.017605319725107673,
+      "max": 0.6928819417953491,
+      "sum": 32422.344122792245,
+      "rgb255_mae": 4.489356529902457,
+      "rgb255_max": 176.68489515781403,
+      "nonzero_pixels": 613874,
+      "ge_one_level": 553788,
+      "changed_u8": 602554,
+      "max_u8": 177
+     }
+    },
+    "projected_box": {
+     "pixels": 1064,
+     "isolated": {
+      "max": 0.0898304358124733,
+      "sum": 13.19382063485682,
+      "nonzero": 342,
+      "ge01": 308,
+      "ge05": 108,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.08877310901880264,
+      "sum": 10.810183275640156,
+      "nonzero": 342,
+      "ge01": 257,
+      "ge05": 89,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.6305292248725891,
+      "sum": 131.37762179838091,
+      "nonzero": 907,
+      "ge01": 526,
+      "ge05": 420,
+      "ge50": 53
+     },
+     "other_actors": {
+      "max": 0.9990960359573364,
+      "sum": 598.7679144912399,
+      "nonzero": 708,
+      "ge01": 689,
+      "ge05": 647,
+      "ge50": 614
+     },
+     "full_vs_removed": {
+      "mae": 0.004242196389681713,
+      "max": 0.04331204295158386,
+      "sum": 13.541090875864029,
+      "rgb255_mae": 1.081760079368837,
+      "rgb255_max": 11.044570952653885,
+      "nonzero_pixels": 342,
+      "ge_one_level": 264,
+      "changed_u8": 294,
+      "max_u8": 11
+     },
+     "body_only": {
+      "mae": 0.004242196389681713,
+      "max": 0.04331204295158386,
+      "sum": 13.541090875864029,
+      "rgb255_mae": 1.081760079368837,
+      "rgb255_max": 11.044570952653885,
+      "nonzero_pixels": 342,
+      "ge_one_level": 264,
+      "changed_u8": 294,
+      "max_u8": 11
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.08111251624494226,
+      "max": 0.38117721304297447,
+      "sum": 258.9111518538557,
+      "rgb255_mae": 20.683691642460275,
+      "rgb255_max": 97.20018932595849,
+      "nonzero_pixels": 1064,
+      "ge_one_level": 1050,
+      "changed_u8": 1061,
+      "max_u8": 97
+     },
+     "removed_vs_real": {
+      "mae": 0.08504772443895608,
+      "max": 0.4063280448317528,
+      "sum": 271.47233640914783,
+      "rgb255_mae": 21.687169731933803,
+      "rgb255_max": 103.61365143209696,
+      "nonzero_pixels": 1064,
+      "ge_one_level": 1050,
+      "changed_u8": 1061,
+      "max_u8": 104
+     }
+    },
+    "actor_proxy": {
+     "pixels": 216,
+     "isolated": {
+      "max": 0.053488511592149734,
+      "sum": 1.3893875451758504,
+      "nonzero": 56,
+      "ge01": 48,
+      "ge05": 4,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.05224904417991638,
+      "sum": 1.2406065040268004,
+      "nonzero": 56,
+      "ge01": 45,
+      "ge05": 4,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.6307162046432495,
+      "sum": 70.18734579347074,
+      "nonzero": 216,
+      "ge01": 216,
+      "ge05": 198,
+      "ge50": 45
+     },
+     "other_actors": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "full_vs_removed": {
+      "mae": 0.002480260199970669,
+      "max": 0.025960773229599,
+      "sum": 1.6072086095809937,
+      "rgb255_mae": 0.6324663509925206,
+      "rgb255_max": 6.619997173547745,
+      "nonzero_pixels": 56,
+      "ge_one_level": 47,
+      "changed_u8": 51,
+      "max_u8": 7
+     },
+     "body_only": {
+      "mae": 0.002480260199970669,
+      "max": 0.025960773229599,
+      "sum": 1.6072086095809937,
+      "rgb255_mae": 0.6324663509925206,
+      "rgb255_max": 6.619997173547745,
+      "nonzero_pixels": 56,
+      "ge_one_level": 47,
+      "changed_u8": 51,
+      "max_u8": 7
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.14623214664041168,
+      "max": 0.38586148247122765,
+      "sum": 94.75843102298677,
+      "rgb255_mae": 37.289197393304974,
+      "rgb255_max": 98.39467803016305,
+      "nonzero_pixels": 216,
+      "ge_one_level": 216,
+      "changed_u8": 216,
+      "max_u8": 98
+     },
+     "removed_vs_real": {
+      "mae": 0.14848496158676291,
+      "max": 0.4063280448317528,
+      "sum": 96.21825510822237,
+      "rgb255_mae": 37.863665204624546,
+      "rgb255_max": 103.61365143209696,
+      "nonzero_pixels": 216,
+      "ge_one_level": 216,
+      "changed_u8": 216,
+      "max_u8": 104
+     }
+    }
+   }
+  },
+  {
+   "raw": 197,
+   "camera": "CAM_FRONT_LEFT",
+   "train": true,
+   "proxy_xyxy_960": [
+    1229,
+    339,
+    1284,
+    374
+   ],
+   "actor_mask_480": 0,
+   "projected_label_pixels_480": 0,
+   "lidar_points_in_box": 0,
+   "box_near_far_m": [
+    59.93526288952548,
+    64.4677259008607
+   ],
+   "valid_pixels": 613979,
+   "proxy_in_projected_box": 0,
+   "time": 1.9670296382904056,
+   "gt_sha256": "1b59e843b9ab89162d475b62848396623fbb10dd1a09051fcd189555de0c7bc0",
+   "pose_available": true,
+   "alpha_source": "isolated render",
+   "stats": {
+    "full": {
+     "pixels": 614400,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9986560940742493,
+      "sum": 338949.8359574266,
+      "nonzero": 589829,
+      "ge01": 576122,
+      "ge05": 543827,
+      "ge50": 356673
+     },
+     "other_actors": {
+      "max": 0.9999017715454102,
+      "sum": 32239.8552793524,
+      "nonzero": 46048,
+      "ge01": 43812,
+      "ge05": 40514,
+      "ge50": 32863
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.020167165468145513,
+      "max": 0.7778719365596771,
+      "sum": 37172.11939088581,
+      "rgb255_mae": 5.142627194377106,
+      "rgb255_max": 198.35734382271767,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 579876,
+      "changed_u8": 609064,
+      "max_u8": 198
+     },
+     "removed_vs_real": {
+      "mae": 0.020167165468145513,
+      "max": 0.7778719365596771,
+      "sum": 37172.11939088581,
+      "rgb255_mae": 5.142627194377106,
+      "rgb255_max": 198.35734382271767,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 579876,
+      "changed_u8": 609064,
+      "max_u8": 198
+     }
+    },
+    "valid": {
+     "pixels": 613979,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9986560940742493,
+      "sum": 338596.87087454274,
+      "nonzero": 589408,
+      "ge01": 575701,
+      "ge05": 543406,
+      "ge50": 356252
+     },
+     "other_actors": {
+      "max": 0.9999017715454102,
+      "sum": 32239.8552793524,
+      "nonzero": 46048,
+      "ge01": 43812,
+      "ge05": 40514,
+      "ge50": 32863
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.019976417617431543,
+      "max": 0.7778719365596771,
+      "sum": 36795.302736999,
+      "rgb255_mae": 5.093986492445043,
+      "rgb255_max": 198.35734382271767,
+      "nonzero_pixels": 613979,
+      "ge_one_level": 579455,
+      "changed_u8": 608643,
+      "max_u8": 198
+     },
+     "removed_vs_real": {
+      "mae": 0.019976417617431543,
+      "max": 0.7778719365596771,
+      "sum": 36795.302736999,
+      "rgb255_mae": 5.093986492445043,
+      "rgb255_max": 198.35734382271767,
+      "nonzero_pixels": 613979,
+      "ge_one_level": 579455,
+      "changed_u8": 608643,
+      "max_u8": 198
+     }
+    },
+    "projected_box": {
+     "pixels": 0
+    },
+    "actor_proxy": {
+     "pixels": 0
+    }
+   }
+  },
+  {
+   "raw": 197,
+   "camera": "CAM_FRONT_RIGHT",
+   "train": true,
+   "proxy_xyxy_960": [
+    -988,
+    341,
+    -886,
+    389
+   ],
+   "actor_mask_480": 0,
+   "projected_label_pixels_480": 0,
+   "lidar_points_in_box": 0,
+   "box_near_far_m": [
+    43.9170233509423,
+    48.44601666435922
+   ],
+   "valid_pixels": 614124,
+   "proxy_in_projected_box": 0,
+   "time": 1.9730297279357911,
+   "gt_sha256": "c90a54d6f4112277d0d322728c465da3c3b6cd48dbe50a175017d93cff8aba60",
+   "pose_available": true,
+   "alpha_source": "isolated render",
+   "stats": {
+    "full": {
+     "pixels": 614400,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9999024271965027,
+      "sum": 365037.3455650727,
+      "nonzero": 588053,
+      "ge01": 532063,
+      "ge05": 525676,
+      "ge50": 348492
+     },
+     "other_actors": {
+      "max": 0.9999019503593445,
+      "sum": 96017.86119628279,
+      "nonzero": 134096,
+      "ge01": 121124,
+      "ge05": 106461,
+      "ge50": 95559
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.024415009525212857,
+      "max": 0.6585045158863068,
+      "sum": 45001.74555687234,
+      "rgb255_mae": 6.2258274289292785,
+      "rgb255_max": 167.91865155100822,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 578290,
+      "changed_u8": 607883,
+      "max_u8": 168
+     },
+     "removed_vs_real": {
+      "mae": 0.024415009525212857,
+      "max": 0.6585045158863068,
+      "sum": 45001.74555687234,
+      "rgb255_mae": 6.2258274289292785,
+      "rgb255_max": 167.91865155100822,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 578290,
+      "changed_u8": 607883,
+      "max_u8": 168
+     }
+    },
+    "valid": {
+     "pixels": 614124,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9999024271965027,
+      "sum": 364936.1127504926,
+      "nonzero": 587777,
+      "ge01": 531787,
+      "ge05": 525400,
+      "ge50": 348492
+     },
+     "other_actors": {
+      "max": 0.9999019503593445,
+      "sum": 96017.86119628279,
+      "nonzero": 134096,
+      "ge01": 121124,
+      "ge05": 106461,
+      "ge50": 95559
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.02438079867632839,
+      "max": 0.6585045158863068,
+      "sum": 44918.50081890449,
+      "rgb255_mae": 6.21710366246374,
+      "rgb255_max": 167.91865155100822,
+      "nonzero_pixels": 614124,
+      "ge_one_level": 578014,
+      "changed_u8": 607607,
+      "max_u8": 168
+     },
+     "removed_vs_real": {
+      "mae": 0.02438079867632839,
+      "max": 0.6585045158863068,
+      "sum": 44918.50081890449,
+      "rgb255_mae": 6.21710366246374,
+      "rgb255_max": 167.91865155100822,
+      "nonzero_pixels": 614124,
+      "ge_one_level": 578014,
+      "changed_u8": 607607,
+      "max_u8": 168
+     }
+    },
+    "projected_box": {
+     "pixels": 0
+    },
+    "actor_proxy": {
+     "pixels": 0
+    }
+   }
+  },
+  {
+   "raw": 198,
+   "camera": "CAM_FRONT",
+   "train": true,
+   "proxy_xyxy_960": [
+    303,
+    348,
+    341,
+    377
+   ],
+   "actor_mask_480": 68,
+   "projected_label_pixels_480": 108,
+   "lidar_points_in_box": 7,
+   "box_near_far_m": [
+    73.42478277716427,
+    77.81339009844842
+   ],
+   "valid_pixels": 613874,
+   "proxy_in_projected_box": 162,
+   "time": 1.991029901504517,
+   "gt_sha256": "8c1545cbf55a28992a54a991fc7cfb0825044988e4ef1a7eec254465ec5a3617",
+   "pose_available": true,
+   "alpha_source": "isolated render",
+   "stats": {
+    "full": {
+     "pixels": 614400,
+     "isolated": {
+      "max": 0.08984652906656265,
+      "sum": 13.362207347527146,
+      "nonzero": 344,
+      "ge01": 312,
+      "ge05": 108,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.08869992941617966,
+      "sum": 11.253949891835873,
+      "nonzero": 344,
+      "ge01": 266,
+      "ge05": 91,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9996259808540344,
+      "sum": 265460.3795146429,
+      "nonzero": 571873,
+      "ge01": 520989,
+      "ge05": 503834,
+      "ge50": 232692
+     },
+     "other_actors": {
+      "max": 0.9999020099639893,
+      "sum": 103143.09858130268,
+      "nonzero": 137133,
+      "ge01": 117324,
+      "ge05": 108705,
+      "ge50": 102969
+     },
+     "full_vs_removed": {
+      "mae": 7.603785537260895e-06,
+      "max": 0.043658822774887085,
+      "sum": 14.015297502279282,
+      "rgb255_mae": 0.0019389653120015283,
+      "rgb255_max": 11.132999807596207,
+      "nonzero_pixels": 344,
+      "ge_one_level": 275,
+      "changed_u8": 308,
+      "max_u8": 11
+     },
+     "body_only": {
+      "mae": 7.603785537260895e-06,
+      "max": 0.043658822774887085,
+      "sum": 14.015297502279282,
+      "rgb255_mae": 0.0019389653120015283,
+      "rgb255_max": 11.132999807596207,
+      "nonzero_pixels": 344,
+      "ge_one_level": 275,
+      "changed_u8": 308,
+      "max_u8": 11
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.018216503444665983,
+      "max": 0.6661192029714584,
+      "sum": 33576.65914920834,
+      "rgb255_mae": 4.6452083783898255,
+      "rgb255_max": 169.8603967577219,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 554176,
+      "changed_u8": 603237,
+      "max_u8": 170
+     },
+     "removed_vs_real": {
+      "mae": 0.01822336924898246,
+      "max": 0.6661192029714584,
+      "sum": 33589.31419972447,
+      "rgb255_mae": 4.646959158490527,
+      "rgb255_max": 169.8603967577219,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 554176,
+      "changed_u8": 603237,
+      "max_u8": 170
+     }
+    },
+    "valid": {
+     "pixels": 613874,
+     "isolated": {
+      "max": 0.08984652906656265,
+      "sum": 13.362207347527146,
+      "nonzero": 344,
+      "ge01": 312,
+      "ge05": 108,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.08869992941617966,
+      "sum": 11.253949891835873,
+      "nonzero": 344,
+      "ge01": 266,
+      "ge05": 91,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9996259808540344,
+      "sum": 265187.29778893373,
+      "nonzero": 571347,
+      "ge01": 520463,
+      "ge05": 503308,
+      "ge50": 232411
+     },
+     "other_actors": {
+      "max": 0.9999020099639893,
+      "sum": 103130.2019786411,
+      "nonzero": 136909,
+      "ge01": 117213,
+      "ge05": 108663,
+      "ge50": 102958
+     },
+     "full_vs_removed": {
+      "mae": 7.6103008664532035e-06,
+      "max": 0.043658822774887085,
+      "sum": 14.015297502279282,
+      "rgb255_mae": 0.001940626720945567,
+      "rgb255_max": 11.132999807596207,
+      "nonzero_pixels": 344,
+      "ge_one_level": 275,
+      "changed_u8": 308,
+      "max_u8": 11
+     },
+     "body_only": {
+      "mae": 7.6103008664532035e-06,
+      "max": 0.043658822774887085,
+      "sum": 14.015297502279282,
+      "rgb255_mae": 0.001940626720945567,
+      "rgb255_max": 11.132999807596207,
+      "nonzero_pixels": 344,
+      "ge_one_level": 275,
+      "changed_u8": 308,
+      "max_u8": 11
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.0181817236614442,
+      "max": 0.6661192029714584,
+      "sum": 33483.86229283619,
+      "rgb255_mae": 4.636339533668271,
+      "rgb255_max": 169.8603967577219,
+      "nonzero_pixels": 613874,
+      "ge_one_level": 553652,
+      "changed_u8": 602711,
+      "max_u8": 170
+     },
+     "removed_vs_real": {
+      "mae": 0.018188595348748178,
+      "max": 0.6661192029714584,
+      "sum": 33496.517343352316,
+      "rgb255_mae": 4.638091813930785,
+      "rgb255_max": 169.8603967577219,
+      "nonzero_pixels": 613874,
+      "ge_one_level": 553652,
+      "changed_u8": 602711,
+      "max_u8": 170
+     }
+    },
+    "projected_box": {
+     "pixels": 1102,
+     "isolated": {
+      "max": 0.08984652906656265,
+      "sum": 13.362207347527146,
+      "nonzero": 344,
+      "ge01": 312,
+      "ge05": 108,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.08869992941617966,
+      "sum": 11.253949891835873,
+      "nonzero": 344,
+      "ge01": 266,
+      "ge05": 91,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.7728538513183594,
+      "sum": 155.69597890170007,
+      "nonzero": 959,
+      "ge01": 582,
+      "ge05": 484,
+      "ge50": 67
+     },
+     "other_actors": {
+      "max": 0.9990318417549133,
+      "sum": 574.4612183016725,
+      "nonzero": 685,
+      "ge01": 663,
+      "ge05": 622,
+      "ge50": 591
+     },
+     "full_vs_removed": {
+      "mae": 0.004239351936563606,
+      "max": 0.043658822774887085,
+      "sum": 14.015297502279282,
+      "rgb255_mae": 1.0810347438237196,
+      "rgb255_max": 11.132999807596207,
+      "nonzero_pixels": 344,
+      "ge_one_level": 275,
+      "changed_u8": 308,
+      "max_u8": 11
+     },
+     "body_only": {
+      "mae": 0.004239351936563606,
+      "max": 0.043658822774887085,
+      "sum": 14.015297502279282,
+      "rgb255_mae": 1.0810347438237196,
+      "rgb255_max": 11.132999807596207,
+      "nonzero_pixels": 344,
+      "ge_one_level": 275,
+      "changed_u8": 308,
+      "max_u8": 11
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.08787124929400313,
+      "max": 0.3827594444155693,
+      "sum": 290.50235016597435,
+      "rgb255_mae": 22.407168569970796,
+      "rgb255_max": 97.60365832597017,
+      "nonzero_pixels": 1102,
+      "ge_one_level": 1098,
+      "changed_u8": 1101,
+      "max_u8": 98
+     },
+     "removed_vs_real": {
+      "mae": 0.09169915326137414,
+      "max": 0.3864816948771477,
+      "sum": 303.1574006821029,
+      "rgb255_mae": 23.383284081650405,
+      "rgb255_max": 98.55283219367266,
+      "nonzero_pixels": 1102,
+      "ge_one_level": 1098,
+      "changed_u8": 1101,
+      "max_u8": 99
+     }
+    },
+    "actor_proxy": {
+     "pixels": 272,
+     "isolated": {
+      "max": 0.06653846800327301,
+      "sum": 2.4045161991380155,
+      "nonzero": 80,
+      "ge01": 73,
+      "ge05": 14,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.06501957029104233,
+      "sum": 2.137458681128919,
+      "nonzero": 80,
+      "ge01": 67,
+      "ge05": 12,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.632270336151123,
+      "sum": 88.72755526937544,
+      "nonzero": 272,
+      "ge01": 272,
+      "ge05": 255,
+      "ge50": 46
+     },
+     "other_actors": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "full_vs_removed": {
+      "mae": 0.003331096952452379,
+      "max": 0.03210154175758362,
+      "sum": 2.7181751132011414,
+      "rgb255_mae": 0.8494297228753567,
+      "rgb255_max": 8.185893148183823,
+      "nonzero_pixels": 80,
+      "ge_one_level": 71,
+      "changed_u8": 77,
+      "max_u8": 8
+     },
+     "body_only": {
+      "mae": 0.003331096952452379,
+      "max": 0.03210154175758362,
+      "sum": 2.7181751132011414,
+      "rgb255_mae": 0.8494297228753567,
+      "rgb255_max": 8.185893148183823,
+      "nonzero_pixels": 80,
+      "ge_one_level": 71,
+      "changed_u8": 77,
+      "max_u8": 8
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.15071989026596294,
+      "max": 0.3876878544688225,
+      "sum": 122.98743045702577,
+      "rgb255_mae": 38.43357201782055,
+      "rgb255_max": 98.86040288954973,
+      "nonzero_pixels": 272,
+      "ge_one_level": 272,
+      "changed_u8": 272,
+      "max_u8": 99
+     },
+     "removed_vs_real": {
+      "mae": 0.1535388698810529,
+      "max": 0.3876878544688225,
+      "sum": 125.28771782293916,
+      "rgb255_mae": 39.15241181966849,
+      "rgb255_max": 98.86040288954973,
+      "nonzero_pixels": 272,
+      "ge_one_level": 272,
+      "changed_u8": 272,
+      "max_u8": 99
+     }
+    }
+   }
+  },
+  {
+   "raw": 198,
+   "camera": "CAM_FRONT_LEFT",
+   "train": true,
+   "proxy_xyxy_960": [
+    1226,
+    339,
+    1282,
+    375
+   ],
+   "actor_mask_480": 0,
+   "projected_label_pixels_480": 0,
+   "lidar_points_in_box": 7,
+   "box_near_far_m": [
+    59.32959897525235,
+    63.86236114055099
+   ],
+   "valid_pixels": 613979,
+   "proxy_in_projected_box": 0,
+   "time": 1.987029905319214,
+   "gt_sha256": "74e9eac0c800fa1acd06c55738868cdf41f40ab137df2a53d991862ddec64896",
+   "pose_available": true,
+   "alpha_source": "isolated render",
+   "stats": {
+    "full": {
+     "pixels": 614400,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9986577033996582,
+      "sum": 338442.7250243498,
+      "nonzero": 589392,
+      "ge01": 575358,
+      "ge05": 543273,
+      "ge50": 356313
+     },
+     "other_actors": {
+      "max": 0.9999018311500549,
+      "sum": 33229.83153929282,
+      "nonzero": 47480,
+      "ge01": 45184,
+      "ge05": 41797,
+      "ge50": 33895
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.02101831357504883,
+      "max": 0.8025105148553848,
+      "sum": 38740.95558153,
+      "rgb255_mae": 5.359669961637451,
+      "rgb255_max": 204.64018128812313,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 579826,
+      "changed_u8": 609183,
+      "max_u8": 205
+     },
+     "removed_vs_real": {
+      "mae": 0.02101831357504883,
+      "max": 0.8025105148553848,
+      "sum": 38740.95558153,
+      "rgb255_mae": 5.359669961637451,
+      "rgb255_max": 204.64018128812313,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 579826,
+      "changed_u8": 609183,
+      "max_u8": 205
+     }
+    },
+    "valid": {
+     "pixels": 613979,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.9986577033996582,
+      "sum": 338089.8640809132,
+      "nonzero": 588971,
+      "ge01": 574937,
+      "ge05": 542852,
+      "ge50": 355892
+     },
+     "other_actors": {
+      "max": 0.9999018311500549,
+      "sum": 33229.83153929282,
+      "nonzero": 47480,
+      "ge01": 45184,
+      "ge05": 41797,
+      "ge50": 33895
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.020828602763144178,
+      "max": 0.8025105148553848,
+      "sum": 38364.9740877375,
+      "rgb255_mae": 5.311293704601765,
+      "rgb255_max": 204.64018128812313,
+      "nonzero_pixels": 613979,
+      "ge_one_level": 579405,
+      "changed_u8": 608762,
+      "max_u8": 205
+     },
+     "removed_vs_real": {
+      "mae": 0.020828602763144178,
+      "max": 0.8025105148553848,
+      "sum": 38364.9740877375,
+      "rgb255_mae": 5.311293704601765,
+      "rgb255_max": 204.64018128812313,
+      "nonzero_pixels": 613979,
+      "ge_one_level": 579405,
+      "changed_u8": 608762,
+      "max_u8": 205
+     }
+    },
+    "projected_box": {
+     "pixels": 0
+    },
+    "actor_proxy": {
+     "pixels": 0
+    }
+   }
+  },
+  {
+   "raw": 198,
+   "camera": "CAM_FRONT_RIGHT",
+   "train": true,
+   "proxy_xyxy_960": [
+    -993,
+    341,
+    -890,
+    389
+   ],
+   "actor_mask_480": 0,
+   "projected_label_pixels_480": 0,
+   "lidar_points_in_box": 7,
+   "box_near_far_m": [
+    43.312653699884315,
+    47.841472920755685
+   ],
+   "valid_pixels": 614124,
+   "proxy_in_projected_box": 0,
+   "time": 1.993029947280884,
+   "gt_sha256": "86909e0896969d1e6bbc5956103d80a370d88043ae1c4bdb0c42e464a63fc030",
+   "pose_available": true,
+   "alpha_source": "isolated render",
+   "stats": {
+    "full": {
+     "pixels": 614400,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.999901533126831,
+      "sum": 365082.4298155229,
+      "nonzero": 588064,
+      "ge01": 531966,
+      "ge05": 525573,
+      "ge50": 348587
+     },
+     "other_actors": {
+      "max": 0.9999019503593445,
+      "sum": 96111.57480085781,
+      "nonzero": 134197,
+      "ge01": 121219,
+      "ge05": 106558,
+      "ge50": 95646
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.02453504136396456,
+      "max": 0.6900399997830391,
+      "sum": 45222.98824205948,
+      "rgb255_mae": 6.256435547810963,
+      "rgb255_max": 175.96019994467497,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 578574,
+      "changed_u8": 607981,
+      "max_u8": 176
+     },
+     "removed_vs_real": {
+      "mae": 0.02453504136396456,
+      "max": 0.6900399997830391,
+      "sum": 45222.98824205948,
+      "rgb255_mae": 6.256435547810963,
+      "rgb255_max": 175.96019994467497,
+      "nonzero_pixels": 614400,
+      "ge_one_level": 578574,
+      "changed_u8": 607981,
+      "max_u8": 176
+     }
+    },
+    "valid": {
+     "pixels": 614124,
+     "isolated": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "visible": {
+      "max": 0.0,
+      "sum": 0.0,
+      "nonzero": 0,
+      "ge01": 0,
+      "ge05": 0,
+      "ge50": 0
+     },
+     "static": {
+      "max": 0.999901533126831,
+      "sum": 364981.1151103299,
+      "nonzero": 587788,
+      "ge01": 531690,
+      "ge05": 525297,
+      "ge50": 348587
+     },
+     "other_actors": {
+      "max": 0.9999019503593445,
+      "sum": 96111.57480085781,
+      "nonzero": 134197,
+      "ge01": 121219,
+      "ge05": 106558,
+      "ge50": 95646
+     },
+     "full_vs_removed": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "body_only": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "shadow_after_body": {
+      "mae": 0.0,
+      "max": 0.0,
+      "sum": 0.0,
+      "rgb255_mae": 0.0,
+      "rgb255_max": 0.0,
+      "nonzero_pixels": 0,
+      "ge_one_level": 0,
+      "changed_u8": 0,
+      "max_u8": 0
+     },
+     "full_vs_real": {
+      "mae": 0.02450122028361691,
+      "max": 0.6900399997830391,
+      "sum": 45140.36221636785,
+      "rgb255_mae": 6.2478111723223115,
+      "rgb255_max": 175.96019994467497,
+      "nonzero_pixels": 614124,
+      "ge_one_level": 578298,
+      "changed_u8": 607705,
+      "max_u8": 176
+     },
+     "removed_vs_real": {
+      "mae": 0.02450122028361691,
+      "max": 0.6900399997830391,
+      "sum": 45140.36221636785,
+      "rgb255_mae": 6.2478111723223115,
+      "rgb255_max": 175.96019994467497,
+      "nonzero_pixels": 614124,
+      "ge_one_level": 578298,
+      "changed_u8": 607705,
+      "max_u8": 176
+     }
+    },
+    "projected_box": {
+     "pixels": 0
+    },
+    "actor_proxy": {
+     "pixels": 0
+    }
+   }
+  }
+ ],
+ "crops": [
+  {
+   "path": "/root/autodl-tmp/_wsjob/s1_vehicle_b6_20261229/screen/solo6/U10/a18_197_CAM_FRONT.png",
+   "sha256": "841d8bee4f6eba5553cc52cd62efa6ea341a17db9f46e1d19a813f676bec419e",
+   "bytes": 51051,
+   "xyxy_960": [
+    260,
+    314,
+    388,
+    410
+   ]
+  },
+  {
+   "path": "/root/autodl-tmp/_wsjob/s1_vehicle_b6_20261229/screen/solo6/U10/a18_198_CAM_FRONT.png",
+   "sha256": "c61af3c5dc6596e94f10524f679c68bde15690de972a846d337b56132ba92d6c",
+   "bytes": 51104,
+   "xyxy_960": [
+    258,
+    314,
+    386,
+    410
+   ]
+  }
+ ],
+ "updates": 0,
+ "step": 10000,
+ "checkpoint": "9bce45f938b52091fd30a36a50a25fd466ddebe3661a47ac8f3e8e24b5e0a19a",
+ "manifest": "ab2b9ffbc75a4eb61ff4b0aaa3d271a5300e5e08a4afebcc34918da85b70007d",
+ "boot": "39338d12-d421-4369-a850-73db6fbc1ad5",
+ "source": "fdd2d29fc100423f7facc558d36558b0ca474947df6e96f9f1f80eb5005da632",
+ "roster": "f217eeb4d09d2f9a05b5d60dac0cacc496b50d90db0acb1e5c084a430399d7db",
+ "inputs": {
+  "candidates.json": "e6f26d43c74b1c50fa0b94be21f2fe8b97d015d942547ccd6d994002ce836e80",
+  "rendering.py": "ef666039431cf1a238acad2e4d85e92e5efb21e754386c668df70947a3728468",
+  "pair_render.py": "252ece576d1b3d8574ccdb780685fb904c801791d5827d512602e1669c8978cc",
+  "capture.py": "8e2025823e2b6b05773c505004296cb21f9bb8585804f76c9d5ecb3e8a28ff04"
+ },
+ "observations": {
+  "197": "3e46953269822b1f86c99c23efaec8482605d6cec3eec7e6c5a55c8216a9a5d3",
+  "198": "ea7be098e07ba58fc1b38b0b7dd1a3ecbdc34a099938a13fd78688038bbc5e37"
+ },
+ "physical_views": "e5a2d1a900294e6e388faab5b7374a7aadd95b9e91706945a0c7e443617fb38b",
+ "seconds": 5.8437438780001685,
+ "crop_order": [
+  "real",
+  "full",
+  "delete body and caster",
+  "isolated opacity",
+  "visible contribution",
+  "absolute RGB change x8"
+ ],
+ "protocol": [
+  "Training-only tail observations. Do not merge with held-out metrics. Physical camera, no fitted colors.",
+  "Actor proxy is the 480-grid instance label intersected with vehicle semantics and optical validity, repeated to native pixels. Projected box includes occlusions. Outside-FOV views have no proxy.",
+  "RGB differences use unclipped float rendering and float64 reductions. Quantized differences separately use round and saturate to 8 bit.",
+  "body_only removes Gaussian rows while retaining the caster. shadow_after_body compares that result with full removal including caster. Empty actor sets have exact zero body opacity, confirmed by the composite owner channel.",
+  "Presence of a track in the pose bank does not guarantee body representation. A null deletion effect does not establish perceptual correctness."
+ ]
+}

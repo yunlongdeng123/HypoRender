@@ -1,0 +1,160 @@
+{
+ "status": "CPU_PASS",
+ "sources": {
+  "child": "46f51bfe7c1ebeae27470bc4d51fbba8792cbdfc78d62f5b0e453d29acda5fe3",
+  "upstream": "b09d4e5c9f419e8d792966172a7f57d8dc0afdc4abbabb5df4071945ea3792eb",
+  "staged": "9cb1eb3ac8cdf8393477e2616f9b0456ff7c04f8ac0cf97538f31789b4935da6",
+  "actor_scale": "79ec3b085eec038a89d38c41376ac47d291ee3cc73d888b6117f642fb9792b74",
+  "position_lr": "b4840c839142bfc2ef234d159f7be6db86790e06682793c6014c00822c68a9a5",
+  "binding": {
+   "source": "b85427275086a7ff3aaf4b3c6ff8064cc521ccd306310023593dcc817a70fff1",
+   "plan": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+   "base": "d5b6991f4aaf037419a27fbb2807c069f6f57bfa2c2e18bac4c64e45ebdc3dc7",
+   "export": "908a53da11deffa478c79ca110b14ace10b8eb84f5d79dcb140f2a6b9f38af9b",
+   "fixed": "bc999d24ea85baf94a5d320ef5c94bb127201951d58916598e79fb21dd09a3ee",
+   "readout": "07894b2d21393efe0b622fe8d257e96590bef830ef8883d6849f0a2611b578e9",
+   "offsets": "22795d2f0c5f51d1b9516dfb52637aad66d007d4f56df48971cc436da573d627"
+  },
+  "build": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+  "targets": "e33fb6ee89ed627513bd8f5a42ec5c76ef6b3cc106bd284457437362e197e9d9",
+  "rgb": "d1bfe76560b9a9d12877cf2c40761af428a1814f1f15ad3b6c161af2416920c7",
+  "manifest": "4f38d8ff46a098a46573d4a2b3bf3a991cb03bae562c3531863420c4fe8b096b",
+  "files": {
+   "/root/HypoRender/_remote/s1_d_scale_20261227/extend.py": "07a0308d345b1befe268d34f44528c3a377466777e06fe0b5263bb956fab3445",
+   "/root/HypoRender/_remote/s1_d_hires_20261227/extend.py": "bdae0fd6663b379c03d776564e013fd810825681994bfcc4ed0585507142b953",
+   "/root/HypoRender/_remote/s1_d_hires_20261227/fixed.py": "bc999d24ea85baf94a5d320ef5c94bb127201951d58916598e79fb21dd09a3ee",
+   "/root/HypoRender/_remote/s1_d_hires_20261227/dual.py": "bcb3f9b4daee3ac40be71caa525bdc859aa4949bfbabbd892803c76b6addaa17",
+   "/root/HypoRender/_remote/s1_d_hires_20261227/native_rgb.py": "92c51c9e72e160deb00a0c8856564bab93f29749f7043b877cf3841c06f58110",
+   "/root/HypoRender/_remote/s1_d_hires_20261227/reset_probe.py": "0bc4197839ffebaa12024d9bbde8991d9dd27907f9d6f9ea2bdcd6e5644943e4",
+   "/root/HypoRender/_remote/s1_d_hires_20261227/geometry/mass.py": "031600548610ccb18b45945eefa04336451c659644c0560c34437519510b8f10",
+   "/root/HypoRender/_remote/s1_h35_20261227/coord/run_coord.py": "b85427275086a7ff3aaf4b3c6ff8064cc521ccd306310023593dcc817a70fff1",
+   "/root/HypoRender/_remote/s1_h35_20261227/coord/assemble.py": "a8c9e7699f4475f8c0c4160ef28a875e6bef477c814648c3005a82379e546e50",
+   "/root/HypoRender/_remote/s1_h35_20261227/init/initlib.py": "71ac9fa8d6596b34d6d723e00a87e1a6393c9e366c1100c9ee043fc343544e44",
+   "/root/HypoRender/_remote/s1_h35_20261227/init/train_stage.py": "d8dd225252d373f185e2c87acb7d92bb67fc3d9e5c13c43b22741713e97b8a04",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/build.json": "b14742aab8ab7df3a0632ca0f8740c8c5185639d8e3a0f9bf1a37bdc01077b6d",
+   "/root/autodl-tmp/_wsjob/s1_h35_20261227/coord/D/runtime/code/train.py": "2e383fc1607911374c7ebd74f38a81adc0e88fe9b408b42c64ba7b2bdca9b4a7"
+  }
+ },
+ "entries": [
+  {
+   "mode": "low",
+   "kind": "smoke",
+   "first": 5000,
+   "until": 5111,
+   "seconds": 600,
+   "permanent_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000,
+    5100
+   ]
+  },
+  {
+   "mode": "low",
+   "kind": "replay",
+   "first": 5100,
+   "until": 5111,
+   "seconds": 0,
+   "permanent_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000
+   ]
+  },
+  {
+   "mode": "low",
+   "kind": "formal",
+   "first": 5000,
+   "until": 10000,
+   "seconds": 0,
+   "permanent_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000
+   ]
+  },
+  {
+   "mode": "high",
+   "kind": "smoke",
+   "first": 10000,
+   "until": 10111,
+   "seconds": 600,
+   "permanent_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000,
+    10100
+   ]
+  },
+  {
+   "mode": "high",
+   "kind": "replay",
+   "first": 10100,
+   "until": 10111,
+   "seconds": 0,
+   "permanent_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000
+   ]
+  },
+  {
+   "mode": "high",
+   "kind": "formal",
+   "first": 10000,
+   "until": 35000,
+   "seconds": 0,
+   "permanent_steps": [
+    2000,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000,
+    35000
+   ]
+  }
+ ],
+ "seed": "/root/autodl-tmp/_wsjob/s1_vehicle_joint_20261229/Q05/job/formal_SH/complete_005000.pt",
+ "limit_rejections": 6,
+ "lock_required": true,
+ "training_updates": 0,
+ "cuda_calls_for_training": 0,
+ "checks": [
+  "bound world and train code",
+  "isolated install",
+  "native parser and simulated no-device guard",
+  "synthetic formal, rolling and engineering parent separation",
+  "synthetic exact state plus corruption rejection",
+  "held-out RGB rejected",
+  "757 RGB sizes and manifest digest, 3 real training reads",
+  "13 passive ray sets"
+ ],
+ "pending": "Real 5K parent, GPU restore and training, paired replay and cold evaluation. Controlled by parent."
+}

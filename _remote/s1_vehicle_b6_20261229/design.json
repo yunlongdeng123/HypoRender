@@ -1,0 +1,107 @@
+{
+  "scene": "065",
+  "arm": "B6",
+  "tag": "U05",
+  "baseline": "B0",
+  "baseline_sha256": {
+    "5000": "b91b3fbe75973df153b127f32fe22fc270d5674ef523b1b65f7de5b2f79a6385",
+    "10000": "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98"
+  },
+  "fixed_reference": "Z",
+  "source": "51c050f9278d84be4f984360fdcc91906c824986d12bbb22e1571747f0aa64b9",
+  "method": {
+    "first_960": 500,
+    "staged": true,
+    "actor_knn": false,
+    "completed_960_before_600": 100,
+    "resume": 0,
+    "checkpoints": {
+      "5000": {
+        "updates": 5000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 4501,
+        "rgb_pixels": 2842060800,
+        "cuda_h": {
+          "fast": 1.6721,
+          "typical_slow": 1.7269,
+          "sensitivity": 1.9347
+        },
+        "run_rgb_pixels": 2842060800
+      },
+      "10000": {
+        "updates": 10000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 9501,
+        "rgb_pixels": 5914060800,
+        "cuda_h": {
+          "fast": 3.4513,
+          "typical_slow": 3.5657,
+          "sensitivity": 4.0042
+        },
+        "run_rgb_pixels": 5914060800
+      },
+      "20000": {
+        "updates": 20000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 19501,
+        "rgb_pixels": 12058060800,
+        "cuda_h": {
+          "fast": 7.0097,
+          "typical_slow": 7.2432,
+          "sensitivity": 8.1433
+        },
+        "run_rgb_pixels": 12058060800
+      },
+      "25000": {
+        "updates": 25000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 24501,
+        "rgb_pixels": 15130060800,
+        "cuda_h": {
+          "fast": 8.7889,
+          "typical_slow": 9.082,
+          "sensitivity": 10.2128
+        },
+        "run_rgb_pixels": 15130060800
+      }
+    }
+  },
+  "calendar": {
+    "first_update": 1,
+    "geometry": [
+      480,
+      320
+    ],
+    "first_dynamic_opportunity": 600,
+    "last_dynamic_opportunity": 14900,
+    "cap": {
+      "1": 835015,
+      "5001": 916483,
+      "10001": 957217,
+      "12501": 997952
+    },
+    "holdout_views": 117,
+    "crops": 377,
+    "cars": 15,
+    "pairs": 48,
+    "stereo_beams": 6359
+  },
+  "common": "B0 dynamic position schedule and matched sampling",
+  "changes": [
+    "B2 method with 960x640 RGB from absolute step 500. All geometry remains 480x320."
+  ],
+  "paired_reference": "B2",
+  "reference_sha256": {
+    "5000": "14f58a1fea280409a46fdbad267559c4af1c42018e26199a3a499ebdd108b9aa",
+    "10000": "6dc0db5d996c38e6df481b3b6ef11e72163ea91f064c2fd0bdcad89e91ba95ec"
+  },
+  "audit": [
+    "Per-step grid and gradient source",
+    "Per-event parent and child UID log",
+    "Read-only pre-cap pruning summary"
+  ]
+}

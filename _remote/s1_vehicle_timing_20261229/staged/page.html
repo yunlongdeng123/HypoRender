@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分阶段增密与三近邻初始化 · Scene-065</title>
+<style>__STYLE__</style></head>
+<body><main>
+<header><div class="hint">HYPORENDER　/　SCENE-065　/　5K → 10K</div>
+<h1>把增密名额留到后期，车辆重建有没有改善？</h1>
+<p id="verdict">__VERDICT__</p><div class="cards">__CARDS__</div></header>
+<nav><div id="steps"><button data-k="5">5K</button><button data-k="10">10K</button></div><div class="links"><a href="#quality">画质与几何</a><a href="#plates">对照图</a><a href="#points">增密与贡献</a><a href="#failures">配准失败</a><a href="#timeline">跨阶段</a></div></nav>
+<section><h2>同一组相机，两项改动</h2>
+<div class="diagram"><div>三目实拍 · 标定<br>车辆轨迹 · 激光</div><i>→</i><div>共享三维场景<br>静态层 + 车辆层</div><i>→</i><div class="cyan">原始尺度 / 逐车三近邻<br>全额 / 分阶段增密</div><i>→</i><div>物理相机独立渲染<br>合成 · 车层 · 删车</div><i>→</i><div>实拍对照<br>共视与几何验收</div></div>
+<p>B0 为低学习率基线。B1 只改逐车初始尺度，B2 只改增密名额，B1＋B2 同时启用两项。Z 为原版固定参照。四组前 10K 用 480 × 320 训练，三目共用 160 个训练时刻，按 960 × 640 渲染 39 个留出时刻。</p></section>
+<section id="quality"><h2>留出集 <span class="stage"></span></h2><div id="metrics"></div>
+<p>15 辆车先分别汇总裁片，再等权平均。车辆色差残差衡量同一共视点的有符号跨相机 RGB 差与实拍差值之间的绝对误差，单位为 8 位色阶。合成与独立车层都要求双目覆盖不透明度 ≥ 0.5，且两侧深度误差均 ≤ 0.15 m + 2.5% × 参考深度。</p>
+<details><summary>逐相机整图指标与车辆等权敏感性</summary><div id="cameras"></div></details>
+<h3>三近邻与分阶段增密是否互补</h3>
+<div class="controls"><select id="effect" aria-label="选择配对指标"></select></div><div id="effects"></div>
+<p>正值表示改善。交互值为组合相对 B2 的收益减去 B1 相对 B0 的收益。95% 区间对连续 10 个 raw 组成的时间块做 5,000 次配对重采样，仅保留包含全部 15 辆车的抽样。</p>
+</section>
+<section id="plates"><h2>车辆外观和车层不透明度 <span class="stage"></span></h2>
+<div class="controls"><select id="crop" aria-label="选择车辆和时刻"></select><select id="layer" aria-label="图层"><option value="rgb">原生合成</option><option value="alpha">单车层不透明度</option></select></div>
+<div id="pictures"></div><div class="controls"><select id="left" aria-label="左侧组"></select><select id="right" aria-label="右侧组"></select><label>拖动分界线 <input id="slider" aria-label="对照图分界线" min="0" max="100" value="50" type="range"></label></div>
+<div id="zoom"><canvas id="wipe"></canvas></div><p id="caption"></p>
+<p>OmniRe 40K 训练见过全部 597 张图，仅作拟合参照。单车层越白表示不透明度越高。下方放大图仅作对照。</p></section>
+<section id="points"><h2>高斯存活与成像贡献 <span class="stage"></span></h2><div id="events"></div>
+<p>每次增密先产生候选，处理分裂父点及常规剪枝，最后按容量上限裁减。旧点指进入当次事件前已存在的点。第 5,001 步追加 81,468 个名额，首次可用在第 5,100 步。</p>
+<div class="controls"><select id="actor" aria-label="选择车辆"></select></div><div id="mass"></div>
+<p>成像贡献来自 6,359 束共视激光在两路相机上的透射率 × 像素不透明度。加权尺度取最大主轴标准差。后期点指第 5,100 步及以后出生并在当前断点存活的点。无共视样本时仅报告点数。</p>
+<h3>a18 的删车响应</h3><div id="tail"></div><p>单列 raw197、198 的三目训练视图。车辆区域为实例与语义交集。删车 RGB 变化反映可见贡献，轨迹及世界名单独立保留。</p></section>
+<section><h2>a3 在 raw079 的几何偏差 <span class="stage"></span></h2><div id="a3"></div><p id="a3note"></p>
+<h3>各车及相机对</h3><div id="groups"></div><p>左前与正前记为 LF，正前与右前记为 FR。配准失败的样本仍参与深度统计。删车后路面以其他时刻实际观测到的同格道路为参考。</p></section>
+<section id="failures"><h2>配准误差与失效样本 <span class="stage"></span></h2><div id="ref"></div><p>先把图像缩放并居中裁到 832 × 480，在至少 30 束有效共视激光的位置搜索 ±8 像素平移。正反两个方向分别估计偏移，均通过质量检查才取两者长度的均值。成功计数和 ≤ 2 px 计数都以 48 组为分母。</p>
+<div class="controls"><select id="filter" aria-label="配准结果筛选"><option value="fail">至少一组失败</option><option value="large">至少一组大于 2 px</option><option value="all">全部 48 组</option></select></div><div id="bad"></div>
+<p>失败原因按正反向合并。边界表示峰值落在搜索边缘，低峰表示相关性低于 0.55，歧义表示峰值优势小于 0.015，弱纹理表示灰度标准差低于 5。像素偏移为二维量。</p></section>
+<section id="timeline"><h2>从 5K 到 10K，固定交集复核</h2><div id="age"></div>
+<p>跨阶段比较固定四种方法两个断点共同成功的配准样本，以及八份结果双目均覆盖的激光。深度合格数同时保留 6,359 束全分母。</p>
+<h3>本轮新增计算</h3><div id="cost"></div><p id="wall">__WALL__</p></section>
+<section><h2>下一轮</h2><p>__NEXT__</p><p><a href="results.json">精简数据</a>　　 <a href="README.md">口径与复现</a></p></section>
+<footer><b>免责声明</b>　本轮在单场景、单种子下做早期诊断。配对区间反映时段波动，无法衡量重复训练方差。高分辨率参与增密的效果、20K 与 25K 的策略排序、编辑时序和下游驾驶表现仍待实测。</footer>
+</main><script id="data" type="application/json">__DATA__</script><script>__SCRIPT__</script></body></html>

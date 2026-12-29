@@ -1,0 +1,3485 @@
+{
+ "status": "PASS",
+ "order": [
+  "L10",
+  "Q10"
+ ],
+ "source": "075dee1e5817a1e0256f0b665eb077fe85124655a2aa3d29d50e430164b97fe4",
+ "geometry_scorer": "c2673d5400d3f9948ee4e3511b16879e49250aa28cd0ab192ff74ddff3196358",
+ "witnesses": "56a55466bdc2fc6dd35aabd1aa35d3240b2aa1825df576040912046f33a146d7",
+ "stage_geometry": "7a126b49aa834b7000a742b9039e286b53081584364c2cf06ed3d15024b7bf1f",
+ "inputs": [
+  "22cd8d6f7244fd9a626e53669a40bd6b94acb561396abc02030e290575991e3a",
+  "2ddc5389be7651d85a280fddd60aed250318ceb324849181e321bb7a53bb7ff2"
+ ],
+ "checkpoints": [
+  "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98",
+  "602e4e9ba8c7aa3a858941fb3ad3d11bf6fc1362ceb95c2c00d2e16565bf275d"
+ ],
+ "total_gaussians": {
+  "static_points": [
+   1212145,
+   1193277
+  ],
+  "dynamic_points": [
+   997952,
+   916483
+  ]
+ },
+ "states": [
+  "low",
+  "off",
+  "hit"
+ ],
+ "groups": {
+  "all": {
+   "n": 33607,
+   "covered": [
+    18795,
+    21867
+   ],
+   "good": [
+    18707,
+    21766
+   ],
+   "transition": [
+    [
+     11527,
+     5,
+     3280
+    ],
+    [
+     2,
+     67,
+     19
+    ],
+    [
+     211,
+     29,
+     18467
+    ]
+   ],
+   "coverage_lost": 213,
+   "coverage_gained": 3285,
+   "good_net": 3059,
+   "good_net_coverage": 3069,
+   "good_net_joint_depth": -10,
+   "common": 18582,
+   "common_mae_m": [
+    0.09884664939941834,
+    0.09727814329026677
+   ],
+   "static_covered": [
+    18795,
+    21867
+   ],
+   "static_good": [
+    18707,
+    21766
+   ],
+   "losses_also_static": 213,
+   "changed_alpha_native": [
+    5,
+    12
+   ],
+   "changed_depth_native": [
+    5,
+    12
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.50494544506073,
+     0.36338785737752916
+    ],
+    [
+     0.6198500394821167,
+     0.4360370934009552
+    ],
+    [
+     0.6700701057910919,
+     0.4963278636336327
+    ]
+   ],
+   "loss_d_car_q": [
+    3.0,
+    4.4721360206604,
+    18.984200286865235
+   ],
+   "loss_d_pave_q": [
+    3.0973666191101077,
+    8.485280990600586,
+    18.984200286865235
+   ],
+   "loss_d_image_q": [
+    1.6000000000000014,
+    55.0,
+    80.0
+   ],
+   "loss_full_alpha_ge50": [
+    213,
+    213
+   ],
+   "loss_trial_alpha_lt10": 0,
+   "strata": {
+    "base_alpha": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 2064,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 286
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.5,
+      "n": 12748,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 2999
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 2883,
+      "base_covered": 2883,
+      "lost": 69,
+      "lost_per_base": 0.023933402705515087,
+      "gained": 0
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 3633,
+      "base_covered": 3633,
+      "lost": 141,
+      "lost_per_base": 0.038810900082576386,
+      "gained": 0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 2909,
+      "base_covered": 2909,
+      "lost": 3,
+      "lost_per_base": 0.0010312822275696115,
+      "gained": 0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 1514,
+      "base_covered": 1514,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.001,
+      "n": 7856,
+      "base_covered": 7856,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     }
+    ],
+    "car_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 9079,
+      "base_covered": 7663,
+      "lost": 168,
+      "lost_per_base": 0.02192352864413415,
+      "gained": 515
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 10827,
+      "base_covered": 7431,
+      "lost": 22,
+      "lost_per_base": 0.002960570582694119,
+      "gained": 1346
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 10346,
+      "base_covered": 3689,
+      "lost": 23,
+      "lost_per_base": 0.00623475196530225,
+      "gained": 1047
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 3355,
+      "base_covered": 12,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 377
+     }
+    ],
+    "visible_pavement_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 8717,
+      "base_covered": 7301,
+      "lost": 95,
+      "lost_per_base": 0.01301191617586632,
+      "gained": 515
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 10772,
+      "base_covered": 7376,
+      "lost": 93,
+      "lost_per_base": 0.012608459869848156,
+      "gained": 1346
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 10760,
+      "base_covered": 4103,
+      "lost": 25,
+      "lost_per_base": 0.0060931026078479165,
+      "gained": 1047
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 3358,
+      "base_covered": 15,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 377
+     }
+    ],
+    "image_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 2727,
+      "base_covered": 1179,
+      "lost": 25,
+      "lost_per_base": 0.021204410517387615,
+      "gained": 1259
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 3063,
+      "base_covered": 1332,
+      "lost": 4,
+      "lost_per_base": 0.003003003003003003,
+      "gained": 508
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 5589,
+      "base_covered": 2188,
+      "lost": 11,
+      "lost_per_base": 0.005027422303473492,
+      "gained": 521
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 22228,
+      "base_covered": 14096,
+      "lost": 173,
+      "lost_per_base": 0.012272985244040862,
+      "gained": 997
+     }
+    ],
+    "loss_bbox_inclusive": [
+     0,
+     233,
+     454,
+     285
+    ],
+    "loss_ref_m_q": [
+     9.67763150048164,
+     11.620534645927094,
+     15.854880965401842
+    ],
+    "net_coverage_at_alpha": {
+     "0.1": 1449,
+     "0.25": 3124,
+     "0.4": 3179,
+     "0.5": 3072,
+     "0.6": 2564,
+     "0.75": 1740
+    }
+   }
+  },
+  "front": {
+   "n": 4877,
+   "covered": [
+    4762,
+    4643
+   ],
+   "good": [
+    4692,
+    4559
+   ],
+   "transition": [
+    [
+     104,
+     2,
+     9
+    ],
+    [
+     2,
+     54,
+     14
+    ],
+    [
+     128,
+     28,
+     4536
+    ]
+   ],
+   "coverage_lost": 130,
+   "coverage_gained": 11,
+   "good_net": -133,
+   "good_net_coverage": -119,
+   "good_net_joint_depth": -14,
+   "common": 4632,
+   "common_mae_m": [
+    0.14926036003974394,
+    0.16495155491601296
+   ],
+   "static_covered": [
+    4762,
+    4643
+   ],
+   "static_good": [
+    4692,
+    4559
+   ],
+   "losses_also_static": 130,
+   "changed_alpha_native": [
+    5,
+    12
+   ],
+   "changed_depth_native": [
+    5,
+    12
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.581397158652544,
+     0.3672854032367468
+    ],
+    [
+     0.6304523125290871,
+     0.44362037256360054
+    ],
+    [
+     0.6704868786036968,
+     0.4935744386166334
+    ]
+   ],
+   "loss_d_car_q": [
+    3.0,
+    4.0,
+    6.0
+   ],
+   "loss_d_pave_q": [
+    3.0,
+    7.0,
+    14.451140022277832
+   ],
+   "loss_d_image_q": [
+    29.45,
+    55.0,
+    65.0
+   ],
+   "loss_full_alpha_ge50": [
+    130,
+    130
+   ],
+   "loss_trial_alpha_lt10": 0,
+   "strata": {
+    "base_alpha": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 0,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 0
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.5,
+      "n": 115,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 11
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 25,
+      "base_covered": 25,
+      "lost": 21,
+      "lost_per_base": 0.84,
+      "gained": 0
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 141,
+      "base_covered": 141,
+      "lost": 107,
+      "lost_per_base": 0.7588652482269503,
+      "gained": 0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 71,
+      "base_covered": 71,
+      "lost": 2,
+      "lost_per_base": 0.028169014084507043,
+      "gained": 0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 218,
+      "base_covered": 218,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.001,
+      "n": 4307,
+      "base_covered": 4307,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     }
+    ],
+    "car_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 1499,
+      "base_covered": 1451,
+      "lost": 130,
+      "lost_per_base": 0.08959338387319091,
+      "gained": 0
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 1723,
+      "base_covered": 1675,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 7
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 1647,
+      "base_covered": 1629,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 4
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 8,
+      "base_covered": 7,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     }
+    ],
+    "visible_pavement_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 1154,
+      "base_covered": 1106,
+      "lost": 74,
+      "lost_per_base": 0.06690777576853527,
+      "gained": 0
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 1651,
+      "base_covered": 1603,
+      "lost": 54,
+      "lost_per_base": 0.03368683718028696,
+      "gained": 7
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 2061,
+      "base_covered": 2043,
+      "lost": 2,
+      "lost_per_base": 0.0009789525208027412,
+      "gained": 4
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 11,
+      "base_covered": 10,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     }
+    ],
+    "image_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 371,
+      "base_covered": 370,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 1
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 418,
+      "base_covered": 417,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 894,
+      "base_covered": 857,
+      "lost": 10,
+      "lost_per_base": 0.011668611435239206,
+      "gained": 0
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 3194,
+      "base_covered": 3118,
+      "lost": 120,
+      "lost_per_base": 0.03848620910840282,
+      "gained": 10
+     }
+    ],
+    "loss_bbox_inclusive": [
+     353,
+     235,
+     454,
+     285
+    ],
+    "loss_ref_m_q": [
+     9.781570998865584,
+     11.616992225046568,
+     12.995463299142543
+    ],
+    "net_coverage_at_alpha": {
+     "0.1": 0,
+     "0.25": 38,
+     "0.4": -4,
+     "0.5": -119,
+     "0.6": -150,
+     "0.75": -23
+    }
+   }
+  },
+  "right": {
+   "n": 8838,
+   "covered": [
+    5198,
+    5869
+   ],
+   "good": [
+    5180,
+    5852
+   ],
+   "transition": [
+    [
+     2905,
+     3,
+     732
+    ],
+    [
+     0,
+     13,
+     5
+    ],
+    [
+     64,
+     1,
+     5115
+    ]
+   ],
+   "coverage_lost": 64,
+   "coverage_gained": 735,
+   "good_net": 672,
+   "good_net_coverage": 668,
+   "good_net_joint_depth": 4,
+   "common": 5134,
+   "common_mae_m": [
+    0.1494293100004678,
+    0.13619108186894274
+   ],
+   "static_covered": [
+    5198,
+    5869
+   ],
+   "static_good": [
+    5180,
+    5852
+   ],
+   "losses_also_static": 64,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5136835969984531,
+     0.3576807029545307
+    ],
+    [
+     0.6071367189288139,
+     0.424359243363142
+    ],
+    [
+     0.6687780618667603,
+     0.493284723162651
+    ]
+   ],
+   "loss_d_car_q": [
+    3.024341654777527,
+    8.242640495300293,
+    18.996050071716308
+   ],
+   "loss_d_pave_q": [
+    6.012414336204529,
+    10.024937629699707,
+    18.996050071716308
+   ],
+   "loss_d_image_q": [
+    0.0,
+    61.0,
+    81.0
+   ],
+   "loss_full_alpha_ge50": [
+    64,
+    64
+   ],
+   "loss_trial_alpha_lt10": 0,
+   "strata": {
+    "base_alpha": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 465,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 32
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.5,
+      "n": 3175,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 703
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 305,
+      "base_covered": 305,
+      "lost": 30,
+      "lost_per_base": 0.09836065573770492,
+      "gained": 0
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 296,
+      "base_covered": 296,
+      "lost": 33,
+      "lost_per_base": 0.11148648648648649,
+      "gained": 0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 258,
+      "base_covered": 258,
+      "lost": 1,
+      "lost_per_base": 0.003875968992248062,
+      "gained": 0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 798,
+      "base_covered": 798,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.001,
+      "n": 3541,
+      "base_covered": 3541,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     }
+    ],
+    "car_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 2583,
+      "base_covered": 1911,
+      "lost": 30,
+      "lost_per_base": 0.015698587127158554,
+      "gained": 166
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 3077,
+      "base_covered": 1959,
+      "lost": 21,
+      "lost_per_base": 0.010719754977029096,
+      "gained": 283
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 2765,
+      "base_covered": 1323,
+      "lost": 13,
+      "lost_per_base": 0.009826152683295541,
+      "gained": 212
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 413,
+      "base_covered": 5,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 74
+     }
+    ],
+    "visible_pavement_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 2566,
+      "base_covered": 1894,
+      "lost": 13,
+      "lost_per_base": 0.006863780359028511,
+      "gained": 166
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 3094,
+      "base_covered": 1976,
+      "lost": 38,
+      "lost_per_base": 0.019230769230769232,
+      "gained": 283
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 2765,
+      "base_covered": 1323,
+      "lost": 13,
+      "lost_per_base": 0.009826152683295541,
+      "gained": 212
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 413,
+      "base_covered": 5,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 74
+     }
+    ],
+    "image_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 606,
+      "base_covered": 480,
+      "lost": 25,
+      "lost_per_base": 0.052083333333333336,
+      "gained": 82
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 608,
+      "base_covered": 435,
+      "lost": 4,
+      "lost_per_base": 0.009195402298850575,
+      "gained": 121
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 1285,
+      "base_covered": 864,
+      "lost": 1,
+      "lost_per_base": 0.0011574074074074073,
+      "gained": 255
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 6339,
+      "base_covered": 3419,
+      "lost": 34,
+      "lost_per_base": 0.009944428195378765,
+      "gained": 277
+     }
+    ],
+    "loss_bbox_inclusive": [
+     0,
+     233,
+     139,
+     280
+    ],
+    "loss_ref_m_q": [
+     9.654866550138044,
+     13.384527107869225,
+     15.980935713804122
+    ],
+    "net_coverage_at_alpha": {
+     "0.1": 397,
+     "0.25": 845,
+     "0.4": 741,
+     "0.5": 671,
+     "0.6": 590,
+     "0.75": 517
+    }
+   }
+  },
+  "late": {
+   "n": 19892,
+   "covered": [
+    8835,
+    11355
+   ],
+   "good": [
+    8835,
+    11355
+   ],
+   "transition": [
+    [
+     8518,
+     0,
+     2539
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     19,
+     0,
+     8816
+    ]
+   ],
+   "coverage_lost": 19,
+   "coverage_gained": 2539,
+   "good_net": 2520,
+   "good_net_coverage": 2520,
+   "good_net_joint_depth": 0,
+   "common": 8816,
+   "common_mae_m": [
+    0.04290203878102275,
+    0.03906100747885826
+   ],
+   "static_covered": [
+    8835,
+    11355
+   ],
+   "static_good": [
+    8835,
+    11355
+   ],
+   "losses_also_static": 19,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5008836857974529,
+     0.3815803326666355
+    ],
+    [
+     0.5047736018896103,
+     0.4950069710612297
+    ],
+    [
+     0.5985253646969795,
+     0.4994923800230026
+    ]
+   ],
+   "loss_d_car_q": [
+    3.9162277698516847,
+    17.0,
+    20.084038734436035
+   ],
+   "loss_d_pave_q": [
+    3.9162277698516847,
+    17.0,
+    20.084038734436035
+   ],
+   "loss_d_image_q": [
+    38.7,
+    41.0,
+    66.0
+   ],
+   "loss_full_alpha_ge50": [
+    19,
+    19
+   ],
+   "loss_trial_alpha_lt10": 0,
+   "strata": {
+    "base_alpha": [
+     {
+      "lo": 0,
+      "hi": 0.1,
+      "n": 1599,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 254
+     },
+     {
+      "lo": 0.1,
+      "hi": 0.5,
+      "n": 9458,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 2285
+     },
+     {
+      "lo": 0.5,
+      "hi": 0.6,
+      "n": 2553,
+      "base_covered": 2553,
+      "lost": 18,
+      "lost_per_base": 0.007050528789659225,
+      "gained": 0
+     },
+     {
+      "lo": 0.6,
+      "hi": 0.7,
+      "n": 3196,
+      "base_covered": 3196,
+      "lost": 1,
+      "lost_per_base": 0.00031289111389236547,
+      "gained": 0
+     },
+     {
+      "lo": 0.7,
+      "hi": 0.8,
+      "n": 2580,
+      "base_covered": 2580,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     },
+     {
+      "lo": 0.8,
+      "hi": 0.9,
+      "n": 498,
+      "base_covered": 498,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     },
+     {
+      "lo": 0.9,
+      "hi": 1.001,
+      "n": 8,
+      "base_covered": 8,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 0
+     }
+    ],
+    "car_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 4997,
+      "base_covered": 4301,
+      "lost": 8,
+      "lost_per_base": 0.001860032550569635,
+      "gained": 349
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 6027,
+      "base_covered": 3797,
+      "lost": 1,
+      "lost_per_base": 0.0002633658151171978,
+      "gained": 1056
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 5934,
+      "base_covered": 737,
+      "lost": 10,
+      "lost_per_base": 0.013568521031207599,
+      "gained": 831
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 2934,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 303
+     }
+    ],
+    "visible_pavement_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 4997,
+      "base_covered": 4301,
+      "lost": 8,
+      "lost_per_base": 0.001860032550569635,
+      "gained": 349
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 6027,
+      "base_covered": 3797,
+      "lost": 1,
+      "lost_per_base": 0.0002633658151171978,
+      "gained": 1056
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 5934,
+      "base_covered": 737,
+      "lost": 10,
+      "lost_per_base": 0.013568521031207599,
+      "gained": 831
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 2934,
+      "base_covered": 0,
+      "lost": 0,
+      "lost_per_base": null,
+      "gained": 303
+     }
+    ],
+    "image_boundary_px": [
+     {
+      "lo": 0,
+      "hi": 8,
+      "n": 1750,
+      "base_covered": 329,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 1176
+     },
+     {
+      "lo": 8,
+      "hi": 16,
+      "n": 2037,
+      "base_covered": 480,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 387
+     },
+     {
+      "lo": 16,
+      "hi": 32,
+      "n": 3410,
+      "base_covered": 467,
+      "lost": 0,
+      "lost_per_base": 0.0,
+      "gained": 266
+     },
+     {
+      "lo": 32,
+      "hi": 999,
+      "n": 12695,
+      "base_covered": 7559,
+      "lost": 19,
+      "lost_per_base": 0.0025135599947082947,
+      "gained": 710
+     }
+    ],
+    "loss_bbox_inclusive": [
+     154,
+     253,
+     326,
+     283
+    ],
+    "loss_ref_m_q": [
+     9.736340956653965,
+     10.074031570821816,
+     12.754013910266213
+    ],
+    "net_coverage_at_alpha": {
+     "0.1": 1052,
+     "0.25": 2241,
+     "0.4": 2442,
+     "0.5": 2520,
+     "0.6": 2124,
+     "0.75": 1246
+    }
+   },
+   "bottom_by_alpha": [
+    {
+     "alpha": [
+      0.5,
+      0.6
+     ],
+     "bottom_px": [
+      0,
+      16
+     ],
+     "n": 216,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.5,
+      0.6
+     ],
+     "bottom_px": [
+      16,
+      32
+     ],
+     "n": 305,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.5,
+      0.6
+     ],
+     "bottom_px": [
+      32,
+      320
+     ],
+     "n": 2032,
+     "lost": 18
+    },
+    {
+     "alpha": [
+      0.6,
+      0.7
+     ],
+     "bottom_px": [
+      0,
+      16
+     ],
+     "n": 204,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.6,
+      0.7
+     ],
+     "bottom_px": [
+      16,
+      32
+     ],
+     "n": 124,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.6,
+      0.7
+     ],
+     "bottom_px": [
+      32,
+      320
+     ],
+     "n": 2868,
+     "lost": 1
+    },
+    {
+     "alpha": [
+      0.7,
+      0.8
+     ],
+     "bottom_px": [
+      0,
+      16
+     ],
+     "n": 208,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.7,
+      0.8
+     ],
+     "bottom_px": [
+      16,
+      32
+     ],
+     "n": 22,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.7,
+      0.8
+     ],
+     "bottom_px": [
+      32,
+      320
+     ],
+     "n": 2350,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.8,
+      1.001
+     ],
+     "bottom_px": [
+      0,
+      16
+     ],
+     "n": 181,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.8,
+      1.001
+     ],
+     "bottom_px": [
+      16,
+      32
+     ],
+     "n": 16,
+     "lost": 0
+    },
+    {
+     "alpha": [
+      0.8,
+      1.001
+     ],
+     "bottom_px": [
+      32,
+      320
+     ],
+     "n": 309,
+     "lost": 0
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "raw": 69,
+   "camera": "CAM_FRONT",
+   "group": "front",
+   "prep": "91e3f76410cfee4e5d9ae406b9fe7d3d81283bc156ce577035f037af8fde7626",
+   "n": 1530,
+   "covered": [
+    1417,
+    1424
+   ],
+   "good": [
+    1391,
+    1376
+   ],
+   "transition": [
+    [
+     103,
+     1,
+     9
+    ],
+    [
+     2,
+     22,
+     2
+    ],
+    [
+     1,
+     25,
+     1365
+    ]
+   ],
+   "coverage_lost": 3,
+   "coverage_gained": 10,
+   "good_net": -15,
+   "good_net_coverage": 8,
+   "good_net_joint_depth": -23,
+   "common": 1414,
+   "common_mae_m": [
+    0.16977685667346032,
+    0.21341417820356037
+   ],
+   "static_covered": [
+    1417,
+    1424
+   ],
+   "static_good": [
+    1391,
+    1376
+   ],
+   "losses_also_static": 3,
+   "changed_alpha_native": [
+    5,
+    12
+   ],
+   "changed_depth_native": [
+    5,
+    12
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.6792754963040352,
+     0.4931085370481014
+    ],
+    [
+     0.7043387144804001,
+     0.4960731491446495
+    ],
+    [
+     0.7527283936738968,
+     0.49933252930641175
+    ]
+   ],
+   "loss_d_car_q": [
+    3.1,
+    4.0,
+    4.9
+   ],
+   "loss_d_pave_q": [
+    11.300000095367432,
+    14.000000953674316,
+    15.371757316589356
+   ],
+   "loss_d_image_q": [
+    82.1,
+    83.0,
+    83.9
+   ],
+   "loss_full_alpha_ge50": [
+    3,
+    3
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 69,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "right",
+   "prep": "fb4f3688cc809356665df2b0eef477cbeead4a00dc9b7335acf90f0781274a64",
+   "n": 133,
+   "covered": [
+    35,
+    40
+   ],
+   "good": [
+    35,
+    39
+   ],
+   "transition": [
+    [
+     93,
+     1,
+     4
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   "coverage_lost": 0,
+   "coverage_gained": 5,
+   "good_net": 4,
+   "good_net_coverage": 4,
+   "good_net_joint_depth": 0,
+   "common": 35,
+   "common_mae_m": [
+    0.17509181024331885,
+    0.1453331170367001
+   ],
+   "static_covered": [
+    35,
+    40
+   ],
+   "static_good": [
+    35,
+    39
+   ],
+   "losses_also_static": 0,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": null,
+   "loss_d_car_q": null,
+   "loss_d_pave_q": null,
+   "loss_d_image_q": null,
+   "loss_full_alpha_ge50": [
+    0,
+    0
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 79,
+   "camera": "CAM_FRONT",
+   "group": "front",
+   "prep": "dde61f3f1ec26050fdeae9ddda962c5761d875d230c0e9f046c15d9bb87beab9",
+   "n": 1896,
+   "covered": [
+    1894,
+    1857
+   ],
+   "good": [
+    1874,
+    1838
+   ],
+   "transition": [
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     15,
+     5
+    ],
+    [
+     38,
+     3,
+     1833
+    ]
+   ],
+   "coverage_lost": 38,
+   "coverage_gained": 1,
+   "good_net": -36,
+   "good_net_coverage": -38,
+   "good_net_joint_depth": 2,
+   "common": 1856,
+   "common_mae_m": [
+    0.13756694931847233,
+    0.14054854042437956
+   ],
+   "static_covered": [
+    1894,
+    1857
+   ],
+   "static_good": [
+    1874,
+    1838
+   ],
+   "losses_also_static": 38,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5867962270975113,
+     0.4385615292936563
+    ],
+    [
+     0.6415233314037323,
+     0.47604136541485786
+    ],
+    [
+     0.6704842261970043,
+     0.49401694238185884
+    ]
+   ],
+   "loss_d_car_q": [
+    3.0,
+    3.5,
+    5.149999999999999
+   ],
+   "loss_d_pave_q": [
+    3.0,
+    7.5,
+    15.669411802291869
+   ],
+   "loss_d_image_q": [
+    62.0,
+    64.0,
+    65.0
+   ],
+   "loss_full_alpha_ge50": [
+    38,
+    38
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 79,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "right",
+   "prep": "42730953427adccc30221566e74bc11c6a6bfddfa914a27ea0a0ceaabf0dd188",
+   "n": 2016,
+   "covered": [
+    1469,
+    1516
+   ],
+   "good": [
+    1468,
+    1515
+   ],
+   "transition": [
+    [
+     487,
+     0,
+     60
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     13,
+     0,
+     1455
+    ]
+   ],
+   "coverage_lost": 13,
+   "coverage_gained": 60,
+   "good_net": 47,
+   "good_net_coverage": 47,
+   "good_net_joint_depth": 0,
+   "common": 1456,
+   "common_mae_m": [
+    0.176392959537183,
+    0.16554167819740329
+   ],
+   "static_covered": [
+    1469,
+    1516
+   ],
+   "static_good": [
+    1468,
+    1515
+   ],
+   "losses_also_static": 13,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5110616683959961,
+     0.37303456813097
+    ],
+    [
+     0.5526082217693329,
+     0.4450363293290138
+    ],
+    [
+     0.6458278447389603,
+     0.4837588623166084
+    ]
+   ],
+   "loss_d_car_q": [
+    3.9878047943115233,
+    10.81665325164795,
+    15.845337295532225
+   ],
+   "loss_d_pave_q": [
+    3.9878047943115233,
+    10.81665325164795,
+    15.845337295532225
+   ],
+   "loss_d_image_q": [
+    59.6,
+    66.0,
+    75.4
+   ],
+   "loss_full_alpha_ge50": [
+    13,
+    13
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 84,
+   "camera": "CAM_FRONT",
+   "group": "front",
+   "prep": "d8ac08739e127be7b85fc9c292a12b6a4dac2d744b468449a4596d94b3164388",
+   "n": 1362,
+   "covered": [
+    1362,
+    1314
+   ],
+   "good": [
+    1339,
+    1297
+   ],
+   "transition": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     17,
+     6
+    ],
+    [
+     48,
+     0,
+     1291
+    ]
+   ],
+   "coverage_lost": 48,
+   "coverage_gained": 0,
+   "good_net": -42,
+   "good_net_coverage": -48,
+   "good_net_joint_depth": 6,
+   "common": 1314,
+   "common_mae_m": [
+    0.1394461970692576,
+    0.145073606084904
+   ],
+   "static_covered": [
+    1362,
+    1314
+   ],
+   "static_good": [
+    1339,
+    1297
+   ],
+   "losses_also_static": 48,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.578502131998539,
+     0.4209338087588549
+    ],
+    [
+     0.6266200318932533,
+     0.4470703713595867
+    ],
+    [
+     0.6553392022848129,
+     0.487426145747304
+    ]
+   ],
+   "loss_d_car_q": [
+    3.0,
+    4.0,
+    6.0
+   ],
+   "loss_d_pave_q": [
+    3.056797194480896,
+    7.615773677825928,
+    14.181519651412962
+   ],
+   "loss_d_image_q": [
+    52.0,
+    55.0,
+    56.0
+   ],
+   "loss_full_alpha_ge50": [
+    48,
+    48
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 84,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "right",
+   "prep": "4d887bde5213c72dc1d37d0a070c33c17f2009581385606ac217e2651dd3bde7",
+   "n": 3093,
+   "covered": [
+    2126,
+    2268
+   ],
+   "good": [
+    2114,
+    2260
+   ],
+   "transition": [
+    [
+     814,
+     0,
+     153
+    ],
+    [
+     0,
+     8,
+     4
+    ],
+    [
+     11,
+     0,
+     2103
+    ]
+   ],
+   "coverage_lost": 11,
+   "coverage_gained": 153,
+   "good_net": 146,
+   "good_net_coverage": 142,
+   "good_net_joint_depth": 4,
+   "common": 2115,
+   "common_mae_m": [
+    0.1545945252126474,
+    0.14057647763849682
+   ],
+   "static_covered": [
+    2126,
+    2268
+   ],
+   "static_good": [
+    2114,
+    2260
+   ],
+   "losses_also_static": 11,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5108221061527729,
+     0.3844710849225521
+    ],
+    [
+     0.5771342366933823,
+     0.4360370934009552
+    ],
+    [
+     0.6276547610759735,
+     0.49180523306131363
+    ]
+   ],
+   "loss_d_car_q": [
+    15.762858867645264,
+    18.439088821411133,
+    19.82091236114502
+   ],
+   "loss_d_pave_q": [
+    15.762858867645264,
+    18.439088821411133,
+    19.82091236114502
+   ],
+   "loss_d_image_q": [
+    79.0,
+    80.0,
+    81.5
+   ],
+   "loss_full_alpha_ge50": [
+    11,
+    11
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 94,
+   "camera": "CAM_FRONT",
+   "group": "front",
+   "prep": "7d1845972e6706f11312f2a20de5ff6becc7daac04578436b34a88bd8ba42c71",
+   "n": 89,
+   "covered": [
+    89,
+    48
+   ],
+   "good": [
+    88,
+    48
+   ],
+   "transition": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     41,
+     0,
+     47
+    ]
+   ],
+   "coverage_lost": 41,
+   "coverage_gained": 0,
+   "good_net": -40,
+   "good_net_coverage": -41,
+   "good_net_joint_depth": 1,
+   "common": 48,
+   "common_mae_m": [
+    0.26568648924441784,
+    0.22506552016509618
+   ],
+   "static_covered": [
+    89,
+    48
+   ],
+   "static_good": [
+    88,
+    48
+   ],
+   "losses_also_static": 41,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5840407907962799,
+     0.35908810049295425
+    ],
+    [
+     0.6260379552841187,
+     0.3914611339569092
+    ],
+    [
+     0.6698708534240723,
+     0.4247428774833679
+    ]
+   ],
+   "loss_d_car_q": [
+    3.0,
+    5.0,
+    6.0
+   ],
+   "loss_d_pave_q": [
+    3.0,
+    6.0,
+    10.0
+   ],
+   "loss_d_image_q": [
+    26.0,
+    34.0,
+    37.0
+   ],
+   "loss_full_alpha_ge50": [
+    41,
+    41
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 94,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "right",
+   "prep": "49293c5b09d3caa577715326121038a7aea4a491e8e4ad2a7d618c5be5c8dabd",
+   "n": 3596,
+   "covered": [
+    1568,
+    2045
+   ],
+   "good": [
+    1563,
+    2038
+   ],
+   "transition": [
+    [
+     1511,
+     2,
+     515
+    ],
+    [
+     0,
+     4,
+     1
+    ],
+    [
+     40,
+     1,
+     1522
+    ]
+   ],
+   "coverage_lost": 40,
+   "coverage_gained": 517,
+   "good_net": 475,
+   "good_net_coverage": 475,
+   "good_net_joint_depth": 0,
+   "common": 1528,
+   "common_mae_m": [
+    0.11599888368651605,
+    0.10194399316624775
+   ],
+   "static_covered": [
+    1568,
+    2045
+   ],
+   "static_good": [
+    1563,
+    2038
+   ],
+   "losses_also_static": 40,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5242784023284912,
+     0.356663254275918
+    ],
+    [
+     0.6265777349472046,
+     0.4114176072180271
+    ],
+    [
+     0.6696887634694576,
+     0.48578977845609184
+    ]
+   ],
+   "loss_d_car_q": [
+    3.0,
+    5.049509763717651,
+    15.822378683090209
+   ],
+   "loss_d_pave_q": [
+    6.078624129295349,
+    9.0,
+    15.822378683090209
+   ],
+   "loss_d_image_q": [
+    0.0,
+    4.0,
+    74.05
+   ],
+   "loss_full_alpha_ge50": [
+    40,
+    40
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 119,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "late",
+   "prep": "785c90b48e50f766baddee4bbf19f384ff9b6e04686409366c5fa3d68c566ca2",
+   "n": 3876,
+   "covered": [
+    1550,
+    2123
+   ],
+   "good": [
+    1550,
+    2123
+   ],
+   "transition": [
+    [
+     1742,
+     0,
+     584
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     11,
+     0,
+     1539
+    ]
+   ],
+   "coverage_lost": 11,
+   "coverage_gained": 584,
+   "good_net": 573,
+   "good_net_coverage": 573,
+   "good_net_joint_depth": 0,
+   "common": 1539,
+   "common_mae_m": [
+    0.04807912126699137,
+    0.039756993500241394
+   ],
+   "static_covered": [
+    1550,
+    2123
+   ],
+   "static_good": [
+    1550,
+    2123
+   ],
+   "losses_also_static": 11,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5008896999061108,
+     0.3771527595818043
+    ],
+    [
+     0.5227586030960083,
+     0.4281763806939125
+    ],
+    [
+     0.6084447279572487,
+     0.4977598935365677
+    ]
+   ],
+   "loss_d_car_q": [
+    3.581138849258423,
+    4.4721360206604,
+    17.0
+   ],
+   "loss_d_pave_q": [
+    3.581138849258423,
+    4.4721360206604,
+    17.0
+   ],
+   "loss_d_image_q": [
+    40.0,
+    64.0,
+    66.0
+   ],
+   "loss_full_alpha_ge50": [
+    11,
+    11
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 134,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "late",
+   "prep": "0fd866785a54001eaa13325ecbd16f652b3106ec91f9e99156e48ed81663f401",
+   "n": 4057,
+   "covered": [
+    1868,
+    2358
+   ],
+   "good": [
+    1868,
+    2358
+   ],
+   "transition": [
+    [
+     1696,
+     0,
+     493
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     1865
+    ]
+   ],
+   "coverage_lost": 3,
+   "coverage_gained": 493,
+   "good_net": 490,
+   "good_net_coverage": 490,
+   "good_net_joint_depth": 0,
+   "common": 1865,
+   "common_mae_m": [
+    0.04213865206764663,
+    0.03877322041995705
+   ],
+   "static_covered": [
+    1868,
+    2358
+   ],
+   "static_good": [
+    1868,
+    2358
+   ],
+   "losses_also_static": 3,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5013187356293202,
+     0.4919597879052162
+    ],
+    [
+     0.5047736018896103,
+     0.4964577183127403
+    ],
+    [
+     0.505569788813591,
+     0.49931766390800475
+    ]
+   ],
+   "loss_d_car_q": [
+    18.595179939270018,
+    20.0,
+    20.553975296020507
+   ],
+   "loss_d_pave_q": [
+    18.595179939270018,
+    20.0,
+    20.553975296020507
+   ],
+   "loss_d_image_q": [
+    36.4,
+    40.0,
+    40.9
+   ],
+   "loss_full_alpha_ge50": [
+    3,
+    3
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 154,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "late",
+   "prep": "f54ee784412d9e5296f4837ead9f45b416d3f5be66c32dc369ce28cff2494829",
+   "n": 4002,
+   "covered": [
+    1820,
+    2301
+   ],
+   "good": [
+    1820,
+    2301
+   ],
+   "transition": [
+    [
+     1699,
+     0,
+     483
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     1818
+    ]
+   ],
+   "coverage_lost": 2,
+   "coverage_gained": 483,
+   "good_net": 481,
+   "good_net_coverage": 481,
+   "good_net_joint_depth": 0,
+   "common": 1818,
+   "common_mae_m": [
+    0.041860689832393674,
+    0.03880503593058978
+   ],
+   "static_covered": [
+    1820,
+    2301
+   ],
+   "static_good": [
+    1820,
+    2301
+   ],
+   "losses_also_static": 2,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5035956047475338,
+     0.49559023827314375
+    ],
+    [
+     0.5042882785201073,
+     0.49743109196424484
+    ],
+    [
+     0.5049809522926807,
+     0.49927194565534594
+    ]
+   ],
+   "loss_d_car_q": [
+    19.05124921798706,
+    19.512492179870605,
+    19.97373514175415
+   ],
+   "loss_d_pave_q": [
+    19.05124921798706,
+    19.512492179870605,
+    19.97373514175415
+   ],
+   "loss_d_image_q": [
+    40.05,
+    40.5,
+    40.95
+   ],
+   "loss_full_alpha_ge50": [
+    2,
+    2
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 174,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "late",
+   "prep": "13ae9abe7340c5af7eb6e3468863c8fc9a7bb18deca9c1f84935589d04868d18",
+   "n": 3956,
+   "covered": [
+    1790,
+    2269
+   ],
+   "good": [
+    1790,
+    2269
+   ],
+   "transition": [
+    [
+     1686,
+     0,
+     480
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1789
+    ]
+   ],
+   "coverage_lost": 1,
+   "coverage_gained": 480,
+   "good_net": 479,
+   "good_net_coverage": 479,
+   "good_net_joint_depth": 0,
+   "common": 1789,
+   "common_mae_m": [
+    0.041504005924915696,
+    0.038753958241092
+   ],
+   "static_covered": [
+    1790,
+    2269
+   ],
+   "static_good": [
+    1790,
+    2269
+   ],
+   "losses_also_static": 1,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5034209340810776,
+     0.4950069710612297
+    ],
+    [
+     0.5034209340810776,
+     0.4950069710612297
+    ],
+    [
+     0.5034209340810776,
+     0.4950069710612297
+    ]
+   ],
+   "loss_d_car_q": [
+    19.0,
+    19.0,
+    19.0
+   ],
+   "loss_d_pave_q": [
+    19.0,
+    19.0,
+    19.0
+   ],
+   "loss_d_image_q": [
+    41.0,
+    41.0,
+    41.0
+   ],
+   "loss_full_alpha_ge50": [
+    1,
+    1
+   ],
+   "loss_trial_alpha_lt10": 0
+  },
+  {
+   "raw": 194,
+   "camera": "CAM_FRONT_RIGHT",
+   "group": "late",
+   "prep": "da1d5062b0df7fc50a2664ff749213c9027522590b07b880698e6af8762e2953",
+   "n": 4001,
+   "covered": [
+    1807,
+    2304
+   ],
+   "good": [
+    1807,
+    2304
+   ],
+   "transition": [
+    [
+     1695,
+     0,
+     499
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     1805
+    ]
+   ],
+   "coverage_lost": 2,
+   "coverage_gained": 499,
+   "good_net": 497,
+   "good_net_coverage": 497,
+   "good_net_joint_depth": 0,
+   "common": 1805,
+   "common_mae_m": [
+    0.0417111465055238,
+    0.0393270837885852
+   ],
+   "static_covered": [
+    1807,
+    2304
+   ],
+   "static_good": [
+    1807,
+    2304
+   ],
+   "losses_also_static": 2,
+   "changed_alpha_native": [
+    0,
+    0
+   ],
+   "changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_changed_alpha_native": [
+    0,
+    0
+   ],
+   "loss_changed_depth_native": [
+    0,
+    0
+   ],
+   "loss_alpha_q": [
+    [
+     0.5038244910538197,
+     0.4971984542906284
+    ],
+    [
+     0.5041081681847572,
+     0.49808619171380997
+    ],
+    [
+     0.5043918453156948,
+     0.4989739291369915
+    ]
+   ],
+   "loss_d_car_q": [
+    19.05,
+    19.5,
+    19.95
+   ],
+   "loss_d_pave_q": [
+    19.05,
+    19.5,
+    19.95
+   ],
+   "loss_d_image_q": [
+    40.05,
+    40.5,
+    40.95
+   ],
+   "loss_full_alpha_ge50": [
+    2,
+    2
+   ],
+   "loss_trial_alpha_lt10": 0
+  }
+ ],
+ "late_pair_repetition": [
+  {
+   "raws": [
+    119,
+    134
+   ],
+   "common": 1763,
+   "loss_overlap": 0,
+   "loss_union": 14,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.18447602540262897,
+   "camera_rotation_deg": 0.049433563024073354
+  },
+  {
+   "raws": [
+    119,
+    154
+   ],
+   "common": 1717,
+   "loss_overlap": 0,
+   "loss_union": 13,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.16639132071846696,
+   "camera_rotation_deg": 0.08437770624689248
+  },
+  {
+   "raws": [
+    119,
+    174
+   ],
+   "common": 1718,
+   "loss_overlap": 0,
+   "loss_union": 12,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.16652132384300586,
+   "camera_rotation_deg": 0.09224199967799179
+  },
+  {
+   "raws": [
+    119,
+    194
+   ],
+   "common": 1726,
+   "loss_overlap": 0,
+   "loss_union": 13,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.1664594105095871,
+   "camera_rotation_deg": 0.09608585915991623
+  },
+  {
+   "raws": [
+    134,
+    154
+   ],
+   "common": 2509,
+   "loss_overlap": 0,
+   "loss_union": 5,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.018085528039436544,
+   "camera_rotation_deg": 0.03516879916777742
+  },
+  {
+   "raws": [
+    134,
+    174
+   ],
+   "common": 2432,
+   "loss_overlap": 0,
+   "loss_union": 4,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.017955391229958997,
+   "camera_rotation_deg": 0.04428731096770339
+  },
+  {
+   "raws": [
+    134,
+    194
+   ],
+   "common": 2502,
+   "loss_overlap": 0,
+   "loss_union": 5,
+   "unwarped_loss_iou": 0.0,
+   "camera_translation_m": 0.01801710471760076,
+   "camera_rotation_deg": 0.04693361612577965
+  },
+  {
+   "raws": [
+    154,
+    174
+   ],
+   "common": 3421,
+   "loss_overlap": 1,
+   "loss_union": 2,
+   "unwarped_loss_iou": 0.5,
+   "camera_translation_m": 0.00033547928226989395,
+   "camera_rotation_deg": 0.01344855632681244
+  },
+  {
+   "raws": [
+    154,
+    194
+   ],
+   "common": 3702,
+   "loss_overlap": 2,
+   "loss_union": 2,
+   "unwarped_loss_iou": 1.0,
+   "camera_translation_m": 0.00029028501887416974,
+   "camera_rotation_deg": 0.013462338350625823
+  },
+  {
+   "raws": [
+    174,
+    194
+   ],
+   "common": 3392,
+   "loss_overlap": 1,
+   "loss_union": 2,
+   "unwarped_loss_iou": 0.5,
+   "camera_translation_m": 6.911373814302706e-05,
+   "camera_rotation_deg": 0.010986305886051907
+  }
+ ],
+ "figures": [
+  {
+   "path": "/root/autodl-tmp/_wsjob/s1_vehicle_joint_20261229/recovery_q10/figures/road_Q10_119_CAM_FRONT_RIGHT.png",
+   "sha256": "c603258a6ccf3b478929148eb7e5ace0d65acf71634d8008cb56f7b9df6b021a",
+   "bytes": 566049,
+   "raw": 119,
+   "camera": "CAM_FRONT_RIGHT",
+   "shape": [
+    1312,
+    889
+   ],
+   "crop_xyxy_480": [
+    16,
+    190,
+    424,
+    320
+   ],
+   "recorded_rgb_sha": "0632d5c05666c673c5226c2bdcbb3a613f14024db5673c530a9abfe6f3b3cc6b"
+  },
+  {
+   "path": "/root/autodl-tmp/_wsjob/s1_vehicle_joint_20261229/recovery_q10/figures/road_Q10_079_CAM_FRONT.png",
+   "sha256": "6c41348bc35a60a498560ea2ef58d09f286ff2be5600267dd1cc581c446c4304",
+   "bytes": 658168,
+   "raw": 79,
+   "camera": "CAM_FRONT",
+   "shape": [
+    1312,
+    886
+   ],
+   "crop_xyxy_480": [
+    81,
+    192,
+    480,
+    319
+   ],
+   "recorded_rgb_sha": "d3f4e93a39c57dcb4d721afae225dd179d863317dc91687fc7be8327d8ecf3f3"
+  }
+ ],
+ "vs_z": {
+  "order": [
+   "Z10",
+   "Q10"
+  ],
+  "groups": {
+   "all": {
+    "n": 33607,
+    "covered": [
+     23131,
+     21867
+    ],
+    "good": [
+     22755,
+     21766
+    ],
+    "transition": [
+     [
+      10358,
+      24,
+      94
+     ],
+     [
+      46,
+      74,
+      256
+     ],
+     [
+      1336,
+      3,
+      21416
+     ]
+    ],
+    "coverage_lost": 1382,
+    "coverage_gained": 118,
+    "good_net": -989,
+    "good_net_coverage": -1242,
+    "good_net_joint_depth": 253,
+    "common": 21749,
+    "common_mae_m": [
+     0.10403344894579827,
+     0.09138127127633633
+    ],
+    "static_covered": [
+     23131,
+     21867
+    ],
+    "static_good": [
+     22755,
+     21766
+    ],
+    "losses_also_static": 1382,
+    "changed_alpha_native": [
+     11,
+     12
+    ],
+    "changed_depth_native": [
+     11,
+     12
+    ],
+    "loss_changed_alpha_native": [
+     0,
+     0
+    ],
+    "loss_changed_depth_native": [
+     0,
+     0
+    ],
+    "loss_alpha_q": [
+     [
+      0.5032852068543434,
+      0.39315253905951975
+     ],
+     [
+      0.5362535640597343,
+      0.46473341435194016
+     ],
+     [
+      0.5975836306810379,
+      0.496853069588542
+     ]
+    ],
+    "loss_d_car_q": [
+     4.0,
+     17.0,
+     31.880044364929223
+    ],
+    "loss_d_pave_q": [
+     5.0,
+     17.0,
+     31.880044364929223
+    ],
+    "loss_d_image_q": [
+     9.0,
+     38.0,
+     70.0
+    ],
+    "loss_full_alpha_ge50": [
+     1382,
+     1382
+    ],
+    "loss_trial_alpha_lt10": 0
+   },
+   "front": {
+    "n": 4877,
+    "covered": [
+     4710,
+     4643
+    ],
+    "good": [
+     4387,
+     4559
+    ],
+    "transition": [
+     [
+      148,
+      11,
+      8
+     ],
+     [
+      39,
+      70,
+      214
+     ],
+     [
+      47,
+      3,
+      4337
+     ]
+    ],
+    "coverage_lost": 86,
+    "coverage_gained": 19,
+    "good_net": 172,
+    "good_net_coverage": -39,
+    "good_net_joint_depth": 211,
+    "common": 4624,
+    "common_mae_m": [
+     0.17554919110531336,
+     0.16384674249372766
+    ],
+    "static_covered": [
+     4710,
+     4643
+    ],
+    "static_good": [
+     4387,
+     4559
+    ],
+    "losses_also_static": 86,
+    "changed_alpha_native": [
+     11,
+     12
+    ],
+    "changed_depth_native": [
+     11,
+     12
+    ],
+    "loss_changed_alpha_native": [
+     0,
+     0
+    ],
+    "loss_changed_depth_native": [
+     0,
+     0
+    ],
+    "loss_alpha_q": [
+     [
+      0.5069783087819815,
+      0.42152106389403343
+     ],
+     [
+      0.5470058470964432,
+      0.4649040028452873
+     ],
+     [
+      0.5950569026172161,
+      0.49398417212069035
+     ]
+    ],
+    "loss_d_car_q": [
+     3.0,
+     4.0,
+     6.0
+    ],
+    "loss_d_pave_q": [
+     3.0,
+     6.5163798332214355,
+     12.912277698516846
+    ],
+    "loss_d_image_q": [
+     33.25,
+     56.0,
+     65.0
+    ],
+    "loss_full_alpha_ge50": [
+     86,
+     86
+    ],
+    "loss_trial_alpha_lt10": 0
+   },
+   "right": {
+    "n": 8838,
+    "covered": [
+     5991,
+     5869
+    ],
+    "good": [
+     5938,
+     5852
+    ],
+    "transition": [
+     [
+      2809,
+      13,
+      25
+     ],
+     [
+      7,
+      4,
+      42
+     ],
+     [
+      153,
+      0,
+      5785
+     ]
+    ],
+    "coverage_lost": 160,
+    "coverage_gained": 38,
+    "good_net": -86,
+    "good_net_coverage": -128,
+    "good_net_joint_depth": 42,
+    "common": 5831,
+    "common_mae_m": [
+     0.15237223381749068,
+     0.12451000423487041
+    ],
+    "static_covered": [
+     5991,
+     5869
+    ],
+    "static_good": [
+     5938,
+     5852
+    ],
+    "losses_also_static": 160,
+    "changed_alpha_native": [
+     0,
+     0
+    ],
+    "changed_depth_native": [
+     0,
+     0
+    ],
+    "loss_changed_alpha_native": [
+     0,
+     0
+    ],
+    "loss_changed_depth_native": [
+     0,
+     0
+    ],
+    "loss_alpha_q": [
+     [
+      0.5032628118991852,
+      0.3938154876232147
+     ],
+     [
+      0.5389805883169174,
+      0.4544983208179474
+     ],
+     [
+      0.6141042016446591,
+      0.4973976641893387
+     ]
+    ],
+    "loss_d_car_q": [
+     3.605551242828369,
+     14.560218811035156,
+     37.397525024413994
+    ],
+    "loss_d_pave_q": [
+     4.116950249671936,
+     14.560218811035156,
+     37.397525024413994
+    ],
+    "loss_d_image_q": [
+     11.95,
+     67.0,
+     82.0
+    ],
+    "loss_full_alpha_ge50": [
+     160,
+     160
+    ],
+    "loss_trial_alpha_lt10": 0
+   },
+   "late": {
+    "n": 19892,
+    "covered": [
+     12430,
+     11355
+    ],
+    "good": [
+     12430,
+     11355
+    ],
+    "transition": [
+     [
+      7401,
+      0,
+      61
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1136,
+      0,
+      11294
+     ]
+    ],
+    "coverage_lost": 1136,
+    "coverage_gained": 61,
+    "good_net": -1075,
+    "good_net_coverage": -1075,
+    "good_net_joint_depth": 0,
+    "common": 11294,
+    "common_mae_m": [
+     0.049796487166760224,
+     0.044608296175359705
+    ],
+    "static_covered": [
+     12430,
+     11355
+    ],
+    "static_good": [
+     12430,
+     11355
+    ],
+    "losses_also_static": 1136,
+    "changed_alpha_native": [
+     0,
+     0
+    ],
+    "changed_depth_native": [
+     0,
+     0
+    ],
+    "loss_changed_alpha_native": [
+     0,
+     0
+    ],
+    "loss_changed_depth_native": [
+     0,
+     0
+    ],
+    "loss_alpha_q": [
+     [
+      0.5032864585518837,
+      0.39072524197399616
+     ],
+     [
+      0.5343476608395576,
+      0.4659181721508503
+     ],
+     [
+      0.5961202308535576,
+      0.49690429866313934
+     ]
+    ],
+    "loss_d_car_q": [
+     7.615773677825928,
+     18.439088821411133,
+     31.084542751312256
+    ],
+    "loss_d_pave_q": [
+     7.615773677825928,
+     18.439088821411133,
+     31.084542751312256
+    ],
+    "loss_d_image_q": [
+     6.0,
+     36.0,
+     61.0
+    ],
+    "loss_full_alpha_ge50": [
+     1136,
+     1136
+    ],
+    "loss_trial_alpha_lt10": 0
+   }
+  }
+ },
+ "prior": "0fd35508397c4fa8fcc58d1df2aaa872aed3291fbca88714ca87ee4eac998555",
+ "recovery": {
+  "order": [
+   "Z10",
+   "L10",
+   "Q10"
+  ],
+  "groups": {
+   "all": {
+    "covered": {
+     "old_loss": 4444,
+     "recovered": 3198,
+     "new_loss": 136,
+     "old_gain": 108,
+     "retained_gain": 31,
+     "novel_gain": 87,
+     "table": [
+      [
+       [
+        10281,
+        87
+       ],
+       [
+        77,
+        31
+       ]
+      ],
+      [
+       [
+        1246,
+        3198
+       ],
+       [
+        136,
+        18551
+       ]
+      ]
+     ]
+    },
+    "good": {
+     "old_loss": 4438,
+     "recovered": 3196,
+     "new_loss": 97,
+     "old_gain": 390,
+     "retained_gain": 247,
+     "novel_gain": 103,
+     "table": [
+      [
+       [
+        10359,
+        103
+       ],
+       [
+        143,
+        247
+       ]
+      ],
+      [
+       [
+        1242,
+        3196
+       ],
+       [
+        97,
+        18220
+       ]
+      ]
+     ]
+    }
+   },
+   "front": {
+    "covered": {
+     "old_loss": 6,
+     "recovered": 2,
+     "new_loss": 82,
+     "old_gain": 58,
+     "retained_gain": 10,
+     "novel_gain": 9,
+     "table": [
+      [
+       [
+        100,
+        9
+       ],
+       [
+        48,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ],
+       [
+        82,
+        4622
+       ]
+      ]
+     ]
+    },
+    "good": {
+     "old_loss": 3,
+     "recovered": 2,
+     "new_loss": 49,
+     "old_gain": 308,
+     "retained_gain": 201,
+     "novel_gain": 21,
+     "table": [
+      [
+       [
+        161,
+        21
+       ],
+       [
+        107,
+        201
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        49,
+        4335
+       ]
+      ]
+     ]
+    }
+   },
+   "right": {
+    "covered": {
+     "old_loss": 840,
+     "recovered": 717,
+     "new_loss": 37,
+     "old_gain": 47,
+     "retained_gain": 20,
+     "novel_gain": 18,
+     "table": [
+      [
+       [
+        2782,
+        18
+       ],
+       [
+        27,
+        20
+       ]
+      ],
+      [
+       [
+        123,
+        717
+       ],
+       [
+        37,
+        5114
+       ]
+      ]
+     ]
+    },
+    "good": {
+     "old_loss": 837,
+     "recovered": 715,
+     "new_loss": 31,
+     "old_gain": 79,
+     "retained_gain": 45,
+     "novel_gain": 22,
+     "table": [
+      [
+       [
+        2799,
+        22
+       ],
+       [
+        34,
+        45
+       ]
+      ],
+      [
+       [
+        122,
+        715
+       ],
+       [
+        31,
+        5070
+       ]
+      ]
+     ]
+    }
+   },
+   "late": {
+    "covered": {
+     "old_loss": 3598,
+     "recovered": 2479,
+     "new_loss": 17,
+     "old_gain": 3,
+     "retained_gain": 1,
+     "novel_gain": 60,
+     "table": [
+      [
+       [
+        7399,
+        60
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1119,
+        2479
+       ],
+       [
+        17,
+        8815
+       ]
+      ]
+     ]
+    },
+    "good": {
+     "old_loss": 3598,
+     "recovered": 2479,
+     "new_loss": 17,
+     "old_gain": 3,
+     "retained_gain": 1,
+     "novel_gain": 60,
+     "table": [
+      [
+       [
+        7399,
+        60
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1119,
+        2479
+       ],
+       [
+        17,
+        8815
+       ]
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "definitions": [
+  "Primary L to K. The recovery table uses Z,L,K dimensions in that order, with 0 absent and 1 present. old_loss denotes Z to L losses and recovered counts those now present in K. new_loss denotes cells lost despite both baselines passing.",
+  "Rows are fixed Z-corrected repeated training road witnesses in the eroded a3 mask. They proxy hidden road and do not measure post-removal RGB truth.",
+  "Same 480x320 cells, mean alpha and alpha-weighted depth over each 2x2 native block. Low means alpha below 0.50. Off means covered with error above 0.15 m plus 2.5 percent of reference depth. Hit means covered and within tolerance.",
+  "Transition matrix rows are baseline states and columns are trial states. Good net equals low to hit minus hit to low, plus off to hit minus hit to off. The latter uses only jointly covered cells.",
+  "Quantiles 5, 50, 95 percent. Bins include their lower bound only. Lost rates divide by baseline coverage in each bin. Alternative alpha thresholds are sensitivity checks only.",
+  "Euclidean pixel distances at 480x320 to the first pixel outside the original a3 mask and to visible semantic road. The true curb behind a3 is unknown. Image border distance is separate.",
+  "changed_alpha_native and changed_depth_native count cells with a nonzero difference between independent static-only and after-removal renders at any of four native samples within each arm. The loss_ prefix restricts this comparison to cells losing coverage.",
+  "Scene-wide point counts give no local density or pruning history. late_pair_repetition uses camera source poses and same-pixel loss overlap without warping. No reweighting or exclusions.",
+  "Figures show fixed raw119 front right and raw079 front. At 5K the deletion RGB is native. At later stages only the displayed deletion RGB uses the archived H15 response. All scores use linear depth and opacity buffers."
+ ]
+}

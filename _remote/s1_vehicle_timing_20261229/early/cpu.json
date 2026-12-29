@@ -1,0 +1,95 @@
+{
+  "fresh_native_argv_guard": 25,
+  "extension_native_argv_guards": 30,
+  "native_render_with_mock_raster": 75,
+  "high_observed": 47,
+  "low_observed": 28,
+  "synthetic_pair_gradient": {
+    "qualified": 1,
+    "gained": 1,
+    "lost": 1,
+    "opposed": 2,
+    "denominator": 4,
+    "confidence_rejected": 1,
+    "invisible": 1,
+    "merge_exact": true
+  },
+  "real_target_synthetic_render": {
+    "CAM_FRONT": {
+      "sha256": "4e1892c3e4d37668c6443ef9e4c91ecb545e1cf643969ca92a68b9cdd3dd7bb4",
+      "source": "legacy_front",
+      "shape": [
+        3,
+        640,
+        960
+      ],
+      "mask_low": [
+        1,
+        320,
+        480
+      ],
+      "finite": true,
+      "holdout_rejected": true
+    },
+    "CAM_FRONT_LEFT": {
+      "sha256": "0cd57e14a4a3edd0473e24c1642e6fe6f6961fcc0cd2bc7d7f53a04e1087fd7d",
+      "source": "rectified_side",
+      "shape": [
+        3,
+        640,
+        960
+      ],
+      "mask_low": [
+        1,
+        320,
+        480
+      ],
+      "finite": true,
+      "holdout_rejected": true
+    },
+    "CAM_FRONT_RIGHT": {
+      "sha256": "03e233e65e8ea46980109b415b6a3a1a6b1ab6a562480e33bc56e34ac199aa6a",
+      "source": "rectified_side",
+      "shape": [
+        3,
+        640,
+        960
+      ],
+      "mask_low": [
+        1,
+        320,
+        480
+      ],
+      "finite": true,
+      "holdout_rejected": true
+    }
+  },
+  "B0_restore_before_first_cuda_move": [
+    {
+      "method": "R",
+      "step": 2000,
+      "sha256": "0ae33eab669a3ae76f5e2116f972d74d8bccaa8999cd79ae6be4690e4e6f5f56"
+    },
+    {
+      "method": "SH",
+      "step": 5000,
+      "sha256": "b91b3fbe75973df153b127f32fe22fc270d5674ef523b1b65f7de5b2f79a6385"
+    },
+    {
+      "method": "SH",
+      "step": 10000,
+      "sha256": "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98"
+    }
+  ],
+  "corrupt_fixture_rejected": true,
+  "cpu_only": true,
+  "optimizer_updates": 0,
+  "source": {
+    "early_rgb.py": "d5922a6121d053e31df572fe3b7e91fde0377f6a8f96970340430f704523d2fb",
+    "test_early_rgb.py": "9a80aa2ea97555e5fc79724d86aed7aa74a867e522efbac6e1791a967417101b"
+  },
+  "pending": [
+    "Actual CUDA rendering and training.",
+    "Full GPU state restore and cold evaluation."
+  ]
+}

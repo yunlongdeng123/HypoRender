@@ -1,0 +1,245 @@
+{
+  "cpu_only": true,
+  "devices": "CPU",
+  "training_updates": 0,
+  "source": {
+    "lineage.py": "18eb60c308948b2820f3bc4fdf4e1be0f891a38f20805620fa12813de490c206",
+    "test_lineage.py": "a2b895ecd6f25a227e8f64f16eb5b01b063b62f56ab57cd818ebaf41ef367de5",
+    "early_rgb.py": "d5922a6121d053e31df572fe3b7e91fde0377f6a8f96970340430f704523d2fb",
+    "position_lr.py": "b4840c839142bfc2ef234d159f7be6db86790e06682793c6014c00822c68a9a5",
+    "staged.py": "9cb1eb3ac8cdf8393477e2616f9b0456ff7c04f8ac0cf97538f31789b4935da6",
+    "models.py": "76f42b9637219a33b7a8e1954ba5e91dc3e905ff7990892f9ce31fc2bf76c465",
+    "gaussian_model.py": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6"
+  },
+  "cases": [
+    {
+      "arm": "B5",
+      "partial_prefix": false,
+      "full_size": false,
+      "events": [
+        {
+          "step": 600,
+          "before": 8,
+          "after": 11,
+          "children": 8,
+          "retired": [
+            3,
+            2,
+            0
+          ],
+          "gained_parents": 2,
+          "lost_parents": 1,
+          "gained_children": 3,
+          "gained_kept": 3,
+          "partial_after_restore": false
+        }
+      ],
+      "known_direct": 3,
+      "known_ancestry": 3
+    },
+    {
+      "arm": "B6",
+      "partial_prefix": false,
+      "full_size": false,
+      "events": [
+        {
+          "step": 600,
+          "before": 8,
+          "after": 9,
+          "children": 8,
+          "retired": [
+            3,
+            2,
+            2
+          ],
+          "gained_parents": 2,
+          "lost_parents": 1,
+          "gained_children": 3,
+          "gained_kept": 1,
+          "partial_after_restore": false
+        },
+        {
+          "step": 5100,
+          "before": 9,
+          "after": 10,
+          "children": 1,
+          "retired": [
+            0,
+            0,
+            0
+          ],
+          "gained_parents": 0,
+          "lost_parents": 0,
+          "gained_children": 0,
+          "gained_kept": 0,
+          "partial_after_restore": false
+        }
+      ],
+      "known_direct": 1,
+      "known_ancestry": 2
+    },
+    {
+      "arm": "B7",
+      "partial_prefix": false,
+      "full_size": false,
+      "events": [
+        {
+          "step": 600,
+          "before": 8,
+          "after": 9,
+          "children": 8,
+          "retired": [
+            3,
+            2,
+            2
+          ],
+          "gained_parents": 2,
+          "lost_parents": 1,
+          "gained_children": 3,
+          "gained_kept": 1,
+          "partial_after_restore": false
+        },
+        {
+          "step": 5100,
+          "before": 9,
+          "after": 10,
+          "children": 1,
+          "retired": [
+            0,
+            0,
+            0
+          ],
+          "gained_parents": 0,
+          "lost_parents": 0,
+          "gained_children": 0,
+          "gained_kept": 0,
+          "partial_after_restore": false
+        }
+      ],
+      "known_direct": 1,
+      "known_ancestry": 2
+    },
+    {
+      "arm": "B6",
+      "partial_prefix": true,
+      "full_size": false,
+      "events": [
+        {
+          "step": 600,
+          "before": 8,
+          "after": 9,
+          "children": 8,
+          "retired": [
+            3,
+            2,
+            2
+          ],
+          "gained_parents": null,
+          "lost_parents": null,
+          "gained_children": null,
+          "gained_kept": null,
+          "partial_after_restore": true
+        },
+        {
+          "step": 5100,
+          "before": 9,
+          "after": 10,
+          "children": 1,
+          "retired": [
+            0,
+            0,
+            0
+          ],
+          "gained_parents": 0,
+          "lost_parents": 0,
+          "gained_children": 0,
+          "gained_kept": 0,
+          "partial_after_restore": false
+        }
+      ],
+      "known_direct": 0,
+      "known_ancestry": 0
+    },
+    {
+      "arm": "B5",
+      "partial_prefix": false,
+      "full_size": true,
+      "events": [
+        {
+          "step": 600,
+          "before": 672078,
+          "after": 997952,
+          "children": 335008,
+          "retired": [
+            3,
+            2,
+            9129
+          ],
+          "gained_parents": 335002,
+          "lost_parents": 1,
+          "gained_children": 335003,
+          "gained_kept": 335001,
+          "partial_after_restore": false
+        }
+      ],
+      "known_direct": 335001,
+      "known_ancestry": 335001
+    },
+    {
+      "arm": "B6",
+      "partial_prefix": false,
+      "full_size": true,
+      "events": [
+        {
+          "step": 600,
+          "before": 672078,
+          "after": 835015,
+          "children": 175008,
+          "retired": [
+            3,
+            2,
+            12066
+          ],
+          "gained_parents": 175002,
+          "lost_parents": 1,
+          "gained_children": 175003,
+          "gained_kept": 175001,
+          "partial_after_restore": false
+        },
+        {
+          "step": 5100,
+          "before": 835015,
+          "after": 835016,
+          "children": 1,
+          "retired": [
+            0,
+            0,
+            0
+          ],
+          "gained_parents": 0,
+          "lost_parents": 0,
+          "gained_children": 0,
+          "gained_kept": 0,
+          "partial_after_restore": false
+        }
+      ],
+      "known_direct": 175001,
+      "known_ancestry": 175002
+    }
+  ],
+  "checks": [
+    "Native ResearchActors and dual.backward on synthetic CPU tensors.",
+    "Model, Adam state, UID, topology, capacity, grid statistics, confidence and CPU torch RNG identical on/off.",
+    "Clone, repeat(2) split, rejected child UID, ordinary and excess prune, closed and reopened budget.",
+    "Eligible parents in the 600-step fixture have 600 accepted samples. B5/B6 have 101 at 960. B7 has 600.",
+    "Partial window unknown. Duplicate install, corrupted log, reordered or incomplete state rejected.",
+    "In-memory NPZ roundtrip, two-event parent replay, aligned synthetic contribution and no-support case.",
+    "Injected native failure releases the temporary observer."
+  ],
+  "scope": [
+    "Synthetic gradients, camera evidence and point values. CUDA allocations redirected to CPU only in test.",
+    "Eight-parent fixtures use reduced staged caps 9 and 15. Regular first windows simulate 600 observations.",
+    "Full-size inputs start with 672078 rows and original caps. B5 samples 499,500,600. B6 also checks 700,5001,5100.",
+    "No real CUDA training, native raster, full-state cold restore or experimental quality results."
+  ]
+}

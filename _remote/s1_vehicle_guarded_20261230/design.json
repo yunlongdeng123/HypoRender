@@ -1,0 +1,118 @@
+{
+  "scene": "065",
+  "arm": "B6-guarded",
+  "tag": "V05",
+  "baseline": "B0",
+  "baseline_sha256": {
+    "5000": "b91b3fbe75973df153b127f32fe22fc270d5674ef523b1b65f7de5b2f79a6385",
+    "10000": "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98"
+  },
+  "fixed_reference": "Z",
+  "source": "51c050f9278d84be4f984360fdcc91906c824986d12bbb22e1571747f0aa64b9",
+  "method": {
+    "first_960": 500,
+    "staged": true,
+    "actor_knn": false,
+    "completed_960_before_600": 100,
+    "resume": 0,
+    "checkpoints": {
+      "5000": {
+        "updates": 5000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 4501,
+        "rgb_pixels": 2842060800,
+        "cuda_h": {
+          "fast": 1.6721,
+          "typical_slow": 1.7269,
+          "sensitivity": 1.9347
+        },
+        "run_rgb_pixels": 2842060800
+      },
+      "10000": {
+        "updates": 10000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 9501,
+        "rgb_pixels": 5914060800,
+        "cuda_h": {
+          "fast": 3.4513,
+          "typical_slow": 3.5657,
+          "sensitivity": 4.0042
+        },
+        "run_rgb_pixels": 5914060800
+      },
+      "20000": {
+        "updates": 20000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 19501,
+        "rgb_pixels": 12058060800,
+        "cuda_h": {
+          "fast": 7.0097,
+          "typical_slow": 7.2432,
+          "sensitivity": 8.1433
+        },
+        "run_rgb_pixels": 12058060800
+      },
+      "25000": {
+        "updates": 25000,
+        "low_1": 499,
+        "low_2": 0,
+        "high": 24501,
+        "rgb_pixels": 15130060800,
+        "cuda_h": {
+          "fast": 8.7889,
+          "typical_slow": 9.082,
+          "sensitivity": 10.2128
+        },
+        "run_rgb_pixels": 15130060800
+      }
+    }
+  },
+  "calendar": {
+    "first_update": 1,
+    "geometry": [
+      480,
+      320
+    ],
+    "first_dynamic_opportunity": 600,
+    "last_dynamic_opportunity": 14900,
+    "cap": {
+      "1": 835015,
+      "5001": 916483,
+      "10001": 957217,
+      "12501": 997952
+    },
+    "holdout_views": 117,
+    "crops": 377,
+    "cars": 15,
+    "pairs": 48,
+    "stereo_beams": 6359
+  },
+  "common": "B0 dynamic position schedule and matched sampling",
+  "changes": [
+    "Keep B6 RGB transition at 500 after the first 480 training views.",
+    "Reset dynamic topology evidence at 500. Require a nonzero 960 RGB screen gradient, native visibility and spatial confidence.",
+    "Admit parents with at least two observations and two independent vehicle identity instants in the window.",
+    "Reserve old rows against splitting. Allocate at most the available net slots before proposing births."
+  ],
+  "paired_reference": "B2",
+  "reference_sha256": {
+    "5000": "14f58a1fea280409a46fdbad267559c4af1c42018e26199a3a499ebdd108b9aa",
+    "10000": "6dc0db5d996c38e6df481b3b6ef11e72163ea91f064c2fd0bdcad89e91ba95ec"
+  },
+  "audit": [
+    "Per-step grid and gradient source",
+    "Per-event parent and child UID log",
+    "Read-only pre-cap pruning summary",
+    "Log raw, repeated, eligible, admitted and split counts. No global capacity eviction."
+  ],
+  "parent_template": "51fd2b30262c6c9348d882c56d3de36bd21a6e326b1ff70a85e44a88053e333d",
+  "growth_sources": {
+    "growth.py": "471d2a04c9bc19925fdf36203962399b1a7379ccd27d388f39a3b100c00d9ec2",
+    "observations.py": "0b04542c1ec08a88f603fe9e968f916b714c10351b05f8d358b4da12d85e13dd",
+    "observations.json": "fd1159e54af3f1bc2942627fc1aa1cc51b931d549c5b3a594723ff9dcacbe5ec"
+  },
+  "direct_control": "B6"
+}
