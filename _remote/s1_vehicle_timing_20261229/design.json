@@ -1,0 +1,608 @@
+{
+  "scene": "065",
+  "status": "design_only",
+  "training_started": false,
+  "reference": "Z",
+  "baseline": "B0",
+  "independent_deferred": [
+    "B3"
+  ],
+  "selection": "B4",
+  "order": [
+    "B2",
+    "B1+B2",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "arms": {
+    "B0": {
+      "first_960": 10001,
+      "staged": false,
+      "actor_knn": false,
+      "completed_960_before_600": 0,
+      "resume": 10000,
+      "checkpoints": {
+        "5000": {
+          "updates": 0,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 0,
+          "rgb_pixels": 0,
+          "cuda_h": {
+            "fast": 0.0,
+            "typical_slow": 0.0,
+            "sensitivity": 0.0
+          },
+          "run_rgb_pixels": 768000000
+        },
+        "10000": {
+          "updates": 0,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 0,
+          "rgb_pixels": 0,
+          "cuda_h": {
+            "fast": 0.0,
+            "typical_slow": 0.0,
+            "sensitivity": 0.0
+          },
+          "run_rgb_pixels": 1536000000
+        },
+        "20000": {
+          "updates": 10000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 10000,
+          "rgb_pixels": 6144000000,
+          "cuda_h": {
+            "fast": 3.5584,
+            "typical_slow": 3.6775,
+            "sensitivity": 4.1391
+          },
+          "run_rgb_pixels": 7680000000
+        },
+        "25000": {
+          "updates": 15000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 15000,
+          "rgb_pixels": 9216000000,
+          "cuda_h": {
+            "fast": 5.3376,
+            "typical_slow": 5.5163,
+            "sensitivity": 6.2086
+          },
+          "run_rgb_pixels": 10752000000
+        }
+      }
+    },
+    "B1": {
+      "first_960": 10001,
+      "staged": false,
+      "actor_knn": true,
+      "completed_960_before_600": 0,
+      "resume": 10000,
+      "checkpoints": {
+        "5000": {
+          "updates": 0,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 0,
+          "rgb_pixels": 0,
+          "cuda_h": {
+            "fast": 0.0,
+            "typical_slow": 0.0,
+            "sensitivity": 0.0
+          },
+          "run_rgb_pixels": 768000000
+        },
+        "10000": {
+          "updates": 0,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 0,
+          "rgb_pixels": 0,
+          "cuda_h": {
+            "fast": 0.0,
+            "typical_slow": 0.0,
+            "sensitivity": 0.0
+          },
+          "run_rgb_pixels": 1536000000
+        },
+        "20000": {
+          "updates": 10000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 10000,
+          "rgb_pixels": 6144000000,
+          "cuda_h": {
+            "fast": 3.5584,
+            "typical_slow": 3.6775,
+            "sensitivity": 4.1391
+          },
+          "run_rgb_pixels": 7680000000
+        },
+        "25000": {
+          "updates": 15000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 15000,
+          "rgb_pixels": 9216000000,
+          "cuda_h": {
+            "fast": 5.3376,
+            "typical_slow": 5.5163,
+            "sensitivity": 6.2086
+          },
+          "run_rgb_pixels": 10752000000
+        }
+      }
+    },
+    "B2": {
+      "first_960": 10001,
+      "staged": true,
+      "actor_knn": false,
+      "completed_960_before_600": 0,
+      "resume": 0,
+      "checkpoints": {
+        "5000": {
+          "updates": 5000,
+          "low_1": 5000,
+          "low_2": 0,
+          "high": 0,
+          "rgb_pixels": 768000000,
+          "cuda_h": {
+            "fast": 0.7057,
+            "typical_slow": 0.7181,
+            "sensitivity": 0.7181
+          },
+          "run_rgb_pixels": 768000000
+        },
+        "10000": {
+          "updates": 10000,
+          "low_1": 5000,
+          "low_2": 5000,
+          "high": 0,
+          "rgb_pixels": 1536000000,
+          "cuda_h": {
+            "fast": 1.7276,
+            "typical_slow": 1.7735,
+            "sensitivity": 1.7735
+          },
+          "run_rgb_pixels": 1536000000
+        },
+        "20000": {
+          "updates": 20000,
+          "low_1": 5000,
+          "low_2": 5000,
+          "high": 10000,
+          "rgb_pixels": 7680000000,
+          "cuda_h": {
+            "fast": 5.286,
+            "typical_slow": 5.4511,
+            "sensitivity": 5.9126
+          },
+          "run_rgb_pixels": 7680000000
+        },
+        "25000": {
+          "updates": 25000,
+          "low_1": 5000,
+          "low_2": 5000,
+          "high": 15000,
+          "rgb_pixels": 10752000000,
+          "cuda_h": {
+            "fast": 7.0652,
+            "typical_slow": 7.2898,
+            "sensitivity": 7.9821
+          },
+          "run_rgb_pixels": 10752000000
+        }
+      }
+    },
+    "B1+B2": {
+      "first_960": 10001,
+      "staged": true,
+      "actor_knn": true,
+      "completed_960_before_600": 0,
+      "resume": 0,
+      "checkpoints": {
+        "5000": {
+          "updates": 5000,
+          "low_1": 5000,
+          "low_2": 0,
+          "high": 0,
+          "rgb_pixels": 768000000,
+          "cuda_h": {
+            "fast": 0.7057,
+            "typical_slow": 0.7181,
+            "sensitivity": 0.7181
+          },
+          "run_rgb_pixels": 768000000
+        },
+        "10000": {
+          "updates": 10000,
+          "low_1": 5000,
+          "low_2": 5000,
+          "high": 0,
+          "rgb_pixels": 1536000000,
+          "cuda_h": {
+            "fast": 1.7276,
+            "typical_slow": 1.7735,
+            "sensitivity": 1.7735
+          },
+          "run_rgb_pixels": 1536000000
+        },
+        "20000": {
+          "updates": 20000,
+          "low_1": 5000,
+          "low_2": 5000,
+          "high": 10000,
+          "rgb_pixels": 7680000000,
+          "cuda_h": {
+            "fast": 5.286,
+            "typical_slow": 5.4511,
+            "sensitivity": 5.9126
+          },
+          "run_rgb_pixels": 7680000000
+        },
+        "25000": {
+          "updates": 25000,
+          "low_1": 5000,
+          "low_2": 5000,
+          "high": 15000,
+          "rgb_pixels": 10752000000,
+          "cuda_h": {
+            "fast": 7.0652,
+            "typical_slow": 7.2898,
+            "sensitivity": 7.9821
+          },
+          "run_rgb_pixels": 10752000000
+        }
+      }
+    },
+    "B5": {
+      "first_960": 500,
+      "staged": false,
+      "actor_knn": false,
+      "completed_960_before_600": 100,
+      "resume": 0,
+      "checkpoints": {
+        "5000": {
+          "updates": 5000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 4501,
+          "rgb_pixels": 2842060800,
+          "cuda_h": {
+            "fast": 1.6721,
+            "typical_slow": 1.7269,
+            "sensitivity": 1.9347
+          },
+          "run_rgb_pixels": 2842060800
+        },
+        "10000": {
+          "updates": 10000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 9501,
+          "rgb_pixels": 5914060800,
+          "cuda_h": {
+            "fast": 3.4513,
+            "typical_slow": 3.5657,
+            "sensitivity": 4.0042
+          },
+          "run_rgb_pixels": 5914060800
+        },
+        "20000": {
+          "updates": 20000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 19501,
+          "rgb_pixels": 12058060800,
+          "cuda_h": {
+            "fast": 7.0097,
+            "typical_slow": 7.2432,
+            "sensitivity": 8.1433
+          },
+          "run_rgb_pixels": 12058060800
+        },
+        "25000": {
+          "updates": 25000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 24501,
+          "rgb_pixels": 15130060800,
+          "cuda_h": {
+            "fast": 8.7889,
+            "typical_slow": 9.082,
+            "sensitivity": 10.2128
+          },
+          "run_rgb_pixels": 15130060800
+        }
+      }
+    },
+    "B6": {
+      "first_960": 500,
+      "staged": true,
+      "actor_knn": false,
+      "completed_960_before_600": 100,
+      "resume": 0,
+      "checkpoints": {
+        "5000": {
+          "updates": 5000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 4501,
+          "rgb_pixels": 2842060800,
+          "cuda_h": {
+            "fast": 1.6721,
+            "typical_slow": 1.7269,
+            "sensitivity": 1.9347
+          },
+          "run_rgb_pixels": 2842060800
+        },
+        "10000": {
+          "updates": 10000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 9501,
+          "rgb_pixels": 5914060800,
+          "cuda_h": {
+            "fast": 3.4513,
+            "typical_slow": 3.5657,
+            "sensitivity": 4.0042
+          },
+          "run_rgb_pixels": 5914060800
+        },
+        "20000": {
+          "updates": 20000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 19501,
+          "rgb_pixels": 12058060800,
+          "cuda_h": {
+            "fast": 7.0097,
+            "typical_slow": 7.2432,
+            "sensitivity": 8.1433
+          },
+          "run_rgb_pixels": 12058060800
+        },
+        "25000": {
+          "updates": 25000,
+          "low_1": 499,
+          "low_2": 0,
+          "high": 24501,
+          "rgb_pixels": 15130060800,
+          "cuda_h": {
+            "fast": 8.7889,
+            "typical_slow": 9.082,
+            "sensitivity": 10.2128
+          },
+          "run_rgb_pixels": 15130060800
+        }
+      }
+    },
+    "B7": {
+      "first_960": 1,
+      "staged": true,
+      "actor_knn": false,
+      "completed_960_before_600": 599,
+      "resume": 0,
+      "checkpoints": {
+        "5000": {
+          "updates": 5000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 5000,
+          "rgb_pixels": 3072000000,
+          "cuda_h": {
+            "fast": 1.7792,
+            "typical_slow": 1.8388,
+            "sensitivity": 2.0695
+          },
+          "run_rgb_pixels": 3072000000
+        },
+        "10000": {
+          "updates": 10000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 10000,
+          "rgb_pixels": 6144000000,
+          "cuda_h": {
+            "fast": 3.5584,
+            "typical_slow": 3.6775,
+            "sensitivity": 4.1391
+          },
+          "run_rgb_pixels": 6144000000
+        },
+        "20000": {
+          "updates": 20000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 20000,
+          "rgb_pixels": 12288000000,
+          "cuda_h": {
+            "fast": 7.1168,
+            "typical_slow": 7.3551,
+            "sensitivity": 8.2782
+          },
+          "run_rgb_pixels": 12288000000
+        },
+        "25000": {
+          "updates": 25000,
+          "low_1": 0,
+          "low_2": 0,
+          "high": 25000,
+          "rgb_pixels": 15360000000,
+          "cuda_h": {
+            "fast": 8.896,
+            "typical_slow": 9.1939,
+            "sensitivity": 10.3477
+          },
+          "run_rgb_pixels": 15360000000
+        }
+      }
+    }
+  },
+  "cells": {
+    "early_by_staging": [
+      "B0",
+      "B5",
+      "B2",
+      "B6"
+    ],
+    "knn_by_staging": [
+      "B0",
+      "B1",
+      "B2",
+      "B1+B2"
+    ]
+  },
+  "warmup": [
+    "B6",
+    "B7"
+  ],
+  "fixed": {
+    "first_update": 1,
+    "geometry": [
+      480,
+      320
+    ],
+    "first_dynamic_opportunity": 600,
+    "last_dynamic_opportunity": 14900,
+    "cap": {
+      "1": 835015,
+      "5001": 916483,
+      "10001": 957217,
+      "12501": 997952
+    },
+    "holdout_views": 117,
+    "crops": 377,
+    "cars": 15,
+    "pairs": 48,
+    "stereo_beams": 6359
+  },
+  "receipts": {
+    "B0": {
+      "earliest_registered": 1000,
+      "resume": 10000,
+      "sha256": "7e80f5a3cd871f4cf956935dd12a9ff15823a92913a45d2d53798558f70bbd98"
+    },
+    "B1": {
+      "earliest_registered": 1000,
+      "resume": 10000,
+      "sha256": "f2556541e1e3b3dd38e6bb6fdee4610256dec02357e2984481616df4ac6c4822"
+    }
+  },
+  "projected_first_overflow_only": {
+    "B2": {
+      "parent": "L05",
+      "step": 700,
+      "pre_cap": 852841,
+      "cap": 835015,
+      "excess": 17826
+    },
+    "B1+B2": {
+      "parent": "K05",
+      "step": 600,
+      "pre_cap": 858516,
+      "cap": 835015,
+      "excess": 23501
+    }
+  },
+  "seconds_per_step": {
+    "fast": [
+      0.5081192034378057,
+      0.7357223796203622,
+      1.28102350067139
+    ],
+    "typical_slow": [
+      0.5170053510726929,
+      0.7599252717773456,
+      1.3239160279907236
+    ],
+    "sensitivity": [
+      0.5170053510726929,
+      0.7599252717773456,
+      1.490071653833005
+    ]
+  },
+  "incremental_to_target": {
+    "5000": {
+      "updates": 25000,
+      "low_1": 10998,
+      "low_2": 0,
+      "high": 14002,
+      "rgb_pixels": 10292121600,
+      "cuda_h": {
+        "fast": 6.5348,
+        "typical_slow": 6.7287,
+        "sensitivity": 7.375
+      }
+    },
+    "10000": {
+      "updates": 50000,
+      "low_1": 10998,
+      "low_2": 10000,
+      "high": 29002,
+      "rgb_pixels": 21044121600,
+      "cuda_h": {
+        "fast": 13.916,
+        "typical_slow": 14.356,
+        "sensitivity": 15.6945
+      }
+    },
+    "20000": {
+      "updates": 120000,
+      "low_1": 10998,
+      "low_2": 10000,
+      "high": 99002,
+      "rgb_pixels": 64052121600,
+      "cuda_h": {
+        "fast": 38.8248,
+        "typical_slow": 40.0988,
+        "sensitivity": 44.6682
+      }
+    },
+    "25000": {
+      "updates": 155000,
+      "low_1": 10998,
+      "low_2": 10000,
+      "high": 134002,
+      "rgb_pixels": 85556121600,
+      "cuda_h": {
+        "fast": 51.2792,
+        "typical_slow": 52.9702,
+        "sensitivity": 59.155
+      }
+    }
+  },
+  "excludes": [
+    "smoke",
+    "replay",
+    "evaluation",
+    "IO",
+    "B3",
+    "B4",
+    "optional arms"
+  ],
+  "checks": {
+    "cpu_schedule_rows": 175000,
+    "early_hr_adapter_ready": false,
+    "blocker": "R at steps 1..2000, existing dual.paired requires SH. Keep original phase boundaries."
+  },
+  "sources_sha256": {
+    "s1_vehicle_knn_20261229/future/staged.py": "9cb1eb3ac8cdf8393477e2616f9b0456ff7c04f8ac0cf97538f31789b4935da6",
+    "s1_d_hires_20261227/dual.py": "bcb3f9b4daee3ac40be71caa525bdc859aa4949bfbabbd892803c76b6addaa17",
+    "s1_h35_20261227/scale_z/train_z.py": "b09d4e5c9f419e8d792966172a7f57d8dc0afdc4abbabb5df4071945ea3792eb",
+    "s1_vehicle_knn_20261229/position_lr.py": "b4840c839142bfc2ef234d159f7be6db86790e06682793c6014c00822c68a9a5",
+    "s1_vehicle_lr_20261228/position_lr.py": "b4840c839142bfc2ef234d159f7be6db86790e06682793c6014c00822c68a9a5",
+    "s1_vehicle_knn_20261229/actor_scale.py": "79ec3b085eec038a89d38c41376ac47d291ee3cc73d888b6117f642fb9792b74",
+    "s1_h35_20261227/observed.json": "ba82df163f5df8004b81bbcec1ba15a274978f8fa2f392377385266bc3654c1b",
+    "s1_vehicle_lr_20261228/records/L05.json": "699c468752ada36cb6cfdafee79f7470e6323d5469c20fcc03771a56eab4e74a",
+    "s1_vehicle_lr_20261228/records/L10.json": "b9b3011d4d0c2b2f3d7b7475d409abdf77989ecf875aaec11ce48d5da3fa2bbb",
+    "s1_vehicle_knn_20261229/records/K05.json": "4b974d8508dc9c7ec8cd3f6d5ec14e24700c8d3e8711777e7d797e29956e117f",
+    "s1_vehicle_knn_20261229/records/K10.json": "b38e7522222fc0b77aba5379fca60552004942c63f0495170ee41797144e8efc",
+    "s1_vehicle_knn_20261229/pressure_2000.json": "4e3e94b97ce4cb4db4a805b60d9383cb026a1f2e02e1a062d4efbb446350b332"
+  }
+}
