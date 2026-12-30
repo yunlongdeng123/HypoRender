@@ -1,0 +1,1542 @@
+{
+ "actor_views": 210,
+ "axes": "Waymo world, z up, left at anchor from annotated heading. Preserve original rotation. No scene-specific offsets.",
+ "bindings": {
+  "anchors": "21cdcfc6f0d5dc935550f5aa6efa45c14799364b267811f0d50f0646a5d37edf",
+  "frames": "b74b71ce838bd40b6195b2ff3eb2c4fcbaef15f5a22047a15ad38dd3ec53a6d0",
+  "masks": "10fa909631690d5eaba4901b0c86699609658d2798c24d02c4a659b69e0a8a8e",
+  "omni": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+  "ours": "3ee57c25ae5f8227f6d62d1bf795ac088071fe307f9d28347f31b5d780fd46f4",
+  "script": "fe100255280f9c18a38ecf62f05091a16362280a1d19991ca1538de7cbb939a2",
+  "views": "0e2a66bc58ad30392859f0da6a1a293a867e43231df8ef76fca149ff67ffeaf0"
+ },
+ "collision_policy": "Mark geometric collisions, off-road or off-screen positions separately using shared original geometry before scoring. Pure stress tests do not count as valid traffic cases. Report missing and unsupported cases per model.",
+ "created_after_reconstruction": true,
+ "execution_status": "PENDING_PAIRED_RENDER",
+ "grid": [
+  960,
+  640
+ ],
+ "operations": [
+  "identity",
+  "delete",
+  "left",
+  "right"
+ ],
+ "planned_per_model": 840,
+ "reconstruction": {
+  "compare_equal_steps": false,
+  "eligible_observations": 2079,
+  "holdout": 0,
+  "images": 597,
+  "omni_step": 40000,
+  "ours_step": 10000,
+  "reference": "60ca2b4ea01f9f4d9b9a407aebdc215694c724f0e81e976b4c3d82caef64a65c",
+  "timestamps": 199
+ },
+ "requests": [
+  {
+   "actor": "a1",
+   "anchor": {
+    "actor": 1,
+    "camera": "CAM_FRONT_LEFT",
+    "code": 2,
+    "core": 9228,
+    "key": "172_1.npz",
+    "pixel_count": 11568,
+    "raw": 172
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 170
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 9919,
+     "raw": 170
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 170
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 171
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 10726,
+     "raw": 171
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 171
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 172
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 11568,
+     "raw": 172
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 172
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 173
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 11363,
+     "raw": 173
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 173
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 174
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 10481,
+     "raw": 174
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 174
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.03294854678322468,
+     -0.7492759126415807,
+     0.0
+    ],
+    "right": [
+     0.03294854678322468,
+     0.7492759126415807,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 18,
+   "omni_rigid_node": 8,
+   "ours_owner": 2,
+   "track": "6jnrXq-iRbx-Fo2vrjggTg"
+  },
+  {
+   "actor": "a2",
+   "anchor": {
+    "actor": 2,
+    "camera": "CAM_FRONT",
+    "code": 3,
+    "core": 377,
+    "key": "079_0.npz",
+    "pixel_count": 636,
+    "raw": 79
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 634,
+     "raw": 77
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 77
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 77
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 638,
+     "raw": 78
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 78
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 78
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 636,
+     "raw": 79
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 79
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 79
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 627,
+     "raw": 80
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 80
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 80
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 635,
+     "raw": 81
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 81
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 81
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.001503867071973824,
+     0.7499984922543711,
+     0.0
+    ],
+    "right": [
+     0.001503867071973824,
+     -0.7499984922543711,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 0,
+   "omni_rigid_node": 0,
+   "ours_owner": 3,
+   "track": "DA1zcZ9jd1CMwCoxkokVSQ"
+  },
+  {
+   "actor": "a3",
+   "anchor": {
+    "actor": 3,
+    "camera": "CAM_FRONT_RIGHT",
+    "code": 4,
+    "core": 19477,
+    "key": "099_2.npz",
+    "pixel_count": 20623,
+    "raw": 99
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 1244,
+     "raw": 97
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 97
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 20548,
+     "raw": 97
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 1056,
+     "raw": 98
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 98
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 20552,
+     "raw": 98
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 886,
+     "raw": 99
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 99
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 20623,
+     "raw": 99
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 730,
+     "raw": 100
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 100
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 20563,
+     "raw": 100
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 613,
+     "raw": 101
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 101
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 20485,
+     "raw": 101
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.013256122043645385,
+     0.749882841001422,
+     0.0
+    ],
+    "right": [
+     0.013256122043645385,
+     -0.749882841001422,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 1,
+   "omni_rigid_node": 1,
+   "ours_owner": 4,
+   "track": "FDoqPvKui7wiOzIdTqqYiw"
+  },
+  {
+   "actor": "a7",
+   "anchor": {
+    "actor": 7,
+    "camera": "CAM_FRONT",
+    "code": 8,
+    "core": 8514,
+    "key": "154_0.npz",
+    "pixel_count": 9554,
+    "raw": 154
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 9555,
+     "raw": 152
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 152
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 1064,
+     "raw": 152
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 9547,
+     "raw": 153
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 153
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 1059,
+     "raw": 153
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 9554,
+     "raw": 154
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 154
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 1062,
+     "raw": 154
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 9488,
+     "raw": 155
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 155
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 1066,
+     "raw": 155
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 9551,
+     "raw": 156
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 156
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 1060,
+     "raw": 156
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.007490868298952449,
+     0.7499625903284295,
+     0.0
+    ],
+    "right": [
+     0.007490868298952449,
+     -0.7499625903284295,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 2,
+   "omni_rigid_node": 2,
+   "ours_owner": 8,
+   "track": "KOsYCOB6W_n0DzZsyDdJ-w"
+  },
+  {
+   "actor": "a9",
+   "anchor": {
+    "actor": 9,
+    "camera": "CAM_FRONT",
+    "code": 10,
+    "core": 11545,
+    "key": "141_0.npz",
+    "pixel_count": 12646,
+    "raw": 141
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 12659,
+     "raw": 139
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 139
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 139
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 12579,
+     "raw": 140
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 140
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 140
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 12646,
+     "raw": 141
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 141
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 141
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 12583,
+     "raw": 142
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 142
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 142
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 12587,
+     "raw": 143
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 143
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 143
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.00028149878167451703,
+     0.7499999471722888,
+     0.0
+    ],
+    "right": [
+     -0.00028149878167451703,
+     -0.7499999471722888,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 3,
+   "omni_rigid_node": 3,
+   "ours_owner": 10,
+   "track": "NTjq-OhZ_97OMJ4xwJAxXg"
+  },
+  {
+   "actor": "a10",
+   "anchor": {
+    "actor": 10,
+    "camera": "CAM_FRONT_LEFT",
+    "code": 11,
+    "core": 5945,
+    "key": "150_1.npz",
+    "pixel_count": 6778,
+    "raw": 150
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 148
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 5901,
+     "raw": 148
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 148
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 149
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 6338,
+     "raw": 149
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 149
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 150
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 6778,
+     "raw": 150
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 150
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 151
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 5353,
+     "raw": 151
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 151
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 152
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 4113,
+     "raw": 152
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 152
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.0038308556945137167,
+     -0.7499902162992846,
+     0.0
+    ],
+    "right": [
+     -0.0038308556945137167,
+     0.7499902162992846,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 17,
+   "omni_rigid_node": 7,
+   "ours_owner": 11,
+   "track": "OPSWYvN-v6rFs-PVaUpiaw"
+  },
+  {
+   "actor": "a11",
+   "anchor": {
+    "actor": 11,
+    "camera": "CAM_FRONT",
+    "code": 12,
+    "core": 436,
+    "key": "073_0.npz",
+    "pixel_count": 715,
+    "raw": 73
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 699,
+     "raw": 71
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 71
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 71
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 722,
+     "raw": 72
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 72
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 72
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 715,
+     "raw": 73
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 73
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 73
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 688,
+     "raw": 74
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 74
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 74
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 666,
+     "raw": 75
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 75
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 75
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.6161805675227128,
+     0.4275763185764473,
+     0.0
+    ],
+    "right": [
+     -0.6161805675227128,
+     -0.4275763185764473,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 20,
+   "omni_rigid_node": 10,
+   "ours_owner": 12,
+   "track": "OYV3u6mRdP-5m3ZyG26CRg"
+  },
+  {
+   "actor": "a12",
+   "anchor": {
+    "actor": 12,
+    "camera": "CAM_FRONT",
+    "code": 13,
+    "core": 240,
+    "key": "059_0.npz",
+    "pixel_count": 471,
+    "raw": 59
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 429,
+     "raw": 57
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 57
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 57
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 444,
+     "raw": 58
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 58
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 58
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 471,
+     "raw": 59
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 59
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 59
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 465,
+     "raw": 60
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 60
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 60
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 459,
+     "raw": 61
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 61
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 61
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.6554575072150277,
+     0.3645208584367456,
+     0.0
+    ],
+    "right": [
+     -0.6554575072150277,
+     -0.3645208584367456,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 19,
+   "omni_rigid_node": 9,
+   "ours_owner": 13,
+   "track": "OqkdudndC-5BEEjHWrDjBw"
+  },
+  {
+   "actor": "a17",
+   "anchor": {
+    "actor": 17,
+    "camera": "CAM_FRONT_RIGHT",
+    "code": 18,
+    "core": 25820,
+    "key": "055_2.npz",
+    "pixel_count": 27427,
+    "raw": 55
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 2451,
+     "raw": 53
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 53
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 26006,
+     "raw": 53
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 1832,
+     "raw": 54
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 54
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 27079,
+     "raw": 54
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 900,
+     "raw": 55
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 55
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 27427,
+     "raw": 55
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 57,
+     "raw": 56
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 56
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 27280,
+     "raw": 56
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 57
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 57
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 26383,
+     "raw": 57
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.0041295290859945455,
+     0.7499886312401861,
+     0.0
+    ],
+    "right": [
+     0.0041295290859945455,
+     -0.7499886312401861,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 8,
+   "omni_rigid_node": 5,
+   "ours_owner": 18,
+   "track": "YvA59bBZRRmPjWGrqz0zGg"
+  },
+  {
+   "actor": "a19",
+   "anchor": {
+    "actor": 19,
+    "camera": "CAM_FRONT_LEFT",
+    "code": 20,
+    "core": 5682,
+    "key": "198_1.npz",
+    "pixel_count": 6728,
+    "raw": 198
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 5762,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 195
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 6092,
+     "raw": 195
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 195
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 196
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 6338,
+     "raw": 196
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 196
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 197
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 6516,
+     "raw": 197
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 197
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 198
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 6728,
+     "raw": 198
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 198
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.09438354430907958,
+     -0.7440374631452746,
+     0.0
+    ],
+    "right": [
+     0.09438354430907958,
+     0.7440374631452746,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 26,
+   "omni_rigid_node": 12,
+   "ours_owner": 20,
+   "track": "_5I5hn_f7wcVb0-8HolQcg"
+  },
+  {
+   "actor": "a20",
+   "anchor": {
+    "actor": 20,
+    "camera": "CAM_FRONT",
+    "code": 21,
+    "core": 1785,
+    "key": "128_0.npz",
+    "pixel_count": 2373,
+    "raw": 128
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 2287,
+     "raw": 126
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 126
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 126
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 2310,
+     "raw": 127
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 127
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 127
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 2373,
+     "raw": 128
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 128
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 128
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 2382,
+     "raw": 129
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 129
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 129
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 2385,
+     "raw": 130
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 130
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 130
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.02243899155613912,
+     0.749664252621094,
+     0.0
+    ],
+    "right": [
+     -0.02243899155613912,
+     -0.749664252621094,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 11,
+   "omni_rigid_node": 6,
+   "ours_owner": 21,
+   "track": "bzFbWRrSGOgEaXxnuGV0tw"
+  },
+  {
+   "actor": "a22",
+   "anchor": {
+    "actor": 22,
+    "camera": "CAM_FRONT",
+    "code": 23,
+    "core": 165,
+    "key": "192_0.npz",
+    "pixel_count": 313,
+    "raw": 192
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 314,
+     "raw": 190
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 190
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 190
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 312,
+     "raw": 191
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 191
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 191
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 313,
+     "raw": 192
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 192
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 192
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 309,
+     "raw": 193
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 193
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 193
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 302,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 194
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.008623739332305487,
+     -0.7499504191077757,
+     0.0
+    ],
+    "right": [
+     -0.008623739332305487,
+     0.7499504191077757,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 29,
+   "omni_rigid_node": 14,
+   "ours_owner": 23,
+   "track": "g6vZ8hoxEyGqps9xb6bc0w"
+  },
+  {
+   "actor": "a23",
+   "anchor": {
+    "actor": 23,
+    "camera": "CAM_FRONT_LEFT",
+    "code": 24,
+    "core": 700,
+    "key": "195_1.npz",
+    "pixel_count": 1431,
+    "raw": 195
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 193
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 1364,
+     "raw": 193
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 193
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 1335,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 194
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 195
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 1431,
+     "raw": 195
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 195
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 196
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 1327,
+     "raw": 196
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 196
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 0,
+     "raw": 197
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 1274,
+     "raw": 197
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 197
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     -0.24265385496649233,
+     -0.7096612619200096,
+     0.0
+    ],
+    "right": [
+     0.24265385496649233,
+     0.7096612619200096,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 22,
+   "omni_rigid_node": 11,
+   "ours_owner": 24,
+   "track": "iRrRRH9A1cVpEnQ2FQ9ywA"
+  },
+  {
+   "actor": "a25",
+   "anchor": {
+    "actor": 25,
+    "camera": "CAM_FRONT",
+    "code": 26,
+    "core": 121,
+    "key": "182_0.npz",
+    "pixel_count": 250,
+    "raw": 182
+   },
+   "keys": [
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 241,
+     "raw": 180
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 180
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 180
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 250,
+     "raw": 181
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 181
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 181
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 250,
+     "raw": 182
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 182
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 182
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 242,
+     "raw": 183
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 183
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 183
+    },
+    {
+     "camera": "CAM_FRONT",
+     "mask_480": 244,
+     "raw": 184
+    },
+    {
+     "camera": "CAM_FRONT_LEFT",
+     "mask_480": 0,
+     "raw": 184
+    },
+    {
+     "camera": "CAM_FRONT_RIGHT",
+     "mask_480": 0,
+     "raw": 184
+    }
+   ],
+   "offsets_world_m": {
+    "left": [
+     0.00721116782016534,
+     -0.7499653319045285,
+     0.0
+    ],
+    "right": [
+     -0.00721116782016534,
+     0.7499653319045285,
+     -0.0
+    ]
+   },
+   "omni_dataset_id": 27,
+   "omni_rigid_node": 13,
+   "ours_owner": 26,
+   "track": "qA2OYrSZh27Zwva9Nhj1tg"
+  }
+ ],
+ "schema": "paired_edit_065.v1",
+ "scores": {
+  "delete": [
+   "old silhouette residual",
+   "revealed static depth/colour on repeated observations",
+   "unsupported fraction",
+   "unchanged-region drift"
+  ],
+  "identity": [
+   "body LPIPS",
+   "core LPIPS",
+   "context LPIPS",
+   "outside PSNR",
+   "gray rate",
+   "registration"
+  ],
+  "move": [
+   "projected displacement error",
+   "source ghost rate",
+   "other identity leakage",
+   "visible surface reprojection",
+   "temporal flicker"
+  ],
+  "shadow": [
+   "road contact",
+   "old shadow persistence",
+   "light direction",
+   "outside-receiver drift",
+   "blinded paired review"
+  ]
+ },
+ "selection": "Common UUID only. Fixed largest physical eroded core per vehicle. Up to five labeled timestamps including anchor. Three physical cameras. Retain all views even when source vehicle leaves view.",
+ "support": "Freeze before rendering. Independent, time-aligned visibility for newly revealed static surfaces. Exclude unobserved pixels from photometric truth, count all exclusions. Identical crop and support for both models."
+}
