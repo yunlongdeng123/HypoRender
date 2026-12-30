@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="generator" content="scene065-mask-report">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场景 065 · 黑车标签与解耦诊断</title>
+<style>
+:root{color-scheme:dark;--ink:#f0f5fb;--muted:#acbdce;--bg:#0b1017;--card:#121b26;--line:#2a394b;--teal:#44e7c0;--blue:#80b9ff;--orange:#ffc367;--red:#ff7693;--gray:#8996b1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1320px;margin:auto;padding:36px clamp(16px,4vw,50px) 46px}p{margin:6px 0 12px}h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.02em}h1{font-size:clamp(25px,3vw,38px);margin:9px 0 8px}h2{font-size:21px}h3{font-size:16px}header>div,p,small,summary{color:var(--muted)}small{font-size:13px}b,strong{color:var(--ink)}.eyebrow,.mono,code,.num{font-family:Consolas,"SFMono-Regular",monospace}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--teal);font-weight:bold}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:14px}.grid3,.grid2,.grid4{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:clamp(14px,2vw,24px)}section{margin-top:24px}.line{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.stats{margin-top:22px;background:#101a25;border:1px solid var(--line);padding:17px 20px;border-radius:13px}.stats strong{display:block;font-weight:650;font-size:clamp(21px,2.3vw,31px);line-height:1.55;letter-spacing:-.03em}.stats article+article{border-left:1px solid var(--line);padding-left:21px}.cyan{color:var(--teal)}.blue{color:var(--blue)}.amber{color:var(--orange)}.red{color:var(--red)}.muted{color:var(--muted)}.swatch::before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}.legend{font-size:13px;gap:16px}.pad{margin:14px 0}button,select,input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:#172434;padding:6px 11px;border:1px solid #34475d;border-radius:8px;min-height:35px}button,select,summary{cursor:pointer}button:hover,button:focus-visible{border-color:var(--teal)}button[aria-pressed=true]{color:#091c1b;background:var(--teal);border-color:var(--teal);font-weight:650}input[type=range]{accent-color:var(--teal);width:100%;margin:5px 0 0;cursor:pointer}input[type=number]{width:78px}label{font-size:14px;color:var(--muted)}.tabs{gap:5px}.tabs button{font-family:Consolas,monospace;min-width:45px}.num{font-size:22px;color:var(--ink)}.tag{font-size:12px;letter-spacing:.03em;border:1px solid var(--line);background:#152535;color:var(--blue);border-radius:20px;padding:3px 10px}.compare{margin:16px 0 10px;gap:10px}figure{margin:0;min-width:0}canvas{display:block;width:100%;border-radius:8px;background:#091019;aspect-ratio:4/3;object-fit:contain}figcaption{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;gap:6px;flex-wrap:wrap;margin-bottom:7px}figcaption span{font:14px Consolas,monospace}figcaption b{font-weight:600}.hint{font-size:13px;color:var(--muted)}.callout{border-left:3px solid var(--orange);padding:6px 12px;background:#241f1b;color:#f5e4cc;font-size:14px;border-radius:0 7px 7px 0}#numbers article{padding:10px 12px;border-radius:9px;background:#0c1520}#numbers .num{display:block;font-size:20px}#numbers small{display:block}.time{width:100%;height:156px;display:block;cursor:crosshair;touch-action:pan-y}.axes{display:flex;justify-content:space-between;color:var(--muted);font:12px Consolas,monospace}.table{overflow-x:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right;font-size:14px}td,th{padding:10px 11px;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:500;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td:first-child{color:var(--ink)}.bar{height:9px;min-width:110px;overflow:hidden;border-radius:7px;display:flex;background:#253347}.bar i{display:block}.graphic{display:grid;grid-template-columns:1fr auto 1.18fr auto 1.18fr auto 1fr;align-items:center;gap:12px;margin:18px 0 12px}.graphic div{text-align:center;background:#162434;padding:13px 8px;border-radius:9px;font-size:14px}.graphic div:last-child{background:#102d2c}.graphic span{color:var(--muted);font-size:19px}.graphic small{display:block;margin-top:3px}details{margin-top:15px}summary{font-size:14px}details p{font-size:14px}pre{font:12px/1.75 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.note{font-size:13px;line-height:1.8}footer{padding:25px 2px 0}footer p{font-size:13px;margin:0}small,code{overflow-wrap:anywhere}#notice{margin:12px 0}#draws td{padding-top:7px;padding-bottom:7px}[hidden]{display:none!important}
+@media(max-width:860px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.stats article+article{padding-left:10px}.compare{grid-template-columns:1fr 1fr}.compare figure:last-child{grid-column:span 2;width:calc(50% - 5px);margin:auto}.graphic{grid-template-columns:1fr}.graphic span{line-height:.65;transform:rotate(90deg);justify-self:center}.tabs{gap:4px}.tabs button{padding:5px 8px;min-width:39px}.legend{gap:8px}.graphic div{padding:8px}}
+@media(max-width:620px){main{padding-top:20px}.stats,.compare{grid-template-columns:1fr}.stats article+article{padding:9px 0 0;border:0;border-top:1px solid var(--line)}.compare figure:last-child{grid-column:auto;width:100%}.card{padding:13px}.time{height:120px}body{font-size:14px}.grid4{gap:6px}.tag{font-size:11px}#numbers .num{font-size:17px}#numbers article{padding:8px}h2{font-size:19px}.row{gap:6px}.eyebrow{font-size:11px}select{max-width:100%}}
+</style></head>
+<body><main>
+<header>
+<div class="row between"><span class="eyebrow">WAYMO　/　场景 065　/　车辆分割</span><span class="tag">199 时刻 · 3 相机 · 597 视图</span></div>
+<h1>右侧黑车的漏标与动静态归属</h1>
+<p>正前相机在第 078–080 帧漏掉了部分车身。第 097 帧仍有车头入镜，原标签已消失。右前相机持续识别到同一辆车。</p>
+<div class="grid3 stats" id="totals"></div>
+</header>
+<section class="card">
+<div class="row between"><div class="row"><h2>逐帧对照</h2><span class="num cyan" id="raw"></span><span id="split" class="tag"></span></div><div id="samples" class="row tabs" aria-label="有图样例"></div></div>
+<div class="row between pad" id="selectors">
+ <div class="row legend"><span class="swatch blue">原身份标签</span><span class="swatch amber">人工补入</span><span class="swatch cyan">雷达命中</span><span class="swatch red">雷达未命中</span></div>
+ <div class="row"><select id="zoom" aria-label="查看区域"><option value="local">车身局部</option><option value="wide">相机全图</option><option value="native">原始双相机</option></select><select id="overlay" aria-label="图层"><option value="label">标签叠加</option><option value="returns">标签与雷达</option><option value="common">双目共有雷达</option><option value="rgb">仅图像</option></select></div>
+</div>
+<div class="grid3 compare" id="figures">
+<figure><figcaption><b id="f0">正前 · 原标签</b><span class="blue" id="n0"></span></figcaption><canvas id="c0" width="720" height="540" aria-label="正前原始实例标签"></canvas></figure>
+<figure><figcaption><b id="f1">正前 · 补后</b><span class="amber" id="n1"></span></figcaption><canvas id="c1" width="720" height="540" aria-label="正前修补后标签"></canvas></figure>
+<figure><figcaption><b id="f2">右前 · 校正后</b><span class="blue" id="n2"></span></figcaption><canvas id="c2" width="720" height="540" aria-label="右前车身标签"></canvas></figure>
+</div>
+<div id="notice" class="callout" role="status"></div>
+<div class="grid4" id="numbers" aria-live="polite"></div>
+<div id="cross" class="note muted pad"></div>
+<div class="line">
+<div class="row between"><h3>199 时刻的雷达标签命中率</h3><div class="row">
+<button id="prev" aria-label="上一帧">←</button><input id="number" type="number" min="0" max="198" step="1" value="79" aria-label="原始帧序号"><button id="next" aria-label="下一帧">→</button>
+<select id="metric" aria-label="命中率口径"><option value="single">各相机</option><option value="pair">双目共同命中</option></select>
+</div></div>
+<div class="row legend pad"><span class="swatch blue" id="l0">正前原标签</span><span class="swatch amber" id="l1">正前补后</span><span class="swatch cyan" id="l2">右前</span><span class="muted">断线处无可用回波</span></div>
+<svg viewBox="0 0 1000 155" preserveAspectRatio="none" class="time" id="chart" role="img" aria-label="可点击选择时刻的雷达标签命中率曲线"></svg>
+<input id="slider" type="range" min="0" max="198" step="1" value="79" aria-label="选择 000 至 198 帧">
+<div class="axes"><span>000</span><span>033</span><span>066</span><span>099</span><span>132</span><span>165</span><span>198</span></div>
+</div>
+<details><summary>如何判定命中和跨相机一致性</summary>
+<p>在目标车 3D 框内保留高于底部 20 cm 的独占回波，按相机曝光时刻补偿运动，投影到各自的 480 × 320 标签网格。每个像素取最近回波，并用 3 × 3 邻域和 0.15 m 加深度的 2.5% 做遮挡筛选。命中要求投影像素的实例编号恰好为 4。双目同时命中要求同一回波在两侧都可见且都标为 4。</p>
+<p>原正前标签出现于 000–096。097–111 仍有每帧至少 20 个正前可见回波，原标签为零。右前标签持续至 198。完整统计按可见回波总数加权。正前原标签有 100 个未命中回波落到其他非零身份，修补保留这些身份。</p></details>
+</section>
+<section class="card"><div class="row between"><h2>从相机原帧到训练监督</h2><span class="tag">黑车 a3　·　实例 4　·　特征通道 7</span></div>
+<div class="graphic" role="img" aria-label="原帧、雷达和轨迹经时间对齐及各自投影，生成标签及监督，接入三目训练与同图评测">
+<div><b>相机原帧与激光雷达</b><small>三维轨迹 · 199 时刻</small></div><span>→</span>
+<div><b>曝光对齐与相机投影</b><small>正前原网格 · 右前畸变校正</small></div><span>→</span>
+<div><b>实例与动态标签</b><small>人工多边形 · 29 帧补入</small></div><span>→</span>
+<div><b>三目训练与同图评测</b><small>身份 · 色彩 · 几何</small></div></div>
+<div class="grid2 line">
+<article><h3>同一辆车，两条标签路径</h3>
+<p>正前使用原始 1920 × 1280 实例图，最近邻降至 480 × 320，另读二值动态区域。右前使用校正后的图像，投影实例 4 同时满足有效视野和车辆语义才计入车身。未确认区域使用忽略值 255。</p>
+<p>在正前原图描出可见车身多边形，向内收缩 1 像素，只补入原身份为 0 且动态区域为 0 的像素。同步更新实例图、动态区域和监督缓存，保留右前原标签。</p>
+<small>跨相机轨迹　<code id="track"></code></small></article>
+<article><h3>旧模型实际看过哪些帧</h3><div class="table" id="draws"></div>
+<p class="note">U10 前 10,000 步中，每个相机分别抽样。079 是历史留出帧，三维轨迹仍参与相邻曝光的姿态插值。表中静态像素按独立车身语义内部与正前原监督相交统计。</p>
+<p class="note">新数据包含 199 个训练时刻，三目共 597 视图。079 可直接接受训练监督，后续同图指标衡量拟合程度。</p></article>
+</div>
+<details><summary>身份、遮挡、道路与静态梯度</summary>
+<p>正前标签 0 可接受静态颜色监督。身份损失只在向内收缩后的车身上生效，动态区域约束可见车辆的合成不透明度。有效深度来自实测雷达，额外静态几何约束要求背景内部并有 0.5–80 m 的深度。侧相机可在通过独立筛选的道路区域接受道路颜色监督。</p>
+<p>对 078–080 逐帧复核，原图缩放后与训练缓存的标签差异均为 0，右前车身的投影实例与重建结果一致。已核实的最早正前实例来源为原始 PNG，早期分割生成过程仍待确认。</p></details>
+</section>
+<section class="card">
+<h2>模型如何分配可见贡献</h2>
+<p>按由近及远的合成权重区分黑车、静态场景、其他车辆和环境透射。颜色条按各层平均权重绘制。</p>
+<div class="row legend pad"><span class="swatch cyan">黑车</span><span class="swatch amber">静态场景</span><span class="swatch blue">其他车辆</span><span class="swatch muted">环境</span></div>
+<h3>第 079 帧 · 313 束稀疏双目回波</h3>
+<div class="table" id="sparse"></div>
+<p class="note">在相同的 313 束上，双目深度命中要求两侧均有足够覆盖，且深度接近该束的实测值。删除后按相同射线复查原车深度。删除后原深度消失，后方路面的质量需要单独核查。</p>
+<div class="line row between"><h3>960 × 640 校正图 · 全区域像素</h3><select id="region" aria-label="选择模型贡献统计区域">
+<option value="raw079.repair">079 正前 · 新增区域</option>
+<option value="raw079.body_proxy">079 正前 · 车身代理区域</option>
+<option value="front.repair">正前全部新增区域</option>
+<option value="front.repair_and_proxy">正前新增与车身代理交集</option>
+<option value="front.original">正前全部原标签</option>
+<option value="front.body_proxy">正前全部车身代理区域</option>
+<option value="right.body_proxy">右前全部车身代理区域</option>
+<option value="affected_train.repair">原训练帧 · 正前新增区域</option>
+<option value="affected_held.repair">原留出帧 · 正前新增区域</option>
+</select></div>
+<div class="table" id="dense"></div>
+<p class="note">全区域按所选区域内的每个像素统计。车身代理区域由有效视野、投影实例与车辆语义取交集得到。29 帧原网格补丁中，第 114、115 帧的新增区域落在校正视野外，其余 27 帧可进入校正图统计。删除色差为删除前后三通道绝对差的均值，量程 0–255。</p>
+<details><summary>数据来源和核验摘要</summary><pre id="hashes"></pre></details>
+</section>
+<footer><p><b>免责声明</b>　命中率反映筛选后激光回波上的标签覆盖，不能推断整车像素精度。313 束稀疏测试与全区域测试使用不同的采样范围，合成权重也不等同于颜色能量。人工修补已通过标签复核，高斯分解、删车效果和道路恢复是否改善，仍需训练后的对照评测。</p></footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), db=JSON.parse($('data').textContent);
+const num=n=>n.toLocaleString('zh-CN'), pct=(n,d=1)=>d>0?(100*n/d).toFixed(1)+'%':'—', fmt=n=>String(n).padStart(3,'0');
+const colors=['#44e7c0','#ffc367','#80b9ff','#8996b1'];
+const pictureIDs=Object.keys(db.pics).map(Number);
+let active=79,loadStamp=0;
+function stat(title,value,sub){return '<article><small>'+title+'</small><strong>'+value+'</strong><small>'+sub+'</small></article>'}
+function shift(a,b,n){return '<span class="blue">'+pct(a,n)+'</span> → <span class="amber">'+pct(b,n)+'</span>'}
+function overview(){
+ const z=db.all;
+ $('totals').innerHTML=stat('正前标签命中率',shift(z.old,z.new,z.visible),'全序列 · '+num(z.visible)+' 个可见回波')+
+ stat('正前与右前同时命中率',shift(z.old_both,z.new_both,z.common),'全序列 · '+num(z.common)+' 个共有回波')+
+ stat('人工修补正前标签','+'+num(z.px)+' 像素','29 帧 · 仅填入原背景与非动态区域');
+ $('samples').innerHTML=pictureIDs.map(i=>'<button data-raw="'+i+'" aria-label="第 '+fmt(i)+' 帧">'+fmt(i)+'</button>').join('');
+ $('samples').querySelectorAll('button').forEach(b=>b.onclick=()=>select(Number(b.dataset.raw)));
+ $('track').textContent=db.track;
+ $('hashes').textContent=Object.entries(db.hashes).map(([k,v])=>k+'  SHA-256\n'+v).concat(Object.values(db.pics).map(p=>p.path+'  SHA-256\n'+p.sha256),db.regions.map(p=>p.tag+' / manifest.json  SHA-256\n'+p.manifest)).join('\n');
+}
+function cell(label,n,d){return '<article><small>'+label+'</small><span class="num">'+pct(n,d)+'</span><small>'+(d?num(n)+' / '+num(d):'无可用回波')+'</small></article>'}
+function captions(i){
+ const y=db.rows[i],p=db.pics[i],native=$('zoom').value==='native',both=$('overlay').value==='common';
+ $('raw').textContent='RAW '+fmt(i);
+ $('split').textContent=y.split==='held'?'旧版留出 · 新版训练':'旧版训练 · 新版训练';
+ $('samples').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.raw)===i?'true':'false'));
+ $('numbers').innerHTML=cell('正前 · 原标签',y.old,y.visible)+cell('正前 · 修补后',y.new,y.visible)+cell('右前 · 原标签',y.right_hit,y.right_n)+cell('双目 · 修补后',y.new_both,y.common);
+ const angle='车体中心相对自车　前向 '+y.loc[0].toFixed(2)+' m，左向 '+y.loc[1].toFixed(2)+' m';
+ $('cross').textContent=(y.common?'双目共同命中　'+num(y.old_both)+' → '+num(y.new_both)+' / '+num(y.common)+'。原先仅右前命中 '+num(y.cross)+' 个。':'无双目共同可见回波。')+'　'+angle+'。正前局部深度剔除 '+num(y.front_cut)+' 个，外部遮挡剔除 '+num(y.front_blocked)+' 个。';
+ const status='正前实例 4　'+num(y.front_px)+' → '+num(y.front_px+y.px)+' 像素'+(y.px?'，新增 '+num(y.px)+' 像素。':'，未修补。')+'右前 '+num(y.right_px)+' 像素。';
+ $('notice').textContent=(p?'':'该帧提供数字核验，查看实图可选上方样例。')+status+(i===97?' 原标签为空，车头仍在右下边缘。':i===79?' 原训练未直接抽到这一帧。':'');
+ $('figures').hidden=!p;$('selectors').hidden=!p;
+ $('overlay').disabled=native;
+ if(!p)return;
+ const titles=native?['正前 · 原始图像','右前 · 原始图像','右前 · 畸变校正']:['正前 · 原标签','正前 · 修补后','右前 · 原标签'];
+ let size=[y.front_px,y.front_px+y.px,y.right_px];
+ for(let j=0;j<3;j++){
+  $('f'+j).textContent=titles[j];
+  $('n'+j).textContent=native?(j===2?'960 × 640':'原视野'):(both?num(y.common)+' 个共有回波':num(size[j])+' px');
+ }
+}
+const pool={};
+function load(i){
+ if(!db.pics[i])return;
+ const stamp=++loadStamp;
+ if(!pool[i])pool[i]=new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=db.pics[i].path});
+ pool[i].then(img=>{if(stamp===loadStamp&&i===active)paint(i,img)}).catch(()=>{if(i===active)$('notice').textContent='缺少图片 '+db.pics[i].path+'，请在包含样例图的目录打开本页。'});
+}
+function region(data){
+ let x=480,a=0,y=320,b=0;
+ for(let k=0;k<data.length;k+=3){
+   x=Math.min(x,data[k+1]);a=Math.max(a,data[k+1]+data[k+2]);y=Math.min(y,data[k]);b=Math.max(b,data[k]+1)
+ }
+ let w=Math.max(130,Math.ceil(Math.max(a-x,(b-y)*4/3)*1.2)),h=w*3/4;
+ return [Math.max(0,Math.min(480-w,(a+x-w)/2)),Math.max(0,Math.min(320-h,(b+y-h)/2)),w,h]
+}
+function paint(i,img){
+ const p=db.pics[i],mode=$('zoom').value,layer=$('overlay').value;
+ const source=[[0,0,4],[0,0,4],[0,1280,2]];
+ if(mode==='native')source[1]=[960,1280,2];
+ for(let j=0;j<3;j++){
+  const ctx=$('c'+j).getContext('2d');
+  const [u,v,r]=source[j];
+  const [x,y,w,h]=mode!=='local'?[0,0,480,320]:j===2?region(p.right):i===97?[388,251,92,69]:[320,200,160,120];
+  const scale=720/w,top=(540-h*scale)/2;
+  ctx.fillStyle='#091019';ctx.fillRect(0,0,720,540);ctx.imageSmoothingQuality='high';
+  ctx.drawImage(img,u+x*r,v+y*r,w*r,h*r,0,top,720,h*scale);
+  if(layer==='rgb'||mode==='native')continue;
+  ctx.save();ctx.translate(-x*scale,top-y*scale);ctx.scale(scale,scale);
+  const mask=new Set();
+  function fill(runs,color){
+   ctx.beginPath();ctx.fillStyle=color;
+   for(let a=0;a<runs.length;a+=3){
+    const yy=runs[a],xx=runs[a+1],ww=runs[a+2];
+    ctx.rect(xx,yy,ww,1);
+    for(let z=0;z<ww;z++)mask.add(yy*480+xx+z);
+   }
+   ctx.fill();
+  }
+  fill(j===2?p.right:p.old,'rgba(78,160,255,.44)');
+  if(j===1)fill(p.add,'rgba(255,174,48,.63)');
+  if(layer==='returns'||layer==='common'){
+   const points=p[(j===2?'r':'f')+(layer==='common'?'c':'p')];
+   for(let n=0;n<2;n++){
+    ctx.fillStyle=n?'#44ffd1':'#ff5077';ctx.beginPath();
+    for(const id of points){
+      if(mask.has(id)!==Boolean(n))continue;
+      let a=id%480+.5,b=Math.floor(id/480)+.5;
+      ctx.moveTo(a+.36,b);ctx.arc(a,b,Math.max(.35,.85/scale),0,2*Math.PI)
+    }
+    ctx.fill()
+   }
+  }
+  ctx.restore()
+ }
+}
+function graph(){
+ const pair=$('metric').value==='pair';
+ $('l0').textContent=pair?'共同命中 · 原标签':'正前原标签';
+ $('l1').textContent=pair?'共同命中 · 补后':'正前补后';$('l2').hidden=pair;
+ const xx=i=>i/198*998+1,yy=p=>137-p*120;
+ let out='';
+ for(const g of [0,.5,1]){
+  out+='<line x1="0" x2="1000" y1="'+yy(g)+'" y2="'+yy(g)+'" stroke="#334153" stroke-dasharray="4 5"/><text x="6" y="'+(yy(g)-5)+'" fill="#9db0c8" font-size="13">'+100*g+'%</text>';
+ }
+ const series=pair?[['old_both','common',2],['new_both','common',1]]:[['right_hit','right_n',0],['old','visible',2],['new','visible',1]];
+ for(const [a,b,col] of series){
+  let d='',move=true,dots='';
+  db.rows.forEach((row,i)=>{
+    if(!row[b]){move=true;return}
+    const x=xx(i),y=yy(row[a]/row[b]);
+    d+=(move?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';move=false;
+    if(i===active)dots='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+colors[col]+'" stroke="#0b1017"/>';
+  });
+  out+='<path d="'+d+'" stroke="'+colors[col]+'" stroke-width="2.3" stroke-linejoin="round" fill="none" '+(col===1?'stroke-dasharray="4 3"':'')+' />'+dots
+ }
+ const x=xx(active);
+ out+='<path d="M'+x+' 1 V144" stroke="#f5f7fa" opacity=".9"/><text x="'+(x+(active>185?-35:6))+'" y="151" font-size="14" fill="#fff">'+fmt(active)+'</text>';
+ $('chart').innerHTML=out;
+}
+function select(n){
+ if(!Number.isFinite(n))return;
+ active=Math.max(0,Math.min(198,Math.round(n)));
+ $('slider').value=$('number').value=active;$('prev').disabled=active===0;$('next').disabled=active===198;
+ captions(active);graph();load(active)
+}
+function table(headers,rows){
+ return '<table><thead><tr>'+headers.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(row=>'<tr>'+row.map(k=>'<td>'+k+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function weights(o){
+ const values=[o.owner??o.a3,o.static,o.other??o.other_dynamic,o.environment];
+ const bar='<div class="bar">'+values.map((n,i)=>'<i style="width:'+Math.max(0,n*100)+'%;background:'+colors[i]+'"></i>').join('')+'</div>';
+ return [bar,...values.map(x=>pct(Math.max(x,0)))]
+}
+function dense(){
+ let records=[];
+ for(const candidate of db.regions){
+   const z=candidate.groups[$('region').value];
+   if(!z)continue;
+   records.push([candidate.tag,num(z.views),num(z.n),...weights(z),z.delete_change.toFixed(1),pct(z.delete_clear)])
+ }
+ $('dense').innerHTML=records.length?table(['模型','视图','像素','合成权重','黑车','静态','其他','环境','删除色差','删除后低覆盖'],records):'<p class="callout pad">该区域尚无已核验的完整像素统计。</p>';
+}
+function evidence(){
+ $('draws').innerHTML=table(['帧','每相机抽样','静态颜色像素','静态深度像素'],db.supervised.map(y=>[fmt(y.raw),y.draws,num(y.static),num(y.depth)]));
+ let rows=[];
+ for(let a of db.sparse){
+  for(let key of ['front','right']){
+   rows.push([a.tag+' · '+(key==='front'?'正前':'右前'),...weights(a[key]),key==='front'?a.both+' / '+a.n:'同上',key==='front'?a.deleted+' / '+a.n:'同上'])
+  }
+ }
+ $('sparse').innerHTML=table(['模型与相机','合成权重','黑车','静态','其他','环境','双目深度命中','删车后双目原深度命中'],rows);
+ dense()
+}
+$('metric').onchange=graph;$('region').onchange=dense;
+$('slider').oninput=e=>select(Number(e.target.value));$('number').onchange=e=>select(Number(e.target.value));
+$('prev').onclick=()=>select(active-1);$('next').onclick=()=>select(active+1);
+$('chart').onclick=e=>{const box=$('chart').getBoundingClientRect();select((e.clientX-box.left)*198/box.width)};
+$('zoom').onchange=$('overlay').onchange=()=>select(active);
+overview();select(79);evidence();
+</script>
+</body></html>

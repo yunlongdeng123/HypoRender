@@ -93,7 +93,21 @@ def gather():
         pair=read(p)
         if pair['order']==p.stem.split('_vs_'):
             pairs[p.stem]={k:pair['metrics'][k] for k in ('actor_equal_lpips','psnr','lpips','good')}
-    return dict(scene='065',time=datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M'),
+    decision=read(B/'decision_10k.json')
+    assert all(sha(B/k)==h for k,h in decision['inputs'].items())
+    final={}
+    if high:
+        top=read(B/'records/U25.json')
+        tail=read(D/'tail_U25.json')
+        assert top['status']==tail['status']=='PASS' and top['checkpoint']==tail['checkpoint']==high[2]['checkpoint']
+        assert top['formal']['updates']==top['matched_draws']==25000
+        final=dict(checkpoint=top['checkpoint'],steps=top['matched_draws'],costs=top['billing'],
+            formal=top['formal'],engineering=top['engineering'],a18=tail['gaussians'],peak=tail['totals']['full_max_delta'])
+        for k in ('U25_vs_Z25','U25_vs_Omni'):
+            pair=read(D/(k+'.json'))
+            assert pair['checkpoints'][0]==top['checkpoint']
+            pairs[k]={m:pair['metrics'][m] for m in ('actor_equal_lpips','psnr','lpips','good')}
+    return dict(decision=decision,final=final,scene='065',time=datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M'),
                 scores=rows,scaling=high,b6=live(U),guarded=live(V),events=audit,pairs=pairs,
                 q10=sha(q),candidate=sha(B.parent/V/'frozen.json'))
 def fmt(n):
@@ -124,9 +138,9 @@ def render(x):
     u,v,a=x['b6'],x['guarded'],x['events']
     def tile(label,p,done):
         step=p['step']
-        top=25000 if step>10000 else 10000
+        top=25000 if label=='B6' else 10000
         msg='已核验 10K' if done else ('正式训练记录' if step else '等待正式训练')
-        if step>10000:msg='正式训练记录'
+        if label=='B6':msg=('已核验 25K' if x.get('final') else '已选定 · 放大至 25K')
         return f'<div class="tile"><small>{label} · {msg}</small><span class="num">{step:,} <small> / {top:,} 步</small></span><div class="meter"><div style="width:{min(100,100*step/top):.3f}%"></div></div></div>'
     main=[('车辆 LPIPS ↓','vehicle',-1),('全图 LPIPS ↓','lpips',-1),('PSNR ↑','psnr',1),('SSIM-Y ↑','ssim_y',1),
           ('配准 / 48 ↑','success',1),('≤ 2 px ↑','le2',1),('双目深度 / 6,359 ↑','good',1)]
@@ -143,25 +157,45 @@ def render(x):
             pairs.append(dict(name=names[t]['name']+' 相对 '+names[b]['name'],gain=m['gain'],
                 lo=m['ci95'][0],hi=m['ci95'][1],p=r['psnr']['gain'],d=names[t]['good']-names[b]['good']))
     paired=table(pairs,[('车辆 LPIPS 改善','gain',0),('95% 下界','lo',0),('95% 上界','hi',0),('PSNR 变化','p',0),('深度命中变化','d',0)])
-    lead='B1+B2 改善了删车路面，但双目深度比 B2 少命中 270 束，尾段车辆 a18 的高斯全部丢失。保留 B0、B1、B2，优先核验 B6。'
-    if 'U10' in names:
-        z=names['U10']
-        lead=f"B6 相对 B2 的车辆 LPIPS 变化为 {z['vehicle']-names['P10']['vehicle']:+.5f}，双目深度命中变化为 {z['good']-names['P10']['good']:+d} 束。"
-        if 'V10' in names:
-            w=names['V10']
-            lead+=f"逐车保护版相对 B6 的车辆 LPIPS 变化为 {w['vehicle']-z['vehicle']:+.5f}，双目深度命中变化为 {w['good']-z['good']:+d} 束。"
+    lead=x['decision']['conclusion']
+    events=x['decision']['evidence']
+    budget=[]
+    def charge(name,charges):
+        budget.append(dict(name=name,updates=charges['formal']['updates'],h=charges['formal']['training_cuda_s']/3600,
+            tests=charges['smoke']['updates'],eh=charges['smoke']['training_cuda_s']/3600,
+            replays=charges['replay']['updates'],rs=charges['replay']['training_cuda_s']))
+    for k,e in events.items():
+        charge(names[k]['name']+' 10K',e['costs'])
+    if x['final']:
+        charges={kind:{key:sum(r[key] for r in x['final']['costs'] if r['kind']==kind) for key in ('updates','training_cuda_s')} for kind in ('formal','smoke','replay')}
+        charge('B6 累计 25K',charges)
+    cost=table(budget,[('正式步数','updates',0),('正式 GPU 小时','h',0),('短跑更新','tests',0),
+                ('短跑 GPU 小时','eh',0),('重放步数','replays',0),('重放 GPU 秒','rs',0)],False)
+    counts=table([dict(name=names[k]['name'],**v) for k,v in events.items()],[('动态增密次数','events',0),('超额裁减旧点','capacity_old',0),
+        ('原生筛选裁减旧点','native_old',0),('分裂后两子点均被拒','split_double_rejection',0),('尾车点数','a18_points',0)],False)
     arch=[('三目图像与标定','轨迹 · 激光深度'),('RGB 分辨率切换','第 500 步升至 960'),('逐车核验','观测 · 屏幕梯度'),('容量分配与剪枝','父点排序 · 保护弱车'),('三目留出评测','10K 选型 → 25K')]
     flow='<i>→</i>'.join('<span>'+s+'<small>'+t+'</small></span>' for s,t in arch)
     smoke=u['smoke']
     high=''
     if x['scaling']:
         highrows=[dict(t,name=t['name']+' '+str(t['step']//1000)+'K' if t['tag']!='Omni' else t['name']) for t in x['scaling']]
-        high='<section><h2>25K 同图对照</h2>'+table(highrows,main,False)+'<p>OmniRe 无人体模型版在 597 张图上训练，包含本实验的全部 117 张留出图，仅作同图拟合参照。原版为固定的 Z25。</p></section>'
+        m=x['pairs']['U25_vs_Z25']
+        lo,hi=m['actor_equal_lpips']['ci95']
+        w=x['final']
+        champion=highrows[2]
+        z=highrows[3]
+        lead=f"B6 已完成 25K。车辆 LPIPS 为 {champion['vehicle']:.5f}，相对同步数原版变化 {champion['vehicle']-z['vehicle']:+.5f}，双目深度达标 {champion['good']:,} 束。"
+        high='<section><h2>25K 同图对照</h2>'+table(highrows,main,False)
+        high+=f"<p>相对原版，B6 的车辆 LPIPS 降幅为 {m['actor_equal_lpips']['gain']:+.5f}，时间块配对 95% 区间为 [{lo:+.5f}, {hi:+.5f}]。黑色轿车第 79 帧命中 {champion['a3']} / 313 束，尾段车辆 a18 留存 {w['a18']} 个高斯，删除后最大浮点色差为 {w['peak']:.5f}。</p>"
+        high+='<p>OmniRe 无人体模型版在 597 张图上训练，包含本实验的 117 张留出图，仅作同图拟合参照。原版为固定的 Z25。</p>'
+        high+='<details><summary>25K 逐车外观与几何</summary>'
+        high+=table([dict(name=a,**{r['tag']:r['cars'][a] for r in highrows}) for a in order],[(r['name'],r['tag'],-1) for r in highrows],False)
+        high+=table(highrows,extra[:-2],False)+'</details></section>'
     records=''.join('<div>'+r['name']+' · '+r['tag']+'<br><code>'+r['source']+' · '+r['sha256']+'</code></div>' for r in rows+x['scaling'])
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scene 065 · 车辆重建选型</title><style>{STYLE}</style></head><body><main>
 <header><div class="row meta"><span class="tag">SCENE 065　/　车辆重建</span><span>{x['time']} 北京时间 · 进度快照</span></div>
-<h1>10K 选型与逐车增密</h1><p>{lead}</p>
-<div class="tiles"><div class="tile"><small>已核验的 10K 配置</small><span class="num">{len(rows)} <small>组 · 每组 117 个视图</small></span></div>{tile('B6',u,'U10' in names)}{tile('逐车保护版',v,'V10' in names)}</div></header>
+<h1>{'B6 · 25K 重建对标' if high else '10K 选型与逐车增密'}</h1><p>{lead}</p>
+<div class="tiles"><div class="tile"><small>已核验的 10K 配置</small><span class="num">{len(rows)} <small>组 · 每组 117 个视图</small></span></div>{tile('B6',u,'U10' in names)}{tile('逐车保护版',v,'V10' in names)}</div></header>{high}
 <section><h2>10K 留出集表现</h2><p>B0 为低学习率基线。B1 改用逐车三近邻初始化，B2 分阶段增加高斯预算。B6 在 B2 上提前切换 RGB 分辨率。</p>
 {table(rows,main)}<small>绿色为同列最优。三目共 39 个留出时刻，原色图不做颜色校正。车辆 LPIPS 先对每辆车的裁片求均值，再对 15 辆车等权平均，共 377 个裁片。配准失败计入 48 组分母。</small>
 <details><summary>逐车 LPIPS 与配对区间</summary>{table(cars,[(r['name'],r['tag'],-1) for r in rows],False)}{paired}<small>车辆改善取前组相对后组的 LPIPS 降幅。对同一场景的 20 个时间块做 5,000 次配对重采样，区间反映时序波动。</small></details></section>
@@ -173,8 +207,9 @@ def render(x):
 <div class="tiles"><div class="tile"><small>B6 第 600 步候选父点</small><span class="num">{a['first']:,}</span></div><div class="tile"><small>切换后无合格观测的父点</small><span class="num risk">{a['no_hr']:,} <small>占 {100*a['no_hr']/a['first']:.1f}%</small></span></div><div class="tile"><small>第 700 步因容量淘汰的旧点</small><span class="num risk">{a['old_cut']:,}</span></div></div>
 <p>原始 B6 在第 700 步达到 {a['after']:,} 个动态高斯。这里的合格观测按高分辨率训练期间的几何可见性和置信度统计。</p>
 <ol><li>切换时重置动态增密统计，保留已学权重和优化器状态。</li><li>要求同车至少两个不同时刻有有效身份标注，每个父点至少两次满足可见性、置信度及非零高分辨率 RGB 梯度条件。</li><li>按剩余容量安排复制与分裂。优先照顾合格车辆，再按观测次数校正后的平均梯度分配余量。</li><li>每车最多分裂当前点数减 8 个父点，点数不足 9 时暂停分裂，保留原生透明度、尺度及置信度筛选。单列实际存活和成像贡献。</li></ol>
-<p>新配置从第 1 步重训。完成 10K 比较并选定配置后，只将入选组继续训练至 25K，沿途保存 15K 与 20K。</p></section>{high}
-<section><h2>验收与复现</h2><p>B6 的 GPU 工程验证耗时 {smoke['cuda_s']:.1f} CUDA 秒，完成 {smoke['preview']} 个视图预评测并进入第 2,001 步。恢复时逐项核对 {smoke['restore']:,} 项状态，重放 {smoke['replay']} 步最大损失差 {smoke['max_delta']:.2e}。工程更新与正式步数分开计量。</p>
+<p>新配置从第 1 步独立重训。两组均完成 10K，只有原始 B6 入选 25K。</p>{counts}
+<p>保护版避免了超额裁减，但原生筛选移除的旧点增加。相对原始 B6，右侧黑色轿车关键帧多命中 45 束，车辆 LPIPS 上升 0.00771，整体双目深度少命中 70 束。保留保护版记录，暂缓 B5 与 B7。</p></section>
+<section><h2>训练开销与验收</h2>{cost}<p>按 CUDA 事件计时，评测、读写和归档时间另计。25K 的累计数据包含前 10K。</p><p>B6 的 GPU 工程验证耗时 {smoke['cuda_s']:.1f} CUDA 秒，完成 {smoke['preview']} 个视图预评测并进入第 2,001 步。恢复时逐项核对 {smoke['restore']:,} 项状态，重放 {smoke['replay']} 步最大损失差 {smoke['max_delta']:.2e}。工程更新与正式步数分开计量。</p>
 <p>B1+B2 使用已完成的 10K 权重补做独立评测，没有增加训练步数。原始退出记录保留。</p>
 <details><summary>评测路径和 SHA-256</summary>{records}<p>在服务器的策略目录执行 <code>CUDA_VISIBLE_DEVICES='' python -IB scorecard.py --snapshot</code> 重新读取评测回执。模型与训练状态留在服务器。</p></details></section>
 <footer><strong>免责声明</strong>　这些结果来自单个场景。尾段训练视图和删车路面代理只用于诊断。逐车保护限制了分裂和超额裁减，透明度或尺度筛选仍可移除点。未完成验收的配置不参与排名。</footer></main></body></html>"""

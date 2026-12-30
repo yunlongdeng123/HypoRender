@@ -1,0 +1,76 @@
+{
+  "selected": "U10",
+  "target": "U25",
+  "selected_method": "B6",
+  "deferred": [
+    "B5",
+    "B7"
+  ],
+  "reference": "B2",
+  "control": "U10",
+  "variant": "V10",
+  "scene": "065",
+  "first_rgb_960": 500,
+  "geometry": [
+    480,
+    320
+  ],
+  "priority": "15 车等权 LPIPS 优先，同时核对原色全图、共视几何、删车路面和弱观测车辆。",
+  "conclusion": "B6 的车辆与全图外观更好，双目深度达标更多，尾段车辆仍有成像贡献。只将 B6 放大到 25K。",
+  "tradeoff": "逐车保护版消除了容量超额裁减，改善了黑色轿车关键帧、独立车层深度和删车路面，保留其记录作为后续诊断依据。",
+  "evidence": {
+    "U10": {
+      "checkpoint": "9bce45f938b52091fd30a36a50a25fd466ddebe3661a47ac8f3e8e24b5e0a19a",
+      "events": 4,
+      "capacity_old": 59093,
+      "native_old": 3877,
+      "split_double_rejection": 99,
+      "a18_points": 7,
+      "a18_max_delta": 0.043658822774887085,
+      "costs": {
+        "formal": {
+          "updates": 10000,
+          "training_cuda_s": 8305.340735717777
+        },
+        "smoke": {
+          "updates": 2652,
+          "training_cuda_s": 1627.6054479980476
+        },
+        "replay": {
+          "updates": 22,
+          "training_cuda_s": 16.798382690429687
+        }
+      }
+    },
+    "V10": {
+      "checkpoint": "732c6adcbac82e67597f94bf704fcf4645b02c45204803c4f93eebe77dbed69e",
+      "events": 95,
+      "capacity_old": 0,
+      "native_old": 24289,
+      "split_double_rejection": 104,
+      "a18_points": 7,
+      "a18_max_delta": 0.0417940616607666,
+      "costs": {
+        "formal": {
+          "updates": 10000,
+          "training_cuda_s": 8396.02255973051
+        },
+        "smoke": {
+          "updates": 2646,
+          "training_cuda_s": 1631.2651458816517
+        },
+        "replay": {
+          "updates": 22,
+          "training_cuda_s": 16.534275451660154
+        }
+      }
+    }
+  },
+  "inputs": {
+    "audit_10k.json": "a9170757d00ea512067fa8db634a897250ecc4bcc37a991d17869c0365be38e5",
+    "guarded_5.json": "8c877b9de3aaf8fd13089ed1872bfe17cb2066b6ecbde96bfa76ba3457668b29",
+    "guarded_10.json": "6e965a3a207a400a95c82abfa6320d8b3d136f175f69850e58ee00ee2287a0cd",
+    "benchmark/V10_vs_U10.json": "47be28acb509db5916407f7e261dc20324df68fe721d4d43e617be8231992d40",
+    "benchmark/U10_vs_P10.json": "516a4571ea0db5fad863df00a9fd282b100f66c31a0b2f948d64d1f349d0c16c"
+  }
+}

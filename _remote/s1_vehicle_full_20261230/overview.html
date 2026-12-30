@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场景 065 · 编辑底座全量重建</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1016;--paper:#111b25;--ink:#edf3f9;--muted:#9aaec2;--line:#283645;--mint:#51e5c0;--amber:#ffc37d;--blue:#87c5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1280px,94vw);margin:0 auto;padding:28px 0 60px}header,section,footer{padding:26px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1px}h2{font-size:23px}h3{font-size:17px}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}small,.note,footer{color:var(--muted);font-size:13px}
+nav,.row,.tabs,.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.row,nav{justify-content:space-between}
+nav{color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.6px}nav>span{color:var(--mint)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.tile,.panel{background:var(--paper);border:1px solid var(--line);padding:18px;border-radius:12px}.tile b{display:block;font-size:31px;font-weight:650;line-height:1.5}.tile i{font-size:15px;font-style:normal;color:var(--muted);font-weight:400}
+.good{color:var(--mint)}.warn{color:var(--amber)}.blue{color:var(--blue)}
+.flow{display:flex;align-items:stretch;margin:12px 0 4px;gap:10px}.flow>div{display:flex;justify-content:center;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:12px 14px;border-radius:8px;flex:1}.flow>b{align-self:center;color:var(--mint)}.flow>div:nth-child(5){border-color:#2d786d}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:14px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;font-weight:500;background:#131e29}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}th:first-child{background:#131e29}
+tr.focus td{background:#10322f}tr.cool td{background:#132334}tbody tr:hover td{background:#253746}
+tfoot td{border:0}.tabs{gap:5px;margin:8px 0 12px}button,select{cursor:pointer;border-radius:7px;padding:8px 13px;color:var(--muted);background:#131e29;border:1px solid var(--line);font:inherit;font-size:14px}
+button[aria-pressed=true],button:hover,select{color:var(--mint);background:#123430;border-color:#2b6c62}
+figure{margin:10px 0 16px}figure img{display:block;width:100%;border-radius:6px}.sub{font-size:14px;color:#c1d1e1}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}
+figcaption{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;color:var(--muted);margin-bottom:6px;font-size:13px}
+.legend{font-size:12px;color:var(--muted);gap:12px;margin-bottom:12px}.legend i{display:inline-block;height:9px;width:9px;margin-right:5px;border-radius:2px}
+.stack{height:11px;display:flex;overflow:hidden;border-radius:3px}.stack i{display:block}.bar{display:grid;align-items:center;gap:10px;grid-template-columns:120px 1fr 85px;margin:10px 0;font-size:13px}
+.bar strong{text-align:right;font-weight:500;font-size:12px}.tight p{margin:7px 0}
+summary{cursor:pointer;color:var(--blue);padding:10px 0}code{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:800px){.tiles,.panes{grid-template-columns:1fr}.tile{padding:10px 14px}.tile b{font-size:26px}.flow{display:grid;grid-template-columns:1fr;gap:4px}.flow>b{justify-self:center;transform:rotate(90deg)}.bar{grid-template-columns:106px 1fr 72px}.panel{padding:12px}figure{overflow:auto}figure img,figcaption{min-width:840px}th,td{padding:8px}.tabs{gap:4px}button{padding:6px}.row{gap:4px}}
+</style></head>
+<body><main>
+<nav><span>WAYMO　/　场景 065</span><div class="row"><a href="gallery/index.html#079_F_a3">逐帧对照 ↗</a><a href="blackcar/index.html">掩膜与回波 ↗</a><a href="results.json">指标与校验 ↗</a></div></nav>
+<header>
+<h1>编辑底座的全量重建</h1>
+<p>199 个时刻 × 3 台相机，全部参与训练。主评测覆盖同一组 597 张图像。</p>
+<div class="tiles" id="tiles"></div>
+</header>
+<section>
+<div class="row"><h2>第 079 帧　右侧黑车</h2><a href="gallery/index.html#079_R_a3">放大查看右前视 →</a></div>
+<figure><figcaption><span>实拍</span><span>原版 B6 · 10K</span><span>全量 B6 · 10K</span><span>全量 B6 · 25K</span><span>OmniRe · 40K</span></figcaption>
+<a href="gallery/index.html#079_F_a3"><img src="gallery/079_FR.png" alt="相同位置的黑车局部，上排正前、下排右前"></a>
+</figure>
+<p class="note">上排正前，下排右前。点击图像可查看第 078、080、097 帧和对照车辆。</p>
+<div id="focus"></div>
+<p class="note">LPIPS 在车身周围的统一裁剪区计算。双目深度命中要求两侧不透明度均 ≥ 0.5，且两侧深度误差都在 0.15 m + 参考深度的 2.5% 以内。</p>
+</section>
+<section>
+<div class="row"><h2>同图重建表现</h2><div class="tabs" id="split"></div></div>
+<p class="sub" id="coverage"></p>
+<div id="main"></div>
+<p class="note">原色 960 × 640。PSNR 按 RGB 有效像素计算，单位 dB。SSIM-Y 衡量亮度结构，LPIPS 越低越好。车身 PSNR 与 SSIM-Y 使用独立投影实例和车辆语义的交集，车辆 LPIPS 使用带上下文的局部裁剪。每车先取均值，再对 15 辆车等权平均。</p>
+<details><summary>展开六组旧配置与 15K 断点</summary><div id="legacy"></div><p class="note">历史配置只训练了 480 张图。原版 B6 在 15K 验收后暂停，原有断点保留。B1+B2 的首次评测中断，原 10K 状态已独立复核。</p></details>
+<details><summary>三相机与逐车指标</summary><div class="tabs" id="metric"></div><div id="actors"></div><p id="tiny" class="note"></p></details>
+</section>
+<section>
+<div class="row"><h2>缺标区域由谁重建</h2><a href="blackcar/index.html">检查 199 个时刻 →</a></div>
+<p id="repair"></p>
+<div class="panes"><div class="panel"><h3>正前缺标区的可见合成权重</h3>
+<div class="legend" id="legend"></div><div id="stack"></div>
+<p class="note">右侧依次为黑车与静态场景的平均占比。原始实例标签为 0 的区域也可能由其他相机或相邻帧学到。</p></div>
+<div class="panel"><h3>补标区的重建误差</h3><div id="region"></div><p class="note">固定相同的 80,429 个像素。平均绝对误差按 8 位 RGB 计算，梯度误差按亮度的水平、垂直 Sobel 分量计算，越低越好。</p></div></div>
+<h3 style="margin-top:20px">删车后原深度检查</h3><div id="deleted"></div>
+<p class="note">使用第 079 帧 313 束有效回波，分别统计删除黑车后仍命中原车深度的数量，以及覆盖不足的数量。原深度消失与远处路面恢复是两项独立检查。</p>
+</section>
+<section>
+<h2>从实拍到编辑底座</h2>
+<div class="flow" role="img" aria-label="三目实拍与激光雷达经过轨迹对齐、监督修补、全量训练、原色重渲和删车检验，输出编辑底座">
+<div><b>三目实拍 + 激光雷达</b><small>199 时刻 · 597 张</small></div><b>→</b>
+<div><b>轨迹与掩膜校验</b><small>曝光对齐 · 29 帧补标</small></div><b>→</b>
+<div><b>动静态高斯训练</b><small>第 500 步切换 RGB 分辨率</small></div><b>→</b>
+<div><b>冷启动重渲与删车</b><small>597 张 · 双目深度 · 层贡献</small></div><b>→</b>
+<div><b>编辑底座</b><small>10K → 25K 完整状态</small></div></div>
+<p class="note">沿用 B6 的初始几何与道路先验，其中道路地图源自原 160 个时刻。全部 199 个时刻重建监督缓存并参与采样。颜色从 480 × 320 升至 960 × 640，几何保持 480 × 320。动态高斯上限依次为 835,015、916,483、957,217 和 997,952。</p>
+<details><summary>训练、重放与可复核记录</summary><div id="fit"></div><p class="sub" id="pilot"></p><p>服务器目录 <code>_wsjob/s1_vehicle_full_20261230/</code>，代码与轻量评测位于 <code>_remote/s1_vehicle_full_20261230/</code>。</p><div id="pins"></div></details>
+</section>
+<footer><strong>免责声明</strong>　结果衡量单个场景在已观测视角的重建。全量版同时改变训练覆盖和黑车标签，无法从这组对比单独估算每项改动的收益。OmniRe 使用 40K 步，训练预算仍有差异。车身区域与可见回波均为代理观测，删车检查不代表新视角或生成式修复质量。</footer>
+</main>
+<script>
+'use strict'
+const data=__RECORD__
+const el=id=>document.getElementById(id), models=data.models, core=['U10','F10','F25','Omni40'], old=['L10','K10','P10','Q10','U10','V10','U15']
+const n=(v,d=4)=>v==null?'—':v.toFixed(d), pc=(v,d=1)=>n(v*100,d)+'%', label=t=>models[t].name+' '+models[t].step/1000+'K', rows=(list,fn)=>list.map(fn).join('')
+const table=(id,heads,list,fn)=>{el(id).innerHTML='<div class="scroll"><table><thead><tr>'+rows(heads,h=>'<th>'+h+'</th>')+'</tr></thead><tbody>'+rows(list,t=>'<tr class="'+(t==='F25'||t==='a3'?'focus':t==='Omni40'?'cool':'')+'">'+rows(fn(t),v=>'<td>'+v+'</td>')+'</tr>')+'</tbody></table></div>'}
+const tabs=(id,options,sel,fn)=>{el(id).innerHTML=rows(Object.keys(options),key=>'<button data-key="'+key+'" aria-pressed="'+(key===sel)+'">'+options[key]+'</button>');for(let b of el(id).children)b.onclick=()=>{for(let c of el(id).children)c.setAttribute('aria-pressed',String(c===b));fn(b.dataset.key)}}
+const ref=models.Omni40.split.all_597,fin=models.F25.split.all_597,first=models.F10.split.all_597
+el('tiles').innerHTML=rows([['全图 PSNR ↑',n(fin.image.psnr,3)+' <i>dB</i>',n(ref.image.psnr,3)],['15 辆车等权 LPIPS ↓',n(fin.car.lpips),n(ref.car.lpips)],['黑车 LPIPS ↓',n(fin.black.lpips),n(ref.black.lpips)]],s=>'<div class="tile"><small>全量 B6 · 25K　'+s[0]+'</small><b>'+s[1]+'</b><span class="blue">OmniRe 40K　'+s[2]+'</span></div>')
+table('focus',['模型','正前 LPIPS ↓','右前 LPIPS ↓','正前补标区 PSNR ↑','双目深度命中 ↑'],core,t=>{const m=models[t];return[label(t),n(m.black079.CAM_FRONT.lpips),n(m.black079.CAM_FRONT_RIGHT.lpips),n(m.repair.raw079.psnr,2),m.depth.raw079.both+' / 313']})
+let split='all_597',metric='lpips'
+const show=()=>{
+const focus=models.F25.split[split],s=t=>models[t].split[split]
+el('coverage').textContent=focus.image.n+' 张图像 · '+focus.observations.toLocaleString()+' 个车辆观测 · '+focus.black.n+' 个黑车观测。'+(split==='historical_117'?'旧版未学习这些图像，全量版和 OmniRe 均已训练。':split==='historical_480'?'所有模型都学习过这部分图像。':'全量版和 OmniRe 覆盖全部图像，旧版仅覆盖其中 480 张。')
+for(const [id,list] of [['main',core],['legacy',old]])table(id,['模型','训练图','全图 PSNR ↑','SSIM-Y ↑','全图 LPIPS ↓','车身 PSNR ↑','车身 SSIM-Y ↑','车辆 LPIPS ↓','黑车 LPIPS ↓'],list,t=>{const x=s(t);return[label(t),models[t].train,n(x.image.psnr,3),n(x.image.ssim_y),n(x.image.lpips),n(x.car.psnr,3),n(x.car.ssim_y),n(x.car.lpips),n(x.black.lpips)]})
+const langs={CAM_FRONT:'正前',CAM_FRONT_LEFT:'左前',CAM_FRONT_RIGHT:'右前'}
+table('actors',['范围','观测数',...core.map(label)],Object.keys(langs).concat(Object.keys(focus.actors).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)))),k=>{const sample=t=>s(t).actors[k]||s(t).cameras[k];return[langs[k]||(k==='a3'?'a3 · 黑车':k),sample('F25').n,...core.map(t=>n(sample(t)[metric],metric==='psnr'?3:4))]})
+el('tiny').textContent='主表仅纳入 480 × 320 网格上至少 128 个车身像素的观测。a18 在此组仅有 '+focus.tiny.n+' 个小区域观测，单列记录。'
+}
+tabs('split',{all_597:'全部 597 张',historical_480:'原训练 480 张',historical_117:'原留出 117 张'},split,k=>{split=k;show()})
+tabs('metric',{lpips:'LPIPS ↓',psnr:'PSNR ↑',ssim_y:'SSIM-Y ↑'},metric,k=>{metric=k;show()})
+show()
+const mask=data.mask.all
+el('repair').textContent='在 29 帧正前图像中补入 22,453 个训练网格像素，保留原有非零身份。正前回波命中率由 '+pc(mask.old/mask.visible)+' 升至 '+pc(mask.new/mask.visible)+'，双目共同命中率由 '+pc(mask.old_both/mask.common)+' 升至 '+pc(mask.new_both/mask.common)+'。畸变校正后有 27 帧补标区落在评测视野内。'
+const parts={owner:['黑车','#51e5c0'],static:['静态','#ffc37d'],other:['其他车','#87c5ff'],environment:['环境','#7d8199']}
+el('legend').innerHTML=rows(Object.values(parts),x=>'<span><i style="background:'+x[1]+'"></i>'+x[0]+'</span>')
+const dyn=['U10','V10','F10','F25']
+el('stack').innerHTML=rows(dyn,t=>{const r=models[t].dense['front.repair'];return '<div class="bar"><span>'+label(t)+'</span><div class="stack">'+rows(Object.keys(parts),k=>'<i title="'+parts[k][0]+' '+pc(r[k],2)+'" style="background:'+parts[k][1]+';width:'+pc(Math.max(0,r[k]),4)+'"></i>')+'</div><strong>'+pc(r.owner)+' / '+pc(r.static)+'</strong></div>'})
+table('region',['模型','PSNR ↑','平均绝对误差 ↓','梯度误差 ↓'],core,t=>{const r=models[t].repair.all;return[label(t),n(r.psnr,2),n(r.mae,2),n(r.gradient_mae,2)]})
+table('deleted',['模型','删除前两侧黑车主导','正前原深度残留','右前原深度残留','正前覆盖不足','右前覆盖不足'],dyn,t=>{const r=models[t].depth.raw079;return[label(t),r.both_owner,r.front.after_delete_hit,r.side.after_delete_hit,r.front.after_delete_low,r.side.after_delete_low]})
+const a=data.fit,b=data.pilot
+table('fit',['终点','本段步数','本段 CUDA 小时','显存峰值 GiB','采样视图'],Object.values(a.stages).sort((x,y)=>x.start-y.start),v=>[v.stop,v.updates,n(v.cuda_seconds/3600,3),n(v.peak_mib/1024,2),v.observed_views])
+el('pilot').textContent='正式更新 '+a.updates+' 步，共 '+n(a.cuda_seconds/3600,3)+' CUDA 小时。原 117 张共采样 '+a.former_holdout_draws+' 次。另计试跑 '+n(b.cuda_seconds,1)+' CUDA 秒，恢复重放 '+b.replay_updates+' 步，用时 '+n(b.replay_cuda_seconds,1)+' CUDA 秒，最大损失差 '+b.stages.replay.max_abs_loss_error.toExponential(2)+'。'
+el('pins').innerHTML=rows(old.concat(core.slice(1)),t=>'<p><small>'+label(t)+' · '+t+' · SHA-256</small><br><code>'+models[t].checkpoint+'</code></p>')
+</script></body></html>
