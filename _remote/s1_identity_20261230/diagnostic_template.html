@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>场景 065 · 车辆编辑底座 10K 验收</title>
+<style>
+:root{color-scheme:dark;--ink:#e8edf7;--sub:#a1b1c9;--bg:#0b1018;--card:#111a26;--line:#29384b;--blue:#91b6ff;--mint:#6fe1c6;--red:#ff9a80;--gold:#efc287}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1390px;margin:auto;padding:28px 3.3% 50px}
+a{color:var(--mint);text-decoration:none}header,.bar,.row,.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar{justify-content:space-between}
+header{font-size:13px;color:var(--sub);letter-spacing:.04em}nav{display:flex;gap:19px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3vw,39px);margin:22px 0 8px;letter-spacing:-.02em}h2{font-size:20px;margin:0}p{margin:.55em 0}small,.sub,footer{color:var(--sub);font-size:13px}
+section{margin:30px 0}article,.box,.flow span{background:var(--card);border:1px solid var(--line);border-radius:10px}
+article{padding:17px 20px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:19px 0}
+strong{display:block;font-size:25px}.pos{color:var(--mint)}.neg{color:var(--red)}.gold{color:var(--gold)}.flow{margin:12px 0 18px;gap:8px;color:var(--sub)}
+.flow span{flex:1;min-width:100px;padding:10px 4px;text-align:center;font-size:14px;color:var(--ink)}
+select,button{border:1px solid #344860;border-radius:6px;background:#172333;padding:7px 10px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+button:hover,button.active,select:focus{background:#15403e;border-color:#438c86;color:var(--mint)}.box{margin:12px 0;overflow:auto}
+table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font-size:14px}
+td,th{padding:9px 14px}th{color:var(--sub);font-size:13px;font-weight:500;background:#172333}td{border-top:1px solid #233043}
+td:first-child,th:first-child{text-align:left}tbody tr.hi{background:#123334}#cars tbody tr{cursor:pointer}
+tbody tr:hover{background:#1d3043}#tabs{gap:5px;margin-top:14px}#panel{display:block;max-width:100%;margin:auto;cursor:zoom-in}
+#imgbox{background:#0e1621}#imgbox.big #panel{max-width:none;min-width:1600px;cursor:zoom-out}
+#legend,#cursor{font-size:13px;padding:7px 14px;color:var(--sub)}.line{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 6px 2px 15px}
+canvas{width:100%;height:166px;display:block;touch-action:pan-y}#cursor{min-height:38px;border-top:1px solid var(--line)}
+li{margin:.35em 0}summary{cursor:pointer;color:var(--mint)}code{overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace}
+footer{border-top:1px solid var(--line);padding-top:15px}#alert{border-left:3px solid var(--gold)}
+@media(max-width:740px){main{padding:18px 14px}.summary{grid-template-columns:repeat(2,1fr)}article{padding:12px}strong{font-size:20px}.flow{flex-direction:column;gap:0}.flow span{width:100%;padding:5px}.flow i{transform:rotate(90deg);font-size:11px}td,th{padding:8px 10px}.row{gap:6px}#panel{max-width:none;width:860px}nav{gap:12px}}
+</style></head><body><main><header><span>WORLDSIM　 /　场景 065　 /　10K 验收</span><nav>
+<a href="#gallery">逐车对照</a><a href="#background">背景缺口</a><a href="#metrics">重建指标</a><a href="identity.html">掩膜回放</a><a href="before10.html">上轮排查</a><a href="diagnostic10.json">验收记录</a></nav></header>
+<h1 id="title"></h1><p id="lead"></p><div class="summary" id="tiles"></div>
+<article id="alert"></article>
+<section><h2>从观测到验收</h2><div class="flow" aria-label="训练与诊断架构">
+<span>三目实拍和激光雷达<br><small>199 时刻 · 597 幅</small></span><i>→</i><span>时序与相机对齐<br><small>身份竞争 · 冲突隔离</small></span><i>→</i><span>点云初始化<br><small>逐点溯源 · 静态保护</small></span><i>→</i><span>全量重训<br><small>500 步升分辨率</small></span><i>→</i><span>10K 停止更新<br><small>冷恢复 · 逐车删除</small></span><i>→</i><span>无卡验收<br><small>一致性 · 画质 · 归属</small></span></div><p id="labels" class="sub"></p></section>
+<section id="gallery"><div class="bar"><h2>同一时刻的实拍、身份和编辑结果</h2><div class="row"><button id="prev">←</button><select id="pick" aria-label="对照时刻"></select><button id="next">→</button></div></div>
+<div id="tabs" class="row"></div><div class="box" id="imgbox"><img id="panel" alt="同一视图的实拍和渲染对照"></div>
+<p id="probe"></p><p id="comment" class="sub"></p>
+<div class="box"><div class="bar" id="legend"><div><b id="who"></b><i class="line" style="background:var(--mint)"></i>自身<i class="line" style="background:var(--gold)"></i>静态<i class="line" style="background:var(--blue)"></i>其他动态物体</div><select id="cam" aria-label="贡献曲线的相机"></select></div>
+<canvas id="chart" aria-label="199 时刻车身核心贡献曲线"></canvas><div id="cursor"></div></div>
+<p class="sub">曲线按严格核心区域计算，空档表示没有足够的可测像素。删车选取各车可见核心最大的画面，另外五组困难样例仅展示重建。点击对比图可放大。</p>
+</section>
+<section id="background"><div class="bar"><h2>车外灰斑与静态监督</h2><div class="row"><button data-file="a7.webp">白色皮卡 · 154</button><button data-file="a11_045_0.webp">a11 正前 · 45</button><button data-file="a11_045_1.webp">a11 左前 · 45</button></div></div>
+<div class="box"><table id="outside"></table></div>
+<p class="sub">车外统计包含尚未确定归属的区域，PSNR 按全部有效车外像素合并计算。灰斑指与实拍平均绝对误差至少 20、RGB 极差至多 10、亮度为 64–192 且 7×7 邻域亮度标准差不超过 3 的低纹理区域。</p>
+<article><p>前视允许静态监督且有正深度的像素从 2,096,860 降至 1,265,290。扣除边缘和无效距离后，实际可用的深度锚点从 1,963,034 降至 1,234,347。在仅恢复颜色、物理视图仍标为未知的区域，灰斑占比由 1.57% 增至 20.32%。</p>
+<p>无卡复核找到 368,614 个有其他时刻回波佐证的候选点。即使补入，正前可用深度锚点仍只有上轮的 81.7%。第 154 帧白色皮卡裁剪可由 0 恢复至 474，上轮为 1,126。候选方案保留在独立目录，未用于训练。</p>
+<details><summary>查看局部深度锚点</summary><div class="box"><table id="anchors"></table></div>
+<small>本次排查后增设背景筛查。前视总量至少保留上轮的 90%，上轮至少 100 个锚点的裁剪保留 70%。车外 PSNR 下降超过 0.30 dB 或灰斑比例增加超过 0.50 个百分点时阻止放行。各裁剪可能重叠。</small></details></article></section>
+<section id="metrics"><div class="bar"><h2>重建画质</h2><select id="group" aria-label="评测范围"><option value="all_597">全部 597 幅</option><option value="historical_480">原训练组 480 幅</option><option value="historical_117">原留出组 117 幅</option></select></div>
+<div class="box"><table id="overall"></table></div>
+<p class="sub" id="support"></p>
+<p class="sub">U10 是原版 B6，使用 480 幅训练。F10 是上轮全量版，I10 是本轮重训版。两者与 OmniRe 都用 597 幅训练。三个 B6 均为 10K，OmniRe 为 40K。PSNR 和 SSIM-Y 越高越好，LPIPS 越低越好。</p></section>
+<section><div class="bar"><h2>逐车画质与核心归属</h2><div class="row"><select id="metric" aria-label="区域"><option value="target">目标区域 LPIPS</option><option value="core">核心区域 LPIPS</option><option value="context">上下文 LPIPS</option></select><select id="sort" aria-label="排序"><option value="diff">退化优先</option><option value="id">按车辆编号</option><option value="own">低自身贡献优先</option></select></div></div>
+<div class="box"><table id="cars"></table></div><p id="ci"></p>
+<p class="sub">逐车表固定使用全部 597 幅。目标区域取身份掩膜，核心区域在 480 网格向内收缩 2 个像素，区域外统一填灰。上下文保留周边车辆及路面。变化量为本轮减上轮，区间按 10 时刻分块，成对重采样 10,000 次。贡献统计采用边缘外补零的严格核心，照片评分和删车样例采用中性边界。</p></section>
+<section><h2>运行与存储</h2><article style="margin-top:12px"><div id="runtime"></div><details><summary>查看校验摘要</summary><div id="checks"></div></details></article></section>
+<footer><b>免责声明</b>　激光雷达回波与投影仅提供局部身份参照。a18 仅有一个稀疏观测，未纳入 15 车主评分。时间块区间描述该序列内部的波动。训练视图的重建质量和单视图删车测试无法证明新视角质量、跨场景泛化或被遮挡区域的真实外观。</footer></main>
+<script>
+const D=%DATA%;
+const $=x=>document.getElementById(x),put=(i,s)=>$(i).textContent=s,fmt=(v,n=4)=>v==null?'—':v.toFixed(n),pct=(v,n=1)=>v==null?'—':fmt(v*100,n)+'%',num=v=>v.toLocaleString('en-US'),sg=(v,n=5)=>(v>0?'+':'')+fmt(v,n),interval=v=>v?'['+v.map(x=>sg(x,4)).join(', ')+']':'—';
+const attr=D.attribution.actors,by=D.per_actor,A=Object.keys(attr).sort((a,b)=>+a.slice(1)-b.slice(1)),B=D.paired.F10.target,R=D.state,F=D.training_label,choice=D.decision;
+const tags=['U10','F10','I10','Omni40'],models=['B6 原版 · U10','B6 上轮全量 · F10','B6 本轮 · I10','OmniRe · 40K'],camNames=['正前','左前','右前'],cams=['CAM_FRONT','CAM_FRONT_LEFT','CAM_FRONT_RIGHT'];
+put('title',choice.title);put('lead',choice.lead);choice.findings.forEach(v=>{let p=document.createElement('p');p.textContent=v;$('alert').appendChild(p)});
+$('tiles').innerHTML=[['正式训练',num(R.step)+' 步','全量 597 幅，零留出'],['15 车目标 LPIPS',fmt(D.models.I10.all_597.equal.target_lpips,5),'相对上轮 '+sg(B.delta)],['逐车方向',B.improved+' 改善 · '+B.worse+' 下降','2,220 个目标观测'],['整图 PSNR',fmt(D.models.I10.all_597.whole.psnr,2)+' dB','三路相机同网格比较']].map(([x,y,z])=>'<article><small>'+x+'</small><strong>'+y+'</strong><small>'+z+'</small></article>').join('');
+put('labels','训练网格的独立回波命中率由 '+pct(F.old.hit/F.old.n,2)+' 提升至 '+pct(F.new.hit/F.new.n,2)+'，核心区域外车误入由 '+num(F.old_fp)+' 降至 '+F.new_fp+'。保留原有 29 帧人工修补，检查了 1,154,849 个源点。');
+function table(id,cols,rows){$(id).innerHTML='<thead><tr>'+cols.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>'}
+function tr(v,cls=''){return '<tr class="'+cls+'">'+v.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function compare(){
+ let g=$('group').value;
+ table('overall',['模型','评测图像','整图 PSNR ↑','整图 SSIM-Y ↑','整图 LPIPS ↓','目标 LPIPS ↓','核心 LPIPS ↓','上下文 LPIPS ↓'],tags.map((tag,i)=>{let s=D.models[tag][g],w=s.whole;return tr([models[i],w.n,fmt(w.psnr,3),fmt(w.ssim_y),fmt(w.lpips),...['target','core','context'].map(k=>fmt(s.equal[k+'_lpips'],5))],i==2?'hi':'')}));
+ let m=D.models.I10[g];put('support','本组使用 '+m.equal.n+' 个有效身份、'+num(m.n)+' 个目标观测。先对单车取均值，再对车辆等权平均。');
+}
+function lines(){
+ let k=$('metric').value,h=k+'_lpips',g=$('sort').value,vals=a=>tags.map(t=>D.models[t].all_597.by_actor[a][h]),delta=a=>vals(a)[2]-vals(a)[1];
+ let xs=A.filter(a=>a!='a18').sort((a,b)=>g=='diff'?delta(b)-delta(a):g=='own'?attr[a].own-attr[b].own:+a.slice(1)-b.slice(1));
+ table('cars',['身份','目标数','U10','F10','I10','OmniRe','变化','95% 区间','自身','静态','其他动态'],xs.map(a=>tr([a,D.models.I10.all_597.by_actor[a].n,...vals(a).map(v=>fmt(v,5)),'<span class="'+(delta(a)>0?'neg':'pos')+'">'+sg(delta(a))+'</span>',interval(by[a]['p95_'+k]),pct(attr[a].own),pct(attr[a].static),pct(attr[a].other)],a===cur?'hi':'')));
+ [...$('cars').tBodies[0].rows].forEach((r,i)=>r.onclick=()=>{go(D.panels.findIndex(p=>p.actor==xs[i]));$('gallery').scrollIntoView()});
+ let v=D.paired.F10[k];put('ci',v?'15 车等权变化 '+sg(v.delta)+'，95% 区间 '+interval(v.p95)+'。':'上下文含目标外像素，仅用于辅助判断。');
+}
+let cur='a3',ix=0,trace={};
+function go(i){
+ ix=(i+D.panels.length)%D.panels.length;let p=D.panels[ix];cur=p.actor;$('pick').value=ix;$('panel').src='panels/'+p.file;$('imgbox').classList.remove('big');
+ let a=attr[cur],r=a.probe;put('who',cur+' · 核心贡献');
+ put('probe',cur+'　'+(cur=='a18'?'仅末帧有稀疏证据。':'')+(p.kind=='deletion'?'删除后身份通道清零。删除前该幅核心自身贡献 '+pct(r.core_own)+'，删除后核心和远处的平均像素变化分别为 '+fmt(r.core_change,2)+' 和 '+fmt(r.distant_change,3)+'（0–255）。':'该幅仅比较同位置重建。'));
+ put('comment',choice.notes[cur]||'');[...$('tabs').children].forEach(x=>x.classList.toggle('active',x.textContent==cur));
+ $('cam').value=cams.indexOf(p.camera);plot();lines()
+}
+function plot(){
+ const c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=166,scale=window.devicePixelRatio||1;c.width=w*scale;c.height=h*scale;ctx.scale(scale,scale);
+ const x=t=>44+(w-68)*t/198,y=v=>13+(1-v)*122;ctx.font='12px Segoe UI';ctx.fillStyle='#a1b1c9';ctx.lineWidth=1;ctx.strokeStyle='#29384b';
+ for(let v of [0,.5,1]){ctx.fillText(Math.round(v*100)+'%',7,y(v)+4);ctx.beginPath();ctx.moveTo(44,y(v));ctx.lineTo(w-24,y(v));ctx.stroke()}
+ for(let t of [0,50,100,150,198])ctx.fillText(t,x(t)-6,155);
+ let a=D.tracks[cur],j=+$('cam').value;trace={};for(let row of a.observations)if(row[1]===j)trace[row[0]]=row;
+ for(let [k,color] of [[6,'#91b6ff'],[5,'#efc287'],[4,'#6fe1c6']]){ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=1.8;
+ for(let t=0;t<199;t++){if(trace[t]?.[k]==null)continue;let b=trace[t][k];if(trace[t-1]?.[k]!=null){ctx.beginPath();ctx.moveTo(x(t-1),y(trace[t-1][k]));ctx.lineTo(x(t),y(b));ctx.stroke()}ctx.fillRect(x(t)-1,y(b)-1,2,2)}}
+ let b=a.cameras[cams[j]];put('cursor',camNames[j]+'　有身份掩膜 '+b.visible+' 幅，核心自身贡献 '+pct(b.weighted_own)+'。移动指针可查看单帧。');
+}
+$('chart').onpointermove=e=>{const t=Math.round((e.offsetX-44)*198/($('chart').clientWidth-68));if(t<0||t>198)return;const r=trace[t];put('cursor',cur+' · '+t+(r?'　自身 '+pct(r[4])+'　静态 '+pct(r[5])+'　其他动态 '+pct(r[6])+'　目标 LPIPS '+fmt(r[7])+' → '+fmt(r[8])+(r[2]<128?'　小目标，未计入主评分':''):'　该相机无有效身份区域'))};
+A.forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>go(D.panels.findIndex(p=>p.actor==a));$('tabs').appendChild(b)});
+D.panels.forEach((p,i)=>$('pick').add(new Option(p.actor+' · '+p.raw+' · '+camNames[cams.indexOf(p.camera)]+(p.kind=='deletion'?' · 删车':' · 补充'),i)));
+camNames.forEach((v,i)=>$('cam').add(new Option(v,i)));
+$('group').onchange=compare;$('sort').onchange=$('metric').onchange=lines;$('cam').onchange=plot;$('pick').onchange=()=>go(+$('pick').value);$('prev').onclick=()=>go(ix-1);$('next').onclick=()=>go(ix+1);$('panel').onclick=()=>$('imgbox').classList.toggle('big');
+window.onresize=plot;window.onkeydown=e=>{if(e.target.tagName=='SELECT')return;if(e.key=='ArrowRight')go(ix+1);if(e.key=='ArrowLeft')go(ix-1)};
+put('runtime','每幅采样 '+R.minimum_draws+'–'+R.maximum_draws+' 次，完成 '+R.gradient_checks+' 次梯度检查和 '+R.topology+' 次拓扑记录。正式训练 GPU 计时 '+fmt(R.formal_seconds/3600,2)+' 小时，试跑 '+fmt(R.smoke_seconds/60,1)+' 分钟，额外恢复重放 '+fmt(R.replay_seconds,1)+' 秒。旧滚动断点 6 份已回读核验后转存，清理 15 份重复缓存。两项操作实测释放 '+fmt(D.cleanup.freed/1e9,2)+' GB。');
+for(let [k,v] of Object.entries({'10K':R.checkpoint,...D.proofs,'云存储恢复清单':D.cleanup.restore_sha256})){let p=document.createElement('p');p.textContent=k+'　';let code=document.createElement('code');code.textContent=v;p.appendChild(code);$('checks').appendChild(p)}
+let bg=D.background;
+table('outside',['区域','上轮 PSNR','本轮 PSNR','变化（dB）','上轮灰斑','本轮灰斑'],['all',...cams].map((k,i)=>{let t=bg.renders[k];return tr([i?camNames[i-1]:'全部车外',fmt(t.F10.psnr,2),fmt(t.I10.psnr,2),sg(t.delta_psnr,2),fmt(t.F10.gray_pct,2)+'%',fmt(t.I10.gray_pct,2)+'%'],i==1?'hi':'')}));
+table('anchors',['身份与时刻','上轮实测','本轮实测','候选可补','补后占上轮比例'],Object.entries(bg.regions).map(([k,v])=>tr([k.replace('_',' · '),num(v.previous),num(v.current),num(v.recovered),pct(v.proposed/v.previous)])));
+for(let b of document.querySelectorAll('[data-file]'))b.onclick=()=>{go(D.panels.findIndex(p=>p.file==b.dataset.file));$('gallery').scrollIntoView()};
+compare();go(D.panels.findIndex(p=>p.file=='a3_079_0.webp'));
+</script></body></html>
