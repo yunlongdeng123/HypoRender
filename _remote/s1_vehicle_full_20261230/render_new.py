@@ -11,7 +11,8 @@ import cv2
 cv2.setNumThreads(1)
 def info():
     v=R/'views.json'
-    assert read(ch.LOCK)==ch.pins()
+    from history_binding import verify_read_only
+    verify_read_only(ch.pins())
     assert all(sha(p)==h for p,h in hist.PINS.items())
     return dict(runtime=str(R),views_path=str(v),views_sha=sha(v),training_views=597,training_split='all_597',
                 code=sha(__file__),pins=sha(ch.LOCK))

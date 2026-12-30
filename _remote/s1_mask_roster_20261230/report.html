@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场景 065 · 车辆身份与训练准入</title><style>
+:root{color-scheme:dark;--bg:#0b1017;--p:#121b26;--border:#293748;--tone:#a7b8cc;--teal:#64e4c1;--bad:#ffa18e;--white:#f0f5fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.67 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1230px,94%);margin:auto;padding:30px 0 50px}header,.line,nav,.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--border);padding-bottom:15px;color:var(--tone);font-size:14px}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.03em;margin:24px 0 5px;line-height:1.25}h2{font-size:23px;margin:0 0 8px}h3{font-size:16px;margin:0 0 5px}section{border-top:1px solid var(--border);padding:24px 0 28px}p{color:#b9c9da;margin:6px 0 11px}b,strong{color:var(--white)}.warn,.up{color:var(--bad)}.ok,.down{color:var(--teal)}.status{background:#402a29;color:#ffc2b0;border-radius:6px;padding:3px 10px;font-weight:650}
+.cards,.gallery,.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:13px;margin:16px 0}.card,article{background:var(--p);border:1px solid var(--border);border-radius:11px;padding:15px 18px}.card small,small,.note,footer{color:var(--tone);font-size:13px}.card b{display:block;font-size:26px;line-height:1.45}.gallery a{border-radius:10px;background:var(--p);border:1px solid var(--border);overflow:hidden}.gallery img{width:100%;aspect-ratio:1.65;object-fit:cover;display:block}.gallery span{display:block;padding:9px 14px;font-weight:600}article p:last-child{margin-bottom:0}
+.flow{display:flex;gap:9px;align-items:center;justify-content:center;background:#0e1620;border:1px solid var(--border);padding:17px;border-radius:10px;margin:15px 0;color:var(--tone)}.flow div{flex:1;text-align:center}.flow span{background:#192939;display:block;border:1px solid #30475e;margin:6px 0;border-radius:7px;padding:9px;color:#e0ebf7}.flow .stop{color:#ffb19d;border-color:#9d594a;background:#372521}.flow .pass{color:var(--teal);background:#14312f;border-color:#275d5c}
+.scroll{overflow:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0 9px}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}td,th{padding:8px 12px;border-bottom:1px solid #212e3d;text-align:right}tr:last-child td{border-bottom:0}th{background:#172333;color:#c0cfdf;font-size:13px;font-weight:500}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:#131e2b}tr:hover td{background:#1d2b3b}
+select{background:#152335;color:#dfeafa;border:1px solid #425671;padding:8px 12px;border-radius:6px;font-family:inherit;font-size:14px}.mini{font-size:13px;color:var(--tone)}.ctl{justify-content:flex-start}.tag{color:var(--teal);font-size:14px;margin-right:8px}
+details{margin:12px 0}summary{cursor:pointer;color:#d0e1f2}footer{overflow-wrap:anywhere}.foot{padding:15px 0 0;border-top:1px solid var(--border);margin-top:16px}.anchor{scroll-margin-top:18px}
+@media(max-width:820px){.flow{flex-direction:column;gap:0}.flow div{width:100%}.flow i{transform:rotate(90deg)}.gallery{grid-template-columns:1fr 1fr}.gallery span{font-size:13px;padding:8px}main{padding-top:18px}.cards{grid-template-columns:1fr 1fr}.card{padding:13px}.card b{font-size:21px}}
+</style></head><body><main><header><b>WorldSim　/　场景 065　·　车辆实例审计</b><nav><a href="#identity">逐车监督</a><a href="#scores">逐车复评</a><a href="#all">全景对比</a><a href="#gate">准入协议</a></nav></header>
+<h1>车辆身份错配已进入训练监督</h1>
+<div class="line"><p>右前相机连续 81 帧漏标 a2。旧评测还把邻车算进目标区域，影响了退化判断。</p><span class="status">已阻断训练　·　GPU 0</span></div>
+<div class="cards"><div class="card"><small>物理视图 · 全量训练</small><b>597 / 597</b><small>199 时刻 × 3 相机</small></div><div class="card"><small>旧投影受绘制顺序影响</small><b>494 个视图</b><small>逆序后 401 个视图在筛选后仍变化</small></div><div class="card"><small>右前 a2 种子被监督为 a7</small><b>1,111 个</b><small>已追溯至原始激光回波</small></div><div class="card"><small>邻车面积超过目标的裁剪</small><b>408 / 1,935</b><small>1,433 个裁剪含其他车辆</small></div></div>
+<div class="gallery">
+<a href="masks.html#129_2"><img src="cases/129_2.webp" alt="129 右前"><span>129　a2 串到 a7　↗</span></a>
+<a href="masks.html#154_0"><img src="cases/154_0.webp" alt="154 正前"><span>154　皮卡与 Mazda　↗</span></a>
+<a href="masks.html#173_0"><img src="cases/173_0.webp" alt="173 正前"><span>173　a25 矩形误标　↗</span></a>
+<a href="masks.html#163_0"><img src="cases/163_0.webp" alt="163 正前"><span>163　工程车分框　↗</span></a></div>
+<p class="note">点击实拍，可同步查看评测标签、实际训练标签、候选标签和激光回波。aN 为三维轨迹别名，像素编码为 N+1。</p>
+<section id="identity"><h2><span class="tag">01</span>错误从哪里进入</h2>
+<div class="flow" role="img" aria-label="实拍、轨迹和激光回波经过曝光对齐与投影后，分别核对训练掩膜、初始化点和评测窗口。质检阻断时隔离修复，放行后从零试跑。">
+<div><span>实拍与标定</span><span>轨迹与激光回波</span></div><i>→</i><div><span>按曝光时间对齐<br>三维框投影</span></div><i>→</i><div><span>核对训练标签</span><span>追溯初始化点</span><span>复核评测区域</span></div><i>→</i><div><span>身份与可见性检查</span></div><i>→</i><div><span class="stop">当前阻断 · 隔离修复</span><span class="pass">通过且解除暂停<br>从零试跑</span></div></div>
+<p>原处理把外扩 0.25 米的三维框按轨迹顺序覆盖到图像上，重叠区域由最后绘制的框取走。把顺序反过来，4,124,478 个像素改变。经过语义与有效区筛选仍有 2,406,903 个变化，包括 2,306,773 个车辆身份互换。新投影对多框冲突标为忽略，三种绘制次序下的输出一致。</p>
+<p><b>正前相机有两条标签路径。</b>训练读取原生掩膜，评测用矫正后的投影。对齐后有 1,089,797 个像素被赋予不同车辆身份。两侧相机直接使用投影标签，错配会进入训练。下表展示训练网格上的回波核验，身份核心采用 5×5 同标签邻域，每视图每车至少 8 个像素。</p>
+<div class="line"><h3>16 条动态轨迹</h3><div class="ctl"><select id="view" aria-label="相机"><option value="all">三相机合计</option><option value="CAM_FRONT">正前</option><option value="CAM_FRONT_LEFT">左前</option><option value="CAM_FRONT_RIGHT">右前</option></select><select id="mode" aria-label="检查指标"><option value="id">身份核对</option><option value="exp">初始化与 10K 有效采样</option><option value="side">侧视修复候选</option></select></div></div>
+<div class="scroll"><table id="roster"></table></div><p class="note" id="definition"></p>
+<div class="row"><article><h3>初始化点与后续监督</h3><p>1,154,849 个原始候选点均能匹配到同一时刻的激光回波，4 个存在多解。672,078 个动态种子未发现明确跨车错配。静态保留 424,883 个普通点和 16,349 个道路融合点。70 个道路点位于车框底部 20 厘米接触带内，融合点仅能核对代表帧。</p><p>全量训练沿用了 160 个时刻生成的种子。后续重建需重新生成并核对 199 个时刻的初始化输入。a18 只有 7 个种子，来自最后一帧。</p></article>
+<article><h3>同一回波在两个相机里归属不同</h3><p>在 a2 与 a7 的专项复核中，1,246 个共同回波在正前属于 a2，其中 1,242 个在右前被标成 a7。另有 32 个 a19 种子在左前监督核心中指向 a23。</p><p>时间连续性检查还发现 a17 在正前第 053–056 帧漏标，a23 在右前第 100–102、116–121 帧漏标，在左前第 181–198 帧混入邻车。<a href="masks.html#198_1">查看左前末帧 ↗</a></p></article></div>
+<h3>候选修复只在独立目录验证</h3>
+<p>保留正前标签和静态区域，仅在侧视用相邻时刻的回波投票。相同矫正网格上的核心错收从 2,463 降至 346。针对右前 a2 的事后复核中，4,919 个图像参照像素从 0 个正确变为 4,903 个正确，5 个仍错，11 个忽略。a7 的 68,973 个参照像素仍全部正确。</p>
+<p>全相机融合方案虽提高了回波命中率，独立图像轨迹分组核验中的串号却从 345 增至 4,705。侧视方案保持 345。两者都未写入训练数据。</p></section><section id="scores"><h2><span class="tag">02</span>同为 10K，哪些退化仍然成立</h2><p>原裁剪上 7 辆改善、8 辆下降。去除 a25、a12、a20、a23 和 a3，另外 10 辆的平均 LPIPS 从 0.24179 降至 0.24083。把非目标像素在两张图中同时设为中灰后，结果从 0.12255 升至 0.12376。两种口径给出的改善方向不同。</p>
+<div class="line"><div class="ctl"><select id="support" aria-label="复评范围"><option value="original">原始 1,935 个裁剪</option><option value="fixed_box_old">共同 1,780 个 · 原框原掩膜</option><option value="fixed_box_candidate">共同 1,780 个 · 原框候选掩膜</option><option value="candidate">候选 2,292 个新裁剪</option></select><select id="metric" aria-label="计分口径"><option value="target_only">仅保留目标</option><option value="context">保留上下文</option></select></div><b id="change"></b></div>
+<div class="scroll"><table id="vehicles"></table></div>
+<p class="note">LPIPS 越低越好。变化为全量版减原版，先按车内画面平均，再逐车等权。候选来自全相机融合，仅用于评分敏感性分析。固定原框后仅替换掩膜，平均差从 +0.00241 缩到 +0.00054。候选新裁剪新增 512 个、失去 155 个。</p>
+<div class="row"><article><h3><a href="masks.html#173_0">a25</a>　原裁剪中目标平均只占 15%</h3><p>仅保留原目标时，LPIPS 从 0.08102 降到 0.07970，候选掩膜下又略升。第 173 帧的矩形跨到更近的车身。a22、a25 与 a19、a23 在三维中分离，保留独立身份。</p></article>
+<article><h3><a href="masks.html#163_0">a23</a>　上装与工程车车体分框</h3><p>a19 和 a23 连续 142 个共同观测的相对位置稳定，优先按同车部件复核。36,757 个评测网格回波只命中 6,067 个，17,226 个落在植被语义、11,471 个落在建筑语义。保留两个原始 ID。</p></article>
+<article><h3><a href="masks.html#154_0">a20</a>　皮卡与白色 Mazda 互相遮挡</h3><p>评测标签吸收了 105,774 个 a9 回波，实际训练对应 2,744 个。原目标和候选目标 LPIPS 分别增加 0.00915 和 0.00950，仍需排查重建质量。另发现 a13 评测身份吸收 68,927 个 a7 回波。</p></article>
+<article><h3><a href="masks.html#067_0">a12</a>　灰色轿车仍需单独排查</h3><p>原裁剪仅 34 个，背景平均占 83%。只保留目标后，原掩膜与候选掩膜下 LPIPS 仍分别增加 0.00534 和 0.00303。10K 累计核心像素采样 114,701 → 115,604，未见曝光量明显下降。</p></article></div>
+<h3><a href="blackcar/index.html">a3 黑车 · 掩膜连续性与贡献分解 ↗</a>　 <a href="focus10.png">查看 079 实拍和重建 ↗</a></h3>
+<p>全量版同时加入 117 幅训练图和 29 帧正前掩膜修补。27 个落在有效画布上的视图共 80,429 个修补区像素，原车贡献从 <b id="own"></b>，静态贡献从 <b id="stat"></b>。全序列原裁剪 LPIPS 由 0.24947 降至 0.22803。这次比较同时改变了观测与监督，无法拆分两者的独立影响。</p></section>
+<section id="all"><div class="line"><h2><span class="tag">03</span>全场景重建复评</h2><select id="split" aria-label="评测子集"><option value="all_597">全部 597 幅</option><option value="historical_117">历史留出 117 幅</option><option value="historical_480">历史训练 480 幅</option></select></div>
+<p>统一使用 960×640 物理视图。原版 B6 与早期实验训练 480 幅，全量 B6、OmniRe 训练 597 幅。后两者的 117 幅子集属于同图重建。所有方法均已逐图重评，车辆列使用原裁剪。</p>
+<div class="scroll"><table id="scene"></table></div><p class="note">全量 B6 从零训练到 10K，第 500 步切换到 960 像素宽的 RGB 监督，几何网格保持 480×320。全量版与 OmniRe 训练步数不同。<a href="historical.html">历史选型记录 ↗</a></p></section>
+<section id="gate"><h2><span class="tag">04</span>准入条件与处置</h2>
+<p>对原始输入、策略、投影、初始化、监督、评分及代码封存 SHA-256。数据验收、训练队列、单阶段启动和优化器入口均须通过。回执缺失、结果过期或暂停标记存在时禁止写入训练。保留 CPU 诊断通道。</p>
+<div class="scroll"><table id="failures"></table></div>
+<p>下一版先修复右前 a2/a7，复核工程车部件及遮挡，恢复 a17 和 a23 的可见监督。单独核对 a12、a20 的纹理与几何。对 199 个时刻重新生成初始化输入和监督缓存，核对每车每相机。通过独立回归并解除暂停后，从零试跑，再决定 10K 方案。</p>
+<p><b>现场保留</b>　最后日志第 22,199 步，最新完整恢复点第 22,000 步。后续 199 步未保存为完整状态。当前暂停，没有 25K 结果。</p>
+<nav><a href="INSTANCE_QUALITY.md">准入协议</a><a href="preflight.json">阻断回执</a><a href="results.json">全部轻量指标与校验摘要</a></nav></section>
+<footer>场景 065　·　恢复点 SHA-256　<span id="sha"></span><div class="foot"><b>免责声明</b>　597 幅图未提供全景实例真值。可见回波、图像轨迹和候选掩膜只覆盖部分区域，不能代表全车像素准确率。当前阈值用于本场景预防性筛查。a2 专项复核在发现问题后设计，候选方案尚未通过独立验收或重新训练。</div></footer>
+</main><script type="application/json" id="data">@@DATA@@</script><script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id), n=x=>x.toLocaleString('en-US'),f=x=>x.toFixed(5),pct=x=>(100*x).toFixed(2)+'%',delta=x=>'<span class="'+(x>0?'up':'down')+'">'+(x>0?'+':'')+f(x)+'</span>';
+const names={a2:'右前远车',a3:'黑色轿车',a7:'白色皮卡',a9:'白色 Mazda',a12:'灰色轿车',a17:'近处深色轿车',a18:'稀疏观测',a19:'工程车车体',a20:'黑色皮卡',a23:'工程车上装',a25:'远车矩形区'};
+const pics={a2:'129_2',a3:'079_0',a7:'129_2',a9:'154_0',a12:'067_0',a19:'163_0',a20:'154_0',a23:'163_0',a25:'173_0'};
+function name(a){let l=a+'　'+(names[a]||'');return pics[a]?'<a href="masks.html#'+pics[a]+'">'+l+'</a>':l}
+function tbl(id,heads,rows){$(id).innerHTML='<thead><tr>'+heads.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+function roster(){
+ let m=$('mode').value,v=$('view').value,exp=m==='exp',side=m==='side';$('view').disabled=exp;
+ let heads=exp?['轨迹','动态种子','来源时刻','原版采样次数','全量采样次数','原版核心像素次','全量核心像素次']:side?['轨迹','共同可见回波','原命中率','候选命中率','原错收','候选错收']:['轨迹','训练可见回波','训练命中率','训练错收','核心错收','评测命中率','评测错收',...(v==='all'?['跨相机冲突 / 配对']:[])];
+ let hit=a=>a.n?pct(a.hit/a.n):'—';
+ tbl('roster',heads,Object.entries(D.actors).map(([a,b])=>{let s=b.seed,e=b.exposure,h=v==='all'?b.labels:b.cameras[v],x=h.training,y=h.evaluation,p=x.pairs;
+ return [name(a),...(exp?[s.count,s.source_raws,e.old_draws,e.all_draws,e.old_pixels,e.all_pixels].map(n):side?[n(h.aligned.n),hit(h.aligned),hit(h.sides),n(h.aligned.fp),n(h.sides.fp)]:[n(x.n),hit(x),n(x.fp),n(h.training_core.fp),hit(y),n(y.fp),...(p?[p.n?n(p.conflict)+' / '+n(p.n):'—']:[])])]}));
+ $('definition').textContent=exp?'按优化日志累计有身份核心的采样次数与核心像素次。像素次衡量监督曝光量，未计梯度大小。':side?'统一到同一矫正网格。保留正前和静态标签，仅修改侧视。数字为回波数，未重训。':'命中率为本车可见回波中标签正确的比例。错收为邻车回波被标给本车的数量。正前训练与评测网格不同，各自统计分母。';
+}
+function vehicles(){
+ let scope=$('support').value,k=$('metric').value,[u,v,o]=['U10','F10','Omni40'].map(t=>D.scores[t][scope]),d=a=>v.by_actor[a][k]-u.by_actor[a][k];
+ let keys=Object.keys(u.by_actor).filter(a=>u.by_actor[a].n).sort((a,b)=>d(b)-d(a));
+ let rows=keys.map(a=>[name(a),u.by_actor[a].n,f(u.by_actor[a][k]),f(v.by_actor[a][k]),delta(d(a)),f(o.by_actor[a][k])]);
+ for(let [l,idx] of [['15 辆等权','equal_actors'],['排除指定 5 辆','without_five']])rows.push([l,'—',f(u[idx][k]),f(v[idx][k]),delta(v[idx][k]-u[idx][k]),f(o[idx][k])]);
+ tbl('vehicles',['轨迹','画面数','原版 B6','全量 B6','变化','OmniRe 40K'],rows);
+ $('change').textContent=keys.filter(a=>d(a)<0).length+' 辆改善　'+keys.filter(a=>d(a)>0).length+' 辆下降';
+}
+function models(){let k=$('split').value;
+ tbl('scene',['方案','步数','训练图','评测图','PSNR ↑','SSIM Y ↑','整图 LPIPS ↓','车辆 LPIPS ↓','黑车 LPIPS ↓'],Object.values(D.original.models).map(m=>{let x=m.split[k],i=x.image;return [m.name,m.step/1000+'K',m.train,i.n,i.psnr.toFixed(3),f(i.ssim_y),f(i.lpips),f(x.car.lpips),f(x.black.lpips)]}))}
+let causes={LEGACY_PROJECTED_ID_ORDER:'投影依赖绘制顺序',CROSS_CAMERA_ID:'跨相机身份冲突 ≥10%',VISIBLE_WITHOUT_LABEL:'连续 ≥3 帧，每帧 ≥20 个回波且零命中',CORE_OTHER_TRACK:'连续 ≥3 帧，每帧核心错收 ≥8 个回波'};
+tbl('failures',['阻断条件','轨迹','相机','帧段或计数'],D.gate.findings.filter(t=>t.severity==='block').map(t=>[causes[t.code],t.actor||'全局',['正前','左前','右前'][t.camera]||'跨视图',t.intervals?t.intervals.map(pair=>pair.join('–')).join('、'):t.total?n(t.count)+' / '+n(t.total):'494 / 597']));
+for(let [id,key] of [['own','owner'],['stat','static']])$(id).textContent=['U10','F10'].map(t=>pct(D.original.models[t].dense['front.repair'][key])).join(' 到 ');
+$('sha').textContent=D.stop.sha256;
+for(let [id,fn] of [['mode',roster],['view',roster],['support',vehicles],['metric',vehicles],['split',models]])$(id).onchange=fn;
+roster();vehicles();models();
+</script></body></html>

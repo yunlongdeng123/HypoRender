@@ -6,6 +6,10 @@ Renderer, optimizer training, GPU confidence maps and cold replay are separate c
 import os,sys,math,ast,types,importlib.util
 from pathlib import Path
 os.environ["CUDA_VISIBLE_DEVICES"]=""
+if __name__=="__main__" and "--write" in sys.argv:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'s1_mask_roster_20261230'))
+    from preflight import ready
+    ready('data-promotion')
 T=Path("/root/autodl-tmp/envs/drivingeditor/bin/python")
 if Path(sys.executable)!=T:
     os.execv(str(T),[str(T),"-IB",str(Path(__file__).resolve()),*sys.argv[1:]])

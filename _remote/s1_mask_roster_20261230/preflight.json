@@ -1,0 +1,171 @@
+{
+ "schema": "hyporender.instance-quality.v1",
+ "scene": "waymo-validation-065",
+ "bindings": {
+  "inputs": "58c861934fec65319b6f22fab02430cb9904df48fcac46487ef10336ffaa45e7",
+  "policy": "d5c3187b279ecd93dd25ddfa4e6e9e6b8a2ea014382da51666d56230ac5f8dac",
+  "projection": "bdc742073fae29729764d37d7e22476fd67693c3b72df8a6b855b5091d5397d8",
+  "initialization": "8ca7e9c94a578e033b9b9f06ba30893f7c502dcd642945a51e17975b2734d9c7",
+  "scoring": "e06c74371391ce9a9574656162d57cea60ec5ef1a86b85611c803aaefdf21ea0",
+  "labels": "2a6bf2fa08500e2a98c1663feeeb3aec188135202563ee9ffb59962be1ed17b6",
+  "code": "c579a6acfd1ad6791b31ccfda720341e8401b2d0f255657550dd2fb1418bf6a3"
+ },
+ "findings": [
+  {
+   "code": "LEGACY_PROJECTED_ID_ORDER",
+   "detail": "旧投影在 494/597 个物理视图依赖目标绘制顺序。逆序改变 4124478 像素，经过语义和有效区筛选仍改变 2406903 像素。禁止将旧覆盖结果直接用于身份监督。",
+   "severity": "block"
+  },
+  {
+   "code": "BOX_CONFLICT_ABSTENTION",
+   "detail": "新投影对 4155391 个多框冲突像素置 255，保留 4994529 个单框车类候选像素。需以独立雷达和图像核验候选身份与覆盖。",
+   "severity": "review"
+  },
+  {
+   "code": "PROJECTION_ORDER_INVARIANT",
+   "detail": "597 个物理视图均按原序、逆序和固定随机置换核验。输出标签、静态初始化准入及冲突标记逐像素一致，原投影前景进入静态初始化的像素为 0。该检查不覆盖正前旧版原生标签。",
+   "severity": "info"
+  },
+  {
+   "code": "SEED_BINDING",
+   "detail": "Checked 16 owners against file order, training counts and independent track mapping.",
+   "severity": "info"
+  },
+  {
+   "code": "SOURCE_MATCH",
+   "detail": "1154849 PLY rows matched the same timestamp within 0.5 mm.",
+   "severity": "info"
+  },
+  {
+   "code": "STATIC_LINEAGE",
+   "detail": "441232 retained static XYZ rows and source UIDs agree with the step-zero capture receipt.",
+   "severity": "info"
+  },
+  {
+   "code": "AMBIGUOUS_RETURN",
+   "detail": "4 rows match multiple returns. These rows are excluded from return-level identity claims.",
+   "severity": "review"
+  },
+  {
+   "code": "ROAD_BOX_OVERLAP",
+   "detail": "70 fused road centers intersect vehicle boxes at the representative frame. Above contact band 0.",
+   "severity": "info"
+  },
+  {
+   "code": "SINGLE_RAW_SEEDS",
+   "detail": "a18 has 7 seeds from raw 198 only.",
+   "severity": "review"
+  },
+  {
+   "code": "DYNAMIC_BOUNDARY",
+   "detail": "239 rows outside the unexpanded box. Beyond 5 cm 0.",
+   "severity": "review"
+  },
+  {
+   "code": "SIDE_OWNER_MISMATCH",
+   "detail": "Some tied source returns receive a different positive training owner in a side-camera identity core. Check 2D supervision separately.",
+   "severity": "review"
+  },
+  {
+   "code": "VISIBLE_WITHOUT_LABEL",
+   "severity": "block",
+   "detail": "Repeated conflicts with visible returns.",
+   "actor": "a17",
+   "camera": 0,
+   "intervals": [
+    [
+     53,
+     56
+    ]
+   ],
+   "count": 4
+  },
+  {
+   "code": "SPARSE_ACTOR",
+   "severity": "review",
+   "detail": "Insufficient measured returns for a reliable verdict.",
+   "actor": "a18",
+   "count": 5
+  },
+  {
+   "code": "CROSS_CAMERA_ID",
+   "severity": "block",
+   "detail": "The same visible returns are assigned conflicting IDs.",
+   "actor": "a2",
+   "count": 2180,
+   "total": 2412
+  },
+  {
+   "code": "VISIBLE_WITHOUT_LABEL",
+   "severity": "block",
+   "detail": "Repeated conflicts with visible returns.",
+   "actor": "a2",
+   "camera": 2,
+   "intervals": [
+    [
+     118,
+     198
+    ]
+   ],
+   "count": 81
+  },
+  {
+   "code": "VISIBLE_WITHOUT_LABEL",
+   "severity": "block",
+   "detail": "Repeated conflicts with visible returns.",
+   "actor": "a23",
+   "camera": 2,
+   "intervals": [
+    [
+     100,
+     102
+    ],
+    [
+     116,
+     121
+    ]
+   ],
+   "count": 9
+  },
+  {
+   "code": "CORE_OTHER_TRACK",
+   "severity": "block",
+   "detail": "Repeated conflicts with visible returns.",
+   "actor": "a23",
+   "camera": 1,
+   "intervals": [
+    [
+     181,
+     198
+    ]
+   ],
+   "count": 18
+  },
+  {
+   "code": "CORE_OTHER_TRACK",
+   "severity": "block",
+   "detail": "Repeated conflicts with visible returns.",
+   "actor": "a7",
+   "camera": 2,
+   "intervals": [
+    [
+     119,
+     198
+    ]
+   ],
+   "count": 80
+  },
+  {
+   "code": "CROP_CONTEXT",
+   "severity": "review",
+   "detail": "Publish context and masked-target scores separately.",
+   "count": 408
+  },
+  {
+   "code": "TWO_LABEL_PATHS",
+   "severity": "review",
+   "detail": "Do not infer training IDs from a physical evaluation mask."
+  }
+ ],
+ "status": "BLOCK"
+}

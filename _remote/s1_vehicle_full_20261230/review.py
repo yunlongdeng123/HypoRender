@@ -75,6 +75,16 @@ def add(tag):
             assert out['depth']['all']['both']==dept['both']
         else:
             out['depth']=dict(all=dept,raw079=next(dict(n=v['n'],both=v['good'][0]) for v in r if v['name']=='079_FR_a3'))
+    if tag in ('U10','F10','F25','Omni40'):
+        frame_data=read(B/'U10.json')['geometry']['rows']
+        groups={}
+        for x in frame_data:
+            name=x['actor']
+            group=groups.setdefault(name,dict(n=0,both=0))
+            group['n']+=x['n']
+            group['both']+=x['good'][1] if tag=='Omni40' else d['paired_depth']['rows'][x['name']]['both']
+        assert sum(g['n'] for g in groups.values())==6359 and sum(g['both'] for g in groups.values())==out['depth']['all']['both']
+        out['depth']['by_actor']=groups
     return out
 def counts(p):
     assert p['status']=='PASS'

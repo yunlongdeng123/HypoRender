@@ -71,6 +71,7 @@ def score(q,tag):
 def checkpoint(out,name):
     return out/name/('complete_%06d.pt'%TRAIN[name])
 def stage(q,root,name):
+    ch.quality_gate('stage-'+name)
     from check_steps import check
     phase='formal' if name in ORDER else ('replay' if name=='replay' else 'smoke')
     kind='fit' if phase=='formal' else 'pilot'
@@ -144,13 +145,19 @@ def main():
     assert __debug__ and Path.cwd()==HERE and os.environ['CUDA_VISIBLE_DEVICES']==''
     queue,pilot,fit,*tasks=sys.argv[1:]
     assert all(re.fullmatch(s,r) for s,r in zip(['q[0-9]+','pilot[0-9]+','fit[0-9]+'],[queue,pilot,fit])) and tasks
+    train=any(t in ['pilot',*ORDER] for t in tasks)
+    if train:ch.quality_gate('training-queue')
     q=J/queue
     with (J/'sequence.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         q.mkdir()
         write(q/'plan.json',dict(tasks=tasks,pilot=pilot,fit=fit,hardware=hardware(),pid=os.getpid(),code=sha(__file__)))
         try:
-            assert ch.pins()==read(ch.LOCK)
+            if train:
+                if ch.pins()!=read(ch.LOCK):raise RuntimeError('Training requires exact current pins')
+            else:
+                from history_binding import verify_read_only
+                verify_read_only(ch.pins())
             monitor(q,'start',strict=True)
             loop(q,J/pilot,J/fit,tasks)
             monitor(q,'complete')

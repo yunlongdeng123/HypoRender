@@ -59,6 +59,7 @@ summary{cursor:pointer;color:var(--blue);padding:10px 0}code{font-size:12px;over
 <div class="legend" id="legend"></div><div id="stack"></div>
 <p class="note">右侧依次为黑车与静态场景的平均占比。原始实例标签为 0 的区域也可能由其他相机或相邻帧学到。</p></div>
 <div class="panel"><h3>补标区的重建误差</h3><div id="region"></div><p class="note">固定相同的 80,429 个像素。平均绝对误差按 8 位 RGB 计算，梯度误差按亮度的水平、垂直 Sobel 分量计算，越低越好。</p></div></div>
+<details><summary>展开 8 辆车的双目深度命中</summary><div id="depth"></div><p class="note">48 组双目观测，共 6,359 束激光回波。此项沿用固定的物理深度检测点。全图与车身外观仍按 597 张图评测。</p></details>
 <h3 style="margin-top:20px">删车后原深度检查</h3><div id="deleted"></div>
 <p class="note">使用第 079 帧 313 束有效回波，分别统计删除黑车后仍命中原车深度的数量，以及覆盖不足的数量。原深度消失与远处路面恢复是两项独立检查。</p>
 </section>
@@ -104,6 +105,9 @@ el('legend').innerHTML=rows(Object.values(parts),x=>'<span><i style="background:
 const dyn=['U10','V10','F10','F25']
 el('stack').innerHTML=rows(dyn,t=>{const r=models[t].dense['front.repair'];return '<div class="bar"><span>'+label(t)+'</span><div class="stack">'+rows(Object.keys(parts),k=>'<i title="'+parts[k][0]+' '+pc(r[k],2)+'" style="background:'+parts[k][1]+';width:'+pc(Math.max(0,r[k]),4)+'"></i>')+'</div><strong>'+pc(r.owner)+' / '+pc(r.static)+'</strong></div>'})
 table('region',['模型','PSNR ↑','平均绝对误差 ↓','梯度误差 ↓'],core,t=>{const r=models[t].repair.all;return[label(t),n(r.psnr,2),n(r.mae,2),n(r.gradient_mae,2)]})
+const keys=Object.keys(models.U10.depth.by_actor).sort((a,b)=>+a.slice(1)-b.slice(1))
+const by=(t,k)=>k==='all'?models[t].depth.all:models[t].depth.by_actor[k]
+table('depth',['车辆','有效回波',...core.map(label)],keys.concat('all'),k=>[k==='all'?'合计':k==='a3'?'a3 · 黑车':k,by('U10',k).n,...core.map(t=>by(t,k).both+'　'+pc(by(t,k).both/by(t,k).n))])
 table('deleted',['模型','删除前两侧黑车主导','正前原深度残留','右前原深度残留','正前覆盖不足','右前覆盖不足'],dyn,t=>{const r=models[t].depth.raw079;return[label(t),r.both_owner,r.front.after_delete_hit,r.side.after_delete_hit,r.front.after_delete_low,r.side.after_delete_low]})
 const a=data.fit,b=data.pilot
 table('fit',['终点','本段步数','本段 CUDA 小时','显存峰值 GiB','采样视图'],Object.values(a.stages).sort((x,y)=>x.start-y.start),v=>[v.stop,v.updates,n(v.cuda_seconds/3600,3),n(v.peak_mib/1024,2),v.observed_views])

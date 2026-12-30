@@ -103,6 +103,7 @@ def checkpoint(path):
  assert d['sha256']==sha(path)
  return d
 def execute(tr,stage,phase,out,until,parent):
+ quality_gate('optimizer')
  from verify_restore import verify
  shared=False
  first=0
@@ -148,7 +149,12 @@ def check():
     tr=bind(Path(d))
     assert not tr.torch.cuda.is_initialized()
     print('CPU PASS',len(tr.SAME_IMAGE),tr.dual.first,tr.ROOT,flush=True)
+def quality_gate(stage):
+ sys.path.insert(0,str(HERE.parent/'s1_mask_roster_20261230'))
+ from preflight import ready
+ return ready(stage)
 def main():
+ if sys.argv[1:]!=['--check']:quality_gate('initialization-or-training')
  p=argparse.ArgumentParser()
  p.add_argument('--prepare',action='store_true');p.add_argument('--check',action='store_true')
  p.add_argument('--method',choices=('R','SH'));p.add_argument('--phase',choices=('formal','smoke','replay'))
@@ -162,9 +168,12 @@ def main():
     assert os.environ.get('CUDA_VISIBLE_DEVICES')==''
     check()
     if a.prepare:write(LOCK,cur)
-    else:assert read(LOCK)==cur
+    else:
+        sys.path.insert(0,str(HERE))
+        from history_binding import verify_read_only
+        verify_read_only(cur)
     print('BINDING',sha(LOCK));return
- assert read(LOCK)==cur
+ if not __debug__ or read(LOCK)!=cur:raise RuntimeError('Training requires exact current pins')
  assert os.environ.get('EXPECTED_BOOT')==Path('/proc/sys/kernel/random/boot_id').read_text().strip()
  assert a.out.resolve()==a.out and a.out.is_relative_to(J) and not a.out.exists()
  with SLOT.open('rb') as slot:
