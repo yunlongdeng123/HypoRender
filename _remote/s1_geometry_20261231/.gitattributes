@@ -1,0 +1,6 @@
+# Preserve the exact signed source bytes used in the checkpoint receipts.
+cover_*.py -text !eol whitespace=cr-at-eol
+refine_*.py -text !eol whitespace=cr-at-eol
+# These generated workers include the trailing newline of the previous runtime.
+compare_scan.py whitespace=-blank-at-eof
+score_scan.py whitespace=-blank-at-eof
