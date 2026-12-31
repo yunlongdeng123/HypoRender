@@ -3,6 +3,8 @@ from pathlib import Path
 import json,hashlib,sys
 H=Path(__file__).resolve().parent
 OUT=Path(sys.argv[1]).resolve()
+if any(OUT.glob('*_left_*.npy')) or OUT==H:
+    raise SystemExit('Use a separate report directory with four verified WebP samples')
 OUT.mkdir(parents=True,exist_ok=True)
 def read(name):return json.loads((H/name).read_bytes())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
