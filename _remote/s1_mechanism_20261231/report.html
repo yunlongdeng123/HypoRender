@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态车辆细化诊断 · 场景 065</title>
+<style>
+:root{color-scheme:dark;--b:#0a1018;--p:#101a27;--l:#253446;--t:#edf3fc;--s:#9cacc0;--a:#54ddca;--c:#7cb4ff;--d:#ffad78}
+*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--t);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1140px,94%);margin:auto;padding:36px 0 56px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,39px);letter-spacing:-.025em;margin:9px 0}h2{font-size:22px}h3{font-size:16px;margin:14px 0}p{color:#bac9da}small,footer,.sub{font-size:13px;color:var(--s)}a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}b,.accent{color:var(--a)}.eyebrow{font:600 12px/1.6 ui-monospace,monospace;color:var(--a);letter-spacing:.14em}
+.flex,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.controls{justify-content:flex-start}nav{padding:14px 0;border-bottom:1px solid var(--l);margin-bottom:16px;font-size:14px}.stats,.grid,.three,.flow{display:grid;gap:13px;margin:17px 0}.stats,.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:1.2fr 26px 1.5fr 26px 1.4fr 26px 1.1fr;align-items:center;gap:5px}.flow div,.card{padding:17px 20px;border:1px solid var(--l);background:var(--p);border-radius:12px;min-width:0}.flow div{text-align:center;padding:10px;font-size:14px}.flow i{font-style:normal;font-size:22px;text-align:center;color:var(--a)}.flow span,.stats span{display:block;font-size:13px;color:var(--s)}strong{display:block;font-size:29px;font-weight:620;line-height:1.55}section{padding-top:27px;margin-top:23px;border-top:1px solid var(--l)}section>p{max-width:960px;margin:10px 0 14px}select{background:#142236;border:1px solid #334862;border-radius:7px;padding:7px 10px;font:inherit;color:#e4edf8}label{font-size:14px;color:var(--s)}.index{color:var(--a);font:600 15px monospace;margin-right:10px}.chart svg{width:100%;display:block;max-height:330px}.chart{margin-top:10px}.key{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px}.wrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:9px;border-bottom:1px solid var(--l)}th{background:#152335;color:#adc0d7;font-weight:500}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#192637}.side{background:#11252e;border-left:3px solid var(--a);padding:14px 18px;color:#d3edec;margin:14px 0}.warn{color:var(--d)}.shot{overflow:hidden;position:relative;background:var(--p)}.shot img{display:block;position:absolute;top:0;max-width:none;height:100%}.scroll{max-height:377px}.scroll th{position:sticky;top:0}.scroll tr:nth-child(odd){background:#101823}.bar{height:8px;background:#273648;border-radius:10px;overflow:hidden;margin:4px 0 12px}.bar i{background:var(--a);display:block;height:100%}footer{border-top:1px solid var(--l);padding-top:24px;margin-top:26px}details{margin-top:15px}summary{color:var(--c);cursor:pointer}details p{font-size:14px;margin:8px 0}
+@media(max-width:760px){.grid,.stats,.three,.flow{grid-template-columns:1fr}.flow i{line-height:1;transform:rotate(90deg)}.card{padding:13px}.stats{gap:7px}.stats .card{display:grid;grid-template-columns:1fr auto;align-items:center}.stats span{grid-column:1/-1}strong{font-size:24px}main{padding-top:17px}.controls{gap:6px}h2{font-size:19px}nav{gap:8px}.chart svg{min-width:500px}.chart{overflow-x:auto}.three{gap:9px}}
+</style><main>
+<header><div class="flex"><div class="eyebrow">SCENE 065　/　DYNAMIC GAUSSIANS</div><small>冻结模型 10K　·　CPU 诊断　·　无新增训练</small></div>
+<h1>分裂时丢掉了什么，跨帧又能学到什么？</h1>
+<p>左前相机的 75 个困难观测，覆盖 4 辆运动车。逐车等权折算，它们占 14 车 LPIPS 净差距的 47.86%。</p></header><div class="stats">
+<div class="card"><small>分裂相对复制的初始损失中，排序占</small><strong class="accent">84.1%</strong><span>固定父点顺序，74 / 75 帧改善</span></div>
+<div class="card"><small>相同外观起点 · 分裂减复制</small><strong>−0.00025</strong><span>只换颜色权重，拟合 16 步</span></div>
+<div class="card"><small>细节项降低像素误差的画面</small><strong class="warn">72 → 28 <small>/ 75</small></strong><span>奇偶互测 → 连续前后段互测</span></div></div>
+<div class="side"><b>结论</b>　优先验证分裂瞬间的遮挡顺序保护，并评估哪些细节能跨时段复用。现有证据不足以支持全局降低分裂阈值。</div>
+<nav><a href="#init">01　初始化</a><a href="#time">02　跨帧迁移</a><a href="#choice">03　选点与对齐</a><a href="#shots">04　画面</a><a href="#table">05　逐帧记录</a></nav>
+<div class="flow" role="img" aria-label="模型和实拍经过投影、对照、跨帧验证，输出画质与一致性指标">
+<div>冻结 10K 与实拍<span>困难 75 + 共视 75</span></div><i>→</i><div>单车逐列投影<span>深度 · 颜色 · 透射率</span></div><i>→</i><div>分裂与多帧对照<span>同预算 · 同车 · 同掩膜</span></div><i>→</i><div>配对评测<span>LPIPS · PSNR · 方向</span></div></div>
+<div class="flex"><div class="controls"><label>查看范围　<select id="actor"><option value="all">全部 75 帧</option><option>a10</option><option>a1</option><option>a19</option><option>a23</option></select></label></div><small>顶部摘要及正文为总体结果，图表随车辆切换</small></div>
+<section id="init"><div class="flex"><h2><span class="index">01</span>分裂瞬间，遮挡顺序改变了颜色</h2><label>画质指标　<select id="metric"><option value="lp">LPIPS ↓</option><option value="psnr">PSNR ↑</option></select></label></div>
+<p>同一批父点，各新增四分之一的高斯。按子点深度排序的分裂一开始就落后。到第 64 步，只在 5 个画面超过原位复制。保留父点顺序时，PSNR 最高，LPIPS 仍落后复制。</p>
+<div class="card"><div class="flex"><h3 id="chartTitle"></h3><small>横轴按采样步等距展示</small></div><div id="chart" class="chart"></div><div id="key" class="key"></div><div class="wrap" id="steps"></div></div>
+<div class="grid">
+<div class="card"><h3>初始差距分解 · LPIPS</h3><div id="parts"></div><p class="sub">先换排序与先换投影两条路径取平均，结果相加等于分裂减复制。其余变化包括足迹、透明度和观察方向。</p></div>
+<div class="card"><h3>剥离初始扰动 · LPIPS</h3><div id="anchor"></div><p class="sub">两组都从原始渲染开始，仅用各自权重拟合颜色增量。单独锁定父点球谐颜色，原分裂初始 LPIPS 只改变 0.000033。</p></div></div>
+<details><summary>查看控制变量和计算方式</summary>
+<p>每车取不透明度乘最长轴标准差最高的 25%。复制组两个同位子点各取半透明度。分裂沿长轴平移 ±0.6σ，轴长乘 0.8，透明度乘 0.625。小位移组平移 ±0.2σ，按一、二阶矩调整尺度与透明度。各组保留原车每条光线的总不透明度，重算车内遮挡权重。颜色残差仅在同车另一时间奇偶组拟合。</p>
+<p>两个半透明度子点连续合成，像素不透明度变成 α − α²/4。即使再按整车归一，点间权重仍会变。复制在拟合前已有 61 个观测同时出现 LPIPS 改善和 PSNR 下降。统一起点对照只测试新权重表达残差的能力。</p></details></section>
+<section id="time"><h2><span class="index">02</span>同一高斯能否学到跨帧可用的细节</h2>
+<p>困难组 96.8% 的细节权重来自至少 5 帧有有效支持的高斯。固定同一高斯和相同权重后，间隔拉长，方向相反的比例由 15.1% 升至 31.8%。共视组也有相近衰减。</p>
+<div class="grid"><div class="card"><h3>细节更新方向 · 余弦越高越一致</h3><div id="cos"></div><p class="sub">同车、同一支持量级的不同高斯随机错配作为参照。测量原模型局部颜色残差沿长轴的变化，先减去常量分量。</p></div>
+<div class="card"><h3>单帧拟合 · 测试画面和方向固定</h3><div id="lag"></div><p class="sub" id="triples"></p></div></div>
+<div class="card"><h3>多帧拟合 · 同一批目标画面</h3><div id="transfer" class="wrap"></div><p class="sub">先拟合每个高斯的常量颜色，再单独加长轴两侧的色差，各 16 步。覆盖为测试贡献中在拟合组累计权重至少为 1 的占比。像素改善按量化前均方误差统计。</p></div>
+<p>连续半段互测中，a10 与 a1 拟合后的 LPIPS 均劣于原始重建，a19 和 a23 仍有改善。对 14 辆车等权折算，奇偶互测能填补差距的 3.20%，连续半段互测为 −0.05%。</p></section>
+<section id="choice"><h2><span class="index">03</span>选点依据和整车对齐</h2>
+<div class="grid"><div class="card"><h3>等数量保留细节项 · LPIPS ↓</h3><div id="select" class="wrap"></div><p class="sub">只用拟合帧排序，保留有支持的点中前 25%。多帧得分累加不同帧的梯度内积，排除单帧自身项。共视组为全部 75 条对照。</p></div><div class="card"><h3>车身核心 · 微小平移互测</h3><div id="align" class="wrap"></div><p class="sub">12 像素棋盘格交叉拟合，±3 像素，最小步长 1/8 像素。误差为 8 位 RGB 均方误差，纹理为原始 Sobel 梯度能量与实拍的逐图比值均值。</p></div></div>
+<p>多帧排序在困难组优于单纯按大小选点，但在共视组没有稳定优势。a10 的整车平移校正仅降低约 2% 的核心误差，其纹理能量为实拍的 38.8%，OmniRe 为 53.7%。局部形变、遮挡和视角变化仍需分别检验。</p></section>
+<section id="shots"><div class="flex"><h2><span class="index">04</span>同一画面的分裂对照</h2><label>切换画面　<select id="stage"><option value="init">刚执行</option><option value="end">颜色拟合 64 步</option><option value="ref">实拍与两种底座</option></select></label></div><p class="sub">每车取按时间排序的中间帧。灰色为评分掩膜外区域，车身按原始像素截取后等比展示。</p><div id="cases"></div></section>
+<section id="table"><div class="flex"><h2><span class="index">05</span>困难观测明细 · LPIPS ↓</h2><select id="sort"><option value="gap">按与 OmniRe 的差距</option><option value="time">按时刻</option><option value="order">按排序影响</option><option value="transfer">按时间划分影响</option></select></div>
+<div class="wrap scroll"><table><thead><tr><th>车辆</th><th>时刻</th><th>原图</th><th>OmniRe</th><th>复制 0</th><th>分裂 0</th><th>保序 0</th><th>复制 64</th><th>分裂 64</th><th>保序 64</th><th>奇偶</th><th>半段</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sub">原图指当前 10K 重建。正式比较采用 14 车等权，2,079 条观测。困难组为左前可评分、同一时刻正前不足 128 个标签像素的运动车辆。共视对照为两侧均达标的左前画面。两组均使用左前输入进行探测。</p></section>
+<nav><a href="mechanism.json">指标总表</a><a href="weight.json">14 车等权复算</a><a href="lag.json">单帧迁移</a><a href="alignment.json">对齐复核</a><a href="evidence.json">校验清单</a><a href="#init">返回曲线 ↑</a></nav>
+<footer><b>免责声明</b>　原模型与 OmniRe 分别训练 10K 和 40K，均见过全部 597 张图。时间分组只隔离本次新增拟合。CPU 单车投影保持原车总透明度，固定父点顺序仅用于归因。筛选实验在拟合全部细节后保留子集，未联合更新几何和姿态。不同组的车、面积和时间跨度有差异。重复时刻和不同方向的配对存在相关性，结果限于本场景。</footer>
+</main><script>const data=%%DATA%%, $=id=>document.getElementById(id), fx=(v,n=5)=>v.toFixed(n), pc=v=>fx(v*100,1)+'%', sign=v=>(v>0?'+':'')+fx(v,6);
+const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const methods=[['clone','原位复制','#56ddcb'],['split','空间分裂','#ffaa7b'],['ordered','分裂保序','#79acff'],['small','小位移分裂','#d5a8ff']], steps=[0,1,4,16,64];
+function plot(p,which){
+const values=p[which],prec=which=='lp'?5:3;
+const rows=methods.map(([id,title,color])=>[title,...steps.map(i=>values[id+'_'+i])]);
+const vals=rows.flatMap(r=>r.slice(1)).concat([values.native]),low=Math.min(...vals),high=Math.max(...vals),d=(high-low)*1.17;
+const y=v=>226-204*(v-low+d*.07)/d,x=i=>88+i*192;
+let s='<svg viewBox="0 0 900 265" role="img" aria-label="颜色拟合过程" font-size="14" fill="#a9bed5">';
+for(let k=0;k<=4;k++){
+let v=low+(high-low)*k/4;
+s+='<path d="M82 '+y(v)+' H874" stroke="#273747"/><text x="2" y="'+(y(v)+5)+'">'+fx(v,prec)+'</text><text x="'+x(k)+'" y="254" text-anchor="middle">'+steps[k]+' 步</text>'}
+s+='<path d="M82 '+y(values.native)+' H874" stroke="#bac7db" stroke-dasharray="5 6"/>';
+rows.forEach((row,j)=>{let vv=row.slice(1),c=methods[j][2];s+='<polyline fill="none" stroke="'+c+'" stroke-width="2.8" points="'+vv.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';vv.forEach((v,i)=>s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+c+'"><title>'+row[0]+' · '+steps[i]+' 步　'+fx(v,prec)+'</title></circle>')});
+$('chart').innerHTML=s+'</svg>';$('key').innerHTML=methods.map(m=>'<span style="color:'+m[2]+'">● '+m[1]+'</span>').join('')+'<span>┄ 原图 '+fx(values.native,prec)+'</span>';
+$('steps').innerHTML=table(['操作',...steps.map(i=>i+' 步')],rows.map(r=>[r[0],...r.slice(1).map(v=>fx(v,prec))]));
+}
+function bar(label,n,str,color='#54ddca'){return '<div class="flex"><span>'+label+'</span><b style="color:'+color+'">'+str+'</b></div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,n*100))+'%;background:'+color+'"></i></div>'}
+function update(){
+let a=$('actor').value,q=data.results[a],p=q.physical,t=q.temporal,l=q.lag,e=p.effect;
+$('chartTitle').textContent=(a=='all'?'四车合计':a)+' · '+p.n+' 个观测';
+plot(p,$('metric').value);
+$('parts').innerHTML=bar('深度排序',e.fraction,fx(e.order)+'　'+pc(e.fraction))+bar('其余变化',1-e.fraction,fx(e.other)+'　'+pc(1-e.fraction),'#7cb4ff');
+$('anchor').innerHTML=table(['起点','复制','分裂'],[['实际操作',fx(p.lp.clone_16),fx(p.lp.split_16)],['共用原图',fx(p.lp.clone_anchor_16),fx(p.lp.split_anchor_16)]]);
+let u=t.angles.detail.angles;
+$('cos').innerHTML=['same1','same5'].map((k,i)=>bar('间隔 '+[1,5][i]+' 帧 · 错配 '+fx(u[k].null,3),u[k].cosine,fx(u[k].cosine,3),i?'#7cb4ff':'#54ddca')).join('')+'<small>三帧共同支持覆盖 '+pc(u.same5.coverage)+'，反向权重 '+pc(u.same1.negative)+' → '+pc(u.same5.negative)+'</small>';
+$('lag').innerHTML=table(['来源','加细节前','加细节后','改善量'],['self','near','far'].map((k,i)=>[['同帧参照','隔 1 帧','隔 5 帧'][i],fx(l.lpips[k+'_dc']),fx(l.lpips[k+'_plus']),sign(l[k].extra)]));
+$('triples').textContent=l.targets+' 个目标时刻，'+l.n+' 组有方向的配对。三帧共同细节支持占 '+pc(l.support)+'。同帧用于观察拟合空间。';
+$('transfer').innerHTML=table(['切分','覆盖','仅常量 LPIPS','加细节 LPIPS','像素误差改善','原始 LPIPS'],['inter','block'].map((k,i)=>[[ '奇偶互测','连续半段互测'][i],pc(t.transfer[k].covered),fx(t.lp[k+'_dc']),fx(t.lp[k+'_all']),t.transfer[k].mse_win+' / '+t.n,fx(t.lp.native)]));
+$('select').innerHTML=table(['依据','奇偶','半段','共视 · 半段'],['large','energy','cross'].map((k,i)=>[['大小 × 不透明度','单帧能量累加','多帧方向一致性'][i],fx(t.lp['inter_'+k]),fx(t.lp['block_'+k]),fx(data.comp.temporal.lp['block_'+k])]));
+$('align').innerHTML=table(['方法','平移 px','原误差','互测误差','纹理'],['G10','Omni40'].map((k,i)=>{let m=q.alignment[k];return [i?'OmniRe':'当前',fx(m.shift,2),fx(m.mse0,1),fx(m.mse1,1),pc(m.grad_ratio)]}));
+let stage=$('stage').value,idx={init:[2,3,4],end:[5,6,7],ref:[0,1,8]}[stage],titles=stage=='ref'?['实拍','当前 10K','OmniRe 40K']:['原位复制','空间分裂','分裂保序'];
+$('cases').innerHTML=data.img.rows.filter(r=>a=='all'||a==r.actor).map(r=>'<h3>'+r.actor+'　<small>时刻 '+r.raw+'</small></h3><div class="three">'+idx.map((j,i)=>'<div><div class="shot" style="aspect-ratio:'+r.width+'/'+r.height+'"><img alt="'+r.actor+' '+titles[i]+'" src="'+r.file+'" style="width:900%;left:-'+100*j+'%"></div><small>'+titles[i]+'</small></div>').join('')+'</div>').join('');
+let f={time:r=>-r[1],gap:r=>r[2]-r[3],order:r=>r[5]-r[6],transfer:r=>r[11]-r[10]}[$('sort').value];
+$('rows').innerHTML=data.rows.filter(r=>a=='all'||r[0]==a).sort((x,y)=>f(y)-f(x)).map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i<2?v:fx(v,4))+'</td>').join('')+'</tr>').join('');
+}
+for(let el of document.querySelectorAll('select'))el.addEventListener('change',update);update();</script></html>
