@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20K · 近车灰斑逐帧对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0f15;color:#edf3fa;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1392px;margin:auto;padding:24px 30px 48px}
+header,.top,.line,.tabbar,.flow,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #2c3947;padding-bottom:14px;color:#5de6ce;font-size:13px;font-weight:600;letter-spacing:.1em}
+a{color:#adc6db;text-decoration:none}a:hover{color:white}
+h1{font-size:clamp(23px,3vw,32px);margin:20px 0 6px}h2{font-size:19px;margin:0}p{margin:6px 0;color:#b5c5d5}
+button{color:#c4d6e7;border:1px solid #35475a;background:#15212d;border-radius:6px;cursor:pointer;padding:8px 14px;font:inherit;font-size:14px}button[aria-pressed=true]{color:#84f7dd;background:#123c3a;border-color:#29867a}button:hover{border-color:#65cabf}
+.tabbar{justify-content:start;margin:18px 0 12px;gap:8px}.muted,small{font-size:13px;color:#a9bdd1}#panel{padding:16px 18px 18px;background:#101923;border:1px solid #26384a;border-radius:10px}
+#note{margin:8px 0 13px;color:#d4e1ee}#note b,.accent{color:#67efcc}#note em,.pink{color:#ff88ad;font-style:normal}.grid,.zoom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.zoom{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.head{font-size:14px;margin:0 0 5px;gap:3px}
+.layer{position:relative;background:#080d14}canvas{display:block;width:100%;height:auto}.marks{position:absolute;inset:0;pointer-events:none}#panel.off .marks{display:none}.details{margin-top:16px}#toggle{min-width:116px}
+#panel.wide .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.line{margin:0 0 7px}.line span{display:flex;gap:8px}
+.flow{margin:24px 0 14px;justify-content:start;color:#6dcfbe}.flow span{background:#12202b;border-radius:5px;padding:5px 12px;color:#c1d1df;font-size:14px}
+footer{font-size:14px;margin-top:24px;border-top:1px solid #2a3a48;padding-top:12px}
+@media(max-width:970px){main{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.zoom{grid-template-columns:repeat(2,minmax(0,1fr))}.zoom>div:first-child{grid-column:1/-1;max-width:460px}#panel{padding:12px}#panel.wide .grid{grid-template-columns:1fr}}
+@media(max-width:610px){main{padding:10px}.head{font-size:13px}.head small{display:block;font-size:12px}#panel{padding:9px}.grid,.zoom{gap:7px}.tabbar button,button{font-size:13px;padding:6px 8px}.line{gap:6px}.flow{gap:6px}header{letter-spacing:.03em}.flow span{padding:4px 8px}.head{align-items:start;flex-direction:column;line-height:1.4}.zoom{grid-template-columns:1fr}}
+</style>
+<main>
+<header>HYPORENDER　 /　065　 ·　20K <a href="../index.html">返回重建评测 ↗</a></header>
+<div class="top"><h1>车辆附近的灰斑</h1><span class="muted">三相机 · 597 张原始重建 · 960 × 640</span></div>
+<p>20K 在近车区域命中 <b class="accent">38,539 / 8,582,720</b> 个像素，占 0.449%。10K 为 0.872%，OmniRe 为 0.046%。</p>
+<nav class="tabbar" id="tabs"></nav>
+<div class="line"><div class="muted">上排为未标记原图。下排<span class="pink">粉色</span>标出 20K 命中像素，青框定位裁剪区域。</div><span><button id="toggle" aria-pressed="true">隐藏标记</button><button id="expand" aria-pressed="false">放大原图</button></span></div>
+<section id="panel">
+<div class="top"><h2 id="title"></h2><div class="muted" id="rank"></div></div>
+<p id="note"></p>
+<div class="grid" id="raw"></div>
+<div id="zoom" class="zoom"></div>
+</section>
+<div class="details">
+<p id="frame"></p>
+<p>前三组按各相机 20K 单帧近车命中像素数取最高帧。另列右前边缘样本和第 79 帧黑车对照。按 ← → 切换，按 M 显隐标记。</p>
+</div>
+<div class="flow"><span>实拍与同帧渲染</span> → <span>整帧灰度、平坦度与色差</span> → <span>与近车掩膜取交集</span> → <span>同坐标裁剪与计数</span></div>
+<p>近车区域取 480 × 320 物理实例掩膜外距离不超过 6 像素的有效区域，再映射至原始分辨率。灰斑须同时满足 RGB 极差 ≤ 10、亮度 64–192、7 × 7 亮度标准差 ≤ 3、相对实拍 RGB 平均绝对误差 ≥ 20。亮度按 8 位色阶计算。</p>
+<footer><a href="cases.json">查看逐帧记录与像素坐标 ↗</a>
+<p>免责声明　所选高命中帧用于定位现象，不能代表平均画质。灰斑指标也会命中阴影缺失、边缘错位或过度平滑的路面，无法单独证明几何缺失。</p></footer>
+</main>
+<script>
+const D=__DATA__, $=x=>document.getElementById(x), num=x=>x.toLocaleString('en-US');
+const labels=['正前 23','左前 172','右前 58','右前 40','正前 79'], names=['实拍','我们 10K','我们 20K','OmniRe 40K'];
+const titles=['深色轿车 · 车底及左后方','白色工程车 · 前灯与引擎盖边缘','深色车顶 · 路缘与车顶交界','画面边缘 · 车尾下方','黑车 a3 · 第 79 帧对照'];
+const notes=['实拍中车底及左后方的深色阴影，在 20K 中部分变成浅灰路面。','20K 的车头前缘与实拍有偏差，前灯和引擎盖左侧的边界变得模糊。','车顶上方的路缘细节在 20K 中变成一条较暗的灰带。','车尾下方的阴影与路面渐变过于平滑，命中集中在画面左边缘。','这块黑车裁剪内，20K 没有近车灰斑命中。整帧的命中位于其他区域。'];
+const anchors=[[32,32],[0,31],[32,33],[0,45],[32,28]];
+let sel=0,seq=0;
+function plate(parent,label,text,img,rect,mask=[],box=false){
+ const [x,y,w,h]=rect, d=document.createElement('div');
+ d.innerHTML='<div class="head"><span>'+label+'</span><small>'+text+'</small></div><div class="layer"><canvas></canvas><canvas class="marks"></canvas></div>';
+ const [a,b]=d.querySelectorAll('canvas');for(const c of [a,b]){c.width=w;c.height=h}
+ a.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);
+ const ctx=b.getContext('2d');ctx.fillStyle='rgba(255,36,110,0.84)';
+ for(const i of mask){ctx.fillRect(i%(box?960:256)-x,Math.floor(i/(box?960:256))-y,1,1)}
+ if(box){const [l,t,p,q]=D.cases[sel].xywh;ctx.lineWidth=5;ctx.strokeStyle='#56ffda';ctx.strokeRect(l+2.5,t+2.5,p-5,q-5)}
+ parent.appendChild(d);return a;
+}
+const rows=labels.map((name,j)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>show(j);$('tabs').appendChild(b);return b});
+async function show(i){
+ const stamp=++seq;sel=i;const r=D.cases[i], [x,y,w,h]=r.xywh;
+ const raw=new Image(),full=new Image();raw.src=r.crop;full.src=r.context;
+ await Promise.all([raw.decode(),full.decode()]);if(stamp!==seq)return;
+ rows.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('title').textContent=labels[i]+' 帧　'+titles[i];
+ $('rank').textContent='局部近车区域 '+num(r.part)+' 像素　·　20K 命中 '+(100*r.points.F20.length/r.part).toFixed(2)+'%';
+ $('raw').replaceChildren();$('zoom').replaceChildren();
+ const frames=names.map((a,j)=>plate($('raw'),a,j?r.points[D.order[j]].length+' 像素命中':'同位置裁剪',raw,[w*j,0,w,h]));
+ let s=notes[i];
+ if(r.points.F20.length){
+  const Y=j=>r.levels[j/2].toFixed(1);
+  s+=' 命中位置的平均亮度从实拍的 <b>'+Y(0)+'</b> 变为 20K 的 <b>'+Y(2)+'</b>。';
+ }
+ $('note').innerHTML=s;
+ plate($('zoom'),'20K 全帧定位','全帧 '+r.counts.F20+' 像素命中',full,[0,0,960,640],r.full,true);
+ const [u,v]=anchors[i];plate($('zoom'),'实拍 · 局部放大','',frames[0],[u,v,192,128]);
+ plate($('zoom'),'20K · 同位置放大','',frames[2],[u,v,192,128],r.points.F20);
+ $('frame').textContent='整帧近车区域共 '+num(r.pixels)+' 个像素。'+D.order.slice(1).map((a,j)=>names[j+1]+' 命中 '+r.counts[a]+' 个（'+(100*r.counts[a]/r.pixels).toFixed(2)+'%）').join('，')+'。';
+ $('panel').dataset.sel=i;
+}
+$('toggle').onclick=()=>{let hide=$('panel').classList.toggle('off');$('toggle').textContent=hide?'显示标记':'隐藏标记';$('toggle').setAttribute('aria-pressed',!hide)};
+$('expand').onclick=()=>{let wide=$('panel').classList.toggle('wide');$('expand').textContent=wide?'还原大小':'放大原图';$('expand').setAttribute('aria-pressed',wide)};
+onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show((sel+(e.key==='ArrowLeft'?4:1))%5)}if(e.key.toLowerCase()==='m')$('toggle').click()};
+show(0);
+</script>
+</html>
