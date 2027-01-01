@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场景 065 · 动态可见性约束 · 从零重训 10K</title><style>
+:root{color-scheme:dark;--ink:#edf2fa;--muted:#a3b7ce;--line:#283849;--a:#59ddc1;--orange:#ffbe7d;--bg:#0a1018;--pad:#101c2a}*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:auto;font:15px/1.8 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(1210px,94vw);margin:auto;padding-bottom:65px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid var(--line);font-size:13px}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}nav a{margin-right:16px}
+.tag{font:600 12px/1.6 Consolas,monospace;color:var(--a);letter-spacing:.12em}
+h1,h2,h3{line-height:1.35;font-weight:650}h1{font-size:clamp(26px,4vw,42px);margin:32px 0 10px}
+h2{font-size:clamp(19px,2.6vw,24px);margin:0 0 18px}h3{font-size:17px;margin:23px 0 10px}
+p{max-width:85ch;margin:8px 0 14px;color:#c5d4e4}b{color:var(--ink)}section{border-top:1px solid var(--line);padding:28px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0 25px}
+.card,.flow div{background:var(--pad);border:1px solid var(--line);border-radius:11px;padding:16px 19px}
+.card{font-size:14px;color:#bbd0e7}.card strong{display:block;font-size:31px;line-height:1.4;color:var(--ink)}
+small,footer,.muted{font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:20px 0 0}
+.flow div{padding:16px 5px;text-align:center;font-size:13px;color:var(--muted)}.flow b{display:block;font-size:15px}.flow span{color:var(--a);font-size:20px}
+.view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 0}
+#match{grid-template-columns:repeat(2,minmax(0,1fr))}canvas{display:block;width:100%;aspect-ratio:3/2;background:#000;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:14px;padding:3px 0 6px;color:#dde8f7}figure{margin:0;min-width:0}
+button{font:inherit;font-size:14px;padding:6px 11px;border-radius:6px;background:#142232;border:1px solid #293d50;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--a)}button[aria-pressed=true]{color:#94f6de;background:#113934;border-color:#2e8374}
+.group{display:flex;gap:6px;flex-wrap:wrap}label,summary{cursor:pointer;color:var(--a)}input{accent-color:var(--a)}summary{padding:12px 0}
+.ok{color:var(--a)}.warn{color:var(--orange)}
+.scroll{overflow:auto;margin:14px 0 16px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;padding:9px 14px;border-bottom:1px solid var(--line)}th{font-size:13px;color:#c0d5ea;background:#142131}
+th:first-child,td:first-child{text-align:left}td.focus{font-weight:600;background:#12282a;color:#bff5ed}
+.call{border-left:3px solid var(--a);background:#0e2427;color:#d1e8e8;padding:14px 17px;margin:14px 0}
+code{overflow-wrap:anywhere;color:#b7cadf}.links{display:flex;flex-wrap:wrap;gap:22px}footer{padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:800px){#match{grid-template-columns:1fr}main{width:92vw}.view{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;gap:7px}.flow span{display:none}.flow div{font-size:12px}.card{padding:12px}.card strong{font-size:23px}.grid{grid-template-columns:1fr;gap:9px}.card strong,.card small{display:inline;margin-left:9px}.card small{white-space:nowrap}nav{gap:7px}th,td{padding:8px 10px}.row{gap:8px}.group{gap:5px}button{padding:5px 9px}section{padding:21px 0}}
+</style></head><body><main>
+<nav><span class="tag">SCENE 065 / VISIBILITY 10K</span><div><a href="#geometry">越界与覆盖</a><a href="#quality">重建质量</a><a href="#edit">编辑样例</a><a href="#input">修复输入</a><a href="#audit">训练记录</a></div></nav>
+<h1>动态可见性约束 · 从零重训 10K</h1>
+<p>@@lead@@</p>
+<div class="grid">@@cards@@</div>
+<section id="geometry"><h2>01　越界与车身覆盖</h2>
+<div class="flow" role="img" aria-label="从初始点、监督证据和可见性约束到原景与编辑评测">
+<div><b>同一起点</b>激光几何初始化<br>199 时刻 × 3 相机</div><span>→</span>
+<div><b>可见性证据</b>车辆轮廓 · 激光命中<br>跨帧可见背景</div><span>→</span>
+<div><b>从零训练</b>尺度 · 不透明度<br>车体局部坐标</div><span>→</span>
+<div><b>冻结在 10K</b>597 张原景<br>83 组删除与横移</div></div>
+<p>两版使用同一份改进初始化、相同采样顺序和渲染器。新版从第 1 步加入可见性约束。旧版 25K 仅用于观察增加训练步数的影响。</p>
+@@geom@@
+<div class="call">@@finding@@</div>
+<details><summary>几何指标与逐车变化</summary>
+<p>在 480 × 320 网格上取目标车辆可见合成权重。按车合并全部有效采样点，再对有样本的车等权。轮廓内沿由 5 × 5 腐蚀取得。车外统计距离车身不超过 9 格的背景和身份未定区域，背景行再限定语义类别编号不超过 10。激光行统计命中射线上的车辆权重，另用横移到已知前景后方的观测衡量错误遮挡。</p>
+<p>变化为新版减旧版。比例差用百分点，颜色误差用 RGB 平均绝对误差的 8 位色阶。区间为按车配对重采样 10,000 次的 95% 分位区间。</p>@@bycar@@</details>
+</section>
+<section id="quality"><h2>02　同场景重建</h2>
+<p>199 个时刻，三路相机，597 张训练图像。车辆指标对各版本共同建模的 14 辆车等权平均，先在每辆车内汇总，共 2,079 个观测。运动组与左前困难组分别按 555 和 75 个观测取平均。跨相机在宽 832 像素的网格上统计 8 辆车的 242 组匹配，双向位移不超过 2 像素计为通过。</p>
+@@quality@@
+<p>@@compare@@</p>
+<p>左前 75 个困难观测的 LPIPS 从 0.18916 升至 0.19061，贡献了新版相对 OmniRe 车身净差距的 56.5%。正前相机车旁灰斑率从 0.962% 升至 1.059%，右前从 0.764% 降至 0.288%。</p>
+<div id="front79" hidden><div class="row"><h3>第 79 帧 · 正前黑车 a3</h3><div id="refs" class="group"></div></div>
+<div class="view"><figure><figcaption>实拍参考</figcaption><canvas id="truth"></canvas></figure><figure><figcaption id="refName">旧版 10K</figcaption><canvas id="ref"></canvas></figure><figure><figcaption>新版 10K</figcaption><canvas id="trial"></canvas></figure></div>
+<p>黑车的 241 个观测中，车身 LPIPS 从 0.08362 降至 0.08256，含周围环境的 LPIPS 从 0.22561 降至 0.18916。第 79 帧车窗、车门和轮毂仍然模糊。</p></div>
+<details><summary>逐车 LPIPS 与分相机灰斑</summary>@@actor@@@@cameras@@</details>
+<h3>灰斑里的颜色由谁贡献</h3>
+<p>统计 597 张图上全部车外灰斑的合成权重。车旁灰斑率仅统计距车辆不超过 6 格的位置。两者与上方 83 组几何评测各自使用固定的统计区域。</p>@@gray@@
+<p>新版的全部车外灰斑率由 0.263% 升至 0.266%。灰斑中的动态贡献减少，剩余主要由静态高斯和环境透射共同构成。仅凭灰色外观无法判定真实几何是否缺失。</p>
+</section>
+<section id="edit"><h2>03　同视角对照与编辑</h2>
+<p>@@edits@@</p>
+<div id="gallery"><div class="group" id="cases"></div>
+<div class="view" id="match"><figure><figcaption>实拍参考</figcaption><canvas></canvas></figure><figure><figcaption>旧版 10K</figcaption><canvas></canvas></figure><figure><figcaption>新版 10K · 可见性约束</figcaption><canvas></canvas></figure><figure><figcaption>OmniRe 40K</figcaption><canvas></canvas></figure></div>
+<div class="row" style="margin-top:20px"><h3 style="margin:0">新版 10K 编辑</h3><div class="group" id="ops"></div></div>
+<div class="view"><figure><figcaption>原景渲染</figcaption><canvas id="original"></canvas></figure><figure><figcaption id="editLabel">编辑后渲染</figcaption><canvas id="render"></canvas></figure><figure><figcaption id="conditionLabel">待修区域</figcaption><canvas id="inputView"></canvas></figure></div>
+<div class="row"><span class="muted" id="caseStat"></span><label><input type="checkbox" id="blank"> 查看实际留空输入</label></div></div>
+<div id="fallback" hidden>抽帧与原始几何保留在实验卷，见复现说明。</div>
+<h3>从编辑渲染到修复模型</h3>
+<div class="flow" role="img" aria-label="训练完成的场景按照同一世界状态编辑车辆，提取几何和置信度，分开提供原始颜色与遮罩，约束修复写回范围">
+<div><b>三维场景</b>新版 10K 断点 · 车辆位姿<br>删除或横移 0.75 米</div><span>→</span>
+<div><b>几何筛选</b>目标贡献 · 静态贡献<br>透明度 · 深度 · 车辆框</div><span>→</span>
+<div><b>修复输入</b>原始 RGB · 几何置信度<br>待修掩膜 · 保护区域</div><span>→</span>
+<div><b>生成式阶段</b>同掩膜对照 · 局部写回<br>世界状态与占用保持不变</div></div>
+</section>
+<section id="input"><h2>04　应该向修复模型隐藏哪些像素</h2>
+<p>原始 RGB 与几何保留在远端。掩膜依据渲染时可用的几何生成，排除横移后的车辆、其他动态对象以及可靠的近处遮挡。仅对目标原先占据、编辑后露出、静态贡献不足或深度落在原车体内部的像素进行标记。</p>
+@@hits@@
+<div class="call">@@choice@@</div>
+<h3>颜色输入敏感性测试</h3>
+<p>仅在其他时刻可验证的车后背景评分。相同待修掩膜下，用周围有效像素估计颜色，分别比较保留原图、按几何置信度融合，以及完全隐藏待修颜色。误差采用 RGB 平均绝对误差，单位为 8 位色阶，越低越好。</p>
+@@pair@@
+<p>@@sense@@</p>
+<details><summary>评分区域与验收规则</summary>
+<p>用于建立背景参考时，同一时刻的多台相机最多贡献一票。背景需要至少两个不同时刻的深度一致，且与原车框后表面相距超过 0.35 米，满足遮挡检查以及每个颜色通道跨度不超过 32 个色阶。激光和跨时刻参考色仅在评分端读取。</p>
+<p>灰斑要求通道极差不超过 10、亮度在 64 至 192、7 × 7 邻域亮度标准差不超过 3，且相对参考色的平均绝对误差至少 20。编辑误差按有效射线加权。大误差阈值为 20，接近参考的阈值为 5。</p>
+<p>后续固定同一修复模型、提示、参考帧、噪声种子、采样步数与待修掩膜，对比保留和隐藏 RGB 两种条件。分别验收可验证背景误差、保护区改动、新位置车身与遮挡、时序稳定性及跨相机一致性。无参考的新表面单独检验，仿真器继续按原三维状态处理占用与碰撞。</p>
+</details>
+</section>
+<section id="audit"><h2>05　训练与恢复记录</h2>@@audit@@
+<p class="muted">新版 10K 断点 SHA-256　<code>@@digest@@</code></p>
+<div class="links"><a href="results.json">训练与重建指标 ↗</a><a href="comparison.json">抽帧校验 ↗</a><a href="front79.json">黑车对照 ↗</a><a href="pair.json">编辑对照指标 ↗</a><a href="geometry.json">可见性指标 ↗</a><a href="README.md">复现说明 ↗</a></div>
+</section>
+<footer><b>免责声明</b>　本轮比较同一场景的训练视图。新旧 10K 同步数，旧版 25K 和 OmniRe 40K 仅作参考。编辑使用 83 个固定车辆观测，参考颜色来自其他时刻的可见背景。颜色敏感性测试使用固定的局部估计器，尚未运行生成式修复模型，也未验证闭环仿真或完整三目时序表现。</footer>
+</main><script>@@script@@</script><script>
+load('front79.png').then(im=>{
+ const refs=['旧版 10K','旧版 25K','OmniRe 40K'];
+ function draw(id,i){
+    const c=el(id);c.width=330;c.height=220;
+    c.getContext('2d').drawImage(im,i*330,0,330,220,0,0,330,220)
+ }
+ function toggle(j){
+   draw('ref',[1,3,4][j]);el('refName').textContent=refs[j];
+   [...el('refs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)))
+ }
+ refs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>toggle(i);el('refs').append(b)});
+ draw('truth',0);draw('trial',2);toggle(0);el('front79').hidden=false
+}).catch(()=>el('front79').hidden=true)
+</script></body></html>

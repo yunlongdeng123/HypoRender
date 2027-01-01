@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>场景 065 · 25K 续训与反事实编辑</title><style>
+:root{color-scheme:dark;--ink:#edf2fa;--muted:#a3b7ce;--line:#283849;--a:#59ddc1;--orange:#ffbe7d;--bg:#0a1018;--pad:#101c2a}*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:auto;font:15px/1.8 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(1210px,94vw);margin:auto;padding-bottom:65px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid var(--line);font-size:13px}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}nav a{margin-right:16px}
+.tag{font:600 12px/1.6 Consolas,monospace;color:var(--a);letter-spacing:.12em}
+h1,h2,h3{line-height:1.35;font-weight:650}h1{font-size:clamp(26px,4vw,42px);margin:32px 0 10px}
+h2{font-size:clamp(19px,2.6vw,24px);margin:0 0 18px}h3{font-size:17px;margin:23px 0 10px}
+p{max-width:85ch;margin:8px 0 14px;color:#c5d4e4}b{color:var(--ink)}section{border-top:1px solid var(--line);padding:28px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0 25px}
+.card,.flow div{background:var(--pad);border:1px solid var(--line);border-radius:11px;padding:16px 19px}
+.card{font-size:14px;color:#bbd0e7}.card strong{display:block;font-size:31px;line-height:1.4;color:var(--ink)}
+small,footer,.muted{font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:20px 0 0}
+.flow div{padding:16px 5px;text-align:center;font-size:13px;color:var(--muted)}.flow b{display:block;font-size:15px}.flow span{color:var(--a);font-size:20px}
+.view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 0}
+canvas{display:block;width:100%;aspect-ratio:3/2;background:#000;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:14px;padding:3px 0 6px;color:#dde8f7}figure{margin:0;min-width:0}
+button{font:inherit;font-size:14px;padding:6px 11px;border-radius:6px;background:#142232;border:1px solid #293d50;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--a)}button[aria-pressed=true]{color:#94f6de;background:#113934;border-color:#2e8374}
+.group{display:flex;gap:6px;flex-wrap:wrap}label,summary{cursor:pointer;color:var(--a)}input{accent-color:var(--a)}summary{padding:12px 0}
+.ok{color:var(--a)}.warn{color:var(--orange)}
+.scroll{overflow:auto;margin:14px 0 16px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;padding:9px 14px;border-bottom:1px solid var(--line)}th{font-size:13px;color:#c0d5ea;background:#142131}
+th:first-child,td:first-child{text-align:left}td.focus{font-weight:600;background:#12282a;color:#bff5ed}
+.call{border-left:3px solid var(--a);background:#0e2427;color:#d1e8e8;padding:14px 17px;margin:14px 0}
+code{overflow-wrap:anywhere;color:#b7cadf}.links{display:flex;flex-wrap:wrap;gap:22px}footer{padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:800px){main{width:92vw}.view{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;gap:7px}.flow span{display:none}.flow div{font-size:12px}.card{padding:12px}.card strong{font-size:23px}.grid{grid-template-columns:1fr;gap:9px}.card strong,.card small{display:inline;margin-left:9px}.card small{white-space:nowrap}nav{gap:7px}th,td{padding:8px 10px}.row{gap:8px}.group{gap:5px}button{padding:5px 9px}section{padding:21px 0}}
+</style></head><body><main>
+<nav><span class="tag">SCENE 065 / 25K</span><div><a href="#quality">重建质量</a><a href="#edit">编辑样例</a><a href="#input">修复输入</a><a href="#audit">训练记录</a></div></nav>
+<h1>25K 续训与反事实编辑</h1>
+<p>这是沿用改进初始化、未加入新可见性约束的对照组。20K 到 25K 期间，车身 LPIPS 降低 9.3%，车辆及周围 LPIPS 降低 5.8%。25K 的车身表现已优于 OmniRe 40K，车旁灰斑率仍约为其 8.0 倍。</p>
+<div class="grid"><div class="card">车辆 LPIPS ↓<strong>0.04199</strong><small>20K　0.04630　→　-0.00430</small></div><div class="card">车辆及周围 LPIPS ↓<strong>0.15378</strong><small>20K　0.16318　→　-0.00940</small></div><div class="card">车旁灰斑率 ↓<strong>0.368%</strong><small>20K　0.449%　→　-0.081 个百分点</small></div></div>
+<section id="quality"><h2>01　同场景重建</h2>
+<p>199 个时刻，三路相机，597 张训练图像。车辆指标对各版本共同建模的 14 辆车等权平均，先在每辆车内汇总，共 2,079 个观测。运动组与左前困难组分别按 555 和 75 个观测取平均。跨相机在宽 832 像素的网格上统计 8 辆车的 242 组匹配，双向位移不超过 2 像素计为通过。</p>
+<div class="scroll"><table><thead><tr><th>项目</th><th>10K</th><th>20K</th><th>25K</th><th>OmniRe 40K</th></tr></thead><tbody><tr><td>车辆 LPIPS ↓</td><td>0.07255</td><td>0.04630</td><td class="focus">0.04199</td><td>0.06531</td></tr><tr><td>车辆及周围 LPIPS ↓</td><td>0.22606</td><td>0.16318</td><td class="focus">0.15378</td><td>0.13006</td></tr><tr><td>车辆 PSNR ↑</td><td>24.49</td><td>26.05</td><td class="focus">26.41</td><td>22.19</td></tr><tr><td>车辆 SSIM ↑</td><td>0.8196</td><td>0.8761</td><td class="focus">0.8853</td><td>0.6951</td></tr><tr><td>持续运动车辆 LPIPS ↓</td><td>0.09826</td><td>0.06159</td><td class="focus">0.05547</td><td>0.08057</td></tr><tr><td>左前困难组 LPIPS ↓</td><td>0.18916</td><td>0.10150</td><td class="focus">0.09010</td><td>0.10323</td></tr><tr><td>整图 LPIPS ↓</td><td>0.21599</td><td>0.16538</td><td class="focus">0.15407</td><td>0.16556</td></tr><tr><td>车外 PSNR ↑</td><td>26.69</td><td>27.73</td><td class="focus">28.00</td><td>28.07</td></tr><tr><td>车旁灰斑率 ↓</td><td>0.872%</td><td>0.449%</td><td class="focus">0.368%</td><td>0.046%</td></tr><tr><td>全部车外灰斑率 ↓</td><td>0.263%</td><td>0.104%</td><td class="focus">0.091%</td><td>0.034%</td></tr><tr><td>跨相机通过数 ↑</td><td>226 / 242</td><td>231 / 242</td><td class="focus">235 / 242</td><td>182 / 242</td></tr></tbody></table></div>
+<p>相较于 20K，25K 有 14 辆车的车身 LPIPS 降低，14 辆车的周边 LPIPS 降低。相较于 OmniRe，两个口径分别有 14 辆和 5 辆占优。</p>
+<details><summary>逐车 LPIPS 与分相机灰斑</summary><div class="scroll"><table><thead><tr><th>车辆</th><th>观测</th><th>20K 车身</th><th>25K 车身</th><th>OmniRe 车身</th><th>20K 周边</th><th>25K 周边</th><th>OmniRe 周边</th></tr></thead><tbody><tr><td>a1</td><td>166</td><td>0.08147</td><td>0.07572</td><td>0.09438</td><td>0.15565</td><td>0.14470</td><td>0.14501</td></tr><tr><td>a2</td><td>200</td><td>0.01495</td><td>0.01341</td><td>0.03108</td><td>0.09972</td><td>0.09103</td><td>0.10648</td></tr><tr><td>a3</td><td>241</td><td>0.04802</td><td>0.04266</td><td>0.07188</td><td>0.15481</td><td>0.14480</td><td>0.12549</td></tr><tr><td>a7</td><td>296</td><td>0.02400</td><td>0.02094</td><td>0.05902</td><td>0.08546</td><td>0.08022</td><td>0.10232</td></tr><tr><td>a9</td><td>199</td><td>0.02949</td><td>0.02730</td><td>0.07872</td><td>0.06860</td><td>0.06542</td><td>0.10784</td></tr><tr><td>a10</td><td>111</td><td>0.07173</td><td>0.06595</td><td>0.07537</td><td>0.19209</td><td>0.18137</td><td>0.14819</td></tr><tr><td>a11</td><td>73</td><td>0.07586</td><td>0.06903</td><td>0.08319</td><td>0.23453</td><td>0.22464</td><td>0.16143</td></tr><tr><td>a12</td><td>50</td><td>0.04930</td><td>0.04504</td><td>0.05295</td><td>0.22440</td><td>0.20999</td><td>0.14712</td></tr><tr><td>a17</td><td>83</td><td>0.10813</td><td>0.09242</td><td>0.15698</td><td>0.21490</td><td>0.19487</td><td>0.21990</td></tr><tr><td>a19</td><td>210</td><td>0.05949</td><td>0.05445</td><td>0.07791</td><td>0.15113</td><td>0.13915</td><td>0.13210</td></tr><tr><td>a20</td><td>170</td><td>0.02159</td><td>0.02157</td><td>0.03933</td><td>0.10146</td><td>0.09881</td><td>0.09520</td></tr><tr><td>a22</td><td>52</td><td>0.01212</td><td>0.01174</td><td>0.02245</td><td>0.22479</td><td>0.21447</td><td>0.10117</td></tr><tr><td>a23</td><td>172</td><td>0.04764</td><td>0.04335</td><td>0.05089</td><td>0.21843</td><td>0.20848</td><td>0.14401</td></tr><tr><td>a25</td><td>56</td><td>0.00441</td><td>0.00432</td><td>0.02022</td><td>0.15853</td><td>0.15498</td><td>0.08463</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>车旁灰斑率</th><th>10K</th><th>20K</th><th>25K</th><th>OmniRe 40K</th></tr></thead><tbody><tr><td>左前</td><td>0.583%</td><td>0.321%</td><td class="focus">0.336%</td><td>0.006%</td></tr><tr><td>正前</td><td>0.962%</td><td>0.559%</td><td class="focus">0.492%</td><td>0.051%</td></tr><tr><td>右前</td><td>0.764%</td><td>0.219%</td><td class="focus">0.062%</td><td>0.050%</td></tr></tbody></table></div></details>
+</section>
+<section id="edit"><h2>02　车辆删除与横移</h2>
+<p>14 辆车共 83 个观测，分别渲染原景、删除、左移和右移，共 332 组。删除后目标贡献全部归零。横移 0.75 米，最大坐标分量误差 0.0029 毫米。</p>
+<div id="gallery"><div class="row"><div class="group" id="cases"></div><div class="group" id="ops"></div></div>
+<div class="view"><figure><figcaption>原景渲染</figcaption><canvas id="original"></canvas></figure><figure><figcaption id="editLabel">编辑后渲染</figcaption><canvas id="render"></canvas></figure><figure><figcaption id="conditionLabel">待修区域</figcaption><canvas id="inputView"></canvas></figure></div>
+<div class="row"><span class="muted" id="caseStat"></span><label><input type="checkbox" id="blank"> 查看实际留空输入</label></div></div>
+<div id="fallback" hidden>抽帧与原始几何保留在实验卷，见复现说明。</div>
+<h3>从编辑渲染到修复模型</h3>
+<div class="flow" role="img" aria-label="训练完成的场景按照同一世界状态编辑车辆，提取几何和置信度，分开提供原始颜色与遮罩，约束修复写回范围">
+<div><b>三维场景</b>25K 断点 · 车辆位姿<br>删除或横移 0.75 米</div><span>→</span>
+<div><b>几何筛选</b>目标贡献 · 静态贡献<br>透明度 · 深度 · 车辆框</div><span>→</span>
+<div><b>修复输入</b>原始 RGB · 几何置信度<br>待修掩膜 · 保护区域</div><span>→</span>
+<div><b>生成式阶段</b>同掩膜对照 · 局部写回<br>世界状态与占用保持不变</div></div>
+</section>
+<section id="input"><h2>03　应该向修复模型隐藏哪些像素</h2>
+<p>原始 RGB 与几何保留在远端。掩膜依据渲染时可用的几何生成，排除横移后的车辆、其他动态对象以及可靠的近处遮挡。仅对目标原先占据、编辑后露出、静态贡献不足或深度落在原车体内部的像素进行标记。</p>
+<div class="scroll"><table><thead><tr><th>编辑后有参考颜色的位置</th><th>删除车辆</th><th>左右横移合计</th></tr></thead><tbody><tr><td>被选为待修</td><td>1,268 / 27,553（4.6%）</td><td>33 / 183（18.0%）</td></tr><tr><td>大误差中被选为待修</td><td>54 / 767（7.0%）</td><td>0 / 40（0.0%）</td></tr><tr><td>灰斑中被选为待修</td><td>0 / 23（0.0%）</td><td>0 / 4（0.0%）</td></tr><tr><td>接近参考色却被选中</td><td>816 / 22,279（3.7%）</td><td>27 / 103（26.2%）</td></tr><tr><td>待修像素中接近参考色</td><td>816 / 1,268（64.4%）</td><td>27 / 33（81.8%）</td></tr></tbody></table></div>
+<div class="call">删除后能核对颜色的 27,553 条射线中，掩膜只命中 767 处大误差中的 54 处，23 处符合灰斑定义的位置全部漏掉。1,268 个待修点中，816 个原本就接近参考颜色。建议保留原渲染，让后续模型按置信度使用颜色。</div>
+<h3>颜色输入敏感性测试</h3>
+<p>仅在其他时刻可验证的车后背景评分。相同待修掩膜下，用周围有效像素估计颜色，分别比较保留原图、按几何置信度融合，以及完全隐藏待修颜色。误差采用 RGB 平均绝对误差，单位为 8 位色阶，越低越好。</p>
+<div class="scroll"><table><thead><tr><th>对照范围</th><th>射线数</th><th>保留原图</th><th>置信度融合</th><th>完全留空后估计</th></tr></thead><tbody><tr><td>删除 · 全部可核对位置</td><td>27,553</td><td>4.034</td><td>4.184</td><td>4.617</td></tr><tr><td>删除 · 仅待修位置</td><td>1,268</td><td>5.730</td><td>8.993</td><td>18.410</td></tr><tr><td>横移 · 全部可核对位置</td><td>183</td><td>10.515</td><td>10.918</td><td>11.871</td></tr><tr><td>横移 · 仅待修位置</td><td>33</td><td>4.384</td><td>6.616</td><td>11.899</td></tr></tbody></table></div>
+<p>只看被选中的删除区域，完全隐藏颜色后，局部估计在 261 个点改善、988 个点变差。保留原色的平均误差为 5.73 个色阶，隐藏再估计为 18.41。下一步优先评估掩膜是否能找到真正错误的背景。</p>
+<details><summary>评分区域与验收规则</summary>
+<p>用于建立背景参考时，同一时刻的多台相机最多贡献一票。背景需要至少两个不同时刻的深度一致，且与原车框后表面相距超过 0.35 米，满足遮挡检查以及每个颜色通道跨度不超过 32 个色阶。激光和跨时刻参考色仅在评分端读取。</p>
+<p>灰斑要求通道极差不超过 10、亮度在 64 至 192、7 × 7 邻域亮度标准差不超过 3，且相对参考色的平均绝对误差至少 20。编辑误差按有效射线加权。大误差阈值为 20，接近参考的阈值为 5。</p>
+<p>后续固定同一修复模型、提示、参考帧、噪声种子、采样步数与待修掩膜，对比保留和隐藏 RGB 两种条件。分别验收可验证背景误差、保护区改动、新位置车身与遮挡、时序稳定性及跨相机一致性。无参考的新表面单独检验，仿真器继续按原三维状态处理占用与碰撞。</p>
+</details>
+</section>
+<section id="audit"><h2>04　训练与恢复记录</h2><div class="scroll"><table><thead><tr><th>阶段</th><th>步数或规模</th><th>记录</th></tr></thead><tbody><tr><td>冻结前缀</td><td>1 – 20,000</td><td>原始完整权重的 SHA-256 已核对</td></tr><tr><td>已落盘续训</td><td>20,001 – 21,000</td><td>沿用原始训练记录</td></tr><tr><td>旧队列未落盘</td><td>710 步</td><td>已排除，旧计算耗时 17.0 分钟</td></tr><tr><td>独立短测</td><td>460 步</td><td>GPU 训练 12.0 分钟，恢复后另评 18 张图</td></tr><tr><td>本轮正式续训</td><td>21,001 – 25,000</td><td>GPU 训练 101.2 分钟，显存峰值 17.82 GiB</td></tr><tr><td>正式状态恢复</td><td>126 个张量与 20 个数组</td><td>逐项一致</td></tr><tr><td>新增 5,000 步合计</td><td>不含短测与重复计算</td><td>GPU 训练 125.4 分钟</td></tr><tr><td>最终原景</td><td>597 张 · 960 × 640</td><td>16 个车辆节点，零优化步骤</td></tr></tbody></table></div>
+<p class="muted">25K 断点 SHA-256　<code>6b1f701af47e638e2f0c164a1cab3d96746489bd7a067575bfcd5bcc393498c0</code></p>
+<div class="links"><a href="results.json">训练与重建指标 ↗</a><a href="pair.json">编辑对照指标 ↗</a><a href="lineage.json">训练来源 ↗</a><a href="README.md">复现说明 ↗</a></div>
+</section>
+<footer><b>免责声明</b>　本轮比较同一场景的训练视图，训练步数不同。编辑使用 83 个固定车辆观测，参考颜色来自其他时刻的可见背景。颜色敏感性测试使用固定的局部估计器，尚未运行生成式修复模型，也未验证闭环仿真或完整三目时序表现。</footer>
+</main><script>const gallery=[{"actor": "a17", "camera": "CAM_FRONT_RIGHT", "media": {"a17_53.png": "7740d022509f91eeca76243f3b5170759e27b4049188c99007249762edeb6dd7", "a17_53_mask.png": "98bda2e18b56e39922b1dc419d6a85483482ec2174e94607dc39740dd044922d"}, "raw": 53, "rect": [0, 0, 480, 320], "selected": [13630, 339, 1255]}, {"actor": "a3", "camera": "CAM_FRONT", "media": {"a3_99.png": "78201d9a38dc1e692dc2b238c45750ad7936187e00faa77797a13c9c47f5d96c", "a3_99_mask.png": "e77034f57cd398e44bce8a42b39f818eca5edc759ec657d9c51bb18e871b6156"}, "raw": 99, "rect": [279, 186, 201, 134], "selected": [95, 0, 95]}, {"actor": "a10", "camera": "CAM_FRONT_LEFT", "media": {"a10_150.png": "bd5107bd9f36a685bfcc4f02f88bc5bde03dc7c2c1759b4a24a0cbe302abeaea", "a10_150_mask.png": "f651dbc56dc53aa591763c7c0c352a844a8d4a98c940202d2cb3fec0f2f4ced1"}, "raw": 150, "rect": [0, 139, 216, 144], "selected": [36, 0, 32]}, {"actor": "a1", "camera": "CAM_FRONT_LEFT", "media": {"a1_172.png": "5d2419917f20322c0614c0d96846f8ab532f7bd61a010566a64713316ff1d57e", "a1_172_mask.png": "f89a7c9edc347d71f74f36cf054036bf03ae2c78efe6b6eaee48522f644aef59"}, "raw": 172, "rect": [0, 93, 315, 210], "selected": [703, 0, 94]}], cases=['深色轿车','黑色轿车','车辆 a10','白色工程车'],ops=['删除','向左横移','向右横移'];
+const el=id=>document.getElementById(id);
+let selected=3, op=0, version=0;
+function group(id,labels,choose){
+  labels.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{choose(j);paint()};el(id).appendChild(b)})
+}
+group('cases',gallery.map((r,i)=>cases[i]+' · '+r.raw),i=>selected=i);
+group('ops',ops,i=>op=i);
+function load(src){return new Promise((ok,err)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=err;i.src='cards/'+src})}
+async function paint(){
+  const n=++version,r=gallery[selected],filename=r.actor+'_'+r.raw;
+  [...el('cases').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
+  [...el('ops').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===op)));
+  try{
+    const [sheet,mask]=await Promise.all([load(filename+'.png'),load(filename+'_mask.png')]);
+    if(n!==version)return;
+    const w=sheet.width/4,h=sheet.height,blank=el('blank').checked;
+    for(const id of ['original','render','inputView']){
+      const c=el(id);c.width=w;c.height=h;
+      const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+      ctx.drawImage(sheet,(id==='original'?0:op+1)*w,0,w,h,0,0,w,h);
+      if(id==='inputView'){
+        if(blank)ctx.filter='brightness(0)';else ctx.globalAlpha=.72;
+        ctx.drawImage(mask,op*w/2,0,w/2,h/2,0,0,w,h)
+      }
+    }
+    if(el('match')){
+      const full=await load('match_'+filename+'.png');
+      if(n!==version)return;
+      if(full.width!==sheet.width||full.height!==sheet.height)throw Error('Crop dimensions');
+      [...el('match').querySelectorAll('canvas')].forEach((c,i)=>{
+        c.width=w;c.height=h;
+        c.getContext('2d').drawImage(full,w*i,0,w,h,0,0,w,h)
+      })
+    }
+    el('editLabel').textContent=ops[op]+(op?' 0.75 米':'')+'后';
+    el('conditionLabel').textContent=blank?'留空条件 · 黑色为无效值':'待修掩膜 · 青色覆盖';
+    const cam={CAM_FRONT:'正前',CAM_FRONT_LEFT:'左前',CAM_FRONT_RIGHT:'右前'};
+    el('caseStat').textContent=cam[r.camera]+' · 第 '+r.raw+' 帧 · '+r.actor+'　整幅画面待修 '+r.selected[op].toLocaleString()+' 个几何网格';
+    el('gallery').dataset.ready=String(n)
+  }catch(error){if(n===version){el('gallery').hidden=true;el('fallback').hidden=false}}
+}
+el('blank').onchange=paint;paint()
+</script></body></html>
