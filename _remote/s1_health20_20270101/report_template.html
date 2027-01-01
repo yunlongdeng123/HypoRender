@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场景 065 · 20K 全时序诊断</title>
+<style>
+:root{color-scheme:dark;--fg:#f0f5fb;--dim:#a1b3c6;--line:#26384a;--mint:#72edd9}
+*{box-sizing:border-box}body{margin:0;background:#091018;color:var(--fg);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1176px;padding:0 28px;margin:auto}header,.row,.axis{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);height:auto;padding:20px 0;font-size:14px}header b{color:var(--mint);letter-spacing:1.5px}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.35;letter-spacing:.3px;margin:30px 0 12px}p{margin:8px 0;color:#c5d4e4}
+h2{font-size:21px;margin:0}section{border-top:1px solid var(--line);margin:26px 0 0;padding:22px 0 0}small,footer,span{font-size:13px;color:var(--dim)}
+.cta{background:var(--mint);color:#04221d;border-radius:6px;padding:7px 16px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.case{display:flex;flex-direction:column;gap:3px;padding:12px 15px;border:1px solid var(--line);background:#101b28;border-radius:7px}
+.case:hover{border-color:var(--mint);background:#112a30;text-decoration:none}
+.case b{color:var(--fg);font-size:16px}.case small{color:var(--mint);font:600 14px monospace}
+.cards a:first-child{border-color:#39857f}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:11px 0;white-space:nowrap}
+th,td{padding:9px;text-align:right;border-bottom:1px solid var(--line)}th{background:#101b28;color:#bcd0e2;font-weight:500}
+th:first-child,td:first-child{text-align:left}tr:last-child td{color:var(--mint);font-weight:600}
+.flow{display:flex;gap:10px;align-items:center;margin:14px 0 8px;text-align:center}
+.flow div{flex:1;border:1px solid #315068;border-radius:7px;background:#101c28;padding:12px 7px}.flow i{color:var(--mint);font-size:22px}.flow span{display:block}
+footer{padding:20px 0 32px;margin-top:22px;border-top:1px solid var(--line)}code{font-size:12px;overflow-wrap:anywhere}
+select{background:#142738;border:1px solid #39526b;border-radius:5px;color:var(--fg);padding:7px;font-size:14px}
+.axis{margin:5px 0 0 46px;font:12px monospace;color:var(--dim)}.track{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px}.track b{min-width:36px;font-weight:500}
+canvas{width:100%;min-width:0;cursor:crosshair;display:block;background:#111e2b;height:52px}
+#hint{color:var(--mint);min-height:25px;margin-top:6px;font-size:14px}.note{color:#f7ce84}
+@media(max-width:880px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-direction:column;gap:0}.flow div{width:100%}.flow i{transform:rotate(90deg)}main{padding:0 15px}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}.case{padding:10px}body{font-size:14px}}
+</style>
+<main><header><b>HYPORENDER　/　065　·　20K</b><a class="cta" href="index.html#mode=triple">三机同步播放　▶</a></header>
+<h1>右前黑车持续越界，正前灰斑主要来自静态层</h1>
+<p>第 68–198 帧，右前黑车 a3 连续 131 帧出现疑似错挡，位置有背景激光回波支持。先看第 135 帧的前后车窗外缘，再对照第 23 帧正前车道线。两处画面都有明显误差，来源不同。</p>
+<small>冻结 20K　·　199 个时刻　·　597 个画面　·　594 对相邻帧　·　@@count 个回看点　·　零训练更新</small>
+<div class="cards">@@cards<a class="case" href="index.html#cam=0&amp;frame=79&amp;mode=triple&amp;zoom=1"><small>三机　079 ↗</small><b>黑车跨相机对照</b><span>查看同一时刻的正前与右前</span></a></div>
+<section><div class="row"><h2>逐帧定位</h2><select aria-label="选择指标" id="field"></select></div>
+<p id="hint"></p><div id="plots"></div><div class="axis"><span>000</span><span>050</span><span>100</span><span>150</span><span>198</span></div>
+<small>三机共用纵轴。悬停读取原值，单击跳到该帧的高响应区域。空白包括零命中和无有效样本，逐帧分母见页底指标文件。</small></section>
+<section><h2>01　几何与遮挡</h2>
+<p>在 6,777,039 个深度可比的车外网格观测中，72,443 个同时满足动态贡献至少一半、合成表面明显早于激光回波。它们全部落在身份未定区，其中 32,975 个与车身相距超过 9 格。黑车 a3 在 58,138 个观测上是明确的主导车辆，占 80.3%。</p>
+@@ray
+<p>只在静态层覆盖充分的同一位置比较颜色。60,069 个可配对观测中，57,906 个只保留静态层后更接近实拍，平均绝对误差从 33.40 降至 3.62 色阶。右前提供了 56,759 个配对。<span class="note">左前仅 10 个配对，平均误差上升。</span></p>
+<small>按 480 × 320 网格逐相机、逐时刻去重。近带为距车身 9 格以内的车外区域，带外指更远的图像区域。每格对应 2 × 2 个原生像素。表中三列颜色误差单位为 8 位色阶，均只统计静态可比子集。</small></section>
+<section><h2>02　灰斑与背景</h2>
+<p>沿用旧评测的 6 格车外带，复现 38,539 / 8,582,720 个灰斑像素。正前占全部近车灰斑的 80.2%，其灰斑平均静态贡献为 84.05%。左前与右前则以动态贡献为主，需分相机判断。</p>
+@@gray
+<p>正前第 23 帧有 605 个近车灰斑像素，其中 581 个由静态层主导。左前第 172 帧与右前第 58 帧的近车灰斑分别为 217 和 235 个，均由动态层主导。这两个统计覆盖整帧车外带。</p>
+<small>三类贡献为灰斑处可见权重均值。近车误差在全部 9 格车外带按有效像素加权，未用灰斑或本方法的表现筛选。20K 与 OmniRe 40K 使用相同实拍和坐标。</small></section>
+<section><h2>03　车身归属与时序</h2>
+<p>本车平均贡献从车身核心的 99.94% 降至边缘的 96.43%。车身内另有 88,380 个像素由其他车辆主导，其中 81,213 个在正前。第 153 帧是检查重叠车辆归属的起点。</p>
+@@own
+<small>核心要求以该格为中心的 5 × 5 邻域同属本车。边缘为剩余车身。本车不足指自身权重小于 50%，他车主导指其他单车权重至少 50%，两项可重叠。帧间变化为近车区域经双向实拍光流对齐后的 RGB 重建残差变化均值，单位为色阶。</small>
+<p>左前的近车帧间变化最大。可从第 171 帧向前后逐帧查看工程车边缘。正前可从第 150 帧开始查看两车遮挡关系。</p></section>
+<section><h2>04　检查流程</h2>
+<div class="flow" role="img" aria-label="实拍和激光数据与冻结的20K分层渲染对齐，对照OmniRe，生成时序指标及九宫格视频">
+<div>三机实拍与激光<span>标定、实例标签</span></div><i>→</i>
+<div>同帧对齐<span>20K 分层 · OmniRe 40K</span></div><i>→</i>
+<div>逐像素与时序检查<span>归属、深度、颜色、光流</span></div><i>→</i>
+<div>同步九宫格<span>帧号、热点、指标</span></div></div>
+<p>三路视频每格 960 × 640，10 fps，均为第 0–198 帧。实拍、20K 和 OmniRe 并排显示。中排为静态、动态和合成轴向深度，下排为车辆贡献、轮廓越界和相对实拍的 RGB 误差。597 张合成图在编码前逐帧通过原评测哈希核对。</p>
+<details><summary>查看筛选规则与复核数据</summary>
+<p>动态权重达到 50% 的车外像素按标签区分。粉色代表身份未定，橙色代表静态标签。近带 4,879,417 个动态主导像素中仅 37 个落在静态标签上。错挡候选还要求四个子像素均有有效合成深度，网格动态平均权重达到 50%，平均深度比相邻扫描支持的回波近 0.25 米加回波深度的 1.5% 以上。</p>
+<p>单车强归属要求四个子像素由同一辆车主导且该车权重均至少 50%。静态可比要求四处单独静态覆盖均达到 98%。灰斑要求通道极差不超过 10，亮度 64–192，7 × 7 邻域方差不超过 9，RGB 绝对误差均值至少 20。</p>
+<p>播放器保留固定回看点，其他条目按相机和指标取高值，每组至多四个，同类自动候选相隔至少六帧。帧间检查要求光流往返误差小于 1.5 格，候选至少有 300 个近车可比格。近车误差差距仅在至少 1,000 个有效像素时定位。</p>
+<p><a href="evidence.json">汇总与校验记录</a>　<a href="front.json">正前</a> · <a href="front-probe.json">几何复核</a>　<a href="left.json">左前</a> · <a href="left-probe.json">几何复核</a>　<a href="right.json">右前</a> · <a href="right-probe.json">几何复核</a></p>
+<small>20K SHA-256　<code>@@check</code></small></details></section>
+<footer><b>免责声明</b>　结果来自场景 065 的全量训练视角。身份未定区可能包含漏标车身，越界着色和激光冲突均为排查线索。遮挡、标定和光流误差会影响定位。静态层比较同时去掉所有动态车辆，样本由 20K 异常筛选，仅用于归因。单车删除、横移后的几何完整性和闭环仿真表现仍需独立验证。</footer></main>
+<script>
+const sets=@@traces, cams=['正前','左前','右前'],colors=['#73ebd4','#9fc5ff','#ffc277'];
+const choice=document.getElementById('field'),hint=document.getElementById('hint'),plots=document.getElementById('plots');
+sets.forEach((s,i)=>choice.add(new Option(s.label,i)));
+function draw(){
+const s=sets[Number(choice.value)];
+const max=Math.max(.01,...s.cells.flat().map(a=>a[0]));
+plots.replaceChildren();
+function summary(){hint.textContent=s.label+'　·　每帧最高 '+max+' '+s.unit}
+summary();
+s.cells.forEach((arr,k)=>{
+const row=document.createElement('div');row.className='track';plots.append(row);
+const title=document.createElement('b');title.textContent=cams[k];row.append(title);
+const el=document.createElement('canvas');el.width=199*9;el.height=104;row.append(el);
+const c=el.getContext('2d');
+function paint(i=-1){
+c.clearRect(0,0,el.width,el.height);
+for(let j=0;j<199;j++){
+const h=Math.max(0,Math.round(arr[j][0]/max*101));
+c.fillStyle=j===i?'#fff':colors[k];c.fillRect(9*j,104-h,8,h);
+if(j===i){c.fillStyle='#ffffff80';c.fillRect(9*j,0,8,104)}
+}}
+paint();
+const at=e=>Math.max(0,Math.min(198,Math.floor(e.offsetX/el.clientWidth*199)));
+el.onpointermove=e=>{const i=at(e);paint(i);hint.textContent=cams[k]+'　'+String(i).padStart(3,'0')+'　·　'+s.label+'　'+(arr[i][0]>0?arr[i][0]+' '+s.unit:'未命中或样本不足')};
+el.onpointerleave=()=>{paint();summary()};
+el.onclick=e=>{const i=at(e),[v,x,y]=arr[i];location.href='index.html#cam='+k+'&frame='+i+'&x='+x+'&y='+y+'&zoom='+(v>0?3:1)};
+});
+}
+choice.onchange=draw;draw();
+</script></html>
