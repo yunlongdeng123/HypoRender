@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动态车辆重建 · 机制诊断与 20K 验收</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1016;--box:#131b25;--line:#293644;--fg:#eef4fa;--dim:#a8bacb;--a:#5ee3c2;--b:#ffc37f;--c:#9ebcf9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}main,nav{width:min(1140px,94%);margin:auto}nav{display:flex;gap:23px;white-space:nowrap;overflow:auto;padding:17px 0;border-bottom:1px solid var(--line)}nav b{margin-right:auto;color:var(--a);letter-spacing:.12em}a{color:var(--dim);text-decoration:none}a:hover{color:var(--a)}header{padding:42px 0 14px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:6px 0;line-height:1.35}h2{font-size:24px;line-height:1.45;margin:0 0 16px}h3{margin:16px 0 9px}small,p,summary{color:var(--dim)}p{margin:9px 0}small{font-size:13px}.kicker{color:var(--a);font:600 13px/1.5 system-ui;letter-spacing:.1em}section{padding:29px 0;border-top:1px solid var(--line)}section:first-of-type{border-top:none}.cards,.pair,.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.cards>div,.panel{padding:17px 19px;border:1px solid var(--line);border-radius:12px;background:var(--box)}.cards strong{display:block;font-size:32px;font-weight:600;line-height:1.45}.mint,.up{color:var(--a)}.orange,.down{color:var(--b)}.blue{color:var(--c)}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.strip{overflow:hidden;background:#808080}.strip img{display:block;width:400%;max-width:none}.flow{display:flex;align-items:center;gap:12px;padding:10px 0 20px}.flow>div{flex:1;background:var(--box);border:1px solid var(--line);padding:13px 6px;text-align:center;border-radius:9px}.flow b{display:block}.flow span{font-size:22px;color:var(--a)}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-space:nowrap}td,th{border-bottom:1px solid var(--line);padding:9px 13px}th{font-weight:500;color:var(--dim);background:var(--box)}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}td.win{color:var(--a);font-weight:600}tr:hover td{background:#192532}select,button{background:#182331;color:var(--fg);border:1px solid #435366;padding:7px 13px;font:inherit;border-radius:7px;cursor:pointer}button.on{border-color:var(--a);color:var(--a);background:#133332}.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:13px 0}.line h2,.line h3{margin:0 auto 0 0}.bar{height:8px;background:#263242;border-radius:2px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;background:var(--c)}.bar.alt i{background:var(--b)}.num{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.num span{font-size:14px}.num b{font-weight:500}summary{cursor:pointer;padding:9px 0}#raw{max-height:360px}#raw th{position:sticky;top:0}footer{padding:10px 0 50px;color:var(--dim);font-size:13px}footer a{margin:0 13px 0 0;color:var(--c)}#hero{font-size:17px;max-width:960px}.note{padding:10px 15px;background:#112728;border-left:3px solid var(--a);color:#cde9e1}
+@media(max-width:750px){.cards,.pair{grid-template-columns:1fr}.cards>div{padding:13px}.cards strong{font-size:26px}.flow{flex-direction:column;gap:4px}.flow>div{width:100%;padding:8px}.flow span{transform:rotate(90deg);line-height:1}.photos{grid-template-columns:1fr 1fr}header{padding-top:24px}h2{font-size:21px}.panel{padding:14px}td,th{padding:8px}nav{gap:15px}}
+.photos.zoom{grid-template-columns:repeat(2,minmax(0,1fr))}.photos img{cursor:zoom-in}.photos.zoom img{cursor:zoom-out}
+@media(max-width:750px){.photos.zoom{grid-template-columns:1fr}}
+</style>
+<nav><b>HYPORENDER　/　065</b><a href="#scale">续训结果</a><a href="#samples">逐车对照</a><a href="#diagnose">混合与厚度</a><a href="#control">干预检验</a><a href="#proof">记录</a></nav>
+<main>
+<header><div class="kicker">SCENE 065　 /　 199 个时刻　 ·　 三相机　 ·　 全量训练</div>
+<h1>20K 重建质量对照</h1><p id="hero"></p>
+<div class="cards" id="top"></div>
+<p class="note"><b>建议先保留 20K，暂停追加训练。</b> 车身 LPIPS 比 10K 降低 36.2%，比 OmniRe 降低 29.1%。车辆附近的灰斑占比仍约为 OmniRe 的 9.8 倍。现有两档评分足以判断车身改善，尚不能估算再增加 5K 能消除多少背景误差。</p></header>
+<div class="flow" role="img" aria-label="从两套断点和同帧实拍，经双模型投影与固定参数检验，到原协议续训与统一验收">
+<div><b>实拍与两套断点</b><small>我们 10K · OmniRe 40K</small></div><span>→</span>
+<div><b>同车同像素投影</b><small>贡献权重 · 尺寸 · 深度</small></div><span>→</span>
+<div><b>三种独立干预</b><small>固定颜色 · 保持车辆覆盖</small></div><span>→</span>
+<div><b>原协议续训</b><small>10K → 15K → 20K</small></div><span>→</span>
+<div><b>统一验收</b><small>597 张渲染 · 14 车等权</small></div></div>
+<section id="scale"><h2>01　续训改变了什么</h2>
+<div class="scroll" id="global"></div><p id="compare"></p><p id="limits"></p>
+<h3>同一批困难像素在续训前后的变化</h3>
+<div class="scroll" id="after"></div><p id="joint"></p>
+<p>评分对象为未编辑的原生重建。三方均使用全部 597 张图像训练。车辆总体按 14 辆共同建模的车等权，单车内按观测等权。运动组和左前分组按观测等权。车外按像素汇总。车辆附近指 480 × 320 掩膜上距车身不超过 6 像素的车外区域。20K 相对 10K 新增 6 组通过、失去 1 组通过。在两次都有效的 225 组中，平均偏移增加 0.087 像素。跨相机要求至少 30 个共视激光点，双向配准有效，偏移在 832 × 555 评测网格中不超过 2 像素。</p>
+<details><summary>14 辆车的 LPIPS、观测数与区间</summary><div class="scroll" id="cars"></div><p>差值按 20K 减去 OmniRe 计算，负值表示 20K 更好。a1、a10、a11、a12 和 a23 的单车区间包含 0。逐车区间未做多重比较校正。</p></details></section>
+<section id="samples"><div class="line"><h2>02　实拍与重建细节</h2><button type="button" id="zoom">放大对照</button><select id="pic" aria-label="实拍对照车辆"></select></div>
+<div id="gallery" class="photos"></div>
+<small>黑车与白色皮卡使用正前相机原始局部。其余四辆车取左前困难序列的中间时刻，灰色表示车身评分掩膜之外的区域。</small>
+<p class="note" id="picked"></p>
+<h3>车身归属与删除检查</h3><div class="scroll" id="own"></div>
+<p>在 2,079 条观测中，2,019 条在 5 × 5 腐蚀后仍有至少 8 个核心像素。按 14 辆车等权统计本车高斯的渲染贡献。另在 11 个固定画面删除目标车辆，计算车辆掩膜向外扩展 9 像素以外的平均绝对颜色变化，单位为 8 位色阶。</p>
+<h3>左前困难组的车辆 LPIPS</h3><div class="scroll" id="hardCars"></div><p id="attribution"></p>
+<h3>车身内部的高频细节</h3><div class="scroll" id="texture"></div><p>高频强度是与实拍相比的亮度高频均方根比。相关性反映细节在相同像素位置的吻合程度。高频误差按 8 位亮度计算。先对原图减去 9 × 9 高斯低通结果，再取滤波窗口完全落在车身内部的评分像素。</p>
+<p class="note">20K 在困难组的高频强度从实拍的 51.8% 提升至 70.1%，与实拍的同位置高频相关系数从 0.587 提升至 0.751。a10 和 a23 在这组画面中的 LPIPS 仍高于 OmniRe。</p></section>
+<section id="diagnose"><h2>03　10K 与 OmniRe 的高斯混合及厚度</h2>
+<div class="line"><button class="on" data-group="left_only">左前困难组</button><button data-group="left_paired">左前共视对照</button><select id="actor" aria-label="选择车辆"></select></div>
+<p id="subset"></p>
+<div class="pair" id="plots"></div>
+<div class="scroll" id="geometry"></div>
+<p>每条射线按透射率与不透明度计算颜色贡献，归一化权重为 w，等效高斯数为 1 / Σw²。单个高斯的尺寸按贡献加权。对每个观测的共同有效像素取中位数，再对观测等权平均。两侧使用各自断点中的位姿与实际投影，单车独立投影不透明度均超过 98% 才进入几何对照。</p>
+<p>单核最短轴描述三维椭球的最小标准差。深度离散度包含核内条件方差与核间条件均值的方差。10K 困难组的单核更厚，但总深度离散度接近 OmniRe，无法由此认定车辆整体缺少表面约束。</p>
+<details><summary>逐帧几何与 LPIPS 数值</summary><div class="scroll" id="raw"></div></details></section>
+<section id="control"><h2>04　对 10K 直接减少混合的影响</h2><p id="armTitle"></p>
+<div id="arms" class="scroll"></div><p id="impact"></p>
+<p>每种干预都从同一 10K 状态单独出发。权重集中将每条射线上的可见权重平方后归一化，整体缩小将三个标准差乘 0.8，压薄只将最短轴乘 0.5。保留原车身总覆盖和背景，未更新颜色、位姿或训练参数。胜场指 LPIPS 严格低于原版的观测数。</p>
+<p class="note">三种操作在困难组与共视组均同时降低平均 PSNR、升高平均 LPIPS。压薄仅改善四辆困难车中的 a19。保留原 10K 断点与训练协议，不为这三项另开重训。</p></section>
+<section id="proof"><h2>05　验收与复现</h2><p id="ledger"></p>
+<p>从 2,079 条共同观测中固定两组各 75 条左前相机观测。车速至少 4 m/s，车身在 480 × 320 掩膜上至少 128 像素。同一时刻正前相机未达标的为困难组，达标的为共视组。</p>
+<p>困难组两侧颜色重放与原生渲染的像素加权平均绝对误差分别为 0.26 和 0.40 个 8 位色阶。共视组排除任一模型平均误差超过 1 色阶的 6 个观测后，等效高斯数仍为 75.74 对 12.17。</p>
+<footer><a href="results.json">机制诊断</a><a href="decision.json">原始续训计划</a><a href="done.json">恢复与训练</a><a href="summary.json">正式评测</a><a href="cohorts.json">分组指标</a><a href="details20.json">高频复核</a><a href="geometry20.json">几何复核</a><a href="proof.json">文件校验</a>
+<p>免责声明　结果衡量同一场景训练图像的重建拟合。两套模型的训练步数不同。射线深度是投影模型估计值，独立干预衡量冻结状态的即时影响。以上结果不能直接外推到新场景、联合重训或编辑后的画质。</p></footer></section>
+</main>
+<script>
+const d=__DATA__, $=id=>document.getElementById(id),fmt=(n,k=4)=>Number(n).toFixed(k),delta=(n,k=5)=>(n>0?'+':'')+fmt(n,k),names=['我们 10K','我们 20K','OmniRe 40K'],ids=['G10','F20','Omni40'],m=ids.map(k=>d.scaled[k]),p=d.pairs.F20_minus_G10,o=d.pairs.F20_minus_Omni40;
+function table(id,heads,rows){$(id).innerHTML='<table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td'+(String(t).startsWith('!')?' class="win"':'')+'>'+String(t).replace(/^!/,'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function ranked(title,vals,k=4,up=false){const best=(up?Math.max:Math.min)(...vals);return [title,...vals.map(v=>(v===best?'!':'')+fmt(v,k))]}
+$('hero').textContent='14 辆车的车身 LPIPS 均优于 10K 和 OmniRe 40K。整图与 OmniRe 接近，保留周边环境后只有 4 辆车的 LPIPS 领先。';
+$('top').innerHTML=[['车辆 LPIPS ↓',fmt(m[1].body.target_lpips,5),'相对 10K　'+delta(p.delta)],['左前困难组 LPIPS ↓',fmt(m[1].hard,5),'相对 10K　'+delta(m[1].hard-m[0].hard)],['车外 PSNR ↑',fmt(m[1].outside.psnr,2)+' dB','相对 10K　'+delta(m[1].outside.psnr-m[0].outside.psnr,2)+' dB']].map(v=>'<div><small>'+v[0]+'</small><strong>'+v[1]+'</strong><small>'+v[2]+'</small></div>').join('');
+const rows=[];
+function metric(n,f,k,up){rows.push(ranked(n,m.map(f),k,up))}
+metric('车辆 LPIPS ↓',x=>x.body.target_lpips,5);metric('车身核心 LPIPS ↓',x=>x.body.core_lpips,5);metric('车辆及周围 LPIPS ↓',x=>x.body.context_lpips,5);metric('车辆 PSNR ↑',x=>x.body.target_psnr,2,true);metric('车辆 SSIM ↑',x=>x.body.target_ssim_y,4,true);metric('运动组 LPIPS · 555 ↓',x=>x.fast,5);metric('左前困难组 · 75 ↓',x=>x.hard,5);metric('左前共视组 · 75 ↓',x=>x.paired,5);metric('整图 LPIPS ↓',x=>x.scene.lpips,5);metric('整图 PSNR ↑',x=>x.scene.psnr,2,true);metric('车外 PSNR ↑',x=>x.outside.psnr,2,true);metric('车外灰斑占比 % ↓',x=>x.outside.gray_pct,3);metric('车辆附近灰斑占比 % ↓',x=>x.near.gray_pct,3);metric('跨相机通过数 / 242 ↑',x=>x.matched,0,true);
+table('global',['指标',...names],rows);
+table('after',['三方共同区域',...names],[['等效高斯数','neff'],['屏幕长轴 σ · px','major_px'],['三维最短轴 σ · cm','short_cm'],['总深度离散 · cm','depth_cm']].map(([label,key])=>[label,...ids.map(t=>fmt(d.optical.avg[t][key],2))]));
+$('joint').textContent='固定 75 个困难观测，在三方单车投影不透明度均超过 98% 的 '+d.optical.pixels.toLocaleString('en-US')+' 个像素上比较。20K 颜色重放平均绝对误差为 '+fmt(d.optical.mae,2)+' 个 8 位色阶。';
+$('limits').textContent='20K 减去 OmniRe，整图 LPIPS 的 95% 区间为 ['+d.whole_ci.map(q=>delta(q)).join(', ')+']，包含 0。车辆及周围的区间为 ['+d.ctx_ci.map(q=>delta(q)).join(', ')+']，整体仍落后。';
+const gap=d.gap.G10.actor_equal_gap;
+const gapText=o.delta<0?'20K 的均值已低于 OmniRe。':('与 OmniRe 的差距'+(p.delta<=0?'缩小 ':'扩大 ')+fmt(Math.abs(p.delta/gap*100),1)+'%。');
+$('compare').textContent=gapText+'按连续 10 个时刻分块重采样，车辆 LPIPS 差值的 95% 区间相对 10K 为 ['+p.interval.map(v=>delta(v)).join(', ')+']，相对 OmniRe 为 ['+o.interval.map(v=>delta(v)).join(', ')+']。';
+table('hardCars',['车辆','观测数',...names,'20K − 10K'],Object.entries(d.hard_by_car).sort((a,b)=>b[1].n-a[1].n).map(([k,z])=>{const v=ids.map(t=>z.models[t].target_lpips);return [k,z.n,...ranked('',v,5).slice(1),delta(v[1]-v[0])]}));
+const h=d.gap.G10,t=d.gap.F20;
+$('attribution').textContent='按 14 车等权分解，困难组对车辆 LPIPS 总变化的贡献为 '+delta(t.hard_contribution-h.hard_contribution,6)+'，其余 2,004 条观测合计贡献 '+delta(t.remainder-h.remainder,6)+'。负值表示改善。';
+table('cars',['车辆','观测数',...names,'20K − 10K','对 OmniRe 差值的 95% 区间'],Object.keys(m[0].vehicles).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1))).map(k=>{const a=m.map(v=>v.vehicles[k].target_lpips);return [k,m[0].vehicles[k].n,...ranked('',a,5).slice(1),delta(a[1]-a[0]),'['+d.ci[k].map(v=>delta(v,4)).join(', ')+']']}));
+$('pic').innerHTML=d.samples.sort((a,b)=>a.raw-b.raw).map(s=>'<option value="'+s.actor+'">'+(s.actor==='a3'?'a3 黑车 · 正前':s.actor==='a7'?'a7 白色皮卡 · 正前':s.actor+' · 左前')+' · 第 '+s.raw+' 帧</option>').join('');
+function show(){const s=d.samples.find(v=>v.actor===$('pic').value);$('gallery').innerHTML=['实拍',...names].map((n,i)=>'<div><small>'+n+'</small><div class="strip"><img src="'+s.file+'" alt="'+s.actor+' '+n+'" style="transform:translateX(-'+i*25+'%)"></div></div>').join('')}
+function pick(){
+ show();
+ const k=$('pic').value,q=m.map(z=>z.vehicles[k]);
+ $('picked').textContent=k+' 全序列共 '+q[0].n+' 个观测，车身 LPIPS 依次为 10K '+fmt(q[0].target_lpips,5)+'、20K '+fmt(q[1].target_lpips,5)+'、OmniRe 40K '+fmt(q[2].target_lpips,5)+'。';
+ if(k==='a23')$('picked').textContent+=' 此帧可见掩膜主要覆盖升降臂，分数只代表该标注区域。';
+ if(d.anchors[k])$('picked').textContent+='图中单帧对应的车身 LPIPS 分别为 '+ids.map(t=>fmt(d.anchors[k][t].target_lpips,5)).join('、')+'。';
+}
+$('pic').onchange=pick;pick();
+function changeZoom(){const z=$('gallery').classList.toggle('zoom');$('zoom').textContent=z?'恢复大小':'放大对照'}
+$('zoom').onclick=changeZoom;$('gallery').onclick=changeZoom;
+const ab=[d.own.G10,d.own.F20];
+table('own',['指标',names[0],names[1]],[
+ ['本车核心贡献 %',...ab.map(v=>fmt(100*v.own,3))],
+ ['单车最低平均贡献 %',...ab.map(v=>fmt(100*v.minimum,3))],
+ ['黑车第 79 帧正前贡献 %',...ab.map(v=>fmt(100*v.black79.own,3))],
+ ['删除后车外变化均值',...ab.map(v=>fmt(v.outside_mean,5))],
+ ['删除后车外变化最大帧均值',...ab.map(v=>fmt(v.outside_max,5))],
+ ['静态高斯数',...ab.map(v=>v.counts.static_points.toLocaleString('en-US'))],
+ ['动态高斯数',...ab.map(v=>v.counts.dynamic_points.toLocaleString('en-US'))]]);
+table('texture',['左前观测',...names],['left_only','left_paired'].flatMap((key,i)=>{
+ const tex=[d.texture[key].all.G10,d.more[key],d.texture[key].all.Omni40],n=i?'共视 · ':'困难 · ';
+ return [[n+'高频强度 / 实拍 %',...tex.map(x=>fmt(100*x.rms_ratio,1))],ranked(n+'高频相关性 ↑',tex.map(x=>x.corr),3,true),ranked(n+'高频误差 ↓',tex.map(x=>x.rmse),2)];
+}));
+let g='left_only';const opt=$('actor');
+function choose(){document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('on',b.dataset.group===g));opt.innerHTML=Object.keys(d.diag[g]).filter(k=>k!=='clean').sort((a,b)=>a==='all'?-1:b==='all'?1:+a.slice(1)- +b.slice(1)).map(k=>'<option value="'+k+'">'+(k==='all'?'全部车辆':k)+'</option>').join('');update()}
+function update(){
+const z=d.diag[g][opt.value],a=z.G10,b=z.Omni40,v=z.scores,name=(g==='left_only'?'左前困难组':'左前共视组')+' · '+opt.selectedOptions[0].text+' · '+z.views+' 个观测';
+$('subset').textContent=name+'，共 '+z.matched.toLocaleString('en-US')+' 个共同有效像素。';
+$('armTitle').textContent=name;
+
+$('plots').innerHTML=[['每像素等效高斯数','neff'],['屏幕长轴 σ · 像素','major_px']].map(([title,k])=>'<div class="panel"><div class="num"><b>'+title+'</b><strong class="mint">'+fmt(a[k]/b[k],2)+' ×</strong></div>'+[a,b].map((x,i)=>'<div class="num"><small>'+(i?names[2]:names[0])+'</small><span>'+fmt(x[k],2)+'</span></div><div class="bar '+(i?'alt':'')+'"><i style="width:'+100*x[k]/Math.max(a[k],b[k])+'%"></i></div>').join('')+'</div>').join('');
+table('geometry',['几何量',names[0],names[2],'10K 较大观测数'],[['最大单核贡献 %','peak',100],['屏幕短轴 σ · px','minor_px'],['三维最长轴 σ · cm','long_cm'],['三维最短轴 σ · cm','short_cm'],['核内深度离散 · cm','within_cm'],['核间深度离散 · cm','layer_cm'],['总深度离散 · cm','depth_cm']].map(([n,k,q=1])=>[n,fmt(a[k]*q,2),fmt(b[k]*q,2),z.larger[k]+' / '+z.views]));
+table('arms',['处理','LPIPS ↓','变化','PSNR ↑','胜场','高频强度 %'],[['10K 原版','G10'],['权重集中','mix'],['整体缩小 20%','smaller'],['最短轴减半','thinner']].map(([n,k])=>[n,fmt(v[k].lp,5),k==='G10'?'—':delta(v[k].delta),fmt(v[k].psnr,2),k==='G10'?'—':v[k].wins+' / '+z.views,fmt(100*v[k].rms_ratio,1)]));
+$('impact').textContent='若只替换当前选中的观测，其余保持不变，三种干预分别使 14 车等权 LPIPS 变化 '+['mix','smaller','thinner'].map(k=>delta(-v[k].equivalent_drop,6)).join('、')+'。';
+table('raw',['车辆 / 帧','等效数','长轴 px','短轴 cm','总深度离散 cm','LPIPS'],d.rows.filter(x=>x.group===g&&(opt.value==='all'||x.actor===opt.value)).map(x=>[x.actor+' / '+x.raw,...x.G10.map((t,j)=>fmt(t,j===4?4:2)+' / '+fmt(x.Omni40[j],j===4?4:2))]));
+$('raw').insertAdjacentHTML('afterbegin','<small>每格依次为我们 10K / OmniRe 40K</small>');
+}
+opt.onchange=update;document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{g=b.dataset.group;choose()});choose();
+const l=d.ledger;
+$('ledger').textContent='从 10K 到 20K 新增 10,000 步，训练 CUDA 时间 '+fmt(l.hours,2)+' 小时，正式训练峰值显存 '+fmt(l.peak/1024,2)+' GiB。独立短测 600 步用时 '+fmt(l.pilot,1)+' 秒，11 步重放用时 '+fmt(l.replay,1)+' 秒，另做 18 张冷启动评测。15K、20K 两段均为完整恢复，20K 导出 597 张，渲染期间无参数更新。此前自动队列已运行至 '+d.pause.last_logged.toLocaleString('en-US')+' 步，额外 '+d.pause.excluded_updates.toLocaleString('en-US')+' 步未纳入本次评分。21K 滚动断点已保留，等待决定是否继续。';
+</script></html>
