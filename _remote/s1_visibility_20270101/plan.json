@@ -1,0 +1,35 @@
+{
+  "scene": "065",
+  "task": "Fresh canonical Gaussian support, no checkpoint input",
+  "views_train_cap": 24,
+  "steps": 144,
+  "max_seeds": 2048,
+  "seed": 70101,
+  "edit_protocol": "6420e8c5998704185c120fc01af93917548aae53dcd20c865f1b01228d358f50",
+  "cohort": "acf1ca15a1a808bb6f4486c3c18da0bdc943c91d1b2e2e04b14100cdf88f534f",
+  "extra_eval": [
+    [
+      "a1",
+      167,
+      173,
+      1
+    ],
+    [
+      "a17",
+      55,
+      61,
+      2
+    ]
+  ],
+  "protected_time_radius": 2,
+  "arms": [
+    "positive",
+    "blanket",
+    "semantic",
+    "witness",
+    "guarded"
+  ],
+  "selection": "guarded compared to positive, other arms diagnostic only; never promote a run on shape-only evidence",
+  "acceptance": "gates.py, missing outcomes reported explicitly; no production replacement",
+  "design": "Same positions, schedules, projection, labels and budget. All arms include clear static negatives. Diagnostic masks predate this run. No ground-shadow or color objective."
+}
