@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>20K 车辆轮廓与遮挡诊断</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4fa;--dim:#adc0cf;--line:#2a3b49;--cyan:#4dfae5;--rose:#ff639e;--blue:#68c6fa}
+*{box-sizing:border-box}body{margin:0;background:#090f16;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1380px;margin:auto;padding:22px 34px 42px}
+header,.row,nav,.flow,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding:0 0 15px;border-bottom:1px solid var(--line);font-size:13px;color:var(--cyan);font-weight:600;letter-spacing:.09em}
+a{color:var(--dim);text-decoration:none}a:hover{color:white}h1{font-size:clamp(23px,3vw,32px);margin:20px 0 5px}h2{font-size:20px;margin:0}h3{font-size:18px;margin:0}
+p{margin:7px 0;color:var(--dim)}b,.cyan{color:var(--cyan)}.rose{color:var(--rose)}small,.dim{font-size:13px;color:var(--dim)}em{font-style:normal;color:#f9c477}
+nav,.flow,.legend{justify-content:start}nav{margin:20px 0 12px}button{font:inherit;cursor:pointer;color:#c9d9e5;background:#122231;border:1px solid #304555;padding:6px 14px;border-radius:6px}button[aria-pressed=true]{background:#103835;color:#89f6df;border-color:#348379}button:hover{border-color:var(--cyan)}
+#sheet{background:#101a25;border:1px solid #233746;padding:18px 20px;border-radius:10px}.legend{margin-bottom:14px;color:#c3d2e0;font-size:14px}article+article{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}.imgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:7px}figure{margin:0}figcaption{font-size:14px;color:#b7c9da;margin-bottom:5px}canvas{display:block;width:100%;height:auto}.large .imgs{grid-template-columns:repeat(2,minmax(0,1fr))}
+section{margin-top:26px}.box{background:#101a25;padding:18px;border:1px solid #273c4a;border-radius:9px}#depth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px;margin-top:16px}.scale{padding-top:12px}.axis{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:14px}.axis span{width:90px}.axis i{flex:1;background:#253141;border-radius:3px;overflow:hidden;height:10px}.axis i b{display:block;height:10px}.axis strong{width:66px;text-align:right}
+.scroll{overflow:auto;margin:10px 0}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}th{color:#aec8da;background:#152330;font-weight:500}th:first-child,td:first-child{text-align:left}tr.sel{background:#11302e}summary{cursor:pointer;color:#c5ddea}details{margin:14px 0}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;color:var(--dim);font-size:13px}.flow{margin-top:22px;color:var(--cyan)}.flow span{padding:7px 10px;background:#132231;color:#c9dbe9;border-radius:4px;font-size:13px}
+@media(max-width:960px){main{padding:16px}#depth{grid-template-columns:1fr}.imgs{grid-template-columns:repeat(2,minmax(0,1fr))}.large .imgs{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:11px}#sheet,.box{padding:10px}nav, .legend{gap:6px}nav button{font-size:13px;padding:6px 9px}.imgs{gap:7px}figcaption{font-size:12px}h3{font-size:16px}.axis span{width:78px}header{letter-spacing:0}body{font-size:14px}}
+</style>
+<main><header>HYPORENDER　/　065　·　20K<a href="../gray/index.html">近车灰斑样本 ↗</a></header>
+<h1>车辆高斯越过了标注轮廓</h1>
+<p>两个局部中，目标车辆在掩膜外的灰斑像素上贡献了 95% 以上的权重。右前车顶上方还出现了错误的近景遮挡。</p>
+<div class="row"><nav id="modes"></nav><button id="size" aria-pressed="false">放大对照</button></div>
+<div id="sheet"><div id="legend" class="legend"></div><div id="gallery"></div></div>
+<p class="dim">工程车只统计裁剪顶部 120 行，排除车底方向的 16 个灰斑像素。右前裁剪覆盖车顶。上方距离从训练掩膜顶缘向上测到本车贡献首次低于 50% 的位置，取各列中位数。</p>
+<div class="flow"><span>实拍、标签与 20K 断点</span> → <span>逐列曝光与高斯投影</span> → <span>按深度合成 / 移除本车</span> → <span>核对原生 RGB 与激光深度</span> → <span>轮廓与遮挡诊断</span></div>
+<section><h2>01　右前车顶上方的深度冲突</h2>
+<div id="depth"><div class="box"><h3>第 58 帧 · 路面激光点</h3><div id="bars" class="scale"></div><small>原生图像坐标 (704, 476) 起的 2 × 2 像素。该处本车贡献 89.2%。</small></div>
+<div class="box"><h3>57 个路面观测 · 深度绝对误差中位数</h3><div id="errors" class="scale"></div><p>57 个位置均由 a17 贡献过半。移除车辆后，背景表面深度更接近实测路面。该组观测分布在右前第 55–60 帧。</p></div></div>
+<p>激光点来自已用相邻时刻复核的地面回波。对投影到 480 × 320 网格的每个位置去重，再对其 2 × 2 原生像素按可见权重计算相机轴向深度。全组移除后的最低覆盖为 97.5%。左前所选区域没有符合条件的路面回波。</p>
+<section><h2>02　轮廓外的颜色误差</h2>
+<div class="scroll" id="scores"></div>
+<p>两段各 7 帧。在距实例轮廓不超过 6 个标注像素的有效车外区域，选择移除本车后剩余高斯覆盖至少 98% 的位置。四列统一使用这些坐标计算 RGB 平均绝对误差，单位为 8 位色阶，越小越好。移除列仅作成因诊断。</p>
+<details><summary>展开 14 帧重放与投影明细</summary><div id="rows" class="scroll"></div></details></section>
+<section><h2>03　监督与归属</h2>
+<div class="scroll" id="support"></div>
+<p>两处命中都标为 255（身份未定），分辨率提升时沿用原标签。常规合成颜色监督排除了这些像素。右前有 68 个像素额外监督静态路面颜色，同位置的车辆覆盖仍可很高。青色车身区域与棕色未定区域可在“训练监督”中查看。</p>
+<p>左前有较多权重来自中心已投到掩膜外的高斯。右前主要权重来自中心仍在掩膜内的高斯，投影长轴更大。表中长轴为按贡献加权的投影标准差，单位为原生像素。它描述当前的覆盖形态。</p>
+</section></section>
+<section class="box"><h2>闭环仿真验收建议</h2><p>保留 20K 作为对照。对有连续路面观测支持的轮廓外区域，同时检查本车贡献、合成深度误差和移除后的颜色变化。记录轮廓内细节，防止收紧边界时误删车身。暂不纳入车底阴影。</p></section>
+<footer><a href="measure.json">逐帧指标与复核记录 ↗</a>
+<p>免责声明　选取两个高灰斑局部及相邻帧，结果不代表全场景。粉线与青线的距离相对训练掩膜，非人工真值。CPU 重放复用 20K 位姿与曝光，未加入环境底色和独立阴影。移除图为诊断近似，深度比较使用训练中已有的路面观测，未测试闭环控制器。</p></footer>
+</main>
+<script>
+const d=__DATA__, $=id=>document.getElementById(id),fmt=(n,k=2)=>Number(n).toFixed(k),pc=x=>fmt(x*100,1)+'%',num=n=>n.toLocaleString('en-US');
+const cases=d.rows.filter(v=>[172,58].includes(v.i));
+const titles=['左前 172　·　a1 工程车前缘','右前 58　·　a17 深色轿车车顶'];
+const modes=[
+ ['轮廓对照',[0,1,4,8],'<span class="cyan">青线　训练掩膜</span><span class="rose">粉线　本车贡献 50%</span>　移除图中，覆盖低于 90% 的区域用深蓝遮去'],
+ ['车辆贡献',[0,3,5,6],'<span class="cyan">青线　训练掩膜</span><span class="rose">贡献图越亮，本车权重越高</span>　最右侧粉色为灰斑命中位置'],
+ ['训练监督',[0,7,9,8],'<span class="cyan">青色　车身</span>　棕色　身份未定　<span style="color:#84b0ff">蓝色　附加静态颜色监督</span>　评测区域中浅蓝色计分，橙色覆盖不足'],
+ ['原始画质',[0,1,2,8],'前三列为同位置原生图像，最右侧为 CPU 移除试验，深蓝表示覆盖不足']];
+const labs=['实拍','20K 原生渲染','OmniRe 40K','实拍与训练标签','20K 与轮廓','本车可见贡献','实拍与灰斑位置','训练监督区域','移除本车 · CPU 重放','评测区域'];
+const pictures=cases.map(r=>{const a=new Image();a.src=r.file;return a});
+const buttons=modes.map(([t],i)=>{let el=document.createElement('button');el.textContent=t;el.onclick=()=>draw(i);$('modes').append(el);return el});
+function draw(i){
+ const [,panels,legend]=modes[i];$('legend').innerHTML=legend;$('gallery').replaceChildren();
+ buttons.forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ cases.forEach((r,j)=>{
+ let el=document.createElement('article'),a=r.result.upper;
+ el.innerHTML='<div class="row"><h3>'+titles[j]+'</h3><span>灰斑 '+a.n+' 像素　·　本车贡献 <b>'+fmt(100*a.target,2)+'%</b>　·　向上超出 <span class="rose">'+r.top.median+' px</span></span></div><div class="imgs"></div>';
+ panels.forEach(k=>{let f=document.createElement('figure');f.innerHTML='<figcaption>'+labs[k]+'</figcaption><canvas width="256" height="176"></canvas>';
+ f.querySelector('canvas').getContext('2d').drawImage(pictures[j],k*256,0,256,176,0,0,256,176);el.lastChild.append(f)});
+ $('gallery').append(el);
+ });$('gallery').dataset.mode=i
+}
+$('size').onclick=()=>{let b=$('sheet').classList.toggle('large');$('size').setAttribute('aria-pressed',b);$('size').textContent=b?'还原大小':'放大对照'};
+Promise.all(pictures.map(p=>p.decode())).then(()=>draw(0));
+function bars(id,entries,max){$(id).innerHTML=entries.map(([label,v,c])=>'<div class="axis"><span>'+label+'</span><i><b style="width:'+100*v/max+'%;background:'+c+'"></b></i><strong>'+fmt(v)+' m</strong></div>').join('')}
+const hit=cases[1].lidar.find(b=>b.x===704&&b.y===476);
+bars('bars',[['实测路面',hit.measured,'var(--blue)'],['20K 合成',hit.joint_m,'var(--rose)'],['移除本车',hit.removed_m,'var(--cyan)']],17);
+bars('errors',[['20K 合成',d.depth.joint_m,'var(--rose)'],['移除本车',d.depth.removed_m,'var(--cyan)']],11);
+function table(id,head,rows){$(id).innerHTML='<table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0].includes(' 172')||r[0].includes(' 58')?'sel':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+table('scores',['窗口','计分 / 近车像素','10K','20K','OmniRe 40K','20K 移除本车'],d.summary.map((q,j)=>[j?'右前 55–61':'左前 167–173',num(q.valid)+' / '+num(q.pixels),fmt(q.prior),fmt(q.now),fmt(q.omni),'<b>'+fmt(q.removed)+'</b>']));
+table('rows',['相机与帧','近车本车贡献','向上超出 px','计分像素','20K','移除后','重放误差','激光观测数'],d.rows.map(r=>{const t=r.result.near;return [(r.cam===1?'左前 ':'右前 ')+r.i,pc(t.target),r.top.median,num(t.high_bg),fmt(t.before),fmt(t.after),fmt(t.mae_native),r.lidar.length]}));
+table('support',['案例','未定 / 灰斑','额外路面颜色','本车贡献','中心在掩膜外的权重占比','长轴 σ','重放误差'],cases.map((v,i)=>{let t=v.result.upper;return [i?'右前 58':'左前 172',t.support.unknown+' / '+t.n,t.support.reveal+t.support.road,pc(t.target),pc(t.center_out),fmt(t.sigma_max,1)+' px',fmt(t.mae_native)]}));
+</script></html>
