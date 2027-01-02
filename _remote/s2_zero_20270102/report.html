@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从车辆编辑到反事实视频 · 场景 065</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1118;--fg:#edf3fa;--sub:#acbbcc;--line:#283443;--cool:#64e4cf;--amber:#ffcb86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1140px;margin:auto;padding:36px 32px 60px}header,section{padding:24px 0 30px;border-bottom:1px solid var(--line)}
+header{padding-top:8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4.3vw,46px);letter-spacing:-.035em;margin:10px 0 8px;line-height:1.28}h2{font-size:23px;margin:1px 0 14px}h3{font-size:16px;margin-bottom:4px}p+p{margin-top:9px}a{color:#8fcaff;text-decoration:none}a:hover{text-decoration:underline}em{font-style:normal;color:var(--cool)}.muted,small,footer{color:var(--sub)}.intro{font-size:17px;max-width:900px;color:#cfdeeb}.tag{font-size:13px;letter-spacing:.09em;color:var(--cool);font-weight:600}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.label{font-size:13px;color:var(--amber)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:21px}.stats b{display:block;font-size:25px;line-height:1.45}.stats small{font-size:13px}
+.flow{display:flex;align-items:center;gap:10px;margin:18px 0}.node{flex:1;text-align:center;background:#121e2a;border:1px solid #2f4357;border-radius:8px;padding:13px 2px;font-size:14px;font-weight:600}.node small{display:block;font-size:12px;font-weight:400}.node.hi{border-color:#387e73;color:var(--cool);background:#122928}.arrow{color:#81a0b9;font-size:18px}.note{border-left:3px solid #42857e;padding:4px 0 4px 14px;color:#d1ddea}.options{display:flex;flex-wrap:wrap;gap:6px;align-items:center}button{border:1px solid #364659;padding:7px 12px;border-radius:6px;color:var(--sub);background:#131c27;font:inherit;font-size:14px;cursor:pointer}button:hover{border-color:#688492}button[aria-pressed=true]{background:#173b39;color:var(--cool);border-color:#35897c}input{accent-color:var(--cool)}label{cursor:pointer;font-size:14px;color:var(--sub)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.view{background:#101925;position:relative;aspect-ratio:3/2;overflow:hidden;isolation:isolate;border-radius:5px}.view img{position:absolute;inset:0;width:100%;height:100%;display:block}.view .mask{mix-blend-mode:screen;filter:sepia(100%) saturate(700%) hue-rotate(118deg) brightness(.78);opacity:.78}.noMask .mask{display:none}.zoom .view img{transform:scale(1.68);transform-origin:left bottom}.more .view img{transform-origin:70% bottom}.gone .view,.gone .bar.controls{display:none}.gone #missing{display:block}#missing{display:none;color:var(--amber);margin-top:12px}figure{margin:0;min-width:0}figcaption{font-size:14px;color:var(--sub);margin-top:6px}figure strong{display:block;font-size:15px;margin:1px 0 6px}.meter{height:6px;background:#233142;margin-top:5px;max-width:180px;border-radius:3px;overflow:hidden}.meter div{background:var(--cool);height:100%}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0 14px}td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-size:13px;background:#111c28}td:first-child{font-weight:600}.scroll{overflow:auto}table.metrics{min-width:690px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}.steps p, .refs{color:#c2cfdd;font-size:14px}.steps b{color:var(--cool);margin-right:8px}.route td:first-child{width:26%}.route td:last-child{width:29%}footer{font-size:13px;padding-top:16px}code{overflow-wrap:anywhere}details{margin-top:13px}summary{cursor:pointer;color:#b1c4dc}
+@media(max-width:760px){main{padding:17px 16px 30px}.grid,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.flow{flex-direction:column;gap:3px}.node{width:100%;padding:8px}.arrow{transform:rotate(90deg);line-height:1.1}.node small{display:inline;margin-left:9px}.route,.route tr,.route td,.route tbody{display:block}.route thead{display:none}.route td:nth-child(n){width:100%;padding:3px 0;border:0}.route tr{padding:9px 0;border-bottom:1px solid var(--line)}.route td:last-child{color:var(--sub)}}
+</style>
+<main>
+<header>
+<div class="bar"><span class="tag">场景 065　 /　 反事实视频　 /　 2027.01.02</span><span class="label">无卡预检通过　·　尚未生成</span></div>
+<h1>车辆移走后，哪些像素交给生成模型？</h1>
+<p class="intro">冻结高斯与仿真状态，先用 Wan 做零样本修复。第一轮只改变掩膜内的颜色输入，检验保留渲染色和隐藏渲染色哪种更可靠。</p>
+<div class="stats"><div><b>18 / 18</b><small>Wan 文件校验通过</small></div><div><b>9 组</b><small>预处理与评分自测通过</small></div><div><b>58.06 GB</b><small>旧实验迁入云存储</small></div><div><b>95.36 GB</b><small>远端 SSD 可用</small></div></div>
+</header>
+<section><h2>01　冻结三维状态，单独修复外观</h2>
+<div class="flow" role="img" aria-label="三维状态和编辑指令经渲染获得观测证据，用掩膜分出两种输入，Wan 生成候选，按保护区合成并评测">
+<div class="node">高斯场景与编辑<small>相机 · 车辆轨迹</small></div><span class="arrow">→</span>
+<div class="node">编辑渲染<small>颜色 · 深度 · 贡献</small></div><span class="arrow">→</span>
+<div class="node">待修掩膜<small>保留色 / 隐藏色</small></div><span class="arrow">→</span>
+<div class="node hi">Wan VACE<small>离线生成候选</small></div><span class="arrow">→</span>
+<div class="node">掩膜内写回<small>核对参考 · 检查时序</small></div></div>
+<p class="note">几何、身份和碰撞由仿真器决定。深度与实例贡献本轮只用于选择待修区。Wan 接收画面、二值掩膜和文本。实拍参考仅用于评分。</p></section>
+<section id="viewer"><h2>02　相同删除操作，两套底座的待修范围</h2>
+<div class="bar controls"><div class="options"><button aria-pressed="true" data-i="0">a17 · 近处深色轿车</button><button aria-pressed="false" data-i="1">a3 · 黑车</button><button aria-pressed="false" data-i="2">更多旧版案例</button></div><div class="options"><label><input id="show" type="checkbox" checked>叠加待修区</label><label><input id="zoom" type="checkbox">放大局部</label></div></div>
+<p id="missing">离线抽帧可按 README 中的映射从远端复现。</p>
+<div class="grid" id="figs"></div>
+<p class="muted" id="hint"></p>
+<div class="scroll"><table class="metrics"><thead><tr><th>83 组删除</th><th>有参考的待修射线</th><th>大误差命中</th><th>灰斑命中</th><th>待修区原本准确</th></tr></thead>
+<tbody><tr><td>旧版 25K</td><td>1,268 / 27,553</td><td>54 / 767 · 7.0%<div class="meter"><div style="width:7%"></div></div></td><td>0 / 23</td><td>816 / 1,268 · 64.4%</td></tr>
+<tr><td>可见性约束 10K</td><td>6,790 / 27,553</td><td>433 / 686 · 63.1%<div class="meter"><div style="width:63.1%"></div></div></td><td>33 / 33</td><td>4,125 / 6,790 · 60.8%</td></tr></tbody></table></div>
+<p><em>首轮要同时看修复收益与误改。</em>旧版掩膜会漏掉高误差区域，新版选出的区域又有六成原本准确。按每个底座分别比较两种输入，并检查未命中的区域。两版训练步数、画面和掩膜均不同，不能据此单独归因于可见性约束。</p>
+<details><summary>统计口径与原始记录</summary><p class="muted">删除组使用跨时刻配准的背景射线。8 位 RGB 三通道绝对误差和 ≥ 60 记作大误差，≤ 15 记作准确。灰斑还需通道极差 ≤ 10，灰度在 64 至 192 之间，7 × 7 邻域方差 ≤ 9。表内全组统计来自已有编辑渲染。掩膜像素在 960 × 640 图像计数，参考射线在 480 × 320 网格评估。</p><a href="cases.json">核验明细</a></details>
+</section><section><h2>03　先做配对实验，再选后训练目标</h2>
+<div class="steps">
+<div><h3><b>01</b>四组单帧删除</h3><p>旧版 25K 的 a19、a3、a9、a17 各跑两次。保留组输入原始渲染色，隐藏组仅把掩膜内颜色置为归一化零值。固定 832 × 480 裁剪、掩膜、提示词、种子、30 步采样和引导强度 5。另留未修复原图作基线。</p></div>
+<div><h3><b>02</b>两组困难区域复核</h3><p>可见性约束 10K 的 a3 与 a17 复用同一相机时刻。各自看掩膜内和全部参考射线的平均绝对误差（MAE）、改善和恶化数。保留合成前候选，单列掩膜外颜色漂移与写回后的越界改动数。</p></div>
+<div><h3><b>03</b>连续五帧与左右横移</h3><p>a19 左前第 194–198 帧有 1,193 条掩膜内参考射线。中心帧与单帧重复，仅做配对。a9 第 141 帧两种横移重点查残影、错误遮挡和新位置车体保护。五帧用于检查接口，长时一致性另用连续长片评测。</p></div>
+<div><h3><b>04</b>决定是否后训练</h3><p>若错误集中在掩膜外，先调整选区。若掩膜内结构错误，增加车道、深度、实例和轨迹条件。若单帧正确但跨帧漂移，再引入历史帧、共视图和重投影一致性。保护区写回要求逐像素零变化。</p></div></div>
+</section>
+<section><h2>04　模型与研究路线</h2>
+<table class="route"><thead><tr><th>模型与公开资料</th><th>采用的能力</th><th>进入条件</th></tr></thead><tbody>
+<tr><td><a href="https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers">Wan2.1-VACE-1.3B</a></td><td><a href="https://github.com/ali-vilab/VACE">视频编辑</a>支持显式掩膜。<a href="https://github.com/huggingface/diffusers/blob/v0.36.0/src/diffusers/pipelines/wan/pipeline_wan_vace.py">Diffusers 实现</a>分别编码掩膜内外，适合检验灰色填补对生成的影响。</td><td>已验证 19.04 GB 文件和 1,700 个张量的名称及形状。首轮冻结全部参数。</td></tr>
+<tr><td><a href="https://huggingface.co/nvidia/Cosmos-Transfer2.5-2B/tree/main">Cosmos-Transfer2.5-2B</a></td><td>第二组用单相机深度控制。<a href="https://github.com/nvidia-cosmos/cosmos-transfer2.5/blob/main/docs/inference.md">控制掩膜</a>白色区域启用几何控制，另设最终写回区。先对齐相同帧、裁剪、输出分辨率与评测区域。</td><td>5 项依赖清单约 31.32 GB。主权重匿名请求 401。<a href="https://docs.nvidia.com/cosmos/2.1.0/transfer2.5/model_matrix.html">官方通用配置</a>需 65.4 GB 显存，当前 4090 为 24 GB。</td></tr>
+<tr><td><a href="https://github.com/nv-tlabs/omni-dreams">OmniDreams</a></td><td>驾驶场景中以首帧、车道线、三维框、自车运动与目标轨迹控制结构。优先复用条件表示与样本组织。</td><td><a href="https://huggingface.co/nvidia/omni-dreams-models">发布页</a>列出四份前视模型，三相机需要另做共视验证。</td></tr>
+<tr><td><a href="https://github.com/allenai/RobotDLSS">RobotDLSS</a> · <a href="https://github.com/chengaopro/Dual-Sim">Dual-Sim</a></td><td>实例参考图与历史帧提供外观，仿真几何提供运动和占用。按区域控制噪声，分开处理可靠观测与新暴露表面。</td><td>用于设计一致性实验和闭环评测。</td></tr>
+<tr><td><a href="https://github.com/morphi-ai/MoRA-World">MoRA-World</a> · <a href="https://github.com/MiniMax-AI/MiniMax-H3">MiniMax H3</a></td><td>参考同步渲染、视角记忆检索及适配器。H3 有 33B 生成主干及 32B 多模态编码器。</td><td>小模型出现明确容量瓶颈后再评估参数高效微调。</td></tr>
+</tbody></table>
+<p class="note">小团队先把合成数据做成可评分的配对样本。在真实可见区域模拟遮挡，保留原始像素作答案，按场景和轨迹分组留出。先训练条件分支或低秩适配器，再据验证集决定是否解冻部分主干。</p>
+<p class="refs">参考 <a href="https://zju3dv.github.io/street_crafter/">StreetCrafter</a> 的几何引导和蒸馏。仅将多帧、多视角重投影一致且深度可信的外观写回高斯。完全不可见区域保留生成来源标记，禁止更新物理占用。最后参考 <a href="https://recondreamer.github.io/">ReconDreamer</a>，根据闭环质量、端到端延迟和显存评估在线修复。</p>
+</section>
+<section><h2>05　远端资产</h2>
+<p>已将 14,242 个旧实验文件归入 73 包，另将 7 个共享文件按物理副本存放，保留 62 条可读路径。云端清理 8.75 GB 早期横移与接口测试。新 10K、冻结 20K 和旧 25K 保留在 SSD。实验权重和数据均留在远端。</p>
+<p class="refs"><a href="wan.json">Wan 文件摘要</a>　<a href="preflight.json">输入与模型预检</a>　<a href="cosmos.json">Cosmos 清单</a>　<a href="storage.json">存储与恢复索引</a>　<a href="README.md">复现步骤</a></p></section>
+<footer>免责声明　图中展示的是车辆删除后的原始高斯渲染与候选掩膜。全部检查均在无卡环境完成，尚无生成画质、推理显存、延迟或闭环收益结论。没有可信参考的位置不计数值胜负。</footer>
+</main>
+<script>
+const pairs=[
+[['s4','旧版 25K',54520,0],['alt17','可见性约束 10K',108764,448],'右前相机 · 第 53 帧。新版待修区内有 94 条大误差射线，其中 12 条符合灰斑定义。'],
+[['s2','旧版 25K',31396,0],['alt3','可见性约束 10K',63140,23],'右前相机 · 第 99 帧。新版待修区内有 1 条大误差射线，适合检查是否破坏了正确背景。'],
+[['s1','a19 · 左前第 196 帧',5748,239],['s3','a9 · 正前第 141 帧',24400,0],'两例均来自旧版 25K。a19 可与五帧片段的中心帧配对，a9 用于核查车辆删除和移位。']
+];
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('button')];
+function paint(i){
+ const pair=pairs[i];el('viewer').classList.toggle('more',i===2);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ el('figs').replaceChildren();el('hint').textContent=pair[2];
+ for(const [k,name,n,r] of pair.slice(0,2)){
+   const fig=document.createElement('figure');
+   fig.innerHTML='<strong>'+name+'</strong><div class="view"></div><figcaption>'+n.toLocaleString('en-US')+' 个待修像素　·　'+r+' 条掩膜内参考射线</figcaption>';
+   el('figs').append(fig);
+   for(const m of [false,true]){const img=new Image();img.onerror=()=>el('viewer').classList.add('gone');img.alt=m?'待修掩膜':name;img.className=m?'mask':'base';img.src=k+'/000'+(m?'_mask':'')+'.png';fig.querySelector('.view').append(img)}
+ }
+ el('zoom').checked=false;el('viewer').classList.remove('zoom');
+}
+buttons.forEach((b,i)=>b.onclick=()=>paint(i));el('show').onchange=e=>el('viewer').classList.toggle('noMask',!e.target.checked);el('zoom').onchange=e=>el('viewer').classList.toggle('zoom',e.target.checked);paint(0)
+</script>
+</html>
