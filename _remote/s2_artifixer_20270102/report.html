@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArtiFixer S1 · 驾驶场景专项后训练</title>
+<style>
+:root{color-scheme:dark;--base:#0a111b;--card:#111f2b;--fg:#ecf4f8;--dim:#aebdcc;--line:#263644;--mint:#67e3c7;--sand:#f4cc88}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--fg);font:15px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:40px 28px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,43px);line-height:1.35;margin:10px 0}h2{font-size:22px;margin-bottom:12px}h3{font-size:16px;margin:0 0 6px}
+section{padding:27px 0;border-top:1px solid var(--line)}header{padding:0 0 28px}p,footer{color:var(--dim)}p+p{margin-top:10px}a{color:#91c7ff;text-decoration:none}a:hover{text-decoration:underline}
+.tag,em{font-style:normal;color:var(--mint)}.tag{font-size:13px;letter-spacing:.11em}strong{color:var(--fg)}.sub{max-width:870px;font-size:17px}.stats,.cols,.process{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,1fr);margin-top:25px}.stats b{font-size:26px;display:block}.stats small,.node small{color:var(--dim);display:block;font-size:13px}
+.cols{grid-template-columns:1fr 1fr;gap:24px}.process{grid-template-columns:1fr 24px 1fr 24px 1.12fr;align-items:center;gap:9px;margin:17px 0}
+.node{background:var(--card);border:1px solid #30485a;padding:13px 6px;border-radius:7px;text-align:center}
+.hot{background:#112d2c;border-color:#368875;color:var(--mint)}.split{display:grid;gap:10px}.arr{text-align:center;color:var(--mint);font-size:22px}.call{border-left:3px solid #4a9c90;padding-left:14px}.sc{overflow:auto;margin-bottom:12px}table{width:100%;border-collapse:collapse;min-width:680px}td,th{padding:9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--dim);font-weight:500;background:var(--card)}td:first-child,th:first-child{text-align:left}.sel{background:#112725}.key{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}button{font:inherit;font-size:14px;background:var(--card);color:var(--dim);border:1px solid #354d60;border-radius:6px;padding:6px 14px;cursor:pointer}button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.bar{display:flex;height:14px;border-radius:5px;overflow:hidden;margin:10px 0;background:#405369}.ok{background:var(--mint)}.err{background:var(--sand)}.foot{font-size:13px}.index{color:var(--mint);margin-right:8px}footer{font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:730px){main{padding:25px 16px}.stats{grid-template-columns:1fr 1fr}.process,.cols{grid-template-columns:1fr}.arr{transform:rotate(90deg);line-height:1}.node{padding:9px}.node small{display:inline;margin-left:10px}.cols{gap:18px}}
+</style><main>
+<header><div class="tag">场景 065　 /　 2027.01.02　 /　 无卡准备完成</div>
+<h1>以 ArtiFixer S1 为驾驶场景教师模型</h1>
+<p class="sub">先验证双向模型对车辆编辑的修复能力，再用驾驶配对数据做专项后训练。可靠结果可直接回到三维场景。闭环需要低延迟时，再把教师能力蒸馏给因果视频模型。</p>
+<div class="stats"><div><b>6.72 GB</b><small>1.3B 版 S1 官方权重</small></div><div><b>1,095 / 1,095</b><small>训练格式回读一致</small></div><div><b>8 + 4</b><small>无参考组与带参考组</small></div><div><b>0 步</b><small>本轮训练与视频去噪</small></div></div></header>
+<section><h2>一位教师，两条独立的蒸馏路径</h2>
+<div class="process" role="img" aria-label="冻结三维场景，得到带相机条件的渲染。双向教师经驾驶专项后训练，分别输出可信外观和因果视频学生。">
+<div class="node">冻结三维场景<small>编辑 RGB · 不透明度</small><small>相机射线 · 参考视图</small></div><div class="arr">→</div>
+<div class="node hot">S1 双向教师<small>零样本 → 驾驶专项后训练</small><small>离线利用前后帧</small></div><div class="arr">→</div>
+<div class="split"><div class="node">多视角核验 → 高斯外观<small>静态世界坐标 · 动态车辆坐标</small></div><div class="node">按需 S2 → S3 视频学生<small>分块因果 · 少步生成</small></div></div></div>
+<p class="call"><strong>模型优先顺序</strong>　<a href="https://huggingface.co/nvidia/ArtiFixer">ArtiFixer S1 1.3B</a> 为主线。<a href="https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers">Wan VACE</a> 保留为同画面基线。Cosmos Transfer 暂缓。公开 S1 对应 Wan2.1 T2V 主干，加载后实际有 1,678,749,760 个训练参数。</p></section>
+<section><h2>先用 a17 检查修复和误改</h2>
+<p>首轮选右前相机第 53–57 帧，车辆删除后逐帧核对可见背景。原始 RGB 按几何采样坐标取 480 × 320，保留原生不透明度。S1 使用<a href="https://github.com/nv-tlabs/ArtiFixer/blob/753543c2b39090c54517b8ed59f7f7c72fffbd6d/model_eval/generation.py">官方条件接口</a>。待修掩膜只控制写回。VACE 另外比较保留色与隐藏色。</p>
+<div class="key"><button aria-pressed="true" id="new">可见性约束 10K</button><button aria-pressed="false" id="old">旧版 25K</button><span class="foot" id="desc"></span></div>
+<div class="sc"><table><thead><tr><th>五帧删除片段</th><th>可核对射线</th><th>待修区内</th><th>原本准确</th><th>大误差</th><th>修复前 MAE</th><th>参考图</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="bar"><div class="ok" id="green"></div><div class="err" id="yellow"></div></div><p id="summary"></p>
+<p class="foot">绿色表示原本准确，黄色表示大误差，其余为中间范围。按 8 位 RGB 三通道绝对误差和 ≤ 15、≥ 60 分组。MAE 为掩膜内每通道平均绝对误差。无参考标为“—”。两版掩膜不同，每版独立评测。参考图已排除目标时刻、评分取色时刻及掩膜中仍有目标车辆的帧。</p>
+<p><strong>比较规则</strong>　按同一底座、同一相机、同一时刻分别报告未修复、S1 和 VACE 两种条件。S1 先跑无参考组，a19 和黑车再单列有参考组。两模型分别使用 50、30 步，报告各自耗时和峰值显存。检查合成前保护区漂移、写回后越界像素数、可核对区误差及原本准确区域的恶化数。</p></section>
+<section><h2>专项后训练如何构造监督</h2>
+<div class="cols"><div><h3><span class="index">01</span>从已知答案开始</h3><p>按场景和连续驾驶片段切分，避免相邻帧进入不同集合。对真实可见区域模拟稀疏几何、错位、车辆轮廓残留和遮挡解除，保留未破坏的实拍作为目标。参考图与目标、评分来源帧严格分离。</p></div>
+<div><h3><span class="index">02</span>为真实编辑区分证据</h3><p>删除后可见的背景用跨时刻实测颜色，横移后的车辆使用同身份车身坐标。所有视角都看不见的区域不设像素真值。保留保护区、置信度和生成来源，防止模型学习被删车辆的旧位置。</p></div>
+<div><h3><span class="index">03</span>直接从 S1 权重启动</h3><p>用已验证的分布式检查点格式（DCP）初始化模型，重建优化器和学习率进度。保留冻结 S1 作对照。先看身份和几何错误是否随条件变化，再决定训练条件投影、注意力适配器或更多主干层。</p></div>
+<div><h3><span class="index">04</span>独立场景放行</h3><p>在未参与后训练的路线复核车道线连续性、移车残影、身份保持、跨相机重投影误差、时序闪烁和感知输出变化。分别评估行驶速度、目标尺寸、遮挡程度及相机，保留逐车分布。</p></div></div></section>
+<section><h2>蒸馏的两个放行条件</h2><div class="cols">
+<div><h3>三维蒸馏取决于证据质量</h3><p>按深度顺序与目标身份把候选像素分配给静态背景或同一车辆。只接受跨时间、跨视角和深度一致的颜色。删除新露出的路面只进静态层。先冻结位置、尺度、不透明度、运动和碰撞状态，仅更新外观。重新渲染原景、删除、横移及未参与蒸馏的视角，复核越界和残影。</p></div>
+<div><h3>因果蒸馏取决于在线需求</h3><p>若离线修复与高斯回写已能覆盖闭环，暂缓训练视频学生。需要在线生成时，按<a href="https://github.com/nv-tlabs/ArtiFixer/blob/main/docs/training.md">官方分阶段训练</a>从专项 S1 进入 S2 扩散强制训练，再进入 S3 自强制分布匹配蒸馏。分块因果仍有块内前瞻。按时间截断参考库和位姿，扰动未来输入，核验过去输出不变，并测首块延迟。</p></div></div>
+<p class="foot" style="margin-top:16px">官方 <a href="https://github.com/nv-tlabs/ArtiFixer/blob/main/docs/inference.md#artifixer3d-and-artifixer3d">ArtiFixer3D</a> 提供重训三维重建的参考。这里的动态实例分层回写为本项目拟验证的方案。</p></section>
+<section><h2>可复核记录</h2>
+<p><a href="route.json">优先级与实验参数</a>　<a href="teacher.json">FP32 回读</a>　<a href="assets.json">权重来源</a>　<a href="pipeline.json">管线加载</a>　<a href="checks.json">相机与条件</a>　<a href="coverage.json">评分覆盖</a>　<a href="README.md">复现方法</a></p></section>
+<footer>免责声明　当前结果是单场景无卡预检及编辑前后可用证据统计。未生成视频，未做后训练或蒸馏。五帧短片只支持接口和局部行为检查，不能据此判断长时稳定性、闭环收益或 4090 显存需求。</footer></main>
+<script>
+const data=[
+['a17 · 右前 53–57',814,0,[814,291,161,15.44],[0,0,0,null]],
+['a19 · 左前 194–198',7075,4,[3819,2241,156,6.15],[1193,809,31,5.01]],
+['a3 · 右前 97–101',132,3,[101,65,11,7.99],[0,0,0,null]],
+['a9 · 正前 139–143',0,0,[0,0,0,null],[0,0,0,null]]
+];
+const el=s=>document.getElementById(s);
+function draw(i){
+ let n=0,good=0,bad=0;
+ el('rows').innerHTML=data.map((a,j)=>{let [v,g,b,x]=a[i];n+=v;good+=g;bad+=b;
+ return '<tr class="'+(j===(i===3?0:1)?'sel':'')+'">'+[a[0],a[1],v,g,b,x==null?'—':x.toFixed(2),a[2]].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('');
+ el('green').style.width=100*good/n+'%';el('yellow').style.width=100*bad/n+'%';
+ el('desc').textContent='掩膜内可核对 '+n.toLocaleString('en-US')+' 条射线';
+ el('summary').textContent='其中 '+good.toLocaleString('en-US')+' 条原本准确，'+bad+' 条有较大误差。';
+ el('new').setAttribute('aria-pressed',i===3);el('old').setAttribute('aria-pressed',i===4)
+}
+el('new').onclick=()=>draw(3);el('old').onclick=()=>draw(4);draw(3);
+</script></html>

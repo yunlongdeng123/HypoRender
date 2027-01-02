@@ -1,0 +1,99 @@
+{
+  "scene": "065",
+  "phase": "cpu_preflight",
+  "primary": {
+    "model": "nvidia/ArtiFixer",
+    "weights": "artifixer-s1-1.3b.pt",
+    "mode": "bidirectional",
+    "steps": 50,
+    "guidance": 5,
+    "seed": 42,
+    "first_case": [
+      "a17",
+      "V10",
+      false
+    ]
+  },
+  "baseline": {
+    "model": "Wan-AI/Wan2.1-VACE-1.3B-diffusers",
+    "inputs": [
+      "keep",
+      "hole"
+    ],
+    "steps": 30,
+    "guidance": 5,
+    "seed": 42
+  },
+  "paused": [
+    "nvidia/Cosmos-Transfer2.5-2B"
+  ],
+  "comparison": {
+    "resolution": [
+      480,
+      320
+    ],
+    "frames": 5,
+    "actors": [
+      "a17",
+      "a19",
+      "a3",
+      "a9"
+    ],
+    "systems": [
+      "F25",
+      "V10"
+    ],
+    "report_separately_by_system": true,
+    "write_mask": "frozen_repair_only",
+    "use_label_donors_as_anchors": false,
+    "unobserved_score": null
+  },
+  "training": {
+    "enabled": false,
+    "init": "strict_s1_model_only_dcp",
+    "reset": [
+      "optimizer",
+      "scheduler",
+      "step"
+    ],
+    "target": "driving_bidirectional_teacher",
+    "split": "scene_and_drive",
+    "pilot": "paired_targets_and_real_edits",
+    "teacher_control": "keep_original_s1_frozen"
+  },
+  "distillation": {
+    "causal": {
+      "required": false,
+      "trigger": "latency_or_future_information",
+      "sequence": [
+        "S2_diffusion_forcing",
+        "S3_DMD",
+        "future_perturbation_test"
+      ]
+    },
+    "gaussians": {
+      "requires_causal": false,
+      "first_parameters": [
+        "appearance"
+      ],
+      "coordinates": {
+        "static": "world",
+        "dynamic": "actor_local"
+      },
+      "freeze": [
+        "geometry",
+        "opacity",
+        "pose",
+        "identity",
+        "collision"
+      ],
+      "exclude": [
+        "unobserved",
+        "depth_conflict",
+        "identity_conflict",
+        "temporal_conflict",
+        "single_view_only"
+      ]
+    }
+  }
+}
